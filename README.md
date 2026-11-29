@@ -1,5 +1,7 @@
 # MyTube
 
+![MyTube](docs/screenshots/hero.png)
+
 **A YouTube player for Android, without the ads, the tracking or the clutter.**
 
 Native Kotlin + Jetpack Compose on top of Media3, with the streams read by
@@ -58,10 +60,8 @@ Android 8.0 or newer. Works signed out; signing in with Google adds the account 
 
 ## Screenshots
 
-![MyTube](docs/screenshots/icon.png)
-
-Screenshots of the app (Home, player, Settings) are on their way — the ones here are taken from
-a phone with an account, so they don't show placeholder feeds.
+Screenshots of the app (Home, player, Settings) are on their way — they have to be taken on a
+phone with an account, so they aren't placeholder feeds.
 
 ## Build
 
