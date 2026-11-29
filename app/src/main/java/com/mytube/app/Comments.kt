@@ -87,6 +87,7 @@ import androidx.compose.material.icons.outlined.ThumbUp
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material.icons.rounded.ThumbUp
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -166,12 +167,50 @@ class CommentsState(private val scope: CoroutineScope) {
 
     private var job: Job? = null
 
+    /** What each comment is written in (ML Kit), once known: "Translate" only shows for another language. */
+    val langs = mutableStateMapOf<String, String>()
+    /** Comments translated at a tap, by id; an entry replaces its words (the link then says "Original"). */
+    val translations = mutableStateMapOf<String, String>()
+    val translating = mutableStateMapOf<String, Unit>()
+
+    /** The app's language as the translator names it: what a comment is translated into. */
+    val translateTarget: String? get() = CaptionTranslator.code(AppLanguage.locale.language)
+
+    /** Works out [comment]'s language on the phone (once per comment). */
+    fun detectLanguage(comment: Comment) {
+        if (comment.id in langs) return
+        scope.launch {
+            val code = TextLanguage.of(comment.text) ?: return@launch
+            langs[comment.id] = code
+        }
+    }
+
+    /** Translates one comment into the app's language, downloading the model the first time (CaptionTranslator). */
+    fun translate(comment: Comment) {
+        val target = translateTarget ?: return
+        val source = langs[comment.id] ?: return
+        if (comment.id in translating) return
+        translating[comment.id] = Unit
+        scope.launch {
+            runCatching {
+                CaptionTranslator.prepare(source, target)
+                CaptionTranslator.translate(source, target, listOf(0 to comment.text)) { _, out -> translations[comment.id] = out }
+            }.onFailure { AppLog.w("MyTube", "comment translation ${comment.id} failed", it) }
+            translating.remove(comment.id)
+        }
+    }
+
+    fun untranslate(comment: Comment) {
+        translations.remove(comment.id)
+    }
+
     /** A new video opened: drop the old comments now; [load] follows once its data is in. */
     fun clearFor(id: String) {
         job?.cancel()
         videoId = id
         comments = emptyList(); total = -1; disabled = false; error = null; next = null
         replies.clear(); repliesLoading.clear(); replyingTo = null; draft = ""; postError = null
+        langs.clear(); translations.clear(); translating.clear()
         sorts = emptyList(); newest = false; resorting = false
         loading = true
     }
@@ -188,6 +227,7 @@ class CommentsState(private val scope: CoroutineScope) {
         next = null
         replies.clear()
         repliesLoading.clear()
+        langs.clear(); translations.clear(); translating.clear()
         liked.clear()
         sorts = emptyList()
         newest = false
@@ -735,6 +775,31 @@ private fun Composer(state: CommentsState) {
     }
 }
 
+/** "Translate" (or the spinner while it downloads and does it), and "Original" once shown translated. */
+@Composable
+private fun CommentTranslate(comment: Comment, state: CommentsState) {
+    val target = state.translateTarget ?: return
+    LaunchedEffect(comment.id) { state.detectLanguage(comment) }
+    val source = state.langs[comment.id] ?: return
+    if (source == target || CaptionTranslator.code(source) == null) return
+    val c = MaterialTheme.colorScheme
+    val translated = state.translations.containsKey(comment.id)
+    val busy = state.translating[comment.id] != null
+    Row(
+        Modifier.pressable(enabled = !busy) { if (translated) state.untranslate(comment) else state.translate(comment) }
+            .padding(top = 3.dp, bottom = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (busy) CircularProgressIndicator(color = c.primary, strokeWidth = 2.dp, modifier = Modifier.size(12.dp))
+        else Icon(Icons.Rounded.Translate, null, tint = c.onSurfaceVariant, modifier = Modifier.size(13.dp))
+        Spacer(Modifier.width(5.dp))
+        Text(
+            stringResource(if (busy) R.string.comments_translating else if (translated) R.string.comments_original else R.string.comments_translate),
+            color = if (busy) c.onSurfaceVariant else c.primary, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold,
+        )
+    }
+}
+
 @Composable
 private fun CommentRow(comment: Comment, state: CommentsState, isReply: Boolean = false) {
     val c = MaterialTheme.colorScheme
@@ -753,6 +818,8 @@ private fun CommentRow(comment: Comment, state: CommentsState, isReply: Boolean 
             val linked = remember(comment.text, state.videoId, onLink != null) {
                 if (onLink == null) Description(comment.text) else commentLinks(comment.text, state.videoId)
             }
+            // A comment translated at a tap (CommentsState.translate) is shown in its place.
+            val shown = state.translations[comment.id]?.let { Description(it) } ?: linked
             // Double-tap the text to like (signed in, GitHub #54); never unlikes, as Shorts. A link's own tap
             // consumes its lift, so a double tap on a link doesn't count.
             val canDoubleTap = Account.signedIn && !comment.id.startsWith("local-")
@@ -772,7 +839,8 @@ private fun CommentRow(comment: Comment, state: CommentsState, isReply: Boolean 
                         }
                     }
                 },
-            ) { LinkedText(linked, onLink) }
+            ) { LinkedText(shown, onLink) }
+            CommentTranslate(comment, state)
             Spacer(Modifier.height(6.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // Like (signed in): pops like the video's like, and the count follows.

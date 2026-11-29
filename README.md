@@ -45,9 +45,10 @@ Android 8.0 or newer. Works signed out; signing in with Google adds the account 
 
 **Home & feeds**
 - Your feed or a general one; hide watched, mute words/channels, minimum length, sort rules.
-- Comments: sort by top/newest, like, reply, post (signed in).
-- Block channels (gone from Home, Subscriptions, search and More videos), dislike counts, and "not
-  interested" that stays put.
+- Comments: sort by top/newest, like, reply, post (signed in), and translate into the app's
+  language with one tap (on the phone, like the captions).
+- Block channels (from a video, a short or the channel's page — gone from Home, Subscriptions,
+  search and More videos), dislike counts, and "not interested" that stays put.
 
 **Everywhere**
 - **Multiple accounts** with a switcher (double-tap the avatar).

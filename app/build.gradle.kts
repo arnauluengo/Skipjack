@@ -15,8 +15,8 @@ android {
         applicationId = "com.mytube.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 150
-        versionName = "1.1.0"
+        versionCode = 151
+        versionName = "1.2.0"
     }
 
     buildTypes {
@@ -85,6 +85,8 @@ dependencies {
     implementation("com.google.guava:guava:33.3.1-android")
     // Captions translated on the phone (YouTube refuses its own auto-translate): a model per language, downloaded on first use.
     implementation("com.google.mlkit:translate:17.0.3")
+    // What language a comment is written in, so "Translate" only shows when it is another one.
+    implementation("com.google.mlkit:language-id:17.0.6")
     // The bell's new-video check runs every 15 minutes with no window open (NewVideos).
     implementation("androidx.work:work-runtime-ktx:2.10.0")
     // Foldables: where the fold runs and whether the phone is half open (Adaptive.kt).

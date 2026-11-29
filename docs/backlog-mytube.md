@@ -30,6 +30,8 @@ Chromecast-free TV build, widgets, tablet/fold/TV layouts.
 - "Not interested" / "Don't recommend channel" kept on the phone, so they survive a restart and work signed out.
 - Ambient light: the player's background follows the video's colours.
 - Comments beside the video in fullscreen (Twitch-style pane), plus a comments tile on the portrait video.
+- Comment translation into the app's language (ML Kit, on the phone), one tap per comment.
+- Blocking from Shorts and from a channel's page (the long-press menu, the short's channel card, the channel header).
 
 ## Requested, worth doing (ranked)
 

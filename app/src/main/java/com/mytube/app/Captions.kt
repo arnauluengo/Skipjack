@@ -388,6 +388,17 @@ object CaptionTranslator {
     }
 }
 
+/** What language a piece of text is written in (ML Kit's identifier, on the phone): a comment's, for translation. */
+object TextLanguage {
+    private val client by lazy { com.google.mlkit.nl.languageid.LanguageIdentification.getClient() }
+
+    /** ML Kit's code ("en", "es", "pt"…), or null when it can't tell (a comment of emoji, a tiny one). */
+    suspend fun of(text: String): String? {
+        if (text.count { it.isLetter() } < 8) return null
+        return runCatching { client.identifyLanguage(text).await() }.getOrNull()?.takeIf { it != "und" }
+    }
+}
+
 private suspend fun <T> Task<T>.await(): T = suspendCancellableCoroutine { cont ->
     addOnSuccessListener { cont.resume(it) }
     addOnFailureListener { cont.resumeWithException(it) }

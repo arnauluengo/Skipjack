@@ -126,4 +126,7 @@
     <string name="comments_sort_top">Top</string>
     <string name="comments_sort_newest">Newest</string>
     <string name="comments_sort_failed">Couldn\'t change the order</string>
+    <string name="comments_translate">Translate</string>
+    <string name="comments_original">Original</string>
+    <string name="comments_translating">Translating…</string>
 </resources>

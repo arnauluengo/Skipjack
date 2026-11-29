@@ -128,4 +128,7 @@
     <string name="comments_sort_top">Popularne</string>
     <string name="comments_sort_newest">Najnowsze</string>
     <string name="comments_sort_failed">Nie udało się zmienić kolejności</string>
+    <string name="comments_translate">Przetłumacz</string>
+    <string name="comments_original">Oryginał</string>
+    <string name="comments_translating">Tłumaczenie…</string>
 </resources>

@@ -35,6 +35,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
 import androidx.compose.material.icons.rounded.ChevronRight
@@ -423,6 +424,26 @@ private fun ChannelProfile(state: ChannelState, d: ChannelDetails, onMessage: (S
                 onMessage = onMessage,
                 modifier = Modifier.fillMaxWidth(),
                 wide = true,
+            )
+        }
+        // Blocked channels stay out of Home, Subscriptions, search and More videos (one tap here to undo).
+        val blocked = FeedFilters.blocksChannel(d.id, d.name)
+        Spacer(Modifier.height(10.dp))
+        Row(
+            Modifier
+                .pressable {
+                    if (blocked) FeedFilters.mutedChannels.firstOrNull { it.id == d.id }?.let(FeedFilters::unmute)
+                    else FeedFilters.blockChannel(ChannelRef(d.id, d.name, d.avatar))?.let { onMessage(str(R.string.feed_muted, it.name.ifBlank { d.name })) }
+                }
+                .clip(CircleShape)
+                .padding(horizontal = 6.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Rounded.Block, null, tint = c.onSurfaceVariant, modifier = Modifier.size(16.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(
+                if (blocked) stringResource(R.string.feed_unmute, d.name) else stringResource(R.string.feed_mute_channel),
+                color = c.onSurfaceVariant, fontSize = 13.sp, fontWeight = FontWeight.Bold,
             )
         }
         if (d.description.isNotBlank()) {

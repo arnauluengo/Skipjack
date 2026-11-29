@@ -10,6 +10,12 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.2.0
+
+### New
+- **Translate comments** into the app's language with one tap (the same on-phone translation as the captions; the model downloads the first time). "Translate" only shows on comments written in another language.
+- **Block channels from Shorts and from a channel's page**, not just a video's menu. A blocked channel's page shows "Unblock".
+
 
 ## 1.1.0
 

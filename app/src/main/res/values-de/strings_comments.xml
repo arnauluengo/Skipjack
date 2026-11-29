@@ -125,4 +125,7 @@
     <string name="comments_sort_top">Top</string>
     <string name="comments_sort_newest">Neueste</string>
     <string name="comments_sort_failed">Reihenfolge konnte nicht geändert werden</string>
+    <string name="comments_translate">Übersetzen</string>
+    <string name="comments_original">Original</string>
+    <string name="comments_translating">Wird übersetzt…</string>
 </resources>

@@ -125,4 +125,7 @@
     <string name="comments_sort_top">Hàng đầu</string>
     <string name="comments_sort_newest">Mới nhất</string>
     <string name="comments_sort_failed">Không thể đổi thứ tự</string>
+    <string name="comments_translate">Dịch</string>
+    <string name="comments_original">Nguyên bản</string>
+    <string name="comments_translating">Đang dịch…</string>
 </resources>

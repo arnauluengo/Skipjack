@@ -128,4 +128,7 @@
     <string name="comments_sort_top">Популярные</string>
     <string name="comments_sort_newest">Сначала новые</string>
     <string name="comments_sort_failed">Не удалось изменить порядок</string>
+    <string name="comments_translate">Перевести</string>
+    <string name="comments_original">Оригинал</string>
+    <string name="comments_translating">Перевод…</string>
 </resources>

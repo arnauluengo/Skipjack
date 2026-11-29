@@ -126,4 +126,7 @@
     <string name="comments_sort_top">प्रमुख</string>
     <string name="comments_sort_newest">नवीनतम</string>
     <string name="comments_sort_failed">क्रम नहीं बदला जा सका</string>
+    <string name="comments_translate">अनुवाद करें</string>
+    <string name="comments_original">मूल</string>
+    <string name="comments_translating">अनुवाद हो रहा है…</string>
 </resources>

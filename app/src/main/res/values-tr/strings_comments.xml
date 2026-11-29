@@ -125,4 +125,7 @@
     <string name="comments_sort_top">En beğenilen</string>
     <string name="comments_sort_newest">En yeni</string>
     <string name="comments_sort_failed">Sıralama değiştirilemedi</string>
+    <string name="comments_translate">Çevir</string>
+    <string name="comments_original">Özgün</string>
+    <string name="comments_translating">Çevriliyor…</string>
 </resources>

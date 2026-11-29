@@ -136,14 +136,18 @@ object FeedFilters {
         prefs?.edit()?.putString("muted_words", JSONArray(mutedWords).toString())?.apply()
     }
 
-    /** Mutes [video]'s channel (a card's long-press). Returns the muted channel, for the Undo; null if the card has none. */
+    /** Blocks [video]'s channel (a card's long-press). Returns it, for the Undo; null if the card has no channel. */
     fun muteChannelOf(video: VideoItem): ChannelRef? {
         val id = video.channelId() ?: return null
-        if (mutedChannels.any { it.id == id }) return null
-        val ref = ChannelRef(id, video.channel, video.avatar)
-        mutedChannels = listOf(ref) + mutedChannels
+        return blockChannel(ChannelRef(id, video.channel, video.avatar))
+    }
+
+    /** Blocks [channel] (a channel page). Returns it unless it already was; null then. */
+    fun blockChannel(channel: ChannelRef): ChannelRef? {
+        if (channel.id.isBlank() || mutedChannels.any { it.id == channel.id }) return null
+        mutedChannels = listOf(channel) + mutedChannels
         writeChannels()
-        return ref
+        return channel
     }
 
     fun unmute(channel: ChannelRef) {

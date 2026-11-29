@@ -48,6 +48,7 @@ import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.PersonAdd
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.NotificationsNone
+import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.PersonRemove
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.CircularProgressIndicator
@@ -2203,6 +2204,13 @@ fun ShortsChannelMenu(shorts: ShortsState, bottom: Dp, onChannel: (String) -> Un
             MenuRow(icon = Icons.Rounded.AccountCircle, label = stringResource(R.string.shorts_go_to_channel), enabled = open) {
                 shorts.channelMenu = false
                 details?.item?.channelUrl?.let(onChannel) ?: shorts.onMessage(str(R.string.shorts_channel_unavailable))
+            }
+            // Blocking works from a short too: the channel's videos leave Home, Subscriptions, search and More videos.
+            details?.item?.takeIf { it.channelId() != null }?.let { video ->
+                MenuRow(icon = Icons.Rounded.Block, label = stringResource(R.string.feed_mute_channel), enabled = open) {
+                    shorts.channelMenu = false
+                    FeedFilters.muteChannelOf(video)?.let { ref -> shorts.onMessage(str(R.string.feed_muted, ref.name.ifBlank { video.channel })) }
+                }
             }
         }
     }

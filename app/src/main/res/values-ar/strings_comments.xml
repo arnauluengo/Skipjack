@@ -130,4 +130,7 @@
     <string name="comments_sort_top">الأهم</string>
     <string name="comments_sort_newest">الأحدث</string>
     <string name="comments_sort_failed">تعذّر تغيير الترتيب</string>
+    <string name="comments_translate">ترجمة</string>
+    <string name="comments_original">الأصل</string>
+    <string name="comments_translating">جارٍ الترجمة…</string>
 </resources>
