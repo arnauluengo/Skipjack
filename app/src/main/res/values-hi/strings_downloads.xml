@@ -80,4 +80,6 @@
     <string name="dl_summary_used">%1$s उपयोग में</string>
     <string name="dl_summary_queue">सूची अपने-आप डाउनलोड होती है</string>
     <string name="dl_summary_none">कुछ डाउनलोड नहीं</string>
+    <string name="dl_remove_all">सभी हटाएँ</string>
+    <string name="dl_remove_all_body">इस फ़ोन की सभी डाउनलोड हट जाएँगी (%1$s खाली होगा)। वीडियो YouTube पर रहते हैं।</string>
 </resources>

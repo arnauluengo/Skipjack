@@ -80,4 +80,6 @@
     <string name="dl_summary_used">%1$s usados</string>
     <string name="dl_summary_queue">A fila baixa sozinha</string>
     <string name="dl_summary_none">Nada baixado</string>
+    <string name="dl_remove_all">Remover tudo</string>
+    <string name="dl_remove_all_body">Todas as transferências deste telemóvel são apagadas (%1$s libertados). Os vídeos continuam no YouTube.</string>
 </resources>

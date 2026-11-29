@@ -80,4 +80,6 @@
     <string name="dl_summary_used">%1$s belegt</string>
     <string name="dl_summary_queue">Wiedergabeliste lädt automatisch</string>
     <string name="dl_summary_none">Nichts heruntergeladen</string>
+    <string name="dl_remove_all">Alle entfernen</string>
+    <string name="dl_remove_all_body">Alle Downloads auf diesem Telefon werden gelöscht (%1$s frei). Die Videos bleiben auf YouTube.</string>
 </resources>

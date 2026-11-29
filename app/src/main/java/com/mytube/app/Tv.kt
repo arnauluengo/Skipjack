@@ -40,6 +40,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ClosedCaption
 import androidx.compose.material.icons.rounded.Headphones
+import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.HighQuality
 import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.Pause
@@ -249,7 +250,7 @@ private const val TvControlsHideMs = 5_000L
 /** A scrub seeks once ◀ ▶ have rested this long. */
 private const val ScrubSettleMs = 800L
 
-private enum class TvPanel { Speed, Quality, Audio, Captions, Chapters, More }
+private enum class TvPanel { Speed, Quality, Audio, Captions, Chapters, More, Sleep }
 
 private fun KeyEvent.isOk() = key == Key.DirectionCenter || key == Key.Enter || key == Key.NumPadEnter
 
@@ -696,6 +697,13 @@ private fun TvSidePanel(state: PlayerState, panel: TvPanel, onDone: () -> Unit, 
                 TvRowSpec(ch.title.ifBlank { stringResource(R.string.bar_chapter_untitled, (i + 1).toString()) }, formatDuration(ch.startMs), i == current) { state.seekTo(ch.startMs); true }
             }
         }
+        TvPanel.Sleep -> buildList {
+            add(TvRowSpec(stringResource(R.string.video_sleep_off), null, SleepTimer.minutes == 0 && !SleepTimer.atEndOfVideo) { SleepTimer.set(0); true })
+            listOf(15, 30, 45, 60).forEach { m ->
+                add(TvRowSpec(stringResource(R.string.video_sleep_min, m.toString()), null, SleepTimer.minutes == m) { SleepTimer.set(m); true })
+            }
+            add(TvRowSpec(stringResource(R.string.video_sleep_end), null, SleepTimer.atEndOfVideo) { SleepTimer.setEndOfVideo(true); true })
+        }
         TvPanel.More -> buildList {
             val account = state.accountState
             if (Account.signedIn && account != null) {
@@ -719,6 +727,12 @@ private fun TvSidePanel(state: PlayerState, panel: TvPanel, onDone: () -> Unit, 
             }
             add(TvRowSpec(stringResource(R.string.video_audio_only), null, AudioOnly.enabled, toggle = true, icon = Icons.Rounded.Headphones) { state.setAudioOnly(!AudioOnly.enabled); false })
             if (state.queue.isNotEmpty()) add(TvRowSpec(stringResource(R.string.video_next), state.queue.first().title, false, icon = Icons.Rounded.SkipNext) { state.playNextUp(); true })
+            val sleep = when {
+                SleepTimer.atEndOfVideo -> stringResource(R.string.video_sleep_end)
+                SleepTimer.minutes > 0 -> stringResource(R.string.video_sleep_min, SleepTimer.minutes.toString())
+                else -> stringResource(R.string.video_sleep_off)
+            }
+            add(TvRowSpec(stringResource(R.string.video_sleep_timer), sleep, false, icon = Icons.Rounded.Bedtime) { onSwitch(TvPanel.Sleep); false })
             item?.channelUrl?.let { url ->
                 add(TvRowSpec(stringResource(R.string.shorts_go_to_channel), item.channel, false, icon = Icons.Rounded.AccountCircle) { onChannel(url); false })
             }
@@ -732,6 +746,7 @@ private fun TvSidePanel(state: PlayerState, panel: TvPanel, onDone: () -> Unit, 
             TvPanel.Captions -> R.string.video_captions
             TvPanel.Chapters -> R.string.bar_chapters
             TvPanel.More -> R.string.bar_more_controls
+            TvPanel.Sleep -> R.string.video_sleep_timer
         },
     )
     val first = remember(panel) { FocusRequester() }

@@ -79,4 +79,6 @@
     <string name="dl_summary_used">Đã dùng %1$s</string>
     <string name="dl_summary_queue">Hàng đợi tự tải xuống</string>
     <string name="dl_summary_none">Chưa tải xuống gì</string>
+    <string name="dl_remove_all">Xóa tất cả</string>
+    <string name="dl_remove_all_body">Mọi bản tải xuống trên điện thoại này sẽ bị xóa (giải phóng %1$s). Video vẫn ở trên YouTube.</string>
 </resources>

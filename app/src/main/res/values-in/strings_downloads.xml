@@ -79,4 +79,6 @@
     <string name="dl_summary_used">%1$s digunakan</string>
     <string name="dl_summary_queue">Antrean didownload otomatis</string>
     <string name="dl_summary_none">Belum ada download</string>
+    <string name="dl_remove_all">Hapus semua</string>
+    <string name="dl_remove_all_body">Semua unduhan di ponsel ini dihapus (%1$s dibebaskan). Videonya tetap ada di YouTube.</string>
 </resources>

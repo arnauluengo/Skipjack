@@ -80,4 +80,6 @@
     <string name="dl_summary_used">%1$s utilisés</string>
     <string name="dl_summary_queue">La file se télécharge seule</string>
     <string name="dl_summary_none">Rien de téléchargé</string>
+    <string name="dl_remove_all">Tout supprimer</string>
+    <string name="dl_remove_all_body">Tous les téléchargements de ce téléphone partent (%1$s libérés). Les vidéos restent sur YouTube.</string>
 </resources>

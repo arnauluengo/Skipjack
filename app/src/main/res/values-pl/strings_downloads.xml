@@ -82,4 +82,6 @@
     <string name="dl_summary_used">Zajęte: %1$s</string>
     <string name="dl_summary_queue">Kolejka pobiera się sama</string>
     <string name="dl_summary_none">Nic nie pobrano</string>
+    <string name="dl_remove_all">Usuń wszystko</string>
+    <string name="dl_remove_all_body">Wszystkie pobrane pliki znikną z telefonu (zwolnione: %1$s). Filmy zostają na YouTube.</string>
 </resources>

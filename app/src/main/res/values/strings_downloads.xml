@@ -80,4 +80,6 @@
     <string name="dl_summary_used">%1$s used</string>
     <string name="dl_summary_queue">Queue downloads itself</string>
     <string name="dl_summary_none">Nothing downloaded</string>
+    <string name="dl_remove_all">Remove all</string>
+    <string name="dl_remove_all_body">Every download on this phone goes (%1$s freed). The videos stay on YouTube.</string>
 </resources>

@@ -80,4 +80,6 @@
     <string name="dl_summary_used">%1$s usados</string>
     <string name="dl_summary_queue">La cola se descarga sola</string>
     <string name="dl_summary_none">Nada descargado</string>
+    <string name="dl_remove_all">Quitar todo</string>
+    <string name="dl_remove_all_body">Se borran todas las descargas de este teléfono (%1$s liberados). Los vídeos siguen en YouTube.</string>
 </resources>

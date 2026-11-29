@@ -10,6 +10,14 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.3.0
+### New
+- **Sleep timer on the TV** player (⋯ → Sleep timer): 15/30/45/60 minutes or the end of the video.
+- **Remove all downloads** from the Downloads page (the broom in its header), with the space it frees.
+
+### Improved
+- **"Not interested" and "Don't recommend channel" can be undone** from the note that appears (nothing is lost from YouTube's side that matters: the card comes back here).
+
 ## 1.2.0
 
 ### New

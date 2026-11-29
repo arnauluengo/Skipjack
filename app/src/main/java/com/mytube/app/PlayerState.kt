@@ -729,14 +729,13 @@ class PlayerState(private val scope: CoroutineScope) {
     private fun sendFeedback(video: VideoItem, token: String?, channel: Boolean) {
         // It counts on the phone first, even with no tokens (signed out): that is what makes it stick (Dismissed).
         Dismissed.hide(video, channel)
-        if (token == null) {
-            actionMessage = str(if (channel) R.string.player_channel_not_recommended else R.string.player_not_interested_done)
-            return
-        }
+        val message = str(if (channel) R.string.player_channel_not_recommended else R.string.player_not_interested_done)
+        actionMessage = message
+        actionUndo = message to { Dismissed.restore(video, channel) }
+        if (token == null) return
         scope.launch {
             // Whether or not YouTube took it, it stays out of this phone's feeds: that is what was asked for.
             runCatching { InnerTube.sendFeedback(token) }
-                .onSuccess { actionMessage = str(if (channel) R.string.player_channel_not_recommended else R.string.player_not_interested_done) }
                 .onFailure { AppLog.w(TAG, "feedback for ${video.id} (channel: $channel) not sent", it) }
         }
     }

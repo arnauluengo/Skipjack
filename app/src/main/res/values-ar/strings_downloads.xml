@@ -84,4 +84,6 @@
     <string name="dl_summary_used">مستخدم %1$s</string>
     <string name="dl_summary_queue">قائمة الانتظار تُنزّل تلقائيًا</string>
     <string name="dl_summary_none">لا توجد تنزيلات</string>
+    <string name="dl_remove_all">إزالة الكل</string>
+    <string name="dl_remove_all_body">تُحذف كل التنزيلات على هذا الهاتف (%1$s محرّرة). تبقى الفيديوهات على YouTube.</string>
 </resources>

@@ -32,6 +32,7 @@ import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.DownloadDone
 import androidx.compose.material.icons.rounded.Headphones
+import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.CircularProgressIndicator
@@ -265,6 +266,7 @@ private enum class DownloadFilter(val labelRes: Int) { All(R.string.dl_filter_al
 fun DownloadsScreen(contentPadding: PaddingValues, onBack: () -> Unit, onOpen: (VideoItem) -> Unit, onSettings: () -> Unit, player: PlayerState) {
     val c = MaterialTheme.colorScheme
     var filter by rememberSaveable { mutableStateOf(DownloadFilter.All) }
+    var confirming by remember { mutableStateOf(false) }
     val all = Downloads.entries.values.sortedByDescending { it.addedAt }
     val shown = all.filter {
         when (filter) {
@@ -288,6 +290,8 @@ fun DownloadsScreen(contentPadding: PaddingValues, onBack: () -> Unit, onOpen: (
                         stringResource(R.string.dl_title), fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 24.sp, letterSpacing = (-0.8).sp,
                         maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
                     )
+                    if (all.isNotEmpty()) CircleAction(Icons.Rounded.DeleteSweep, stringResource(R.string.dl_remove_all), { confirming = true })
+                    Spacer(Modifier.width(8.dp))
                     CircleAction(Icons.Rounded.Tune, stringResource(R.string.dl_settings), onSettings)
                 }
             },
@@ -328,6 +332,49 @@ fun DownloadsScreen(contentPadding: PaddingValues, onBack: () -> Unit, onOpen: (
                 }
             }
         }
+        if (confirming) RemoveAllSheet(
+            onDismiss = { confirming = false },
+            onRemove = { all.forEach { Downloads.remove(it.id) }; confirming = false },
+        )
+    }
+}
+
+/** "Remove all": every download on the phone, with the space it frees. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun RemoveAllSheet(onDismiss: () -> Unit, onRemove: () -> Unit) {
+    val c = MaterialTheme.colorScheme
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = c.surfaceContainerLow,
+    ) {
+        Text(
+            stringResource(R.string.dl_remove_all),
+            fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp,
+            modifier = Modifier.padding(horizontal = 20.dp),
+        )
+        Text(
+            stringResource(R.string.dl_remove_all_body, bytesLabel(Downloads.usedBytes)),
+            color = c.onSurfaceVariant, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 10.dp),
+        )
+        Row(
+            Modifier.fillMaxWidth().pressable(onClick = onRemove).padding(horizontal = 24.dp, vertical = 15.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Rounded.DeleteSweep, null, tint = c.error)
+            Spacer(Modifier.width(18.dp))
+            Text(stringResource(R.string.dl_remove_all), color = c.error, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+        }
+        Row(
+            Modifier.fillMaxWidth().pressable(onClick = onDismiss).padding(horizontal = 24.dp, vertical = 15.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Spacer(Modifier.width(42.dp))
+            Text(stringResource(R.string.ui_cancel), fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+        }
+        Spacer(Modifier.height(20.dp))
     }
 }
 

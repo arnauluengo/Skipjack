@@ -80,4 +80,6 @@
     <string name="dl_summary_used">%1$s usati</string>
     <string name="dl_summary_queue">La coda si scarica da sola</string>
     <string name="dl_summary_none">Nessun download</string>
+    <string name="dl_remove_all">Rimuovi tutto</string>
+    <string name="dl_remove_all_body">Ogni download di questo telefono viene rimosso (%1$s liberati). I video restano su YouTube.</string>
 </resources>

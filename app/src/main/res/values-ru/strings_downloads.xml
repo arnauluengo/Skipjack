@@ -82,4 +82,6 @@
     <string name="dl_summary_used">Занято %1$s</string>
     <string name="dl_summary_queue">Очередь скачивается сама</string>
     <string name="dl_summary_none">Ничего не скачано</string>
+    <string name="dl_remove_all">Удалить все</string>
+    <string name="dl_remove_all_body">Все загрузки на этом телефоне удаляются (освободится %1$s). Видео остаются на YouTube.</string>
 </resources>

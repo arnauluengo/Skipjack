@@ -79,4 +79,6 @@
     <string name="dl_summary_used">%1$s 使用中</string>
     <string name="dl_summary_queue">キューを自動ダウンロード</string>
     <string name="dl_summary_none">ダウンロードなし</string>
+    <string name="dl_remove_all">すべて削除</string>
+    <string name="dl_remove_all_body">この端末のダウンロードをすべて削除します（%1$s 解放）。動画は YouTube に残ります。</string>
 </resources>

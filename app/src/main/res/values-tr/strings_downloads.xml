@@ -80,4 +80,6 @@
     <string name="dl_summary_used">%1$s kullanılıyor</string>
     <string name="dl_summary_queue">Sıra kendiliğinden iner</string>
     <string name="dl_summary_none">İndirilen yok</string>
+    <string name="dl_remove_all">Tümünü kaldır</string>
+    <string name="dl_remove_all_body">Bu telefondaki tüm indirmeler silinir (%1$s boşalır). Videolar YouTube\'da kalır.</string>
 </resources>
