@@ -71,6 +71,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ClosedCaption
 import androidx.compose.material.icons.rounded.ChatBubble
+import androidx.compose.material.icons.rounded.Comment
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.FastForward
 import androidx.compose.material.icons.rounded.FastRewind
@@ -450,6 +451,14 @@ fun VideoContent(
             if (fullscreen && state.fullscreenChat && state.liveChat.entry?.off == false) {
                 LiveChatColumn(state.liveChat, Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(0.34f))
             }
+            // Twitch's pane, for a normal video: the comments beside the picture (the overlay's Comments tile).
+            if (fullscreen && state.fullscreenComments) {
+                CommentsColumn(
+                    state.comments,
+                    onClose = { state.fullscreenComments = false },
+                    modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(0.38f),
+                )
+            }
             // Where the burst has got to, while the controls (and their scrubber) are hidden. The
             // playback head on the edge (on-video controls) already shows it.
             if (edge == null) Canvas(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(3.dp).graphicsLayer { alpha = peekAlpha }) {
@@ -553,11 +562,24 @@ fun VideoContent(
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f),
                         )
+                        // The video's comments beside the picture (a normal video's chat pane).
+                        OverlayTile(
+                            stringResource(R.string.comments_title), enabled, tool, filled = state.fullscreenComments,
+                            onClick = {
+                                touched()
+                                state.fullscreenComments = !state.fullscreenComments
+                                if (state.fullscreenComments) state.fullscreenChat = false
+                            },
+                        ) { ink -> Icon(Icons.Rounded.Comment, null, tint = ink, modifier = Modifier.size(tool * 0.46f)) }
                         // A stream's chat (live or replay) over the right edge, on and off.
                         if (state.liveChat.entry?.off == false) {
                             OverlayTile(
                                 stringResource(if (state.fullscreenChat) R.string.live_chat_hide else R.string.live_chat_show), enabled, tool, filled = state.fullscreenChat,
-                                onClick = { touched(); state.fullscreenChat = !state.fullscreenChat },
+                                onClick = {
+                                    touched()
+                                    state.fullscreenChat = !state.fullscreenChat
+                                    if (state.fullscreenChat) state.fullscreenComments = false
+                                },
                             ) { ink -> Icon(Icons.Rounded.ChatBubble, null, tint = ink, modifier = Modifier.size(tool * 0.46f)) }
                         }
                     } else {
@@ -565,6 +587,10 @@ fun VideoContent(
                         // Audio only has no fullscreen, so it's offered in portrait only.
                         OverlayTile(stringResource(R.string.video_audio_only), enabled, tool, filled = AudioOnly.enabled, onClick = { touched(); state.setAudioOnly(!AudioOnly.enabled) }) { ink ->
                             Icon(Icons.Outlined.Headphones, null, tint = ink, modifier = Modifier.size(tool * 0.5f))
+                        }
+                        // The comments, one tap away, without scrolling to their card.
+                        OverlayTile(stringResource(R.string.comments_title), enabled, tool, onClick = { touched(); state.sheet = PlayerSheet.Comments }) { ink ->
+                            Icon(Icons.Rounded.Comment, null, tint = ink, modifier = Modifier.size(tool * 0.5f))
                         }
                     }
                     if (fullscreen) {

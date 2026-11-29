@@ -122,6 +122,9 @@ class PlayerState(private val scope: CoroutineScope) {
     /** Fullscreen shows the chat over the picture's right edge (the overlay's chat tile). */
     var fullscreenChat by mutableStateOf(false)
 
+    /** Fullscreen shows the comments beside the video (the overlay's comments tile). */
+    var fullscreenComments by mutableStateOf(false)
+
     /** The live chat (or its replay) of the open video, if it has one (LiveChat.kt). */
     val liveChat = LiveChatState(scope) { controller?.currentPosition ?: positionMs }
 

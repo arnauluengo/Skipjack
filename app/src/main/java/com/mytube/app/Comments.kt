@@ -624,6 +624,50 @@ fun LazyListScope.inlineComments(state: CommentsState) {
     }
 }
 
+/**
+ * Fullscreen's comments beside the video (the overlay's Comments tile, Twitch's chat pane): a themed column over
+ * the picture's right edge that scrolls, pages and posts as the panel does. Only while the player is fullscreen.
+ */
+@Composable
+fun CommentsColumn(state: CommentsState, onClose: () -> Unit, modifier: Modifier = Modifier) {
+    val c = MaterialTheme.colorScheme
+    Column(modifier.background(c.surfaceContainerLow)) {
+        Row(
+            Modifier.fillMaxWidth().padding(start = 14.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(stringResource(R.string.comments_title), fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp)
+            if (state.total > 0) {
+                Spacer(Modifier.width(6.dp))
+                Text(formatCount(state.total.toLong()), color = c.onSurfaceVariant, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+            }
+            Spacer(Modifier.weight(1f))
+            Box(
+                Modifier.size(34.dp).pressable(onClick = onClose).clip(CircleShape).background(c.surfaceContainerHigh),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Icons.Rounded.Close, stringResource(R.string.comments_close), tint = c.onSurface, modifier = Modifier.size(18.dp)) }
+        }
+        LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(bottom = 14.dp)) {
+            if (Account.signedIn && !state.disabled) item(key = "fcComposer") { Composer(state) }
+            items(state.comments, key = { "fc-" + it.id }) { comment -> CommentRow(comment, state) }
+            when {
+                state.loading || state.hasMore -> item(key = "fcMore") {
+                    LaunchedEffect(state.comments.size) { state.loadMore() }
+                    Box(Modifier.fillMaxWidth().padding(16.dp), Alignment.Center) {
+                        CircularProgressIndicator(color = c.primary, strokeWidth = 3.dp, modifier = Modifier.size(22.dp))
+                    }
+                }
+                state.comments.isEmpty() -> item(key = "fcNone") {
+                    Text(
+                        state.error ?: stringResource(if (state.disabled) R.string.comments_turned_off else R.string.comments_none),
+                        color = c.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
 /** Text field pinned to the bottom of the sheet; Send (or Enter) posts and dismisses the keyboard. */
 @Composable
 private fun Composer(state: CommentsState) {

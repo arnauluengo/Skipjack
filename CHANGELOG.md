@@ -17,6 +17,7 @@ changes something people see or feel (faster, fewer errors); then say that.
 - **Block a channel** from any video's menu: its videos stop appearing in Home, Subscriptions, search and More videos. The filter button on Home (**Your feed**) lists them, one tap to unblock.
 - **Dislike counts.** The dislike button shows how many people disliked the video, from Return YouTube Dislike (the video id is all it sends, like SponsorBlock).
 - **Ambient light** (Appearance): the player's background takes the video's own colours and follows them as it plays, like YouTube's ambient mode. Off in one switch.
+- **Comments beside the video** in fullscreen (the new Comments tile next to the chat one), Twitch-style: read and post without leaving the picture.
 
 ### Fixed
 - **"Not interested" and "Don't recommend channel" now stick.** Before, they only lasted until the app restarted (YouTube's own feedback can lag or be forgotten for anonymous sessions); MyTube keeps them on the phone and applies them to search and More videos too.
