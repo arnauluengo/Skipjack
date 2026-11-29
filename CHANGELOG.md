@@ -10,7 +10,13 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.4.1
+
+### Improved
+- **The sleep timer fades the sound out** over its last four seconds instead of cutting it off mid-word.
+
 ## 1.4.0
+
 ### New
 - **Translate a foreign video's title and description** with the Translate pill in the action row: the title changes too, and "Original" brings both back. On the phone, like the comments.
 

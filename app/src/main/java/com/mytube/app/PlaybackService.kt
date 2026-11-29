@@ -270,6 +270,10 @@ object SleepTimer {
     private val main = Handler(Looper.getMainLooper())
     @Volatile private var player: ExoPlayer? = null
     private var runnable: Runnable? = null
+    /** The fade-out's own ticks, so turning the timer off stops it too. */
+    private var fade: Runnable? = null
+    /** The last stretch runs the volume down instead of cutting the sound (skips never fade, sleep does). */
+    private const val FADE_MS = 4_000L
 
     /** Minutes picked, 0 for off. UI state. */
     var minutes by mutableIntStateOf(0)
@@ -292,12 +296,32 @@ object SleepTimer {
         clear()
         if (minutes <= 0) return
         this.minutes = minutes
-        val r = Runnable {
-            player?.pause()
-            clear()
-        }
+        val r = Runnable { startFade() }
         runnable = r
-        main.postDelayed(r, minutes * 60_000L)
+        // The fade begins before the time is up; a short timer just fades now.
+        main.postDelayed(r, (minutes * 60_000L - FADE_MS).coerceAtLeast(0L))
+    }
+
+    /** Four seconds of the volume coming down, then pause and put the volume back. */
+    private fun startFade() {
+        val exo = player ?: return clear()
+        val ticks = 20
+        var i = 0
+        val step = object : Runnable {
+            override fun run() {
+                val playing = player ?: return
+                i++
+                playing.volume = (1f - i.toFloat() / ticks).coerceIn(0f, 1f)
+                if (i >= ticks) {
+                    playing.pause()
+                    playing.volume = 1f
+                    fade = null
+                    clear()
+                } else main.postDelayed(this, FADE_MS / ticks)
+            }
+        }
+        fade = step
+        main.post(step)
     }
 
     /** Pause at the end of the current video instead of a countdown. */
@@ -310,6 +334,9 @@ object SleepTimer {
     fun clear() {
         runnable?.let(main::removeCallbacks)
         runnable = null
+        fade?.let(main::removeCallbacks)
+        fade = null
+        player?.volume = 1f
         if (minutes != 0) minutes = 0
         if (atEndOfVideo) {
             atEndOfVideo = false
