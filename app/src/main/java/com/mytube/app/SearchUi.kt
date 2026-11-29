@@ -460,6 +460,8 @@ private fun rowsOf(hits: List<SearchHit>, columns: Int): List<ResultRow> {
     hits.forEach { h ->
         when (h) {
             is SearchHit.Video -> if (!Dismissed.hides(h.video) && !FeedFilters.blocksChannel(h.video)) run += h.video
+            // A blocked channel doesn't turn up as a result either.
+            is SearchHit.Channel -> if (!FeedFilters.blocksChannel(h.channel.id, h.channel.name)) { flush(); out += ResultRow.One(h) }
             else -> { flush(); out += ResultRow.One(h) }
         }
     }

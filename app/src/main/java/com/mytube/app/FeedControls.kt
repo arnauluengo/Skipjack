@@ -157,12 +157,11 @@ object FeedFilters {
         prefs?.edit()?.putString("muted_channels", a.toString())?.apply()
     }
 
-    /** The channel is blocked: its videos stay out of every place that recommends (feeds, search, More videos). */
-    fun blocksChannel(v: VideoItem): Boolean {
-        if (mutedChannels.isEmpty()) return false
-        val id = v.channelId()
-        return mutedChannels.any { (id != null && it.id == id) || (id == null && it.name.isNotBlank() && it.name == v.channel) }
-    }
+    /** The channel is blocked: it stays out of every place that recommends (feeds, search, More videos). */
+    fun blocksChannel(id: String?, name: String = ""): Boolean =
+        mutedChannels.isNotEmpty() && mutedChannels.any { (id != null && it.id == id) || (id == null && name.isNotBlank() && it.name == name) }
+
+    fun blocksChannel(v: VideoItem): Boolean = blocksChannel(v.channelId(), v.channel)
 
     fun hides(v: VideoItem): Boolean {
         if (hideWatched && WatchedStore.watched(v.id)) return true
