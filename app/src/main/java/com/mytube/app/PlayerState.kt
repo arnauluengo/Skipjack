@@ -54,6 +54,9 @@ class PlayerState(private val scope: CoroutineScope) {
         private set
     var translatedDescription by mutableStateOf<String?>(null)
         private set
+    /** The title, translated along with the description (a foreign video's title is the point of it). */
+    var translatedTitle by mutableStateOf<String?>(null)
+        private set
     var descriptionTranslating by mutableStateOf(false)
         private set
     var loading by mutableStateOf(false)
@@ -339,6 +342,7 @@ class PlayerState(private val scope: CoroutineScope) {
         dislikes = null
         descriptionLang = null
         translatedDescription = null
+        translatedTitle = null
         descriptionTranslating = false
         loadAccountState(item.id)
         loadDislikes(item.id)
@@ -351,8 +355,12 @@ class PlayerState(private val scope: CoroutineScope) {
                     AppLog.i("MyTubeTime", "details +${android.os.SystemClock.elapsedRealtime() - openedAt}ms")
                     details = d
                     startedOpen = null
-                    // "Translate" appears once the description's language is known to be another one.
-                    scope.launch { TextLanguage.of(d.description.text.take(1_200))?.let { if (current?.id == d.item.id) descriptionLang = it } }
+                    // "Translate" appears once the video's language is known to be another one (its description says
+                    // best; a video without one goes by its title and channel).
+                    scope.launch {
+                        val sample = d.description.text.ifBlank { d.item.title + " " + d.item.channel }
+                        TextLanguage.of(sample.take(1_200))?.let { if (current?.id == d.item.id) descriptionLang = it }
+                    }
                     // The card's live / scheduled marks give way to what the details say.
                     if (current?.id == d.item.id && (current?.live != d.live || current?.upcoming == true)) current = current?.copy(live = d.live, upcoming = false, startsAt = 0)
                     // The player takes the video's shape before its first frame arrives.
@@ -692,7 +700,8 @@ class PlayerState(private val scope: CoroutineScope) {
         scope.launch {
             runCatching {
                 CaptionTranslator.prepare(source, target)
-                // A description can run long: translated in pieces (on paragraph breaks where it can), then joined.
+                // The title first (one line), then the description in pieces (on paragraph breaks when it can).
+                CaptionTranslator.translate(source, target, listOf(0 to d.item.title)) { _, out -> translatedTitle = out }
                 val pieces = textPieces(d.description.text)
                 val done = arrayOfNulls<String>(pieces.size)
                 CaptionTranslator.translate(source, target, pieces.mapIndexed { i, piece -> i to piece }) { i, out -> done[i] = out }
@@ -705,6 +714,7 @@ class PlayerState(private val scope: CoroutineScope) {
 
     fun showOriginalDescription() {
         translatedDescription = null
+        translatedTitle = null
     }
 
     /** Dislikes adjusted for the user's own change since the video opened (null when unknown). */

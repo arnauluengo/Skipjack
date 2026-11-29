@@ -303,16 +303,18 @@ fun PlayerScreen(
                             ),
                         )
                         val titleMeasurer = androidx.compose.ui.text.rememberTextMeasurer()
+                        // A description translated at a tap takes the title with it.
+                        val shownTitle = state.translatedTitle ?: item.title
                         androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
                             val chevron = 30.dp
-                            val long = remember(item.title, constraints.maxWidth, titleStyle) {
+                            val long = remember(shownTitle, constraints.maxWidth, titleStyle) {
                                 titleMeasurer.measure(
-                                    item.title, titleStyle,
+                                    shownTitle, titleStyle,
                                     constraints = androidx.compose.ui.unit.Constraints(maxWidth = constraints.maxWidth),
                                 ).lineCount > TitleMaxLines
                             }
                             if (!long) {
-                                Text(item.title, style = titleStyle)
+                                Text(shownTitle, style = titleStyle)
                             } else {
                                 val turn by animateFloatAsState(if (descriptionOpen) 180f else 0f, label = "titleChevron")
                                 Row(
@@ -320,7 +322,7 @@ fun PlayerScreen(
                                     verticalAlignment = Alignment.Top,
                                 ) {
                                     Text(
-                                        item.title, style = titleStyle, modifier = Modifier.weight(1f).animateContentSize(),
+                                        shownTitle, style = titleStyle, modifier = Modifier.weight(1f).animateContentSize(),
                                         maxLines = if (descriptionOpen) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis,
                                     )
                                     Icon(
@@ -379,13 +381,7 @@ fun PlayerScreen(
                                 state,
                                 Modifier.padding(top = 10.dp),
                             )
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                CopyAction(translated ?: details.description.text)
-                                if (state.canTranslateDescription || translated != null) {
-                                    Spacer(Modifier.width(16.dp))
-                                    DescriptionTranslate(state, translated != null)
-                                }
-                            }
+                            CopyAction(translated ?: details.description.text)
                         }
                         Spacer(Modifier.height(16.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -825,6 +821,24 @@ private fun PlayerActions(state: PlayerState) {
         val item = state.current
         // Downloads (0.6.0): after Playlist, before Share (Neon's spec). Not for a stream on air (it has no end).
         if (!state.isLive) item?.let { video -> DownloadPill(video) { state.downloadTarget = state.details?.item ?: video } }
+        // A foreign video: one tap puts the title and description in the app's language (on the phone).
+        if (state.canTranslateDescription || state.translatedDescription != null) {
+            val translated = state.translatedDescription != null
+            ActionPill(
+                icon = Icons.Rounded.Translate,
+                label = stringResource(
+                    when {
+                        state.descriptionTranslating -> R.string.comments_translating
+                        translated -> R.string.comments_original
+                        else -> R.string.comments_translate
+                    },
+                ),
+                active = translated,
+                flourish = null,
+                shape = RoundedCornerShape(22.dp),
+                description = stringResource(R.string.comments_translate),
+            ) { if (translated) state.showOriginalDescription() else state.translateDescription() }
+        }
         ActionPill(
             icon = Icons.Rounded.Share,
             label = stringResource(R.string.player_share),
@@ -969,27 +983,6 @@ private fun DownloadPill(video: VideoItem, onClick: () -> Unit) {
         )
         Spacer(Modifier.width(7.dp))
         Text(label, color = tint, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1)
-    }
-}
-
-/** "Translate" for the description (spinner while it works), then "Original" to put it back. */
-@Composable
-private fun DescriptionTranslate(state: PlayerState, translated: Boolean) {
-    val c = MaterialTheme.colorScheme
-    val busy = state.descriptionTranslating
-    Row(
-        Modifier.pressable(enabled = !busy) {
-            if (translated) state.showOriginalDescription() else state.translateDescription()
-        }.padding(vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (busy) CircularProgressIndicator(color = c.primary, strokeWidth = 2.dp, modifier = Modifier.size(14.dp))
-        else Icon(Icons.Rounded.Translate, null, tint = c.primary, modifier = Modifier.size(15.dp))
-        Spacer(Modifier.width(6.dp))
-        Text(
-            stringResource(if (busy) R.string.comments_translating else if (translated) R.string.comments_original else R.string.comments_translate),
-            color = if (busy) c.onSurfaceVariant else c.primary, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp,
-        )
     }
 }
 

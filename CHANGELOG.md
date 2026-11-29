@@ -10,6 +10,10 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.4.0
+### New
+- **Translate a foreign video's title and description** with the Translate pill in the action row: the title changes too, and "Original" brings both back. On the phone, like the comments.
+
 ## 1.3.0
 
 ### New
