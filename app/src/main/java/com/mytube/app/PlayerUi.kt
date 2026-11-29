@@ -53,6 +53,7 @@ import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.LibraryAdd
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.Subtitles
 import androidx.compose.material.icons.rounded.ThumbDown
 import androidx.compose.material.icons.rounded.ThumbUp
@@ -372,8 +373,19 @@ fun PlayerScreen(
                             color = c.onSurfaceVariant, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
                         )
                         if (descriptionOpen && details != null) {
-                            DescriptionText(details.description, state, Modifier.padding(top = 10.dp))
-                            CopyAction(details.description.text, Modifier.padding(top = 6.dp))
+                            val translated = state.translatedDescription
+                            DescriptionText(
+                                if (translated != null) Description(translated) else details.description,
+                                state,
+                                Modifier.padding(top = 10.dp),
+                            )
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                CopyAction(translated ?: details.description.text)
+                                if (state.canTranslateDescription || translated != null) {
+                                    Spacer(Modifier.width(16.dp))
+                                    DescriptionTranslate(state, translated != null)
+                                }
+                            }
                         }
                         Spacer(Modifier.height(16.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -957,6 +969,27 @@ private fun DownloadPill(video: VideoItem, onClick: () -> Unit) {
         )
         Spacer(Modifier.width(7.dp))
         Text(label, color = tint, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1)
+    }
+}
+
+/** "Translate" for the description (spinner while it works), then "Original" to put it back. */
+@Composable
+private fun DescriptionTranslate(state: PlayerState, translated: Boolean) {
+    val c = MaterialTheme.colorScheme
+    val busy = state.descriptionTranslating
+    Row(
+        Modifier.pressable(enabled = !busy) {
+            if (translated) state.showOriginalDescription() else state.translateDescription()
+        }.padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (busy) CircularProgressIndicator(color = c.primary, strokeWidth = 2.dp, modifier = Modifier.size(14.dp))
+        else Icon(Icons.Rounded.Translate, null, tint = c.primary, modifier = Modifier.size(15.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(
+            stringResource(if (busy) R.string.comments_translating else if (translated) R.string.comments_original else R.string.comments_translate),
+            color = if (busy) c.onSurfaceVariant else c.primary, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp,
+        )
     }
 }
 

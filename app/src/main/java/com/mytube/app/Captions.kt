@@ -388,6 +388,22 @@ object CaptionTranslator {
     }
 }
 
+/** [text] cut into pieces of at most [size] characters, preferring a line break in the second half (translation's input limit). */
+internal fun textPieces(text: String, size: Int = 1_500): List<String> {
+    val out = ArrayList<String>()
+    var at = 0
+    while (at < text.length) {
+        var end = (at + size).coerceAtMost(text.length)
+        if (end < text.length) {
+            val nl = text.lastIndexOf('\n', end)
+            if (nl > at + size / 2) end = nl + 1
+        }
+        out += text.substring(at, end)
+        at = end
+    }
+    return out
+}
+
 /** What language a piece of text is written in (ML Kit's identifier, on the phone): a comment's, for translation. */
 object TextLanguage {
     private val client by lazy { com.google.mlkit.nl.languageid.LanguageIdentification.getClient() }

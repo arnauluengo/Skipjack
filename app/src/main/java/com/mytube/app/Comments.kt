@@ -194,7 +194,10 @@ class CommentsState(private val scope: CoroutineScope) {
         scope.launch {
             runCatching {
                 CaptionTranslator.prepare(source, target)
-                CaptionTranslator.translate(source, target, listOf(0 to comment.text)) { _, out -> translations[comment.id] = out }
+                val pieces = textPieces(comment.text)
+                val done = arrayOfNulls<String>(pieces.size)
+                CaptionTranslator.translate(source, target, pieces.mapIndexed { i, piece -> i to piece }) { i, out -> done[i] = out }
+                translations[comment.id] = done.joinToString("") { it.orEmpty() }
             }.onFailure { AppLog.w("MyTube", "comment translation ${comment.id} failed", it) }
             translating.remove(comment.id)
         }

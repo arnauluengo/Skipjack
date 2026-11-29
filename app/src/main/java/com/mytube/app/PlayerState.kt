@@ -49,6 +49,13 @@ class PlayerState(private val scope: CoroutineScope) {
     /** Return YouTube Dislike's count for the open video (null until it answers, or when there's none). */
     var dislikes by mutableStateOf<Long?>(null)
         private set
+    /** What the description is written in (ML Kit), and its translation once asked for. */
+    var descriptionLang by mutableStateOf<String?>(null)
+        private set
+    var translatedDescription by mutableStateOf<String?>(null)
+        private set
+    var descriptionTranslating by mutableStateOf(false)
+        private set
     var loading by mutableStateOf(false)
         private set
     var error by mutableStateOf<String?>(null)
@@ -330,6 +337,9 @@ class PlayerState(private val scope: CoroutineScope) {
         captions.clear()
         accountState = null
         dislikes = null
+        descriptionLang = null
+        translatedDescription = null
+        descriptionTranslating = false
         loadAccountState(item.id)
         loadDislikes(item.id)
         loadJob?.cancel()
@@ -341,6 +351,8 @@ class PlayerState(private val scope: CoroutineScope) {
                     AppLog.i("MyTubeTime", "details +${android.os.SystemClock.elapsedRealtime() - openedAt}ms")
                     details = d
                     startedOpen = null
+                    // "Translate" appears once the description's language is known to be another one.
+                    scope.launch { TextLanguage.of(d.description.text.take(1_200))?.let { if (current?.id == d.item.id) descriptionLang = it } }
                     // The card's live / scheduled marks give way to what the details say.
                     if (current?.id == d.item.id && (current?.live != d.live || current?.upcoming == true)) current = current?.copy(live = d.live, upcoming = false, startsAt = 0)
                     // The player takes the video's shape before its first frame arrives.
@@ -660,6 +672,39 @@ class PlayerState(private val scope: CoroutineScope) {
             val n = Dislikes.count(id) ?: return@launch
             if (current?.id == id) dislikes = n
         }
+    }
+
+    /** Whether a "Translate" link makes sense: the description is in another language the phone can translate. */
+    val canTranslateDescription: Boolean
+        get() {
+            val source = descriptionLang ?: return false
+            val target = CaptionTranslator.code(AppLanguage.locale.language) ?: return false
+            return source != target && CaptionTranslator.code(source) != null
+        }
+
+    /** Translates the description into the app's language, on the phone (model downloaded the first time). */
+    fun translateDescription() {
+        val d = details ?: return
+        val source = descriptionLang ?: return
+        val target = CaptionTranslator.code(AppLanguage.locale.language) ?: return
+        if (descriptionTranslating) return
+        descriptionTranslating = true
+        scope.launch {
+            runCatching {
+                CaptionTranslator.prepare(source, target)
+                // A description can run long: translated in pieces (on paragraph breaks where it can), then joined.
+                val pieces = textPieces(d.description.text)
+                val done = arrayOfNulls<String>(pieces.size)
+                CaptionTranslator.translate(source, target, pieces.mapIndexed { i, piece -> i to piece }) { i, out -> done[i] = out }
+                translatedDescription = done.joinToString("") { it.orEmpty() }
+            }.onFailure { AppLog.w(TAG, "description translation", it) }
+            descriptionTranslating = false
+        }
+    }
+
+
+    fun showOriginalDescription() {
+        translatedDescription = null
     }
 
     /** Dislikes adjusted for the user's own change since the video opened (null when unknown). */
