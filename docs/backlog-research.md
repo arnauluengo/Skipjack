@@ -71,3 +71,5 @@ Open issues ranked by reactions, from the clients people use instead of the YouT
 - [[Request] Add twitch.tv support](https://github.com/TeamNewPipe/NewPipeExtractor/issues/76) — TeamNewPipe/NewPipeExtractor, 13 pts
 - [VK Видео](https://github.com/TeamNewPipe/NewPipeExtractor/issues/933) — TeamNewPipe/NewPipeExtractor, 8 pts
 - [D.tube support](https://github.com/TeamNewPipe/NewPipeExtractor/issues/420) — TeamNewPipe/NewPipeExtractor, 9 pts
+
+<!-- 2026-11-29T23:07Z: nothing new -->

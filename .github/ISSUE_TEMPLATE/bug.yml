@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in MyTube doesn't work as it should
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. A copy of the in-app report makes this much faster:
+        **Settings › About › Problem report** (the bug icon) shares a log with the last crashes,
+        playback errors and settings. It never includes your account or watch history.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: MyTube version
+      description: Settings › About shows it (for example 1.3.0).
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone and Android version
+      description: For example "Pixel 8, Android 16".
+    validations:
+      required: true
+  - type: input
+    id: video
+    attributes:
+      label: The video (if it's about one)
+      description: Its link or id, and whether it plays in the YouTube app.
+  - type: textarea
+    id: log
+    attributes:
+      label: Problem report
+      description: Paste what Settings › About › Problem report shares (or attach it).
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before sending
+      options:
+        - label: I'm on the latest release (the Update pill on Home says there's nothing newer).
+          required: true
+        - label: This isn't the age-restricted / "Sign in to confirm you're not a bot" limit, which needs the app's stream extractor to catch up.

@@ -33,6 +33,7 @@ Android 8.0 or newer. Works signed out; signing in with Google adds the account 
   translation (ML Kit).
 - Video quality picked once in Settings, for every video after it.
 - Ambient light: the player's background takes the video's colours (Appearance, off in one switch).
+- Translate a video's description and comments into the app's language, on the phone.
 - Comments beside the video in fullscreen, so you read and post without leaving the picture.
 
 **Library**

@@ -1,0 +1,22 @@
+name: Feature request
+description: Ask for something MyTube should do
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like MyTube to do?
+      description: The feature, and the moment in the app where you missed it.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What do you do today instead?
+      description: Another app's version of it, a workaround, or nothing at all.
+  - type: input
+    id: version
+    attributes:
+      label: MyTube version
+      description: Settings › About shows it.
