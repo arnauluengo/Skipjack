@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Themed-icon layer: the same fast-forward glyph on its own, the size of the mark. -->
+<!-- Themed-icon layer: the play on its own, solid, same size as the mark's. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <group android:scaleX="1.5" android:scaleY="1.5" android:translateX="36" android:translateY="36">
-        <path android:fillColor="#FFFFFF"
-            android:pathData="M5.58,16.89l5.77,-4.07c0.56,-0.4 0.56,-1.24 0,-1.63L5.58,7.11C4.91,6.65 4,7.12 4,7.93v8.14c0,0.81 0.91,1.28 1.58,0.82zM13,7.93v8.14c0,0.81 0.91,1.28 1.58,0.82l5.77,-4.07c0.56,-0.4 0.56,-1.24 0,-1.63l-5.77,-4.07c-0.67,-0.47 -1.58,0 -1.58,0.81z" />
-    </group>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M40.1,31.44 L73.9,50.56 Q80,54 73.9,57.44 L40.1,76.56 Q34,80 34,73 L34,35 Q34,28 40.1,31.44 Z" />
 </vector>

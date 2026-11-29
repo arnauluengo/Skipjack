@@ -21,8 +21,8 @@
     <string name="live_notify_me">Avvisami</string>
     <string name="live_notify_me_long">Avvisami quando inizia</string>
     <string name="live_notify_set">Promemoria attivo</string>
-    <string name="live_notify_note">Skipii ti invia una notifica alle %1$s, con o senza accesso.</string>
-    <string name="live_notify_note_unknown">Skipii ti invia una notifica quando inizia, con o senza accesso.</string>
+    <string name="live_notify_note">MyTube ti invia una notifica alle %1$s, con o senza accesso.</string>
+    <string name="live_notify_note_unknown">MyTube ti invia una notifica quando inizia, con o senza accesso.</string>
     <string name="live_notify_added">Riceverai una notifica quando inizia</string>
     <string name="live_notify_removed">Promemoria rimosso</string>
     <string name="live_notify_allow">Consenti le notifiche per ricevere promemoria</string>

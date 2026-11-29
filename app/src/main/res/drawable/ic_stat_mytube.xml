@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status-bar icon for MyTube's notifications: the mark's play on its own (flat white, as
+     Android requires for small icons). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M9.69,6.07 L17.31,10.93 Q19,12 17.31,13.07 L9.69,17.93 Q8,19 8,17 L8,7 Q8,5 9.69,6.07 Z" />
+</vector>

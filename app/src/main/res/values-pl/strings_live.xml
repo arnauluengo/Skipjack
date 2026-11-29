@@ -23,8 +23,8 @@
     <string name="live_notify_me">Powiadom mnie</string>
     <string name="live_notify_me_long">Powiadom mnie o rozpoczęciu</string>
     <string name="live_notify_set">Przypomnienie ustawione</string>
-    <string name="live_notify_note">Skipii wyśle powiadomienie: %1$s, niezależnie od tego, czy jesteś zalogowany.</string>
-    <string name="live_notify_note_unknown">Skipii wyśle powiadomienie o rozpoczęciu, niezależnie od tego, czy jesteś zalogowany.</string>
+    <string name="live_notify_note">MyTube wyśle powiadomienie: %1$s, niezależnie od tego, czy jesteś zalogowany.</string>
+    <string name="live_notify_note_unknown">MyTube wyśle powiadomienie o rozpoczęciu, niezależnie od tego, czy jesteś zalogowany.</string>
     <string name="live_notify_added">Dostaniesz powiadomienie, gdy transmisja się zacznie</string>
     <string name="live_notify_removed">Usunięto przypomnienie</string>
     <string name="live_notify_allow">Zezwól na powiadomienia, aby dostawać przypomnienia</string>

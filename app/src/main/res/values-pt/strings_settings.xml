@@ -49,7 +49,7 @@
         <item quantity="other">%1$s canais com o sino ativado</item>
     </plurals>
     <string name="settings_bells_none">Nenhum sino ativado ainda</string>
-    <string name="settings_bells_empty">Ative o sino no botão Inscrever-se de um canal e o Skipii avisa sobre cada vídeo novo.</string>
+    <string name="settings_bells_empty">Ative o sino no botão Inscrever-se de um canal e o MyTube avisa sobre cada vídeo novo.</string>
     <string name="settings_bell_line">Cada vídeo novo</string>
     <string name="settings_system_notifications">Configurações de notificação do Android</string>
     <string name="settings_system_notifications_line">Som, vibração, Não perturbe</string>
@@ -63,7 +63,7 @@
     <string name="settings_source_line">Relate um problema ou peça um recurso</string>
     <string name="settings_crash_title">Relatório de problema</string>
     <string name="settings_crash_saved">Inclui a última falha. Envia para o desenvolvedor por e-mail</string>
-    <string name="settings_crash_none">Envia ao desenvolvedor por e-mail o que o Skipii anotou recentemente, para achar o problema. Sem dados da conta</string>
+    <string name="settings_crash_none">Envia ao desenvolvedor por e-mail o que o MyTube anotou recentemente, para achar o problema. Sem dados da conta</string>
     <string name="settings_crash_tile">Relatório de falhas salvo</string>
     <string name="settings_crash_share">Compartilhar relatório de problema</string>
     <string name="settings_made_by">Feito por %1$s</string>
@@ -86,11 +86,11 @@
     <string name="settings_auto_pip_line">Ir para a tela inicial com um vídeo tocando o mantém numa janela pequena</string>
     <!-- Settings › Playback: playback controls as a live activity (Android's Live Updates) while the app is off screen. -->
     <string name="settings_live_title">Atividade ao vivo</string>
-    <string name="settings_live_line">Ao sair do Skipii com um vídeo tocando, os controles ficam na barra de status e na tela de bloqueio</string>
+    <string name="settings_live_line">Ao sair do MyTube com um vídeo tocando, os controles ficam na barra de status e na tela de bloqueio</string>
     <string name="settings_live_needs">Requer Android 16 QPR1 ou mais recente</string>
     <string name="settings_live_refused">Este celular a mostra só como notificação comum, então ficam apenas os controles de mídia</string>
     <string name="settings_live_allow_title">Permitir atualizações ao vivo</string>
-    <string name="settings_live_allow_line">As atualizações ao vivo estão desativadas para o Skipii nas configurações do Android</string>
+    <string name="settings_live_allow_line">As atualizações ao vivo estão desativadas para o MyTube nas configurações do Android</string>
     <!-- Only for Settings' search: other words people use for it. -->
     <string name="settings_live_words">Atualização ao vivo, Now Bar, barra de status, tela de bloqueio</string>
     <string name="settings_swipe_brightness_title">Deslizar para ajustar o brilho</string>
@@ -100,15 +100,15 @@
     <!-- Only for Settings' search: other words people use for them. -->
     <string name="settings_swipe_words">gesto, gestos, deslizar, brilho, volume, som</string>
     <string name="settings_background_play_title">Reprodução em segundo plano</string>
-    <string name="settings_background_play_on">Continua tocando ao sair do Skipii ou quando a tela desliga</string>
-    <string name="settings_background_play_off">Pausa ao sair do Skipii ou quando a tela desliga (só áudio continua tocando)</string>
+    <string name="settings_background_play_on">Continua tocando ao sair do MyTube ou quando a tela desliga</string>
+    <string name="settings_background_play_off">Pausa ao sair do MyTube ou quando a tela desliga (só áudio continua tocando)</string>
     <string name="settings_open_links_title">Abrir links do YouTube</string>
-    <string name="settings_open_links_line">Deixe o Skipii abrir links do youtube.com e youtu.be de outros apps: Abrir por padrão › Adicionar links</string>
-    <string name="settings_open_links_done">Os links do YouTube abrem no Skipii</string>
+    <string name="settings_open_links_line">Deixe o MyTube abrir links do youtube.com e youtu.be de outros apps: Abrir por padrão › Adicionar links</string>
+    <string name="settings_open_links_done">Os links do YouTube abrem no MyTube</string>
     <string name="settings_open_links_other">Por enquanto abrem no %1$s: dois passos abaixo</string>
     <string name="settings_open_links_step1_title">1. Impedir que o %1$s os abra</string>
     <string name="settings_open_links_step1_line">Abrir por padrão › No navegador, ou desative Abrir links compatíveis</string>
-    <string name="settings_open_links_step2_title">2. Deixe o Skipii abri-los</string>
+    <string name="settings_open_links_step2_title">2. Deixe o MyTube abri-los</string>
     <string name="settings_open_links_step2_line">Abrir por padrão › Adicionar links › marque todos</string>
     <!-- The problem report (GitHub #102): the player's button and the note under a video that won't start. -->
     <string name="report_send">Enviar relatório</string>

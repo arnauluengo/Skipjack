@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 13+ lists these in Settings › Apps › Skipii › Language. Keep in step with AppLanguage.choices. -->
+<!-- Android 13+ lists these in Settings › Apps › MyTube › Language. Keep in step with AppLanguage.choices. -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
     <locale android:name="en" />
     <locale android:name="es" />

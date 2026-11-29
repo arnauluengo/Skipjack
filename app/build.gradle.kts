@@ -5,14 +5,14 @@ plugins {
 }
 
 android {
-    namespace = "com.decio.skipii"
+    namespace = "com.mytube.app"
     compileSdk = 36
 
     // Unit tests run code that logs through AppLog (android.util.Log): stubbed, it answers 0 instead of throwing.
     testOptions { unitTests.isReturnDefaultValues = true }
 
     defaultConfig {
-        applicationId = "com.skipii"
+        applicationId = "com.mytube.app"
         minSdk = 26
         targetSdk = 36
         versionCode = 148

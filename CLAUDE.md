@@ -434,7 +434,7 @@ motion standard) and the approved mockup `docs/design/mockup.html` (open in a br
   formatDuration/formatCount; the default locale gave "١,٢M"). Lines joined with " · " use `joinDots` (each part a bidi
   isolate: an Arabic channel name pulled the next "2.4" into its run, "2.4 قرآن كريم M views"). ONE exception Derek allowed
   once it was confirmed as the norm (Android's own Settings in Arabic): settings switches (`SettingSwitchRow`, Sheets.kt) sit
-  LEFT of their words on an RTL-language phone (`rememberRtlLanguage`, from the locale) and are the mirrored switch. Test: `adb shell cmd locale set-app-locales com.skipii
+  LEFT of their words on an RTL-language phone (`rememberRtlLanguage`, from the locale) and are the mirrored switch. Test: `adb shell cmd locale set-app-locales com.mytube.app
   --locales ar-EG` (back: `en-US`).
 - 0.5.65 (2026-10-30, GitHub #24): a tall empty gap under Appearance's mode chips on a big font / display size. The chips sat
   in a plain Row: the last one (AMOLED) got only its padding's width and its label wrapped a letter a line. The row now
@@ -789,7 +789,7 @@ motion standard) and the approved mockup `docs/design/mockup.html` (open in a br
   Settings › About › Crash report shares `CrashLog.report` (Markdown, built on IO): build, phone, ROM build, heap/RAM,
   a few settings, the saved crashes and Android's `getHistoricalProcessExitReasons` (11+; low memory / native / ANR with
   its trace / system kills, which leave no Java trace). The About tile says "Crash report saved" until it's shared
-  (prefs "crashes" `shared`). Never put account data or watch history in it. Test: `adb shell am crash com.skipii`.
+  (prefs "crashes" `shared`). Never put account data or watch history in it. Test: `adb shell am crash com.mytube.app`.
 - 0.5.110 live activity (2026-11-05, Derek: "a toggle in playback that puts playback controls in live activities once the app is
   minimized; should work well with One UI and Pixel"). `LiveControls` + `LiveActivity` (LiveActivity.kt), Settings › Playback "Live
   activity" (prefs "playback" `live_controls`, default off). Android 16 QPR1's Live Updates: a SECOND notification (channel
@@ -834,7 +834,7 @@ motion standard) and the approved mockup `docs/design/mockup.html` (open in a br
   (`PhoneOnlyRows`: controls placement, chapters, PiP, zoom, live activity; search skips them too). Test: AVD `skipii_tv`
   (Google TV API 34, port 5568; its system image was unpacked SPARSE by hand — 8.6 GB raw, 1.5 GB on disk — and the AVD config
   written by hand, run with `-partition-size 2048`); Google TV's launcher is stuck on "Set up Google TV" without an account,
-  so launch with `am start -c android.intent.category.LEANBACK_LAUNCHER -n com.skipii/com.decio.skipii.MainActivity` (check
+  so launch with `am start -c android.intent.category.LEANBACK_LAUNCHER -n com.mytube.app/com.mytube.app.MainActivity` (check
   registration with `cmd package query-activities -c android.intent.category.LEANBACK_LAUNCHER`). After `adb install`, wait,
   force-stop, then start (an immediate start races the restart). Verified (debug; release playback): launch, rail + grids, search
   with Gboard TV, player keys / scrub / panels / captions / More videos, focus back to the card, Shorts + bar, Settings, channel
@@ -1025,7 +1025,7 @@ motion standard) and the approved mockup `docs/design/mockup.html` (open in a br
   playing, screen on and the app off screen; with no service the buttons are activity PendingIntents (a broadcast can't start
   the app on 12+), play sets `playOnOpen`. `WatchedStore` / `RecentVideos` (Resume.kt). The launcher draws widgets with its own
   translucency (Google's Calendar widget looks the same). Test downloads where YouTube is bot-checked: debug-only `DebugSeed`
-  (`adb shell am broadcast -n com.skipii/com.decio.skipii.DebugSeed`, online) seeds TESTSTEEL01 (240p + sound + a caption file +
+  (`adb shell am broadcast -n com.mytube.app/com.mytube.app.DebugSeed`, online) seeds TESTSTEEL01 (240p + sound + a caption file +
   a sponsor segment 20–30 s) and TESTSTEELAU (sound only) from Google's public "Tears of Steel" DASH sample; then airplane mode.
   Verified on skipii_qa (debug; release: offline play + skip, search + suggestions, the worker starting in the foreground): offline play + SponsorBlock skip + captions transcript, Downloads page / swipe
   delete + Undo, Settings › Downloads, search + filters + paging, comment sort, gear + drawer, widgets (play with nothing running
@@ -1156,7 +1156,7 @@ motion standard) and the approved mockup `docs/design/mockup.html` (open in a br
   Settings › About `OpenLinksSetting`: status line (re-read on resume), and while another app has them, step rows 1 (that
   app's Open by default page) and 2 (Skipii's). Manifest also takes /embed/ /v/ /c/ /user/ /hashtag/ and `vnd.youtube:`
   (`fromVndYouTube`; not a web link, so Android shows its Open with sheet). Test: `pm set-app-links-allowed --user 0
-  --package com.google.android.youtube true|false`, `pm set-app-links-user-selection --user 0 --package com.skipii false all`.
+  --package com.google.android.youtube true|false`, `pm set-app-links-user-selection --user 0 --package com.mytube.app false all`.
   Verified on skipii_qa (debug): status + both steps through Android's pages, ✓ after, youtu.be?t= / m. / embed open in Skipii.
   NOT verified: Derek's Pixel, One UI's wording of those pages.
 - 0.6.8 live streams (2026-11-27, Derek: "build all 4, everything in the mockup" — `docs/design/live-streams.html` / `.md`;
@@ -1192,7 +1192,7 @@ motion standard) and the approved mockup `docs/design/mockup.html` (open in a br
   `scheduledStartTime`, again a minute before and every 15 s after, then opens it. Reminders: prefs "live_reminders",
   WorkManager unique "live-reminder-<id>" at the start time, network; begun → "X is live now" (channel "Live reminders",
   high importance), moved later → rescheduled, not begun → every 90 s for 30 min then "is starting"; tap = NewVideos extras.
-  Debug: `am broadcast -n com.skipii/com.decio.skipii.DebugSeed --es live_reminder <live id>` fires one now. Tests:
+  Debug: `am broadcast -n com.mytube.app/com.mytube.app.DebugSeed --es live_reminder <live id>` fires one now. Tests:
   `LiveStreamsTest` (captures live_*.json). Verified on skipii_qa (debug): CNN/FOX play (480p→1080p), pause 45 s → "0:52
   behind", Go live, chat card/panel/Top·All/fullscreen column, chat replay on a past stream, LIVE cards in search, scheduled
   page + Notify me + reminder notification + tap opens it. NOT verified: sending chat, Super Chat look (none captured), a

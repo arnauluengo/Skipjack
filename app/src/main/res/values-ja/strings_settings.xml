@@ -47,7 +47,7 @@
         <item quantity="other">ベルがオンのチャンネル %1$s 件</item>
     </plurals>
     <string name="settings_bells_none">オンのベルはまだありません</string>
-    <string name="settings_bells_empty">チャンネルの登録ボタンでベルをオンにすると、新しい動画が出るたびに Skipii がお知らせします。</string>
+    <string name="settings_bells_empty">チャンネルの登録ボタンでベルをオンにすると、新しい動画が出るたびに MyTube がお知らせします。</string>
     <string name="settings_bell_line">新しい動画すべて</string>
     <string name="settings_system_notifications">Android の通知設定</string>
     <string name="settings_system_notifications_line">音、バイブレーション、サイレント モード</string>
@@ -61,7 +61,7 @@
     <string name="settings_source_line">問題の報告や機能のリクエスト</string>
     <string name="settings_crash_title">問題レポート</string>
     <string name="settings_crash_saved">前回のクラッシュを含みます。開発者にメールで送ります</string>
-    <string name="settings_crash_none">Skipii が最近記録した内容を開発者にメールで送り、原因を調べます。アカウント情報は含みません</string>
+    <string name="settings_crash_none">MyTube が最近記録した内容を開発者にメールで送り、原因を調べます。アカウント情報は含みません</string>
     <string name="settings_crash_tile">クラッシュレポートを保存しました</string>
     <string name="settings_crash_share">問題レポートを共有</string>
     <string name="settings_made_by">作者: %1$s</string>
@@ -84,11 +84,11 @@
     <string name="settings_auto_pip_line">動画の再生中にホームへ戻ると、小さなウィンドウで再生が続きます</string>
     <!-- Settings › Playback: playback controls as a live activity (Android's Live Updates) while the app is off screen. -->
     <string name="settings_live_title">ライブアクティビティ</string>
-    <string name="settings_live_line">動画の再生中に Skipii を離れると、操作ボタンがステータスバーとロック画面に表示されます</string>
+    <string name="settings_live_line">動画の再生中に MyTube を離れると、操作ボタンがステータスバーとロック画面に表示されます</string>
     <string name="settings_live_needs">Android 16 QPR1 以降が必要です</string>
     <string name="settings_live_refused">このスマホでは通常の通知としてしか表示されないため、メディア操作だけが残ります</string>
     <string name="settings_live_allow_title">ライブアップデートを許可</string>
-    <string name="settings_live_allow_line">Android の設定で Skipii のライブアップデートがオフになっています</string>
+    <string name="settings_live_allow_line">Android の設定で MyTube のライブアップデートがオフになっています</string>
     <!-- Only for Settings' search: other words people use for it. -->
     <string name="settings_live_words">ライブアップデート、Now Bar、ステータスバー、ロック画面</string>
     <string name="settings_swipe_brightness_title">スワイプで明るさを調整</string>
@@ -98,15 +98,15 @@
     <!-- Only for Settings' search: other words people use for them. -->
     <string name="settings_swipe_words">ジェスチャー、スワイプ、明るさ、輝度、音量、サウンド</string>
     <string name="settings_background_play_title">バックグラウンド再生</string>
-    <string name="settings_background_play_on">Skipii を離れても画面が消えても再生を続けます</string>
-    <string name="settings_background_play_off">Skipii を離れるか画面が消えると一時停止します（音声のみは再生を続けます）</string>
+    <string name="settings_background_play_on">MyTube を離れても画面が消えても再生を続けます</string>
+    <string name="settings_background_play_off">MyTube を離れるか画面が消えると一時停止します（音声のみは再生を続けます）</string>
     <string name="settings_open_links_title">YouTube のリンクを開く</string>
-    <string name="settings_open_links_line">ほかのアプリの youtube.com と youtu.be のリンクを Skipii で開きます: デフォルトで開く › リンクを追加</string>
-    <string name="settings_open_links_done">YouTube のリンクは Skipii で開きます</string>
+    <string name="settings_open_links_line">ほかのアプリの youtube.com と youtu.be のリンクを MyTube で開きます: デフォルトで開く › リンクを追加</string>
+    <string name="settings_open_links_done">YouTube のリンクは MyTube で開きます</string>
     <string name="settings_open_links_other">今は %1$s で開きます: 下の 2 つの手順へ</string>
     <string name="settings_open_links_step1_title">1. %1$s で開かないようにする</string>
     <string name="settings_open_links_step1_line">デフォルトで開く › ブラウザ、または対応リンクを開くをオフ</string>
-    <string name="settings_open_links_step2_title">2. Skipii で開けるようにする</string>
+    <string name="settings_open_links_step2_title">2. MyTube で開けるようにする</string>
     <string name="settings_open_links_step2_line">デフォルトで開く › リンクを追加 › すべてにチェック</string>
     <!-- The problem report (GitHub #102): the player's button and the note under a video that won't start. -->
     <string name="report_send">レポートを送信</string>

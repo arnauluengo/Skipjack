@@ -61,7 +61,7 @@
         <item quantity="other">%1$s channels with the bell on</item>
     </plurals>
     <string name="settings_bells_none">No bells on yet</string>
-    <string name="settings_bells_empty">Ring the bell on a channel\'s Subscribe button and Skipii tells you about each of its new videos.</string>
+    <string name="settings_bells_empty">Ring the bell on a channel\'s Subscribe button and MyTube tells you about each of its new videos.</string>
     <string name="settings_bell_line">Every new video</string>
     <string name="settings_system_notifications">Android notification settings</string>
     <string name="settings_system_notifications_line">Sound, vibration, Do Not Disturb</string>
@@ -78,7 +78,7 @@
     <!-- Settings › About: the crash report (GitHub #55), shared to paste into an issue. -->
     <string name="settings_crash_title">Problem report</string>
     <string name="settings_crash_saved">Includes the last crash. Emails it to the developer</string>
-    <string name="settings_crash_none">Emails what Skipii noted lately to the developer, to find what went wrong. No account details</string>
+    <string name="settings_crash_none">Emails what MyTube noted lately to the developer, to find what went wrong. No account details</string>
     <string name="settings_crash_tile">Crash report saved</string>
     <string name="settings_crash_share">Share problem report</string>
     <!-- The developer card, last on the Settings page; %1$s = the handle (@y7esdii). -->
@@ -102,11 +102,11 @@
     <string name="settings_auto_pip_line">Going home while a video plays keeps it playing in a small window</string>
     <!-- Settings › Playback: playback controls as a live activity (Android's Live Updates) while the app is off screen. -->
     <string name="settings_live_title">Live activity</string>
-    <string name="settings_live_line">Leaving Skipii while a video plays puts its controls in the status bar and on the lock screen</string>
+    <string name="settings_live_line">Leaving MyTube while a video plays puts its controls in the status bar and on the lock screen</string>
     <string name="settings_live_needs">Needs Android 16 QPR1 or later</string>
     <string name="settings_live_refused">This phone shows it only as a normal notification, so the media controls stay on their own</string>
     <string name="settings_live_allow_title">Allow Live updates</string>
-    <string name="settings_live_allow_line">Live updates are off for Skipii in Android\'s settings</string>
+    <string name="settings_live_allow_line">Live updates are off for MyTube in Android\'s settings</string>
     <!-- Only for Settings' search: other words people use for it. -->
     <string name="settings_live_words">Live update, Now Bar, status bar chip, lock screen</string>
     <string name="settings_swipe_brightness_title">Swipe to adjust brightness</string>
@@ -116,15 +116,15 @@
     <!-- Only for Settings' search: other words people use for them. -->
     <string name="settings_swipe_words">gesture, gestures, swipe, slide, brightness, volume, sound</string>
     <string name="settings_background_play_title">Background play</string>
-    <string name="settings_background_play_on">Keeps playing when you leave Skipii or the screen turns off</string>
-    <string name="settings_background_play_off">Pauses when you leave Skipii or the screen turns off (audio only keeps playing)</string>
+    <string name="settings_background_play_on">Keeps playing when you leave MyTube or the screen turns off</string>
+    <string name="settings_background_play_off">Pauses when you leave MyTube or the screen turns off (audio only keeps playing)</string>
     <string name="settings_open_links_title">Open YouTube links</string>
-    <string name="settings_open_links_line">Let Skipii open youtube.com and youtu.be links from other apps: Open by default › Add links</string>
-    <string name="settings_open_links_done">YouTube links open in Skipii</string>
+    <string name="settings_open_links_line">Let MyTube open youtube.com and youtu.be links from other apps: Open by default › Add links</string>
+    <string name="settings_open_links_done">YouTube links open in MyTube</string>
     <string name="settings_open_links_other">They open in %1$s for now: two steps below</string>
     <string name="settings_open_links_step1_title">1. Stop %1$s opening them</string>
     <string name="settings_open_links_step1_line">Open by default › In your browser, or turn off Open supported links</string>
-    <string name="settings_open_links_step2_title">2. Let Skipii open them</string>
+    <string name="settings_open_links_step2_title">2. Let MyTube open them</string>
     <string name="settings_open_links_step2_line">Open by default › Add links › tick them all</string>
     <!-- The problem report (GitHub #102): the player's button and the note under a video that won't start. -->
     <string name="report_send">Send report</string>
