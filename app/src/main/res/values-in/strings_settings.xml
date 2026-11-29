@@ -112,4 +112,6 @@
     <string name="report_send">Kirim laporan</string>
     <string name="report_email_prompt">Apa yang terjadi? (opsional, bahasa apa saja)</string>
     <string name="report_stuck">Video ini lama sekali mulai diputar.</string>
+    <string name="settings_quality_title">Kualitas video</string>
+    <string name="settings_quality_line">Kualitas awal setiap video baru. Auto menyesuaikan saat diputar.</string>
 </resources>

@@ -209,4 +209,11 @@
     <string name="ui_accounts_title">Konta</string>
     <string name="ui_account_add">Dodaj konto</string>
     <string name="ui_account_switch">Przełącz konto</string>
+    <string name="ui_mark_watched">Oznacz jako obejrzane</string>
+    <string name="ui_mark_unwatched">Oznacz jako nieobejrzane</string>
+    <string name="ui_copy">Kopiuj</string>
+    <string name="ui_copied">Skopiowano</string>
+    <string name="ui_download_all">Pobierz wszystko</string>
+    <string name="ui_download_all_note_hint">Wszystkie filmy z tej listy w wybranej jakości</string>
+    <string name="ui_download_all_note">Dodano %1$s do pobranych</string>
 </resources>

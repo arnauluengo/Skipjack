@@ -200,4 +200,11 @@
     <string name="ui_accounts_title">Cuentas</string>
     <string name="ui_account_add">Añadir cuenta</string>
     <string name="ui_account_switch">Cambiar de cuenta</string>
+    <string name="ui_mark_watched">Marcar como visto</string>
+    <string name="ui_mark_unwatched">Marcar como no visto</string>
+    <string name="ui_copy">Copiar</string>
+    <string name="ui_copied">Copiado</string>
+    <string name="ui_download_all">Descargar todo</string>
+    <string name="ui_download_all_note_hint">Todos los vídeos de esta lista, en la calidad que elijas</string>
+    <string name="ui_download_all_note">%1$s añadidos a Descargas</string>
 </resources>

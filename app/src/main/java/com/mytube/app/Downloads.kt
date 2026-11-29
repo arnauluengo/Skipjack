@@ -211,6 +211,22 @@ object Downloads {
         AppLog.i(TAG, "downloads: ${item.id} asked for (${height?.let { "${it}p" } ?: "audio"})")
     }
 
+    /** Many at once (a playlist's "Download all"): one save and one schedule for the whole list. */
+    fun requestAll(items: List<VideoItem>, height: Int?) {
+        var changed = false
+        items.forEach { item ->
+            val known = entries[item.id]
+            if (known != null && known.source == Source.Manual && known.height == height && known.status != Status.Failed) return@forEach
+            if (known != null && known.height != height) removeBytes(known)
+            entries[item.id] = Entry(item, height, Source.Manual, System.currentTimeMillis())
+            changed = true
+        }
+        if (!changed) return
+        save()
+        schedule()
+        AppLog.i(TAG, "downloads: ${items.size} asked for at once (${height?.let { "${it}p" } ?: "audio"})")
+    }
+
     /** A failed download tried again. */
     fun retry(id: String) {
         val e = entries[id] ?: return

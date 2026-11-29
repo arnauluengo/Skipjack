@@ -433,6 +433,8 @@ fun TranscriptPanel(state: PlayerState, partialTop: Dp, onClose: () -> Unit) {
                     modifier = Modifier.clip(CircleShape).background(c.surfaceContainerHigh).padding(horizontal = 11.dp, vertical = 6.dp),
                 )
             }
+            Spacer(Modifier.weight(1f))
+            CopyAction(cap.cues.orEmpty().joinToString("\n") { it.text }, compact = true)
         },
     ) { listModifier ->
         TranscriptSearch(query) { query = it }

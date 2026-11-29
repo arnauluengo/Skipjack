@@ -192,4 +192,11 @@
     <string name="ui_accounts_title">アカウント</string>
     <string name="ui_account_add">アカウントを追加</string>
     <string name="ui_account_switch">アカウントを切り替え</string>
+    <string name="ui_mark_watched">視聴済みにする</string>
+    <string name="ui_mark_unwatched">未視聴にする</string>
+    <string name="ui_copy">コピー</string>
+    <string name="ui_copied">コピーしました</string>
+    <string name="ui_download_all">すべてダウンロード</string>
+    <string name="ui_download_all_note_hint">このリストのすべての動画を選んだ画質で</string>
+    <string name="ui_download_all_note">%1$s 件をダウンロードに追加しました</string>
 </resources>

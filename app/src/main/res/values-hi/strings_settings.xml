@@ -113,4 +113,6 @@
     <string name="report_send">रिपोर्ट भेजें</string>
     <string name="report_email_prompt">क्या हुआ? (वैकल्पिक, किसी भी भाषा में)</string>
     <string name="report_stuck">यह वीडियो शुरू होने में बहुत समय ले रहा है।</string>
+    <string name="settings_quality_title">वीडियो क्वालिटी</string>
+    <string name="settings_quality_line">हर नया वीडियो इसी क्वालिटी से शुरू होता है। ऑटो चलते-चलते ढल जाता है।</string>
 </resources>

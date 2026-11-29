@@ -113,4 +113,6 @@
     <string name="report_send">Bericht senden</string>
     <string name="report_email_prompt">Was ist passiert? (optional, in jeder Sprache)</string>
     <string name="report_stuck">Dieses Video braucht lange zum Starten.</string>
+    <string name="settings_quality_title">Videoqualität</string>
+    <string name="settings_quality_line">Womit jedes neue Video startet. Auto passt sich beim Abspielen an.</string>
 </resources>

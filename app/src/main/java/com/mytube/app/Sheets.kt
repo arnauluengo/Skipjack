@@ -1,5 +1,8 @@
 package com.mytube.app
 
+import android.content.Intent
+import android.net.Uri
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.Spring
@@ -57,11 +60,14 @@ import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material.icons.rounded.ClearAll
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.rounded.DragHandle
 import androidx.compose.material.icons.rounded.PlaylistPlay
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.DoNotDisturbOn
+import androidx.compose.material.icons.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.RemoveCircleOutline
 import androidx.compose.material.icons.rounded.WatchLater
 import androidx.compose.runtime.mutableFloatStateOf
@@ -161,10 +167,27 @@ fun VideoOptionsSheet(
         if (!video.live && !video.upcoming) OptionRow(Icons.Rounded.Download, stringResource(if (Downloads.isReady(video.id)) R.string.dl_action_done else R.string.dl_action)) {
             onDismiss(); player.downloadTarget = video
         }
+        // By hand: the video counts as watched (or new again) even if it never played here (#5 of the backlog).
+        val watchedLabel = stringResource(if (WatchedStore.watched(video.id)) R.string.ui_mark_unwatched else R.string.ui_mark_watched)
+        OptionRow(if (WatchedStore.watched(video.id)) Icons.Rounded.VisibilityOff else Icons.Rounded.CheckCircle, watchedLabel) {
+            if (WatchedStore.watched(video.id)) {
+                WatchedStore.unmark(video.id)
+                ResumeStore.save(video.id, 0, 1)
+            } else {
+                WatchedStore.mark(video.id)
+                ResumeStore.save(video.id, Long.MAX_VALUE, Long.MAX_VALUE)
+            }
+            player.actionMessage = watchedLabel
+            onDismiss()
+        }
         remove?.let { (label, action) -> OptionRow(Icons.Rounded.Delete, label) { onDismiss(); action() } }
         OptionRow(Icons.Rounded.Share, stringResource(R.string.ui_share)) {
             shareLink(context, "https://youtu.be/${video.id}", video.title)
             onDismiss()
+        }
+        OptionRow(Icons.Rounded.OpenInNew, stringResource(R.string.video_open_in_youtube)) {
+            onDismiss()
+            context.openOrSay(Intent(Intent.ACTION_VIEW, Uri.parse(YouTube.watchUrl(video.id)))) { player.actionMessage = it }
         }
         // Your feed (0.6.0): the channel's videos leave Home and Subscriptions; Undo puts them back.
         if (video.channelId() != null && FeedFilters.mutedChannels.none { it.id == video.channelId() }) {

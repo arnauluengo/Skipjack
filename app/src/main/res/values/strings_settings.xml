@@ -130,4 +130,6 @@
     <string name="report_send">Send report</string>
     <string name="report_email_prompt">What happened? (optional, any language)</string>
     <string name="report_stuck">This video is taking a long time to start.</string>
+    <string name="settings_quality_title">Video quality</string>
+    <string name="settings_quality_line">What every new video starts at. Auto adapts as it plays.</string>
 </resources>

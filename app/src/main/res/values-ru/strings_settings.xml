@@ -115,4 +115,6 @@
     <string name="report_send">Отправить отчёт</string>
     <string name="report_email_prompt">Что произошло? (необязательно, на любом языке)</string>
     <string name="report_stuck">Это видео слишком долго запускается.</string>
+    <string name="settings_quality_title">Качество видео</string>
+    <string name="settings_quality_line">С каким начинается каждое новое видео. «Авто» подстраивается на ходу.</string>
 </resources>

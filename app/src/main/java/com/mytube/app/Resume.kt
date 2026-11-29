@@ -247,6 +247,13 @@ object WatchedStore {
         while (order.size > MAX) ids.remove(order.removeAt(0))
         prefs?.edit()?.putString("ids", order.joinToString(","))?.apply()
     }
+
+    /** A card's long-press: the video counts as new again ("Hide watched" shows it, a download stays). */
+    fun unmark(id: String) {
+        if (ids.remove(id) == null) return
+        order.remove(id)
+        prefs?.edit()?.putString("ids", order.joinToString(","))?.apply()
+    }
 }
 
 /**

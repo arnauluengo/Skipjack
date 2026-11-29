@@ -71,7 +71,7 @@ import java.security.MessageDigest
 import java.util.Locale
 
 /**
- * Self-update from the GitHub releases (issue #13). Once a day the newest release's Skipii.apk is
+ * Self-update from the GitHub releases (issue #13). Once a day the newest release's MyTube.apk is
  * looked up; when it's newer than this build, Home shows an Update button next to the profile
  * picture. Tapping it downloads the APK (checked against GitHub's size and sha256) and hands it to
  * PackageInstaller. The first update asks the user (and Android may first ask to allow installs from
@@ -89,7 +89,7 @@ object AppUpdate {
      * Newest first; enough to cover the notes of every release a phone may have skipped.
      * Empty in a private fork: the upstream releases are signed with another key and would not install.
      */
-    private const val RELEASES_URL = ""
+    private const val RELEASES_URL = "https://api.github.com/repos/arnauluengo/MyTube/releases"
     private const val APK_ASSET = "MyTube.apk"
     private const val CHECK_EVERY_MS = 24 * 60 * 60 * 1000L
     /** A check that failed (offline, rate limit) tries again after this, not a day later. */
@@ -277,7 +277,7 @@ object AppUpdate {
     private fun fetchLatest(): Release? {
         val request = Request.Builder().url(RELEASES_URL)
             .header("Accept", "application/vnd.github+json")
-            .header("User-Agent", "Skipii/${BuildConfig.VERSION_NAME}")
+            .header("User-Agent", "MyTube/${BuildConfig.VERSION_NAME}")
             .build()
         Net.client.newCall(request).execute().use { response ->
             check(response.isSuccessful) { "HTTP ${response.code}" }
@@ -382,7 +382,7 @@ object AppUpdate {
         }
         progress = 0f
         val part = File(dir(), file.name + ".part")
-        val request = Request.Builder().url(release.apkUrl).header("User-Agent", "Skipii/${BuildConfig.VERSION_NAME}").build()
+        val request = Request.Builder().url(release.apkUrl).header("User-Agent", "MyTube/${BuildConfig.VERSION_NAME}").build()
         Net.client.newCall(request).execute().use { response ->
             check(response.isSuccessful) { "HTTP ${response.code}" }
             val body = checkNotNull(response.body) { "no body" }
@@ -567,7 +567,7 @@ internal fun WhatsNewSheet(release: AppUpdate.Release, onDismiss: () -> Unit) {
         )
         Text(
             listOfNotNull(
-                "Skipii ${release.version}",
+                "MyTube ${release.version}",
                 release.size.takeIf { it > 0 }?.let { stringResource(R.string.app_update_size_mb, "%.1f".format(Locale.US, it / 1_048_576.0)) },
             ).joinDots(),
             color = c.onSurfaceVariant, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,

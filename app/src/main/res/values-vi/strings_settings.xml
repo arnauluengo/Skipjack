@@ -112,4 +112,6 @@
     <string name="report_send">Gửi báo cáo</string>
     <string name="report_email_prompt">Đã xảy ra chuyện gì? (không bắt buộc, ngôn ngữ nào cũng được)</string>
     <string name="report_stuck">Video này đang mất nhiều thời gian để bắt đầu.</string>
+    <string name="settings_quality_title">Chất lượng video</string>
+    <string name="settings_quality_line">Chất lượng mỗi video mới bắt đầu. Tự động thích ứng khi phát.</string>
 </resources>

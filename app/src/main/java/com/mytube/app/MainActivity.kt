@@ -152,6 +152,7 @@ class MainActivity : ComponentActivity() {
         LiveControls.takeOpen(intent)
         WidgetUpdater.takePlay(intent)
         takeDownloadsIntent(intent)
+        takeShortcut(intent)
         // Not when the window is rebuilt (the link was already handled; take() clears it anyway).
         if (savedInstanceState == null) IncomingLinks.take(intent)
         setContent { MyTubeTheme { MyTubeApp() } }
@@ -164,7 +165,15 @@ class MainActivity : ComponentActivity() {
         LiveControls.takeOpen(intent)
         WidgetUpdater.takePlay(intent)
         takeDownloadsIntent(intent)
+        takeShortcut(intent)
         IncomingLinks.take(intent)
+    }
+
+    /** The launcher's long-press shortcut (res/xml/shortcuts.xml). */
+    private fun takeShortcut(intent: Intent?) {
+        val which = intent?.getStringExtra(ShortcutExtra) ?: return
+        intent.removeExtra(ShortcutExtra)
+        AppShortcuts.pending = which
     }
 
     /** The download notification's tap opens the Downloads page. */
@@ -313,6 +322,20 @@ fun MyTubeApp() {
         if (!OpenDownloads.requested) return@LaunchedEffect
         OpenDownloads.requested = false
         showDownloads()
+    }
+    // The launcher's long-press shortcuts.
+    LaunchedEffect(AppShortcuts.pending) {
+        val which = AppShortcuts.pending ?: return@LaunchedEffect
+        AppShortcuts.pending = null
+        when (which) {
+            "search" -> OpenDownloads.search = true
+            "downloads" -> showDownloads()
+            "shorts" -> {
+                settingsOpen = false
+                player.expanded = false
+                if (tab != Tab.Shorts) { shortsFrom = tab; tab = Tab.Shorts }
+            }
+        }
     }
     // Bumped when the already-selected tab is tapped; that tab's list scrolls to the top.
     val scrollToTop = remember { mutableStateMapOf<Tab, Int>() }
@@ -764,6 +787,11 @@ fun MyTubeApp() {
                 PlaylistScreen(
                     pl, feed, contentPadding, onBack = { openPlaylist = null }, onOpen = player::open,
                     onPlayAll = { shuffle -> player.playAll(feed.videos.filterNot(Dismissed::hides), shuffle) },
+                    onDownloadAll = { videos, height ->
+                        val list = videos.filterNot(Dismissed::hides)
+                        Downloads.requestAll(list, height)
+                        player.actionMessage = str(R.string.ui_download_all_note, wholeCount(list.size))
+                    },
                     onRemove = if (editable) { v -> removeFromPlaylist(scope, feed, pl, v, player) } else null,
                     onOptions = if (editable) { v -> optionsPlaylist = pl; optionsFor = v } else null,
                 )
@@ -1088,3 +1116,10 @@ private class LastPlaylist {
     var playlist: PlaylistRef? = null
     var feed: FeedState? = null
 }
+
+/** Which launcher shortcut was tapped, once the page is up. */
+private object AppShortcuts {
+    var pending by mutableStateOf<String?>(null)
+}
+
+private const val ShortcutExtra = "shortcut"

@@ -14,30 +14,35 @@ Chromecast-free TV build, widgets, tablet/fold/TV layouts.
 
 ## Done in this fork
 
-- Rebrand (name, icon, `com.mytube.app`), no upstream self-update, no developer card.
+- Rebrand (name, icon, `com.mytube.app`), own release channel, no developer card.
 - Player controls default to on-the-video; video settings behind one ⋮ card.
 - Home chips limited to All · Recently updated · first two topics · New to you.
 - Multiple accounts with a switcher (avatar double tap or Settings › Account).
+- Sleep timer (15/30/45/60 min or end of video).
+- Mark as watched / unwatched by hand.
+- Copy description / whole transcript.
+- Download all of a playlist at one quality.
+- Video quality in Settings › Playback (Auto / 1080p / 720p / 480p).
+- In-app updates from this fork's own GitHub releases.
+- Launcher shortcuts (Search / Downloads / Shorts) and "Open in YouTube" on any card.
 
 ## Requested, worth doing (ranked)
 
-1. **Sleep timer** (NewPipe #2830, asked constantly): 15/30/45/60 min or end of video, pausing
-   in the service so background audio stops too. Small, self-contained.
-2. **Bulk download** (NewPipe #5482, 89 pts): "Download all" on a playlist / queue page.
-   The download machinery exists per video; this is the queue-side loop plus a confirm sheet.
-3. **Return YouTube Dislike counts** (r/youtube: "bring back dislike" is the top recurring wish):
-   `returnyoutubedislikeapi.com/votes?videoId=` shown next to the dislike button. Third-party
-   API: sends the video id only, same as SponsorBlock already does.
-4. **Copy transcript / copy description** (r/youtube "copy transcripts with one click"):
-   the transcript panel and the description are already on screen; a copy action is a few lines.
-5. **Mark watched / unwatched** by hand (NewPipe, SmartTube "watched videos not removed"):
-   `WatchedStore` exists for downloads; the feed's hide-watched uses YouTube's progress.
-6. **Sync between devices** (NewPipe #5325, and asked in chat about Supabase): metadata only
+Done: sleep timer, bulk download of a playlist, copy transcript/description, mark watched by
+hand, launcher shortcuts, "Open in YouTube".
+
+1. **Return YouTube Dislike counts**: deliberately NOT shown (MyTube shows no dislike counts);
+   the dislike is still sent to YouTube.
+2. **Sync between devices** (NewPipe #5325, asked in chat about Supabase): metadata only
    (resume spots, queue, downloads list) — media stays local. Needs a backend decision.
-7. **Cast to TV** (NewPipe #5060): Chromecast needs the Google Cast SDK and a receiver page.
+3. **Cast to TV** (NewPipe #5060): Chromecast needs the Google Cast SDK and a receiver page.
    Big; skip unless it becomes the main ask.
-8. **AI-content filter / slop blocklists** (SmartTube #6023, LibreTube #8534): a channel list
+4. **AI-content filter / slop blocklists** (SmartTube #6023, LibreTube #8534): a channel list
    imported from the community lists, on top of the existing muted words/channels.
+5. **Search inside a channel** (asked on r/NewPipe): YouTube's channel page has a search
+   endpoint; NewPipeExtractor doesn't expose it, so it needs the InnerTube request captured.
+6. **New videos from belled channels as a page** (notifications exist already): read the RSS
+   feeds the worker already fetches into one list.
 
 ## Rejected or out of reach
 

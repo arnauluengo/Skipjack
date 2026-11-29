@@ -201,4 +201,11 @@
     <string name="ui_accounts_title">Accounts</string>
     <string name="ui_account_add">Add account</string>
     <string name="ui_account_switch">Switch account</string>
+    <string name="ui_mark_watched">Mark as watched</string>
+    <string name="ui_mark_unwatched">Mark as unwatched</string>
+    <string name="ui_copy">Copy</string>
+    <string name="ui_copied">Copied</string>
+    <string name="ui_download_all">Download all</string>
+    <string name="ui_download_all_note_hint">Every video in this list, at the quality you pick</string>
+    <string name="ui_download_all_note">%1$s added to Downloads</string>
 </resources>

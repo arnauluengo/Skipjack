@@ -114,4 +114,6 @@
     <string name="report_send">Enviar relatório</string>
     <string name="report_email_prompt">O que aconteceu? (opcional, em qualquer idioma)</string>
     <string name="report_stuck">Este vídeo está demorando muito para começar.</string>
+    <string name="settings_quality_title">Qualidade do vídeo</string>
+    <string name="settings_quality_line">Com que começa cada vídeo novo. Auto adapta-se enquanto reproduz.</string>
 </resources>

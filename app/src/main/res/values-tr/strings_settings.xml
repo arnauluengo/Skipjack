@@ -113,4 +113,6 @@
     <string name="report_send">Rapor gönder</string>
     <string name="report_email_prompt">Ne oldu? (isteğe bağlı, herhangi bir dilde)</string>
     <string name="report_stuck">Bu videonun başlaması çok uzun sürüyor.</string>
+    <string name="settings_quality_title">Video kalitesi</string>
+    <string name="settings_quality_line">Her yeni videonun başladığı kalite. Otomatik, oynarken uyum sağlar.</string>
 </resources>

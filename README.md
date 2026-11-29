@@ -8,8 +8,9 @@ no ad SDK, no analytics.
 
 > MyTube is a personal fork of **[Skipii](https://github.com/deciocrytek/Skipii)** by
 > [Decio](https://github.com/deciocrytek). All credit for the app belongs to him and Skipii's
-> contributors — this fork renames it, changes a few defaults and adds a sleep timer and account
-> switching. Licensed GPL-3.0, like upstream.
+> contributors — this fork renames it, changes a few defaults and adds a sleep timer, multiple
+> accounts, on-video controls, "download all" for playlists and a few other things people asked
+> for. Licensed GPL-3.0, like upstream.
 
 ## Install
 
@@ -28,12 +29,16 @@ Android 8.0 or newer. Works signed out; signing in with Google adds the account 
 - **Sleep timer**: 15/30/45/60 minutes or end of video — stops background audio too.
 - **SponsorBlock**: skip/ask/show per category, marks on the progress bar.
 - Live streams with chat (Top/All, replays), scheduled streams with reminders.
-- Captions: creator and auto-generated tracks, transcript search, on-phone translation (ML Kit).
+- Captions: creator and auto-generated tracks, transcript search (copyable in one tap), on-phone
+  translation (ML Kit).
+- Video quality picked once in Settings, for every video after it.
 
 **Library**
-- **Downloads** for offline playback (video or audio only, resume, auto-download Watch Later).
+- **Downloads** for offline playback (video or audio only, resume, auto-download Watch Later,
+  download a whole playlist at one quality).
 - Queue with drag-to-reorder, swipe right on any card to queue it.
-- Continue watching, history, Watch later, Liked, playlists — with search inside lists.
+- Continue watching, history, Watch later, Liked, playlists — with search inside lists, and
+  "mark as watched / unwatched" by hand.
 - Shorts feed (can be turned off entirely).
 
 **Home & feeds**
@@ -77,9 +82,9 @@ Shorts and playback. Signed in adds Home, Subscriptions, history, likes/subscrib
 Hosting or redistributing the media is not covered by that. SponsorBlock's data is CC BY-NC-SA,
 so this app must not be used commercially.
 
-**Why no self-update?** Upstream's update checker points at Skipii's releases, which are signed
-with a different key and would not install over this app. See `AppUpdate.RELEASES_URL` if you
-[set up your own releases](#releases).
+**How do updates work?** Once a day, and on the first start after a new version, MyTube asks
+GitHub for its latest release. A newer one shows an **Update** pill on Home: tap it to read the
+notes and install in place.
 
 **Known limits**: videos that need a PO token (age-restricted, some live) can't play — that's
 upstream NewPipeExtractor's open issue, same as every other third-party client.
@@ -87,9 +92,10 @@ upstream NewPipeExtractor's open issue, same as every other third-party client.
 ## Releases
 
 `scripts/publish-apk.sh` builds the release APK and publishes it as a GitHub Release
-(tag `v<versionName>`); set `AppUpdate.RELEASES_URL` to
-`https://api.github.com/repos/<you>/MyTube/releases?per_page=30` to turn the in-app updater back on.
-Keep the same signing key across releases or Android will refuse the update.
+(tag `v<versionName>`, asset `MyTube.apk`); the app's updater reads
+`https://api.github.com/repos/arnauluengo/MyTube/releases`. Publishing from a fork means replacing
+that URL in `AppUpdate.RELEASES_URL`, and **always sign with the same key**: a release signed with
+another one can't install over the app already on the phone.
 
 ## Credits
 

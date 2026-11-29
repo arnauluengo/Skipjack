@@ -112,4 +112,6 @@
     <string name="report_send">レポートを送信</string>
     <string name="report_email_prompt">何が起きましたか？（任意・どの言語でも）</string>
     <string name="report_stuck">この動画は再生が始まるまで時間がかかっています。</string>
+    <string name="settings_quality_title">動画の画質</string>
+    <string name="settings_quality_line">新しい動画はこの画質で始まります。自動は再生中に合わせて変わります。</string>
 </resources>

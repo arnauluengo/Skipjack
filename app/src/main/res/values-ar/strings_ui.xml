@@ -212,4 +212,11 @@
     <string name="ui_accounts_title">الحسابات</string>
     <string name="ui_account_add">إضافة حساب</string>
     <string name="ui_account_switch">تبديل الحساب</string>
+    <string name="ui_mark_watched">وضع علامة كمُشاهَد</string>
+    <string name="ui_mark_unwatched">وضع علامة كغير مُشاهَد</string>
+    <string name="ui_copy">نسخ</string>
+    <string name="ui_copied">تم النسخ</string>
+    <string name="ui_download_all">تنزيل الكل</string>
+    <string name="ui_download_all_note_hint">كل فيديو في هذه القائمة بالجودة التي تختارها</string>
+    <string name="ui_download_all_note">أُضيف %1$s إلى التنزيلات</string>
 </resources>

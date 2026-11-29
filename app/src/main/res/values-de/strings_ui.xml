@@ -197,4 +197,11 @@
     <string name="ui_accounts_title">Konten</string>
     <string name="ui_account_add">Konto hinzufügen</string>
     <string name="ui_account_switch">Konto wechseln</string>
+    <string name="ui_mark_watched">Als gesehen markieren</string>
+    <string name="ui_mark_unwatched">Als ungesehen markieren</string>
+    <string name="ui_copy">Kopieren</string>
+    <string name="ui_copied">Kopiert</string>
+    <string name="ui_download_all">Alle herunterladen</string>
+    <string name="ui_download_all_note_hint">Alle Videos dieser Liste in der gewählten Qualität</string>
+    <string name="ui_download_all_note">%1$s zu Downloads hinzugefügt</string>
 </resources>

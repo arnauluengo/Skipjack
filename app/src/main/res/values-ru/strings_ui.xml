@@ -204,4 +204,11 @@
     <string name="ui_accounts_title">Аккаунты</string>
     <string name="ui_account_add">Добавить аккаунт</string>
     <string name="ui_account_switch">Сменить аккаунт</string>
+    <string name="ui_mark_watched">Отметить как просмотренное</string>
+    <string name="ui_mark_unwatched">Отметить как непросмотренное</string>
+    <string name="ui_copy">Копировать</string>
+    <string name="ui_copied">Скопировано</string>
+    <string name="ui_download_all">Скачать все</string>
+    <string name="ui_download_all_note_hint">Все видео из списка в выбранном качестве</string>
+    <string name="ui_download_all_note">Добавлено в загрузки: %1$s</string>
 </resources>

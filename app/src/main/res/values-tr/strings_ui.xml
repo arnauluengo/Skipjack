@@ -196,4 +196,11 @@
     <string name="ui_accounts_title">Hesaplar</string>
     <string name="ui_account_add">Hesap ekle</string>
     <string name="ui_account_switch">Hesap değiştir</string>
+    <string name="ui_mark_watched">İzlenmiş olarak işaretle</string>
+    <string name="ui_mark_unwatched">İzlenmemiş olarak işaretle</string>
+    <string name="ui_copy">Kopyala</string>
+    <string name="ui_copied">Kopyalandı</string>
+    <string name="ui_download_all">Tümünü indir</string>
+    <string name="ui_download_all_note_hint">Bu listedeki tüm videolar, seçtiğiniz kalitede</string>
+    <string name="ui_download_all_note">İndirilenler listesine eklendi: %1$s</string>
 </resources>

@@ -67,15 +67,19 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Subscriptions
 import androidx.compose.material.icons.rounded.TravelExplore
 import androidx.compose.material.icons.rounded.VideoLibrary
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -791,6 +795,8 @@ fun PlaylistScreen(
     playlist: PlaylistRef, feed: FeedState, contentPadding: PaddingValues, onBack: () -> Unit, onOpen: (VideoItem) -> Unit,
     /** Play all (false) / Shuffle (true): the loaded videos, as the queue (#81). */
     onPlayAll: (shuffle: Boolean) -> Unit = {},
+    /** Download all at [height] (null = sound only); called again as more pages land. */
+    onDownloadAll: (videos: List<VideoItem>, height: Int?) -> Unit = { _, _ -> },
     /** The account's own list: a card swiped left comes out (#85). */
     onRemove: ((VideoItem) -> Unit)? = null,
     /** The account's own list: a long-press opens the sheet with "Remove from …" (#65). */
@@ -799,6 +805,14 @@ fun PlaylistScreen(
     LaunchedEffect(playlist.id) { feed.ensureLoaded() }
     val searchable = playlist.id == "WL" || playlist.id == "LL"
     var query by rememberSaveable(playlist.id) { mutableStateOf("") }
+    // Download all: the height picked, and every page as it lands goes in until the list ends.
+    var bulkHeight by remember { mutableStateOf<Int?>(null) }
+    var bulkOn by remember(playlist.id) { mutableStateOf(false) }
+    LaunchedEffect(bulkOn, feed.videos.size) {
+        if (!bulkOn) return@LaunchedEffect
+        onDownloadAll(feed.videos, bulkHeight)
+        if (!feed.hasMore) bulkOn = false
+    }
     val menu = LocalVideoMenu.current
     CompositionLocalProvider(LocalVideoMenu provides (onOptions ?: menu)) {
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
@@ -898,7 +912,9 @@ fun PlaylistScreen(
             FeedList(
                 feed, contentPadding.withTop(top), onOpen, indicatorTop = top,
                 header = {
-                    if (feed.videos.isNotEmpty()) item(key = "play-all") { PlayAllRow(onPlayAll) }
+                    if (feed.videos.isNotEmpty()) item(key = "play-all") {
+                        PlayAllRow(onPlayAll) { height -> bulkHeight = height; bulkOn = true; feed.loadAll() }
+                    }
                 },
                 onSwipeAway = onRemove,
             )
@@ -953,11 +969,15 @@ private fun PickOneButton(enabled: Boolean, onClick: () -> Unit) {
     }
 }
 
-/** A playlist's Play all (full primary) and Shuffle (tonal) pills, over its videos (#81). */
+/** A playlist's Play all (full primary) and Shuffle (tonal) pills, over its videos (#81), and Download all. */
 @Composable
-private fun PlayAllRow(onPlayAll: (shuffle: Boolean) -> Unit) {
+private fun PlayAllRow(onPlayAll: (shuffle: Boolean) -> Unit, onDownloadAll: (Int?) -> Unit) {
     val c = MaterialTheme.colorScheme
-    Row(Modifier.padding(start = 14.dp, end = 14.dp, top = 2.dp, bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    var choosing by remember { mutableStateOf(false) }
+    Row(
+        Modifier.padding(start = 14.dp, end = 14.dp, top = 2.dp, bottom = 6.dp).horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         listOf(false, true).forEach { shuffle ->
             val bg = if (shuffle) c.surfaceContainerHigh else c.primary
             val ink = if (shuffle) c.onSurface else c.onPrimary
@@ -974,6 +994,53 @@ private fun PlayAllRow(onPlayAll: (shuffle: Boolean) -> Unit) {
                 )
             }
         }
+        Row(
+            Modifier.pressable { choosing = true }.height(44.dp).clip(CircleShape).background(c.surfaceContainerHigh)
+                .padding(start = 14.dp, end = 18.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Rounded.Download, null, tint = c.onSurface, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(stringResource(R.string.ui_download_all), color = c.onSurface, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, maxLines = 1)
+        }
+    }
+    if (choosing) DownloadAllSheet(
+        title = stringResource(R.string.ui_download_all),
+        onDismiss = { choosing = false },
+        onPick = { height -> choosing = false; onDownloadAll(height) },
+    )
+}
+
+/** The quality for a whole list: each height it can have, then sound only. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun DownloadAllSheet(title: String, onDismiss: () -> Unit, onPick: (Int?) -> Unit) {
+    val c = MaterialTheme.colorScheme
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = c.surfaceContainerLow,
+    ) {
+        Text(
+            title, fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp,
+            modifier = Modifier.padding(horizontal = 20.dp),
+        )
+        Text(
+            stringResource(R.string.ui_download_all_note_hint),
+            color = c.onSurfaceVariant, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 8.dp),
+        )
+        Downloads.heightChoices.forEach { h ->
+            Row(
+                Modifier.fillMaxWidth().pressable { onPick(h.takeIf { it > 0 }) }.padding(horizontal = 24.dp, vertical = 15.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Rounded.Download, null, tint = c.onSurface)
+                Spacer(Modifier.width(18.dp))
+                Text(if (h > 0) "${h}p" else stringResource(R.string.dl_audio_only), fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+            }
+        }
+        Spacer(Modifier.height(20.dp))
     }
 }
 

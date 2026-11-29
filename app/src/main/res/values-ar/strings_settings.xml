@@ -117,4 +117,6 @@
     <string name="report_send">إرسال تقرير</string>
     <string name="report_email_prompt">ماذا حدث؟ (اختياري، بأي لغة)</string>
     <string name="report_stuck">يستغرق هذا الفيديو وقتًا طويلًا ليبدأ.</string>
+    <string name="settings_quality_title">جودة الفيديو</string>
+    <string name="settings_quality_line">الجودة التي يبدأ بها كل فيديو جديد. «تلقائي» يتكيف أثناء التشغيل.</string>
 </resources>

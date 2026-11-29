@@ -352,6 +352,7 @@ fun PlayerScreen(
                         )
                         if (descriptionOpen && details != null) {
                             DescriptionText(details.description, state, Modifier.padding(top = 10.dp))
+                            CopyAction(details.description.text, Modifier.padding(top = 6.dp))
                         }
                         Spacer(Modifier.height(16.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {

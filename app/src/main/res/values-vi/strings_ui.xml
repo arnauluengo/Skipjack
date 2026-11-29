@@ -192,4 +192,11 @@
     <string name="ui_accounts_title">Tài khoản</string>
     <string name="ui_account_add">Thêm tài khoản</string>
     <string name="ui_account_switch">Chuyển tài khoản</string>
+    <string name="ui_mark_watched">Đánh dấu đã xem</string>
+    <string name="ui_mark_unwatched">Đánh dấu chưa xem</string>
+    <string name="ui_copy">Sao chép</string>
+    <string name="ui_copied">Đã sao chép</string>
+    <string name="ui_download_all">Tải tất cả</string>
+    <string name="ui_download_all_note_hint">Mọi video trong danh sách này, ở chất lượng bạn chọn</string>
+    <string name="ui_download_all_note">Đã thêm %1$s vào Tải xuống</string>
 </resources>

@@ -74,6 +74,10 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
@@ -175,6 +179,37 @@ fun CircleAction(icon: ImageVector, contentDescription: String, onClick: () -> U
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription, tint = c.onSurface, modifier = Modifier.size(22.dp))
+    }
+}
+
+/** "Copy" (or a tick for a moment) putting [text] on the clipboard; [compact] is the icon alone, for a panel's title. */
+@Composable
+fun CopyAction(text: String, modifier: Modifier = Modifier, compact: Boolean = false) {
+    val c = MaterialTheme.colorScheme
+    val clipboard = LocalClipboardManager.current
+    var copied by remember { mutableStateOf(false) }
+    LaunchedEffect(copied) {
+        if (copied) {
+            kotlinx.coroutines.delay(1_500)
+            copied = false
+        }
+    }
+    val label = stringResource(if (copied) R.string.ui_copied else R.string.ui_copy)
+    val icon = if (copied) Icons.Rounded.Check else Icons.Rounded.ContentCopy
+    fun copy() {
+        clipboard.setText(AnnotatedString(text))
+        copied = true
+    }
+    if (compact) {
+        Box(modifier.size(38.dp).pressable(onClick = ::copy).clip(CircleShape).background(c.surfaceContainerHigh), contentAlignment = Alignment.Center) {
+            Icon(icon, label, tint = c.onSurface, modifier = Modifier.size(19.dp))
+        }
+    } else {
+        Row(modifier.pressable(onClick = ::copy).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(icon, null, tint = c.primary, modifier = Modifier.size(16.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(label, color = c.primary, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+        }
     }
 }
 

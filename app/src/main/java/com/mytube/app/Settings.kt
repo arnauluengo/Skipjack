@@ -214,7 +214,7 @@ private val FoldDistance = 70.dp
 private val OuterCorner = 21.dp
 private val InnerCorner = 7.dp
 private val JoinGap = 3.dp
-private const val SourceUrl = "https://github.com/deciocrytek/Skipii"
+private const val SourceUrl = "https://github.com/arnauluengo/MyTube"
 
 /**
  * The whole page. [active] is false while it slides away (its Back stops catching). Back goes up one
@@ -937,6 +937,7 @@ private fun entries(): List<Entry> = buildList {
     add(Entry(pb, "seek", str(R.string.settings_seek_step_title), listOf(str(R.string.settings_seek_step_line)) + SeekStep.choices.map { str(R.string.settings_seconds_short, it.toString()) }))
     add(Entry(pb, "chapters", str(R.string.settings_chapters_open_title), listOf(str(R.string.settings_chapters_open_line), str(R.string.bar_chapters))))
     add(Entry(pb, "pip", str(R.string.settings_auto_pip_title), listOf(str(R.string.settings_auto_pip_line))))
+    add(Entry(pb, "quality", str(R.string.settings_quality_title), listOf(str(R.string.settings_quality_line), str(R.string.player_quality_auto), "1080p", "720p", "480p")))
     add(Entry(pb, "music", str(R.string.settings_music_normal_title), listOf(str(R.string.settings_music_normal_line))))
     add(Entry(pb, "zoom", str(R.string.settings_zoom_fill_title), listOf(str(R.string.settings_zoom_fill_on), str(R.string.settings_zoom_fill_off))))
     add(Entry(pb, "swipe_brightness", str(R.string.settings_swipe_brightness_title), listOf(str(R.string.settings_swipe_brightness_line), str(R.string.settings_swipe_words))))
@@ -1315,6 +1316,23 @@ private fun PlaybackPage(player: PlayerState) {
                 BackgroundPlay.on,
                 icon = Icons.Rounded.PlayCircle,
             ) { BackgroundPlay.set(it) }
+        }
+    }
+    // The quality every video starts at (Auto lets it climb with the connection); a video open now switches too.
+    Spacer(Modifier.height(14.dp))
+    var quality by remember { mutableStateOf(QualityPreference.height) }
+    Joined(1) { _, shape ->
+        ChipsSetting(
+            "quality", shape,
+            stringResource(R.string.settings_quality_title),
+            stringResource(R.string.settings_quality_line),
+            listOf(0, 1080, 720, 480).map { it to if (it == 0) stringResource(R.string.player_quality_auto) else "${it}p" },
+            quality ?: 0,
+            icon = Icons.Rounded.HighQuality,
+        ) { h ->
+            val picked = h.takeIf { it > 0 }
+            quality = picked
+            if (player.current != null) player.setQuality(picked) else QualityPreference.set(picked)
         }
     }
     // Fullscreen's side swipes (#62). A TV's player has no touch gestures.

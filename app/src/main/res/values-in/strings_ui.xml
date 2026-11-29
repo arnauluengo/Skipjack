@@ -192,4 +192,11 @@
     <string name="ui_accounts_title">Akun</string>
     <string name="ui_account_add">Tambahkan akun</string>
     <string name="ui_account_switch">Ganti akun</string>
+    <string name="ui_mark_watched">Tandai sudah ditonton</string>
+    <string name="ui_mark_unwatched">Tandai belum ditonton</string>
+    <string name="ui_copy">Salin</string>
+    <string name="ui_copied">Disalin</string>
+    <string name="ui_download_all">Unduh semua</string>
+    <string name="ui_download_all_note_hint">Semua video di daftar ini, dengan kualitas pilihan Anda</string>
+    <string name="ui_download_all_note">%1$s ditambahkan ke Unduhan</string>
 </resources>

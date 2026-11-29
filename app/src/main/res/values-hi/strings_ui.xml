@@ -196,4 +196,11 @@
     <string name="ui_accounts_title">खाते</string>
     <string name="ui_account_add">खाता जोड़ें</string>
     <string name="ui_account_switch">खाता बदलें</string>
+    <string name="ui_mark_watched">देखा गया के रूप में चिह्नित करें</string>
+    <string name="ui_mark_unwatched">न देखा गया के रूप में चिह्नित करें</string>
+    <string name="ui_copy">कॉपी करें</string>
+    <string name="ui_copied">कॉपी हो गया</string>
+    <string name="ui_download_all">सभी डाउनलोड करें</string>
+    <string name="ui_download_all_note_hint">इस सूची का हर वीडियो, आपकी चुनी क्वालिटी में</string>
+    <string name="ui_download_all_note">%1$s डाउनलोड में जोड़े गए</string>
 </resources>
