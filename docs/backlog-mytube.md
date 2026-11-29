@@ -29,6 +29,7 @@ Chromecast-free TV build, widgets, tablet/fold/TV layouts.
 - Return YouTube Dislike's count next to the dislike button.
 - "Not interested" / "Don't recommend channel" kept on the phone, so they survive a restart and work signed out.
 - Ambient light: the player's background follows the video's colours.
+- Comments beside the video in fullscreen (Twitch-style pane), plus a comments tile on the portrait video.
 
 ## Requested, worth doing (ranked)
 
