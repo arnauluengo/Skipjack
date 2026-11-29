@@ -40,7 +40,7 @@
       "url": "https://api.github.com/repos/deciocrytek/Skipii/releases/assets/687156552",
       "id": 687156552,
       "node_id": "RA_kwDOVFmqT84o9S1I",
-      "name": "Skipii.apk",
+      "name": "MyTube.apk",
       "label": "",
       "uploader": {
         "login": "deciocrytek",
@@ -70,7 +70,7 @@
       "download_count": 2,
       "created_at": "2026-10-29T02:54:46Z",
       "updated_at": "2026-10-29T02:54:47Z",
-      "browser_download_url": "https://github.com/deciocrytek/Skipii/releases/download/v0.5.54/Skipii.apk"
+      "browser_download_url": "https://github.com/deciocrytek/MyTube/releases/download/v0.5.54/MyTube.apk"
     }
   ],
   "tarball_url": "https://api.github.com/repos/deciocrytek/Skipii/tarball/v0.5.54",

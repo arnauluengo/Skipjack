@@ -2,6 +2,7 @@ package com.mytube.app
 
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Tune
@@ -82,6 +83,7 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.RecordVoiceOver
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -515,14 +517,14 @@ fun VideoContent(
             val tool = if (fullscreen) 40.dp else 36.dp
             val inset = if (fullscreen) Modifier.windowInsetsPadding(WindowInsets.displayCutout).padding(horizontal = 12.dp, vertical = 8.dp) else Modifier
             // Fullscreen's quality, speed, captions and audio cards hang from their pills: measured where the tap happens.
-            val dropAnchors = remember { arrayOfNulls<LayoutCoordinates>(5) }
+            val dropAnchors = remember { arrayOfNulls<LayoutCoordinates>(2) }
             var dropAnchor by remember { mutableStateOf(Rect.Zero) }
             var dropRoom by remember { mutableFloatStateOf(0f) }
             /** Opens (or closes) [kind]'s card under the pill at [slot]; false if there's no card here (portrait). */
             fun toggleDrop(kind: DropKind, slot: Int): Boolean {
                 val box = dropAnchors[0]
                 val pill = dropAnchors[slot]
-                if (!fullscreen || box == null || pill == null || !box.isAttached || !pill.isAttached) return false
+                if (box == null || pill == null || !box.isAttached || !pill.isAttached) return false
                 dropAnchor = box.localBoundingBoxOf(pill, clipBounds = false)
                 dropRoom = box.size.height.toFloat()
                 drop = if (drop == kind) null else kind
@@ -586,62 +588,20 @@ fun VideoContent(
                             )
                         }
                     } else {
-                    val stickySpeed = PlaybackSpeed.remember && !PlaybackSpeed.isNormal(state.speed)
-                    OverlayPill(
-                        PlaybackSpeed.label(state.speed) + "×", stringResource(R.string.video_playback_speed), enabled, tool, filled = stickySpeed,
-                        modifier = Modifier.onGloballyPositioned { dropAnchors[2] = it },
-                    ) {
-                        touched()
-                        if (!toggleDrop(DropKind.Speed, 2)) state.sheet = PlayerSheet.Speed
-                    }
-                    // Audio track (only when a video has multiple tracks; filled pill with language code while dubbed).
-                    if (state.audioTracks.size > 1) {
-                        val dubbed = state.isDubbedAudio
-                        val activeCode = state.activeAudioTrack?.shortCode
-                        // A 360 dp phone's portrait row (audio only, speed, audio, CC, "Auto · 1080p", PiP) has no
-                        // room for the code too: there the filled tile alone says a dub is on.
-                        val roomy = fullscreen || LocalConfiguration.current.screenWidthDp >= 400
-                        OverlayAudioButton(
-                            code = activeCode.takeIf { dubbed && roomy },
-                            description = stringResource(R.string.video_audio_track),
-                            enabled = enabled,
-                            size = tool,
-                            filled = dubbed,
-                            modifier = Modifier.onGloballyPositioned { dropAnchors[4] = it },
-                        ) {
-                            touched()
-                            if (!toggleDrop(DropKind.Audio, 4)) state.sheet = PlayerSheet.Audio
+                        // Portrait keeps one key: the video's own settings (quality, speed, captions,
+                        // audio track) plus audio only and PiP, behind a ⋮. Everything else is on the picture.
+                        Spacer(Modifier.weight(1f))
+                        val changed = !PlaybackSpeed.isNormal(state.speed) || state.captions.on || state.isDubbedAudio || AudioOnly.enabled
+                        Box {
+                            OverlayTile(
+                                stringResource(R.string.video_settings), enabled, tool, filled = drop == DropKind.Settings,
+                                modifier = Modifier.onGloballyPositioned { dropAnchors[1] = it },
+                                onClick = { touched(); toggleDrop(DropKind.Settings, 1) },
+                            ) { ink -> Icon(Icons.Rounded.MoreVert, null, tint = ink, modifier = Modifier.size(tool * 0.55f)) }
+                            if (changed && drop != DropKind.Settings) Box(
+                                Modifier.align(Alignment.TopEnd).padding(5.dp).size(7.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary),
+                            )
                         }
-                    }
-                    // Captions (filled while on): fullscreen's card, or the sheet.
-                    if (state.captions.tracks.isNotEmpty()) {
-                        OverlayTile(
-                            stringResource(R.string.video_captions), enabled, tool, filled = state.captions.on,
-                            modifier = Modifier.onGloballyPositioned { dropAnchors[3] = it },
-                            onClick = {
-                                touched()
-                                // On at once (no second press); the card / sheet is there to pick another language.
-                                state.captions.turn(true)
-                                if (!toggleDrop(DropKind.Captions, 3)) state.sheet = PlayerSheet.Captions
-                            },
-                        ) { ink -> Icon(Icons.Rounded.ClosedCaption, null, tint = ink, modifier = Modifier.size(tool * 0.52f)) }
-                    }
-                    // The label is the resolution actually decoded; the requested one until known.
-                    (state.decodedHeight?.let { "${it}p" } ?: state.details?.quality)?.let { quality ->
-                        OverlayPill(
-                            if (QualityPreference.height == null) stringResource(R.string.video_quality_auto) + " · $quality" else quality, stringResource(R.string.video_quality), enabled, tool,
-                            modifier = Modifier.onGloballyPositioned { dropAnchors[1] = it },
-                        ) {
-                            touched()
-                            if (!toggleDrop(DropKind.Quality, 1)) state.sheet = PlayerSheet.Quality
-                        }
-                    }
-                    if (pip?.supported == true && !state.audioOnlyDownload) {
-                        OverlayTile(stringResource(R.string.video_pip), enabled, tool, onClick = {
-                            controlsVisible = false
-                            if (!pip.enter(state.videoAspect)) state.actionMessage = str(R.string.video_pip_off)
-                        }) { ink -> Icon(Icons.Rounded.PictureInPictureAlt, null, tint = ink, modifier = Modifier.size(tool * 0.5f)) }
-                    }
                     }
                 }
                 // −10 · play · +10, as on the pill; play a circle a size up from the skips.
@@ -739,7 +699,17 @@ fun VideoContent(
                         }
                     }
                 }
-                if (fullscreen) SettingsDrop(state, drop == DropKind.Settings, dropAnchor, dropRoom, onClose = { drop = null })
+                SettingsDrop(
+                    state, drop == DropKind.Settings, dropAnchor, dropRoom,
+                    onClose = { drop = null },
+                    // Portrait only: audio only and PiP ride in the same card (no fullscreen to leave).
+                    onAudioOnly = if (fullscreen) null else ({ touched(); state.setAudioOnly(!AudioOnly.enabled); drop = null }),
+                    onPip = if (fullscreen || pip?.supported != true || state.audioOnlyDownload) null else ({
+                        controlsVisible = false
+                        drop = null
+                        if (!pip.enter(state.videoAspect)) state.actionMessage = str(R.string.video_pip_off)
+                    }),
+                )
             }
         }
         if (edge != null) EdgeScrubPreview(state, edge)
@@ -1549,7 +1519,7 @@ fun AudioSheet(state: PlayerState, onDismiss: () -> Unit) {
 }
 
 /** Which of fullscreen's overlay cards is open. */
-private enum class DropKind { Settings, Quality, Speed, Audio, Captions }
+private enum class DropKind { Settings, Quality, Speed, Audio, Captions, Sleep }
 
 /**
  * Fullscreen's one card (0.6.0; Neon's spec): Quality, Speed, Captions and Audio track with what each is set to; a row
@@ -1559,7 +1529,16 @@ private enum class DropKind { Settings, Quality, Speed, Audio, Captions }
  * never moves under the gear.
  */
 @Composable
-private fun BoxScope.SettingsDrop(state: PlayerState, open: Boolean, anchor: Rect, boxHeight: Float, onClose: () -> Unit) {
+private fun BoxScope.SettingsDrop(
+    state: PlayerState,
+    open: Boolean,
+    anchor: Rect,
+    boxHeight: Float,
+    onClose: () -> Unit,
+    /** Portrait: audio only and PiP as rows of the card (null where they are their own buttons). */
+    onAudioOnly: (() -> Unit)? = null,
+    onPip: (() -> Unit)? = null,
+) {
     val shown = dropShown(open)
     if (shown <= 0f || anchor == Rect.Zero) return
     val currentClose by androidx.compose.runtime.rememberUpdatedState(onClose)
@@ -1576,6 +1555,7 @@ private fun BoxScope.SettingsDrop(state: PlayerState, open: Boolean, anchor: Rec
                 DropKind.Speed -> R.string.video_drop_speed
                 DropKind.Captions -> R.string.video_drop_captions
                 DropKind.Audio -> R.string.video_drop_audio
+                DropKind.Sleep -> R.string.video_sleep_timer
                 else -> R.string.video_settings
             },
         ).let { if (page == null) it.uppercase(AppLanguage.locale) else it },
@@ -1597,11 +1577,12 @@ private fun BoxScope.SettingsDrop(state: PlayerState, open: Boolean, anchor: Rec
         ) { p ->
             Column {
                 when (p) {
-                    null -> HubRows(state) { page = it }
+                    null -> HubRows(state, open, onAudioOnly, onPip) { page = it }
                     DropKind.Quality -> QualityRows(state, open) { picked(scope) }
                     DropKind.Speed -> SpeedRows(state, open) { picked(scope) }
                     DropKind.Captions -> CaptionRows(state, open) { picked(scope) }
                     DropKind.Audio -> AudioRows(state, open) { picked(scope) }
+                    DropKind.Sleep -> SleepRows(open) { picked(scope) }
                     DropKind.Settings -> Unit
                 }
             }
@@ -1613,11 +1594,16 @@ private fun BoxScope.SettingsDrop(state: PlayerState, open: Boolean, anchor: Rec
 private fun openRow(state: PlayerState, page: DropKind?): Int = when (page) {
     DropKind.Quality -> (listOf<Int?>(null) + state.details?.qualities.orEmpty()).indexOf(QualityPreference.height)
     DropKind.Audio -> state.audioTracks.indexOfFirst { it.id == state.activeAudioTrack?.id }
+    DropKind.Sleep -> when {
+        SleepTimer.atEndOfVideo -> SleepChoices.size
+        SleepTimer.minutes > 0 -> SleepChoices.indexOf(SleepTimer.minutes) + 1
+        else -> 0
+    }
     else -> 0
 }
 
 @Composable
-private fun HubRows(state: PlayerState, onOpen: (DropKind) -> Unit) {
+private fun HubRows(state: PlayerState, open: Boolean, onAudioOnly: (() -> Unit)?, onPip: (() -> Unit)?, onOpen: (DropKind) -> Unit) {
     val quality = (state.decodedHeight?.let { "${it}p" } ?: state.details?.quality).orEmpty()
     HubRow(
         Icons.Rounded.Tune, stringResource(R.string.video_quality),
@@ -1639,11 +1625,57 @@ private fun HubRows(state: PlayerState, onOpen: (DropKind) -> Unit) {
         Icons.Rounded.RecordVoiceOver, stringResource(R.string.video_audio_track),
         state.activeAudioTrack?.title(state.audioTracks).orEmpty(),
     ) { onOpen(DropKind.Audio) }
+    if (onAudioOnly != null) HubRow(
+        Icons.Outlined.Headphones, stringResource(R.string.video_audio_only),
+        stringResource(if (AudioOnly.enabled) R.string.settings_on else R.string.settings_off),
+        chevron = false,
+    ) { if (open) onAudioOnly() }
+    if (onPip != null) HubRow(
+        Icons.Rounded.PictureInPictureAlt, stringResource(R.string.video_pip), "",
+        chevron = false,
+    ) { if (open) onPip() }
+    HubRow(
+        Icons.Rounded.Bedtime, stringResource(R.string.video_sleep_timer),
+        when {
+            SleepTimer.atEndOfVideo -> stringResource(R.string.video_sleep_end)
+            SleepTimer.minutes > 0 -> stringResource(R.string.video_sleep_min, SleepTimer.minutes.toString())
+            else -> stringResource(R.string.video_sleep_off)
+        },
+    ) { onOpen(DropKind.Sleep) }
+}
+
+/** Off, then the minute counts, then "End of video" (pauses once instead of counting down). */
+private val SleepChoices = listOf(15, 30, 45, 60)
+
+@Composable
+private fun SleepRows(open: Boolean, onPicked: () -> Unit) {
+    val off = SleepTimer.minutes == 0 && !SleepTimer.atEndOfVideo
+    DropRow(title = stringResource(R.string.video_sleep_off), tag = null, selected = off) {
+        if (!open) return@DropRow
+        SleepTimer.clear()
+        onPicked()
+    }
+    SleepChoices.forEach { minutes ->
+        DropRow(
+            title = stringResource(R.string.video_sleep_min, minutes.toString()),
+            tag = null,
+            selected = SleepTimer.minutes == minutes,
+        ) {
+            if (!open) return@DropRow
+            SleepTimer.set(minutes)
+            onPicked()
+        }
+    }
+    DropRow(title = stringResource(R.string.video_sleep_end), tag = null, selected = SleepTimer.atEndOfVideo) {
+        if (!open) return@DropRow
+        SleepTimer.setEndOfVideo(true)
+        onPicked()
+    }
 }
 
 /** A row of the card: its icon, what it is, what it's set to, a chevron. */
 @Composable
-private fun HubRow(icon: ImageVector, title: String, value: String, onClick: () -> Unit) {
+private fun HubRow(icon: ImageVector, title: String, value: String, chevron: Boolean = true, onClick: () -> Unit) {
     Row(
         Modifier
             .padding(bottom = DropRowGap)
@@ -1662,7 +1694,7 @@ private fun HubRow(icon: ImageVector, title: String, value: String, onClick: () 
             value, color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Right, modifier = Modifier.weight(1f),
         )
-        Icon(Icons.Rounded.ChevronRight, null, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(16.dp))
+        if (chevron) Icon(Icons.Rounded.ChevronRight, null, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(16.dp))
     }
 }
 

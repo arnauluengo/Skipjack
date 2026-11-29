@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.media3.common.PlaybackException
@@ -136,6 +137,7 @@ class PlaybackService : MediaSessionService() {
         live = LiveActivity(this, player, resolver)
         widgets = WidgetBridge(this, player)
         UpNextHold.bind(player)
+        SleepTimer.bind(player)
         session = MediaSession.Builder(this, player)
             .setSessionActivity(openApp)
             .setCallback(SessionCallback())
@@ -167,6 +169,7 @@ class PlaybackService : MediaSessionService() {
 
     override fun onDestroy() {
         UpNextHold.unbind()
+        SleepTimer.unbind()
         liveGuard?.release()
         resumeSaver?.saveNow()
         watchTime?.finish()
@@ -255,6 +258,63 @@ object UpNextHold {
     fun setHold(hold: Boolean) {
         held = hold
         main.post { player?.pauseAtEndOfMediaItems = hold }
+    }
+}
+
+/**
+ * Sleep timer: pauses playback after the minutes picked (or at the end of the video). It lives in
+ * the service, so background audio stops too, and it holds no prefs: a fresh process starts it off.
+ */
+@OptIn(UnstableApi::class)
+object SleepTimer {
+    private val main = Handler(Looper.getMainLooper())
+    @Volatile private var player: ExoPlayer? = null
+    private var runnable: Runnable? = null
+
+    /** Minutes picked, 0 for off. UI state. */
+    var minutes by mutableIntStateOf(0)
+        private set
+    /** True when it pauses once, at the end of the current video. UI state. */
+    var atEndOfVideo by mutableStateOf(false)
+        private set
+
+    internal fun bind(exo: ExoPlayer) {
+        player = exo
+    }
+
+    internal fun unbind() {
+        player = null
+        clear()
+    }
+
+    /** Minutes from now, 0 turns it off. */
+    fun set(minutes: Int) {
+        clear()
+        if (minutes <= 0) return
+        this.minutes = minutes
+        val r = Runnable {
+            player?.pause()
+            clear()
+        }
+        runnable = r
+        main.postDelayed(r, minutes * 60_000L)
+    }
+
+    /** Pause at the end of the current video instead of a countdown. */
+    fun setEndOfVideo(on: Boolean) {
+        clear()
+        atEndOfVideo = on
+        main.post { player?.pauseAtEndOfMediaItems = on }
+    }
+
+    fun clear() {
+        runnable?.let(main::removeCallbacks)
+        runnable = null
+        if (minutes != 0) minutes = 0
+        if (atEndOfVideo) {
+            atEndOfVideo = false
+            main.post { player?.pauseAtEndOfMediaItems = false }
+        }
     }
 }
 

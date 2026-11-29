@@ -94,4 +94,8 @@
     <string name="video_level_brightness_min">Luminosità minima</string>
     <string name="video_level_brightness_max">Luminosità al 100 per cento, massima</string>
     <string name="video_level_brightness_auto">Luminosità automatica</string>
+    <string name="video_sleep_timer">Timer</string>
+    <string name="video_sleep_off">Disattivato</string>
+    <string name="video_sleep_end">Fine del video</string>
+    <string name="video_sleep_min">%1$s min</string>
 </resources>

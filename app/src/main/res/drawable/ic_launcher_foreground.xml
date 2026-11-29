@@ -1,18 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MyTube's mark: one rounded play, warm gradient (red → coral). Centred in the safe 72 dp the
-     launcher keeps; no outline. The monochrome layer is the same shape for themed icons. -->
+<!-- One bold play, rounded, centred in the ~72 dp the launcher keeps. No outline: the warm tile
+     behind it is the brand. The monochrome layer is the same shape for themed icons. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:pathData="M40.1,31.44 L73.9,50.56 Q80,54 73.9,57.44 L40.1,76.56 Q34,80 34,73 L34,35 Q34,28 40.1,31.44 Z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:startX="34" android:startY="28"
-                android:endX="80" android:endY="80"
-                android:type="linear"
-                android:startColor="#FFFF2D55"
-                android:endColor="#FFFF6A00" />
-        </aapt:attr>
-    </path>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M43.54,33 L74.18,51.24 Q78.82,54 74.18,56.76 L43.54,75 Q38.9,77.76 38.9,72.36 L38.9,35.64 Q38.9,30.24 43.54,33 Z" />
 </vector>

@@ -14,7 +14,7 @@ class AppUpdateTest {
         // Real GitHub /releases/latest answer (v0.5.54).
         val release = AppUpdate.parseRelease(fixture("release_latest.json"))!!
         assertEquals("0.5.54", release.version)
-        assertEquals("https://github.com/deciocrytek/Skipii/releases/download/v0.5.54/Skipii.apk", release.apkUrl)
+        assertEquals("https://github.com/deciocrytek/MyTube/releases/download/v0.5.54/MyTube.apk", release.apkUrl)
         assertEquals(3711772L, release.size)
         assertEquals("fd7c4683a6c37bbce0d22f258e4bcf752b3ffc9342a07586c9f26bb56dcde9dd", release.sha256)
     }

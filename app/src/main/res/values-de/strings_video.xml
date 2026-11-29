@@ -94,4 +94,8 @@
     <string name="video_level_brightness_min">Helligkeit minimal</string>
     <string name="video_level_brightness_max">Helligkeit 100 Prozent, Maximum</string>
     <string name="video_level_brightness_auto">Helligkeit automatisch</string>
+    <string name="video_sleep_timer">Timer</string>
+    <string name="video_sleep_off">Aus</string>
+    <string name="video_sleep_end">Ende des Videos</string>
+    <string name="video_sleep_min">%1$s Min.</string>
 </resources>

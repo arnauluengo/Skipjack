@@ -118,13 +118,13 @@ object PlayerControls {
     private const val KEY = "controls_in_bar"
     private var prefs: SharedPreferences? = null
 
-    /** True: the playback pill; false: on the video. */
-    var inBar by mutableStateOf(true)
+    /** True: the playback pill; false: on the video (MyTube's default). */
+    var inBar by mutableStateOf(false)
         private set
 
     fun init(context: Context) {
         prefs = context.getSharedPreferences("playback", Context.MODE_PRIVATE)
-        inBar = prefs?.getBoolean(KEY, true) != false
+        inBar = prefs?.getBoolean(KEY, false) ?: false
     }
 
     fun set(bar: Boolean) {

@@ -1,22 +1,55 @@
 # MyTube
 
-A personal Android YouTube player: a fork of **[Skipii](https://github.com/deciocrytek/Skipii)**,
-rebranded and adjusted for one person's use.
+**A YouTube player for Android, without the ads, the tracking or the clutter.**
 
-No ads, no tracking SDK, sideloaded. Native Android (Kotlin + Jetpack Compose + Media3),
-streams read with NewPipeExtractor.
+Native Kotlin + Jetpack Compose on top of Media3, with the streams read by
+[NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor). Sideloaded, no Play Store,
+no ad SDK, no analytics.
 
-## What this fork changes
+> MyTube is a personal fork of **[Skipii](https://github.com/deciocrytek/Skipii)** by
+> [Decio](https://github.com/deciocrytek). All credit for the app belongs to him and Skipii's
+> contributors — this fork renames it, changes a few defaults and adds a sleep timer and account
+> switching. Licensed GPL-3.0, like upstream.
 
-- Name, application id (`com.mytube.app`), launcher icon, status-bar icon.
-- The developer card on Settings' front page is gone.
-- Problem reports are shared through the share sheet (no e-mail address is baked in).
-- The GitHub self-updater is off (`AppUpdate.RELEASES_URL` is empty): a build of this fork is
-  signed with a different key, so the upstream releases would not install anyway. Fill the
-  constant with `https://api.github.com/repos/<you>/MyTube/releases?per_page=30` and ship
-  releases with `scripts/publish-apk.sh` to turn it back on.
-- Everything else is upstream's work: playback, Shorts, downloads, live streams, captions and
-  dubbing, SponsorBlock, comments, widgets, TV and tablet layouts, 13 languages.
+## Install
+
+1. Download **MyTube.apk** from [Releases](../../releases/latest).
+2. Allow installs from your browser or file manager, then open the file.
+   (Or `adb install -r MyTube.apk`.)
+
+Android 8.0 or newer. Works signed out; signing in with Google adds the account feeds and sync.
+
+## What it does
+
+**Playback**
+- Ad-free playback of YouTube's own streams (DASH/HLS), 1080p and up, audio tracks and dubs.
+- Background audio, audio-only mode, picture-in-picture, zoom-to-fill, hold for 2×.
+- Double-tap to seek, chapters, storyboards while scrubbing, adjustable seek step.
+- **Sleep timer**: 15/30/45/60 minutes or end of video — stops background audio too.
+- **SponsorBlock**: skip/ask/show per category, marks on the progress bar.
+- Live streams with chat (Top/All, replays), scheduled streams with reminders.
+- Captions: creator and auto-generated tracks, transcript search, on-phone translation (ML Kit).
+
+**Library**
+- **Downloads** for offline playback (video or audio only, resume, auto-download Watch Later).
+- Queue with drag-to-reorder, swipe right on any card to queue it.
+- Continue watching, history, Watch later, Liked, playlists — with search inside lists.
+- Shorts feed (can be turned off entirely).
+
+**Home & feeds**
+- Your feed or a general one; hide watched, mute words/channels, minimum length, sort rules.
+- Comments: sort by top/newest, like, reply, post (signed in).
+
+**Everywhere**
+- **Multiple accounts** with a switcher (double-tap the avatar).
+- Phone, tablet, foldable, TV (leanback) and split-screen layouts.
+- Home-screen widgets, Material 3 Expressive themes (incl. AMOLED), 13 languages.
+
+## Screenshots
+
+| Home | Player | Settings |
+|---|---|---|
+| ![Home](docs/screenshots/home.png) | ![Player](docs/screenshots/player.png) | ![Settings](docs/screenshots/settings.png) |
 
 ## Build
 
@@ -25,21 +58,47 @@ Needs JDK 21 and the Android SDK (platform 36, build-tools 36).
 ```sh
 export JAVA_HOME=/path/to/jdk-21
 export ANDROID_HOME=/path/to/android-sdk
-./gradlew assembleDebug          # app/build/outputs/apk/debug/app-debug.apk
-./gradlew assembleRelease        # signed with the debug key, installs over debug builds
-./gradlew testDebugUnitTest      # InnerTube / parser tests
+./gradlew assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
+./gradlew assembleRelease      # signed with the debug key, installs over debug builds
+./gradlew testDebugUnitTest    # parser tests (InnerTube captures)
 ```
 
-`app/build.gradle.kts` has the app id and the version. `CLAUDE.md` is upstream's working
-document for the codebase: read it before changing behaviour, it explains how most of it works
-and why.
+`app/build.gradle.kts` holds the app id (`com.mytube.app`) and the version. `CLAUDE.md` is
+upstream's working document for the codebase — read it before changing behaviour, it explains
+how most of it works and why.
+
+## FAQ
+
+**Do I need a Google account?** No. Signed out you get search, channels, playlists, downloads,
+Shorts and playback. Signed in adds Home, Subscriptions, history, likes/subscribes and comments.
+
+**Is this legal?** It plays publicly available streams the way a browser does, without ads.
+Hosting or redistributing the media is not covered by that. SponsorBlock's data is CC BY-NC-SA,
+so this app must not be used commercially.
+
+**Why no self-update?** Upstream's update checker points at Skipii's releases, which are signed
+with a different key and would not install over this app. See `AppUpdate.RELEASES_URL` if you
+[set up your own releases](#releases).
+
+**Known limits**: videos that need a PO token (age-restricted, some live) can't play — that's
+upstream NewPipeExtractor's open issue, same as every other third-party client.
+
+## Releases
+
+`scripts/publish-apk.sh` builds the release APK and publishes it as a GitHub Release
+(tag `v<versionName>`); set `AppUpdate.RELEASES_URL` to
+`https://api.github.com/repos/<you>/MyTube/releases?per_page=30` to turn the in-app updater back on.
+Keep the same signing key across releases or Android will refuse the update.
+
+## Credits
+
+- [Skipii](https://github.com/deciocrytek/Skipii) by Decio ([@y7esdii](https://x.com/y7esdii)) — the app itself.
+- [NewPipe / NewPipeExtractor](https://github.com/TeamNewPipe) — stream extraction.
+- [SponsorBlock](https://sponsor.ajay.app) — segment data (CC BY-NC-SA).
+- [AndroidX Media3](https://developer.android.com/media/media3), Compose, Coil, WorkManager.
+- Contributions to Skipii by [@essopsp](https://github.com/essopsp), [@BaooRaami](https://github.com/BaooRaami),
+  [@nsk-47](https://github.com/nsk-47) and the rest of its issue reporters.
 
 ## Licence
 
-GPL-3.0, as upstream: see [LICENSE](LICENSE). All credit for the app belongs to
-[Decio](https://github.com/deciocrytek) (@y7esdii) and Skipii's contributors; this fork only
-renames it and makes the small changes listed above. SponsorBlock data is CC BY-NC-SA, so this
-fork must not be used commercially either.
-
-Skipii's own README, changelog and design notes are kept in the repository
-([CHANGELOG.md](CHANGELOG.md), `docs/`).
+[GPL-3.0](LICENSE).

@@ -206,4 +206,7 @@
     <string name="ui_search_no_matches_in">Nic w „%1$s” nie pasuje do „%2$s”.</string>
     <string name="ui_search_history_no_matches">Nic w ostatniej historii nie pasuje do „%1$s”.</string>
     <string name="ui_search_load_failed">Nie udało się wczytać całej zawartości „%1$s”</string>
+    <string name="ui_accounts_title">Konta</string>
+    <string name="ui_account_add">Dodaj konto</string>
+    <string name="ui_account_switch">Przełącz konto</string>
 </resources>

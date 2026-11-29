@@ -95,4 +95,8 @@
     <string name="video_level_brightness_min">Parlaklık en düşük</string>
     <string name="video_level_brightness_max">Parlaklık yüzde 100, en yüksek</string>
     <string name="video_level_brightness_auto">Parlaklık otomatik</string>
+    <string name="video_sleep_timer">Uyku zamanlayıcısı</string>
+    <string name="video_sleep_off">Kapalı</string>
+    <string name="video_sleep_end">Videonun sonu</string>
+    <string name="video_sleep_min">%1$s dk</string>
 </resources>

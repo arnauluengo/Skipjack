@@ -230,6 +230,14 @@ fun MyTubeApp() {
     val lib = remember { LibraryData(scope, appContext) }
     val search = remember { SearchState(scope) { lib.channels } }
     LaunchedEffect(Account.signedIn) { if (Account.signedIn) lib.warmUp() }
+    // Another account picked (or signed in / out): its feeds, library and bells take over.
+    LaunchedEffect(Account.revision) {
+        if (Account.revision > 0) {
+            lib.reset()
+            player.refreshAccountState()
+            if (Account.signedIn) lib.warmUp()
+        }
+    }
     var signingIn by remember { mutableStateOf(false) }
     // Settings (Settings.kt): a page over the app, from the header avatar. Saveable: picking a language rebuilds the window.
     var settingsOpen by rememberSaveable { mutableStateOf(false) }
@@ -994,6 +1002,11 @@ fun MyTubeApp() {
                 onCancel = { signingIn = false },
             )
         }
+        // The account switcher (the header avatar's double tap, or Settings › Account).
+        if (AccountSwitcher.open) AccountSwitcherSheet(
+            onDismiss = { AccountSwitcher.open = false },
+            onAdd = { AccountSwitcher.open = false; signingIn = true },
+        )
 
         when (player.sheet) {
             PlayerSheet.Quality -> QualitySheet(player, onDismiss = { player.sheet = null })

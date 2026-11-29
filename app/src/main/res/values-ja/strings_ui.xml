@@ -189,4 +189,7 @@
     <string name="ui_search_no_matches_in">%1$s に「%2$s」に一致する動画はありません。</string>
     <string name="ui_search_history_no_matches">最近の履歴に「%1$s」に一致する動画はありません。</string>
     <string name="ui_search_load_failed">%1$s をすべて読み込めませんでした</string>
+    <string name="ui_accounts_title">アカウント</string>
+    <string name="ui_account_add">アカウントを追加</string>
+    <string name="ui_account_switch">アカウントを切り替え</string>
 </resources>

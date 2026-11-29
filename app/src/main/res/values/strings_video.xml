@@ -95,4 +95,8 @@
     <string name="video_level_brightness_min">Brightness minimum</string>
     <string name="video_level_brightness_max">Brightness 100 percent, maximum</string>
     <string name="video_level_brightness_auto">Brightness set to automatic</string>
+    <string name="video_sleep_timer">Sleep timer</string>
+    <string name="video_sleep_off">Off</string>
+    <string name="video_sleep_end">End of video</string>
+    <string name="video_sleep_min">%1$s min</string>
 </resources>

@@ -67,6 +67,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
 import androidx.compose.material.icons.rounded.WatchLater
 import androidx.compose.material.icons.rounded.Wifi
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AddLink
 import androidx.compose.material.icons.rounded.LinkOff
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -109,6 +110,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Sensors
 import androidx.compose.material.icons.rounded.SlowMotionVideo
 import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.SystemUpdateAlt
 import androidx.compose.material.icons.rounded.Translate
@@ -1990,6 +1992,13 @@ private fun AccountPage(onSignIn: () -> Unit, onSignedOut: () -> Unit) {
                     Text(profile.name, fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, textAlign = TextAlign.Center)
                     profile.handle?.let { Text(it, color = c.onSurfaceVariant, fontSize = 14.sp) }
                     Spacer(Modifier.height(18.dp))
+                    if (Account.accounts.size > 1) {
+                        PillButton(stringResource(R.string.ui_account_switch), { AccountSwitcher.open = true }, Icons.Rounded.SwapHoriz)
+                        Spacer(Modifier.height(10.dp))
+                    } else {
+                        PillButton(stringResource(R.string.ui_account_add), { AccountSwitcher.open = true }, Icons.Rounded.Add)
+                        Spacer(Modifier.height(10.dp))
+                    }
                     PillButton(stringResource(R.string.ui_sign_out), { Account.signOut(); onSignedOut() }, Icons.AutoMirrored.Rounded.Logout)
                 }
             }

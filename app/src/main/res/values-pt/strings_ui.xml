@@ -197,4 +197,7 @@
     <string name="ui_search_no_matches_in">Nada em %1$s corresponde a “%2$s”.</string>
     <string name="ui_search_history_no_matches">Nada no seu histórico recente corresponde a “%1$s”.</string>
     <string name="ui_search_load_failed">Não foi possível carregar %1$s inteiro</string>
+    <string name="ui_accounts_title">Contas</string>
+    <string name="ui_account_add">Adicionar conta</string>
+    <string name="ui_account_switch">Trocar de conta</string>
 </resources>

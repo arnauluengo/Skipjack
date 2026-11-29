@@ -151,15 +151,15 @@ fun ScreenHeader(
 
 @Composable
 fun BrandMark() {
-    val c = MaterialTheme.colorScheme
+    // The launcher's mark, fixed colours: the brand reads the same in every theme.
     Box(
         modifier = Modifier
             .size(width = 40.dp, height = 30.dp)
             .clip(RoundedCornerShape(11.dp))
-            .background(Brush.linearGradient(listOf(c.primary, c.primary.copy(alpha = 0.82f)))),
+            .background(Brush.linearGradient(listOf(Color(0xFFFF2D55), Color(0xFFFF6A00)))),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = c.onPrimary, modifier = Modifier.size(20.dp))
+        Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
     }
 }
 

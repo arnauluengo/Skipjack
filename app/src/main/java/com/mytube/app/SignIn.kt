@@ -27,6 +27,10 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -143,14 +147,80 @@ fun SignInScreen(onDone: () -> Unit, onCancel: () -> Unit) {
     }
 }
 
-/** Account button in the headers: the avatar when signed in, a person icon otherwise. */
+/** The account switcher's sheet: open flag, set by the avatar's double tap and by Settings › Account. */
+object AccountSwitcher {
+    var open by mutableStateOf(false)
+}
+
+/** Every saved account (the active one first, ticked), then "Add account". A tap switches, like Instagram. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AccountSwitcherSheet(onDismiss: () -> Unit, onAdd: () -> Unit) {
+    val c = MaterialTheme.colorScheme
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = c.surfaceContainerLow) {
+        Column(
+            Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
+        ) {
+            Text(stringResource(R.string.ui_accounts_title), fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
+            Spacer(Modifier.height(8.dp))
+            Account.accounts.forEach { account ->
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(18.dp))
+                        .pressable(pressedScale = 0.98f) {
+                            if (account.id != Account.activeId) Account.switchTo(account.id)
+                            onDismiss()
+                        }
+                        .padding(horizontal = 8.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    ChannelAvatar(account.avatar, account.name, size = 40)
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(account.name, fontWeight = FontWeight.Bold, fontSize = 15.sp, maxLines = 1)
+                        account.handle?.let { Text(it, color = c.onSurfaceVariant, fontSize = 12.5.sp, maxLines = 1) }
+                    }
+                    if (account.id == Account.activeId) {
+                        Icon(Icons.Rounded.Check, contentDescription = null, tint = c.primary, modifier = Modifier.size(20.dp))
+                    }
+                }
+            }
+            Spacer(Modifier.height(6.dp))
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(18.dp))
+                    .pressable(pressedScale = 0.98f, onClick = onAdd)
+                    .padding(horizontal = 8.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.size(40.dp).clip(androidx.compose.foundation.shape.CircleShape).background(c.tertiaryContainer), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Rounded.Add, contentDescription = null, tint = c.onTertiaryContainer, modifier = Modifier.size(20.dp))
+                }
+                Spacer(Modifier.width(12.dp))
+                Text(stringResource(R.string.ui_account_add), fontWeight = FontWeight.Bold, fontSize = 15.sp)
+            }
+        }
+    }
+}
+
+/** Account button in the headers: the avatar when signed in, a person icon otherwise. A double tap switches accounts. */
 @Composable
 fun AccountAction(onClick: () -> Unit) {
     val profile = Account.profile
     if (profile == null) {
         CircleAction(Icons.Rounded.AccountCircle, stringResource(R.string.ui_sign_in), onClick)
     } else {
-        Box(Modifier.size(44.dp).pressable(onClick = onClick), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier
+                .size(44.dp)
+                // One tap opens Settings as before; two, the account list (Instagram's gesture).
+                .pointerInput(Account.accounts.size) {
+                    detectTapGestures(onTap = { onClick() }, onDoubleTap = { AccountSwitcher.open = true })
+                },
+            contentAlignment = Alignment.Center,
+        ) {
             ChannelAvatar(profile.avatar, profile.name, size = 40)
         }
     }

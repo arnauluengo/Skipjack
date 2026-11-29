@@ -94,4 +94,8 @@
     <string name="video_level_brightness_min">明るさ 最小</string>
     <string name="video_level_brightness_max">明るさ 100 パーセント、最大</string>
     <string name="video_level_brightness_auto">明るさ 自動</string>
+    <string name="video_sleep_timer">スリープタイマー</string>
+    <string name="video_sleep_off">オフ</string>
+    <string name="video_sleep_end">動画の最後</string>
+    <string name="video_sleep_min">%1$s 分</string>
 </resources>

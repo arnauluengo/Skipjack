@@ -3,6 +3,7 @@ package com.mytube.app
 import android.content.Context
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.Dispatchers
@@ -18,6 +19,10 @@ import kotlin.random.Random
 
 @Immutable
 data class Profile(val name: String, val handle: String?, val avatar: String?)
+
+/** One saved account, for the switcher (the session itself stays in Account). */
+@Immutable
+data class AccountSummary(val id: String, val name: String, val handle: String?, val avatar: String?)
 
 @Immutable
 data class PlaylistRef(val id: String, val title: String, val thumbnail: String?, val subtitle: String?)
@@ -127,20 +132,131 @@ object Account {
         private set
     val signedIn get() = profile != null
 
+    /** Every saved account, the active one first (the switcher's list). */
+    var accounts by mutableStateOf<List<AccountSummary>>(emptyList())
+        private set
+    var activeId by mutableStateOf<String?>(null)
+        private set
+    /** Bumped whenever the session changes (sign-in, sign-out, another account picked). */
+    var revision by mutableIntStateOf(0)
+        private set
+
     private var store: SecureStore? = null
+    private var accountsStore: SecureStore? = null
+    /** The saved sessions, each encrypted as one JSON string ([KEY_LIST]). The active one is also in [store]. */
+    private var list = mutableListOf<Saved>()
     private val cookies = linkedMapOf<String, String>()
     private var clientVersion = FALLBACK_CLIENT_VERSION
     private var visitorData: String? = null
 
+    /** One account on disk. */
+    private data class Saved(
+        val id: String,
+        val name: String,
+        val handle: String?,
+        val avatar: String?,
+        val cookies: String,
+        val clientVersion: String,
+        val visitor: String?,
+    )
+
     fun init(context: Context) {
         val s = SecureStore(context, "account").also { store = it }
-        s.get(KEY_COOKIES)?.let { parseCookieHeader(it, cookies) }
-        s.get(KEY_CLIENT_VERSION)?.let { clientVersion = it }
-        visitorData = s.get(KEY_VISITOR)
-        val name = s.get(KEY_NAME)
-        if (name != null && cookies.containsKey("SAPISID")) {
-            profile = Profile(name, s.get(KEY_HANDLE), s.get(KEY_AVATAR))
+        SecureStore(context, "accounts").also { accountsStore = it }
+        list = readSaved()
+        if (list.isEmpty()) {
+            // First start of this build (or a single-account install): the active session becomes the first entry.
+            val legacy = s.get(KEY_COOKIES)?.takeIf { it.contains("SAPISID") }
+            if (legacy != null) {
+                list += Saved(
+                    id = s.get(KEY_ID) ?: s.get(KEY_HANDLE) ?: s.get(KEY_NAME) ?: newId(),
+                    name = s.get(KEY_NAME) ?: str(R.string.app_account_fallback_name),
+                    handle = s.get(KEY_HANDLE),
+                    avatar = s.get(KEY_AVATAR),
+                    cookies = legacy,
+                    clientVersion = s.get(KEY_CLIENT_VERSION) ?: FALLBACK_CLIENT_VERSION,
+                    visitor = s.get(KEY_VISITOR),
+                )
+            }
         }
+        val entry = list.firstOrNull { it.id == s.get(KEY_ID) } ?: list.firstOrNull()
+        if (entry != null) apply(entry, persist = false) else publish()
+    }
+
+    private fun apply(entry: Saved, persist: Boolean) {
+        synchronized(cookies) {
+            cookies.clear()
+            parseCookieHeader(entry.cookies, cookies)
+        }
+        clientVersion = entry.clientVersion
+        visitorData = entry.visitor
+        profile = Profile(entry.name, entry.handle, entry.avatar)
+        activeId = entry.id
+        if (persist) {
+            store?.apply {
+                put(KEY_ID, entry.id); put(KEY_COOKIES, entry.cookies)
+                put(KEY_CLIENT_VERSION, entry.clientVersion); put(KEY_VISITOR, entry.visitor)
+                put(KEY_NAME, entry.name); put(KEY_HANDLE, entry.handle); put(KEY_AVATAR, entry.avatar)
+            }
+        }
+        publish()
+    }
+
+    /** The switcher's list: the active account first (Instagram's order), then the others. */
+    private fun publish() {
+        accounts = list.sortedByDescending { it.id == activeId }.map { AccountSummary(it.id, it.name, it.handle, it.avatar) }
+    }
+
+    /** Writes the in-memory session into the active entry and the entry list to disk. */
+    private fun saveActive() {
+        val id = activeId ?: return
+        val i = list.indexOfFirst { it.id == id }
+        val p = profile ?: return
+        val updated = Saved(id, p.name, p.handle, p.avatar, cookieHeader(), clientVersion, visitorData)
+        if (i >= 0) list[i] = updated else list += updated
+        writeSaved()
+    }
+
+    private fun readSaved(): MutableList<Saved> = runCatching {
+        val arr = JSONArray(accountsStore?.get(KEY_LIST) ?: return mutableListOf())
+        MutableList(arr.length()) { i ->
+            val o = arr.getJSONObject(i)
+            Saved(
+                id = o.getString("id"),
+                name = o.optString("name").ifBlank { str(R.string.app_account_fallback_name) },
+                handle = o.optString("handle").ifBlank { null },
+                avatar = o.optString("avatar").ifBlank { null },
+                cookies = o.optString("cookies"),
+                clientVersion = o.optString("clientVersion").ifBlank { FALLBACK_CLIENT_VERSION },
+                visitor = o.optString("visitor").ifBlank { null },
+            )
+        }.filter { it.cookies.isNotBlank() }.toMutableList()
+    }.getOrDefault(mutableListOf())
+
+    private fun writeSaved() = accountsStore?.put(
+        KEY_LIST,
+        JSONArray().apply {
+            list.forEach { e ->
+                put(
+                    JSONObject().put("id", e.id).put("name", e.name).put("handle", e.handle ?: "")
+                        .put("avatar", e.avatar ?: "").put("cookies", e.cookies)
+                        .put("clientVersion", e.clientVersion).put("visitor", e.visitor ?: ""),
+                )
+            }
+        }.toString(),
+    )
+
+    private fun newId() = "acc-" + java.util.UUID.randomUUID().toString().take(8)
+
+    /** Another saved account becomes the active one: its cookies, name and bells take over. */
+    fun switchTo(id: String) {
+        if (id == activeId) return
+        val entry = list.firstOrNull { it.id == id } ?: return
+        saveActive()
+        apply(entry, persist = true)
+        // Bells, feeds and the library are the account's: they start over for the new one.
+        Bells.clear()
+        revision++
     }
 
     /** True once the WebView's cookies prove a completed YouTube sign-in. */
@@ -151,6 +267,8 @@ object Account {
 
     /** Takes over the WebView session: stores the cookies, then loads the account's name. */
     suspend fun completeSignIn(cookieHeader: String) = withContext(Dispatchers.IO) {
+        // An account added from the switcher: the one that was active keeps its own session on disk.
+        saveActive()
         synchronized(cookies) {
             cookies.clear()
             parseCookieHeader(cookieHeader, cookies)
@@ -171,19 +289,42 @@ object Account {
             }
         }
         val p = found ?: Profile(fallbackName, null, null)
+        // The handle identifies the account in the switcher; the name is the fallback for one without a handle.
+        val id = p.handle ?: p.name.ifBlank { null } ?: newId()
+        val entry = Saved(id, p.name, p.handle, p.avatar, cookieHeader(), clientVersion, visitorData)
+        val i = list.indexOfFirst { it.id == id }
+        if (i >= 0) list[i] = entry else list += entry
         store?.apply {
-            put(KEY_NAME, p.name); put(KEY_HANDLE, p.handle); put(KEY_AVATAR, p.avatar)
+            put(KEY_ID, id); put(KEY_NAME, p.name); put(KEY_HANDLE, p.handle); put(KEY_AVATAR, p.avatar)
         }
-        withContext(Dispatchers.Main) { profile = p }
+        writeSaved()
+        withContext(Dispatchers.Main) {
+            profile = p
+            activeId = id
+            publish()
+            Bells.clear()
+            revision++
+        }
     }
 
     fun signOut() {
-        synchronized(cookies) { cookies.clear() }
-        store?.clear()
-        profile = null
+        list.removeAll { it.id == activeId }
+        writeSaved()
         // The bells are the account's; signed out there are none (and no new-video notifications).
         Bells.clear()
         android.webkit.CookieManager.getInstance().apply { removeAllCookies(null); flush() }
+        val next = list.firstOrNull()
+        if (next != null) {
+            // Other accounts are saved: this one leaves, the next takes over.
+            apply(next, persist = true)
+        } else {
+            synchronized(cookies) { cookies.clear() }
+            store?.clear()
+            profile = null
+            activeId = null
+            publish()
+        }
+        revision++
     }
 
     /** youtube.com embeds the current web client version; requests with a stale one get odd results. */
@@ -243,7 +384,10 @@ object Account {
         if (changed) persistCookies()
     }
 
-    private fun persistCookies() = store?.put(KEY_COOKIES, cookieHeader())
+    private fun persistCookies() {
+        store?.put(KEY_COOKIES, cookieHeader())
+        saveActive()
+    }
 
     private fun parseCookieHeader(header: String, into: MutableMap<String, String>) {
         header.split(';').forEach { part ->
@@ -254,6 +398,8 @@ object Account {
 
     const val ORIGIN = "https://www.youtube.com"
     private const val FALLBACK_CLIENT_VERSION = "2.20260901.00.00"
+    private const val KEY_ID = "id"
+    private const val KEY_LIST = "sessions"
     private const val KEY_COOKIES = "cookies"
     private const val KEY_CLIENT_VERSION = "client_version"
     private const val KEY_VISITOR = "visitor"

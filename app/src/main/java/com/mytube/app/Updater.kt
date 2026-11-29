@@ -85,8 +85,10 @@ import java.util.Locale
  */
 object AppUpdate {
     private const val TAG = "MyTube"
-    /** Newest first; enough to cover the notes of every release a phone may have skipped. */
-    /** Empty in a private fork: the updates of the upstream app are signed by another key and would not install. */
+    /**
+     * Newest first; enough to cover the notes of every release a phone may have skipped.
+     * Empty in a private fork: the upstream releases are signed with another key and would not install.
+     */
     private const val RELEASES_URL = ""
     private const val APK_ASSET = "MyTube.apk"
     private const val CHECK_EVERY_MS = 24 * 60 * 60 * 1000L

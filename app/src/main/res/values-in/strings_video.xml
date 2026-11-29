@@ -94,4 +94,8 @@
     <string name="video_level_brightness_min">Kecerahan minimum</string>
     <string name="video_level_brightness_max">Kecerahan 100 persen, maksimum</string>
     <string name="video_level_brightness_auto">Kecerahan otomatis</string>
+    <string name="video_sleep_timer">Timer tidur</string>
+    <string name="video_sleep_off">Nonaktif</string>
+    <string name="video_sleep_end">Akhir video</string>
+    <string name="video_sleep_min">%1$s mnt</string>
 </resources>

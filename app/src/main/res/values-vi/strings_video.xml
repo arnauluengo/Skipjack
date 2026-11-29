@@ -95,4 +95,8 @@
     <string name="video_level_brightness_min">Độ sáng tối thiểu</string>
     <string name="video_level_brightness_max">Độ sáng 100 phần trăm, tối đa</string>
     <string name="video_level_brightness_auto">Độ sáng tự động</string>
+    <string name="video_sleep_timer">Hẹn giờ ngủ</string>
+    <string name="video_sleep_off">Tắt</string>
+    <string name="video_sleep_end">Hết video</string>
+    <string name="video_sleep_min">%1$s phút</string>
 </resources>

@@ -95,4 +95,8 @@
     <string name="video_level_brightness_min">السطوع في أدنى مستوى</string>
     <string name="video_level_brightness_max">السطوع 100 بالمئة، الحد الأقصى</string>
     <string name="video_level_brightness_auto">السطوع تلقائي</string>
+    <string name="video_sleep_timer">مؤقت النوم</string>
+    <string name="video_sleep_off">إيقاف</string>
+    <string name="video_sleep_end">نهاية الفيديو</string>
+    <string name="video_sleep_min">%1$s دقيقة</string>
 </resources>

@@ -201,4 +201,7 @@
     <string name="ui_search_no_matches_in">В «%1$s» нет ничего по запросу «%2$s».</string>
     <string name="ui_search_history_no_matches">В недавней истории нет ничего по запросу «%1$s».</string>
     <string name="ui_search_load_failed">Не удалось загрузить «%1$s» целиком</string>
+    <string name="ui_accounts_title">Аккаунты</string>
+    <string name="ui_account_add">Добавить аккаунт</string>
+    <string name="ui_account_switch">Сменить аккаунт</string>
 </resources>

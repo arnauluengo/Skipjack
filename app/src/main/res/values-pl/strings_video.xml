@@ -96,4 +96,8 @@
     <string name="video_level_brightness_min">Jasność minimalna</string>
     <string name="video_level_brightness_max">Jasność 100 procent, maksimum</string>
     <string name="video_level_brightness_auto">Jasność automatyczna</string>
+    <string name="video_sleep_timer">Wyłącznik czasowy</string>
+    <string name="video_sleep_off">Wyłączone</string>
+    <string name="video_sleep_end">Koniec filmu</string>
+    <string name="video_sleep_min">%1$s min</string>
 </resources>

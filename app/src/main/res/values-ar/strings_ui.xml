@@ -209,4 +209,7 @@
     <string name="ui_search_no_matches_in">لا شيء في %1$s يطابق «%2$s».</string>
     <string name="ui_search_history_no_matches">لا شيء في سجلك الحديث يطابق «%1$s».</string>
     <string name="ui_search_load_failed">تعذّر تحميل %1$s بالكامل</string>
+    <string name="ui_accounts_title">الحسابات</string>
+    <string name="ui_account_add">إضافة حساب</string>
+    <string name="ui_account_switch">تبديل الحساب</string>
 </resources>

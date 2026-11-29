@@ -8,6 +8,20 @@ Add every change someone would notice under **Unreleased**, under `### New`, `##
 `### Fixed`. Publishing renames Unreleased to the version. Leave out under-the-hood work unless it
 changes something people see or feel (faster, fewer errors); then say that.
 
+## 1.0.0 (MyTube)
+
+### New
+- **MyTube.** The app is now MyTube: new name, icon, package (`com.mytube.app`) and a README of its own. Everything it could do before, it still does — the credit for the app itself goes to Skipii.
+- **Several accounts.** Sign in with more than one Google account and switch between them from the avatar (double tap) or **Settings › Account**, like Instagram. Each account keeps its own session, feeds, library and bells.
+- **Sleep timer.** In the player's settings card: 15, 30, 45 or 60 minutes, or stop at the end of the video. It pauses in the background too, so audio doesn't play all night.
+- **Home's topics** stay short: All, Recently updated, the first two topics YouTube sends, and New to you.
+
+### Improved
+- **Player controls are on the video by default.** The video's own settings (quality, speed, captions, audio track, audio only, picture-in-picture) sit behind one ⋮ button, so the picture stays clear.
+
+### Fixed
+- The About page no longer shows the upstream developer's social links, and problem reports go through the share sheet instead of an email address that isn't ours.
+
 ## Unreleased
 
 ## 0.6.9

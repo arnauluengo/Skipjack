@@ -94,4 +94,8 @@
     <string name="video_level_brightness_min">Brillo mínimo</string>
     <string name="video_level_brightness_max">Brillo al 100 por ciento, máximo</string>
     <string name="video_level_brightness_auto">Brillo automático</string>
+    <string name="video_sleep_timer">Temporizador</string>
+    <string name="video_sleep_off">Desactivado</string>
+    <string name="video_sleep_end">Fin del vídeo</string>
+    <string name="video_sleep_min">%1$s min</string>
 </resources>

@@ -277,8 +277,29 @@ fun SubscriptionsScreen(
  */
 @Composable
 private fun HomeChips(chips: List<FeedChip>, chosen: FeedChip?, onPick: (FeedChip) -> Unit) {
-    val selected = chips.indexOfFirst { chosen?.let { ch -> ch.title == it.title } ?: (it.token == null) }
-    UnderlineTabs(chips.map { it.title }, selected, { onPick(chips[it]) }, Modifier.padding(top = 2.dp, bottom = 10.dp))
+    val shown = remember(chips, chosen) { curatedChips(chips, chosen) }
+    val selected = shown.indexOfFirst { chosen?.let { ch -> ch.title == it.title } ?: (it.token == null) }
+    UnderlineTabs(shown.map { it.title }, selected, { onPick(shown[it]) }, Modifier.padding(top = 2.dp, bottom = 10.dp))
+}
+
+/**
+ * MyTube's topics: "All", "Recently updated", the first two topic chips YouTube sends and
+ * "New to you" — the rest of YouTube's chip bar is dropped. A chip picked earlier stays (dropping
+ * it would leave the underline nowhere while its feed is the one shown).
+ */
+private fun curatedChips(chips: List<FeedChip>, chosen: FeedChip?): List<FeedChip> {
+    val fixed = listOf("Recently updated", "Recently uploaded", "New to you")
+    val kept = mutableListOf<FeedChip>()
+    var topics = 0
+    chips.forEach { chip ->
+        when {
+            chip.token == null -> kept += chip
+            fixed.any { it.equals(chip.title, ignoreCase = true) } -> kept += chip
+            topics < 2 -> { kept += chip; topics++ }
+        }
+    }
+    if (chosen != null && kept.none { it.title == chosen.title }) kept += chosen
+    return kept
 }
 
 /**

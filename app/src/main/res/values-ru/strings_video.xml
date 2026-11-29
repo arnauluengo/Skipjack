@@ -95,4 +95,8 @@
     <string name="video_level_brightness_min">Яркость минимальная</string>
     <string name="video_level_brightness_max">Яркость 100 процентов, максимум</string>
     <string name="video_level_brightness_auto">Автояркость включена</string>
+    <string name="video_sleep_timer">Таймер сна</string>
+    <string name="video_sleep_off">Выкл.</string>
+    <string name="video_sleep_end">Конец видео</string>
+    <string name="video_sleep_min">%1$s мин</string>
 </resources>

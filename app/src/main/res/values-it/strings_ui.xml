@@ -197,4 +197,7 @@
     <string name="ui_search_no_matches_in">Niente in %1$s corrisponde a “%2$s”.</string>
     <string name="ui_search_history_no_matches">Niente nella tua cronologia recente corrisponde a “%1$s”.</string>
     <string name="ui_search_load_failed">Impossibile caricare %1$s per intero</string>
+    <string name="ui_accounts_title">Account</string>
+    <string name="ui_account_add">Aggiungi account</string>
+    <string name="ui_account_switch">Cambia account</string>
 </resources>

@@ -193,4 +193,7 @@
     <string name="ui_search_no_matches_in">%1$s में “%2$s” से मेल खाता कुछ नहीं है।</string>
     <string name="ui_search_history_no_matches">आपके हाल के इतिहास में “%1$s” से मेल खाता कुछ नहीं है।</string>
     <string name="ui_search_load_failed">पूरी %1$s लोड नहीं हो सकी</string>
+    <string name="ui_accounts_title">खाते</string>
+    <string name="ui_account_add">खाता जोड़ें</string>
+    <string name="ui_account_switch">खाता बदलें</string>
 </resources>

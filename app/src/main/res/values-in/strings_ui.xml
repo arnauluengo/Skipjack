@@ -189,4 +189,7 @@
     <string name="ui_search_no_matches_in">Tidak ada di %1$s yang cocok dengan “%2$s”.</string>
     <string name="ui_search_history_no_matches">Tidak ada di histori terbaru Anda yang cocok dengan “%1$s”.</string>
     <string name="ui_search_load_failed">Tidak dapat memuat seluruh %1$s</string>
+    <string name="ui_accounts_title">Akun</string>
+    <string name="ui_account_add">Tambahkan akun</string>
+    <string name="ui_account_switch">Ganti akun</string>
 </resources>
