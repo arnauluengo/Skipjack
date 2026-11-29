@@ -47,9 +47,10 @@ Android 8.0 or newer. Works signed out; signing in with Google adds the account 
 
 ## Screenshots
 
-| Home | Player | Settings |
-|---|---|---|
-| ![Home](docs/screenshots/home.png) | ![Player](docs/screenshots/player.png) | ![Settings](docs/screenshots/settings.png) |
+![MyTube](docs/screenshots/icon.png)
+
+Screenshots of the app (Home, player, Settings) are on their way — the ones here are taken from
+a phone with an account, so they don't show placeholder feeds.
 
 ## Build
 
