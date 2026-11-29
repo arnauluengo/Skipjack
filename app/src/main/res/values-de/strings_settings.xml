@@ -115,4 +115,6 @@
     <string name="report_stuck">Dieses Video braucht lange zum Starten.</string>
     <string name="settings_quality_title">Videoqualität</string>
     <string name="settings_quality_line">Womit jedes neue Video startet. Auto passt sich beim Abspielen an.</string>
+    <string name="settings_ambient_title">Umgebungslicht</string>
+    <string name="settings_ambient_line">Der Hintergrund des Players nimmt die Farben des Videos an, wie YouTubes Umgebungsmodus</string>
 </resources>

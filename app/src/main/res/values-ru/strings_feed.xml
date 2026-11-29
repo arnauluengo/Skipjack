@@ -22,14 +22,14 @@
     <string name="feed_word_hint">Слово или фраза</string>
     <string name="feed_add_word">Добавить слово</string>
     <!-- Remove a muted word or channel (for screen readers). -->
-    <string name="feed_unmute">Перестать скрывать %1$s</string>
-    <string name="feed_muted_channels">Скрытые каналы</string>
-    <string name="feed_muted_channels_none">Удерживайте любое видео, чтобы скрыть его канал</string>
+    <string name="feed_unmute">Разблокировать %1$s</string>
+    <string name="feed_muted_channels">Заблокированные каналы</string>
+    <string name="feed_muted_channels_none">Удерживайте любое видео, чтобы заблокировать его канал</string>
     <string name="feed_subscription_shorts">Shorts из подписок</string>
     <string name="feed_subscription_shorts_line">Ряд Shorts от ваших подписок на главной и в «Подписках», даже если вкладка Shorts отключена</string>
     <!-- Long-press menu row, and its note. -->
-    <string name="feed_mute_channel">Скрыть этот канал</string>
-    <string name="feed_muted">Канал %1$s скрыт</string>
+    <string name="feed_mute_channel">Заблокировать этот канал</string>
+    <string name="feed_muted">Канал %1$s заблокирован</string>
     <string name="feed_filtered_out_title">Здесь всё отфильтровано</string>
     <string name="feed_filtered_out_body">Ваши фильтры скрывают все загруженные пока видео.</string>
     <string name="feed_edit_filters">Изменить фильтры</string>

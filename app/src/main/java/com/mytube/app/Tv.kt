@@ -323,7 +323,7 @@ private fun BoxScope.TvControls(
     }
 
     // The bottom block: times, track, keys, and More videos peeking under them (all of it slides up when focused).
-    val related = remember(details) { details?.related.orEmpty().filterNot(Dismissed::hides).take(24) }
+    val related = remember(details) { details?.related.orEmpty().filterNot { Dismissed.hides(it) || FeedFilters.blocksChannel(it) }.take(24) }
     val density = LocalDensity.current
     var moreHeight by remember { mutableIntStateOf(0) }
     val rise by animateFloatAsState(if (inMore) 1f else 0f, if (reduced) snap() else spring(dampingRatio = 0.86f, stiffness = 420f), label = "tvMoreRise")

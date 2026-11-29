@@ -200,13 +200,10 @@ fun VideoOptionsSheet(
                 }
             }
         }
-        // Only cards from the account's own feeds carry these (#16).
-        video.feedback?.notInterested?.let {
-            OptionRow(Icons.Rounded.DoNotDisturbOn, stringResource(R.string.ui_not_interested)) { player.notInterested(video); onDismiss() }
-        }
-        video.feedback?.dontRecommend?.let {
-            OptionRow(Icons.Rounded.RemoveCircleOutline, stringResource(R.string.ui_dont_recommend_channel)) { player.dontRecommendChannel(video); onDismiss() }
-        }
+        // On every card (#16): on the phone it always counts. Signed in, a card that carried YouTube's tokens
+        // also tells YouTube; the rest work on MyTube alone.
+        OptionRow(Icons.Rounded.DoNotDisturbOn, stringResource(R.string.ui_not_interested)) { player.notInterested(video); onDismiss() }
+        OptionRow(Icons.Rounded.RemoveCircleOutline, stringResource(R.string.ui_dont_recommend_channel)) { player.dontRecommendChannel(video); onDismiss() }
         Spacer(Modifier.height(24.dp))
     }
 }

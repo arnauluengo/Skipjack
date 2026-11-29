@@ -32,6 +32,7 @@ Android 8.0 or newer. Works signed out; signing in with Google adds the account 
 - Captions: creator and auto-generated tracks, transcript search (copyable in one tap), on-phone
   translation (ML Kit).
 - Video quality picked once in Settings, for every video after it.
+- Ambient light: the player's background takes the video's colours (Appearance, off in one switch).
 
 **Library**
 - **Downloads** for offline playback (video or audio only, resume, auto-download Watch Later,
@@ -44,6 +45,8 @@ Android 8.0 or newer. Works signed out; signing in with Google adds the account 
 **Home & feeds**
 - Your feed or a general one; hide watched, mute words/channels, minimum length, sort rules.
 - Comments: sort by top/newest, like, reply, post (signed in).
+- Block channels (gone from Home, Subscriptions, search and More videos), dislike counts, and "not
+  interested" that stays put.
 
 **Everywhere**
 - **Multiple accounts** with a switcher (double-tap the avatar).
@@ -77,6 +80,10 @@ how most of it works and why.
 
 **Do I need a Google account?** No. Signed out you get search, channels, playlists, downloads,
 Shorts and playback. Signed in adds Home, Subscriptions, history, likes/subscribes and comments.
+
+**What does the app send to third parties?** SponsorBlock gets the video id and the segments it already
+sends; Return YouTube Dislike gets the video id for the dislike count; captions translated on the phone use
+Google's ML Kit, on the device. There is no analytics and no tracking SDK.
 
 **Is this legal?** It plays publicly available streams the way a browser does, without ads.
 Hosting or redistributing the media is not covered by that. SponsorBlock's data is CC BY-NC-SA,

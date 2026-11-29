@@ -114,4 +114,6 @@
     <string name="report_stuck">Video ini lama sekali mulai diputar.</string>
     <string name="settings_quality_title">Kualitas video</string>
     <string name="settings_quality_line">Kualitas awal setiap video baru. Auto menyesuaikan saat diputar.</string>
+    <string name="settings_ambient_title">Cahaya ambien</string>
+    <string name="settings_ambient_line">Latar pemutar mengambil warna video, seperti mode ambien YouTube</string>
 </resources>

@@ -157,13 +157,17 @@ object FeedFilters {
         prefs?.edit()?.putString("muted_channels", a.toString())?.apply()
     }
 
+    /** The channel is blocked: its videos stay out of every place that recommends (feeds, search, More videos). */
+    fun blocksChannel(v: VideoItem): Boolean {
+        if (mutedChannels.isEmpty()) return false
+        val id = v.channelId()
+        return mutedChannels.any { (id != null && it.id == id) || (id == null && it.name.isNotBlank() && it.name == v.channel) }
+    }
+
     fun hides(v: VideoItem): Boolean {
         if (hideWatched && WatchedStore.watched(v.id)) return true
         if (minSeconds > 0 && v.durationSec in 1 until minSeconds) return true
-        if (mutedChannels.isNotEmpty()) {
-            val id = v.channelId()
-            if (mutedChannels.any { (id != null && it.id == id) || (id == null && it.name.isNotBlank() && it.name == v.channel) }) return true
-        }
+        if (blocksChannel(v)) return true
         if (mutedWords.isNotEmpty()) {
             val title = foldWords(v.title)
             if (mutedWords.any { title.contains(foldWords(it)) }) return true

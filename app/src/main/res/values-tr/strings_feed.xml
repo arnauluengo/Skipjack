@@ -20,14 +20,14 @@
     <string name="feed_word_hint">Bir kelime veya ifade</string>
     <string name="feed_add_word">Kelime ekle</string>
     <!-- Remove a muted word or channel (for screen readers). -->
-    <string name="feed_unmute">%1$s sesini aç</string>
-    <string name="feed_muted_channels">Sessize alınan kanallar</string>
-    <string name="feed_muted_channels_none">Kanalını sessize almak için herhangi bir videoya basılı tutun</string>
+    <string name="feed_unmute">%1$s engelini kaldır</string>
+    <string name="feed_muted_channels">Engellenen kanallar</string>
+    <string name="feed_muted_channels_none">Kanalını engellemek için herhangi bir videoya basılı tutun</string>
     <string name="feed_subscription_shorts">Aboneliklerden Shorts</string>
     <string name="feed_subscription_shorts_line">Shorts sekmesi kapalı olsa bile Ana Sayfa ve Abonelikler\'de aboneliklerinizden Shorts satırı</string>
     <!-- Long-press menu row, and its note. -->
-    <string name="feed_mute_channel">Bu kanalı sessize al</string>
-    <string name="feed_muted">%1$s sessize alındı</string>
+    <string name="feed_mute_channel">Bu kanalı engelle</string>
+    <string name="feed_muted">%1$s engellendi</string>
     <string name="feed_filtered_out_title">Buradaki her şey filtrelendi</string>
     <string name="feed_filtered_out_body">Filtreleriniz şimdiye kadar yüklenen tüm videoları gizliyor.</string>
     <string name="feed_edit_filters">Filtreleri düzenle</string>

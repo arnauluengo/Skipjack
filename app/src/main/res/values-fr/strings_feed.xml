@@ -20,14 +20,14 @@
     <string name="feed_word_hint">Un mot ou une expression</string>
     <string name="feed_add_word">Ajouter un mot</string>
     <!-- Remove a muted word or channel (for screen readers). -->
-    <string name="feed_unmute">Ne plus masquer %1$s</string>
-    <string name="feed_muted_channels">Chaînes masquées</string>
-    <string name="feed_muted_channels_none">Maintenez une vidéo pour masquer sa chaîne</string>
+    <string name="feed_unmute">Débloquer %1$s</string>
+    <string name="feed_muted_channels">Chaînes bloquées</string>
+    <string name="feed_muted_channels_none">Maintenez une vidéo pour bloquer sa chaîne</string>
     <string name="feed_subscription_shorts">Shorts des abonnements</string>
     <string name="feed_subscription_shorts_line">Une rangée des Shorts de vos abonnements sur l\'accueil et Abonnements, même si l\'onglet Shorts est désactivé</string>
     <!-- Long-press menu row, and its note. -->
-    <string name="feed_mute_channel">Masquer cette chaîne</string>
-    <string name="feed_muted">%1$s masquée</string>
+    <string name="feed_mute_channel">Bloquer cette chaîne</string>
+    <string name="feed_muted">%1$s bloquée</string>
     <string name="feed_filtered_out_title">Tout ici est filtré</string>
     <string name="feed_filtered_out_body">Vos filtres masquent toutes les vidéos chargées jusqu\'ici.</string>
     <string name="feed_edit_filters">Modifier les filtres</string>

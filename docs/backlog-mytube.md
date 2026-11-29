@@ -25,23 +25,25 @@ Chromecast-free TV build, widgets, tablet/fold/TV layouts.
 - Video quality in Settings › Playback (Auto / 1080p / 720p / 480p).
 - In-app updates from this fork's own GitHub releases.
 - Launcher shortcuts (Search / Downloads / Shorts) and "Open in YouTube" on any card.
+- Block channels everywhere (feeds, search, More videos), with a list to unblock.
+- Return YouTube Dislike's count next to the dislike button.
+- "Not interested" / "Don't recommend channel" kept on the phone, so they survive a restart and work signed out.
+- Ambient light: the player's background follows the video's colours.
 
 ## Requested, worth doing (ranked)
 
 Done: sleep timer, bulk download of a playlist, copy transcript/description, mark watched by
 hand, launcher shortcuts, "Open in YouTube".
 
-1. **Return YouTube Dislike counts**: deliberately NOT shown (MyTube shows no dislike counts);
-   the dislike is still sent to YouTube.
-2. **Sync between devices** (NewPipe #5325, asked in chat about Supabase): metadata only
+1. **Sync between devices** (NewPipe #5325, asked in chat about Supabase): metadata only
    (resume spots, queue, downloads list) — media stays local. Needs a backend decision.
-3. **Cast to TV** (NewPipe #5060): Chromecast needs the Google Cast SDK and a receiver page.
+2. **Cast to TV** (NewPipe #5060): Chromecast needs the Google Cast SDK and a receiver page.
    Big; skip unless it becomes the main ask.
-4. **AI-content filter / slop blocklists** (SmartTube #6023, LibreTube #8534): a channel list
+3. **AI-content filter / slop blocklists** (SmartTube #6023, LibreTube #8534): a channel list
    imported from the community lists, on top of the existing muted words/channels.
-5. **Search inside a channel** (asked on r/NewPipe): YouTube's channel page has a search
+4. **Search inside a channel** (asked on r/NewPipe): YouTube's channel page has a search
    endpoint; NewPipeExtractor doesn't expose it, so it needs the InnerTube request captured.
-6. **New videos from belled channels as a page** (notifications exist already): read the RSS
+5. **New videos from belled channels as a page** (notifications exist already): read the RSS
    feeds the worker already fetches into one list.
 
 ## Rejected or out of reach

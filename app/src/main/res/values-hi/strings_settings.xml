@@ -115,4 +115,6 @@
     <string name="report_stuck">यह वीडियो शुरू होने में बहुत समय ले रहा है।</string>
     <string name="settings_quality_title">वीडियो क्वालिटी</string>
     <string name="settings_quality_line">हर नया वीडियो इसी क्वालिटी से शुरू होता है। ऑटो चलते-चलते ढल जाता है।</string>
+    <string name="settings_ambient_title">एम्बिएंट लाइट</string>
+    <string name="settings_ambient_line">प्लेयर की पृष्ठभूमि वीडियो के रंग ले लेती है, YouTube के एम्बिएंट मोड की तरह</string>
 </resources>

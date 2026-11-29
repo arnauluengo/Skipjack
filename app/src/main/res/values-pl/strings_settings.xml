@@ -133,4 +133,6 @@
     <string name="report_stuck">Uruchamianie tego filmu trwa bardzo długo.</string>
     <string name="settings_quality_title">Jakość wideo</string>
     <string name="settings_quality_line">Od tej jakości zaczyna każdy nowy film. Auto dostosowuje się w trakcie.</string>
+    <string name="settings_ambient_title">Światło ambientowe</string>
+    <string name="settings_ambient_line">Tło odtwarzacza przybiera kolory filmu, jak tryb ambientowy YouTube</string>
 </resources>

@@ -37,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
@@ -466,21 +467,45 @@ const val UndoWindowMs = 4_000L
 private object ExtraCell
 
 /**
- * Cards taken out with "Not interested" / "Don't recommend channel" (#16), gone from every feed at once.
- * Kept for this run of the app only: the account remembers, so the next load leaves them out itself.
+ * Cards taken out with "Not interested" / "Don't recommend channel" (#16), gone from every feed, search and
+ * More videos at once. Kept on the phone too (prefs "dismissed"), so a restart doesn't bring them back: an
+ * anonymous session's feedback isn't remembered by YouTube, and even signed in it can lag.
  */
 object Dismissed {
+    private const val MAX_VIDEOS = 1_000
+    private const val MAX_CHANNELS = 500
+    private var prefs: SharedPreferences? = null
     private val videos = mutableStateMapOf<String, Unit>()
     private val channels = mutableStateMapOf<String, Unit>()
 
-    fun hides(video: VideoItem) = video.id in videos || (video.channelUrl?.let { it in channels } == true)
+    fun init(context: Context) {
+        val p = context.getSharedPreferences("dismissed", Context.MODE_PRIVATE).also { prefs = it }
+        p.getString("videos", null)?.split(',')?.filter { it.isNotBlank() }?.forEach { videos[it] = Unit }
+        p.getString("channels", null)?.split(',')?.filter { it.isNotBlank() }?.forEach { channels[it] = Unit }
+    }
+
+    /** The channel's UC id when the card has one (the same everywhere), else its URL. */
+    private fun channelKey(video: VideoItem) = video.channelId() ?: video.channelUrl
+
+    fun hides(video: VideoItem) = video.id in videos || (channelKey(video)?.let { it in channels } == true)
 
     fun hide(video: VideoItem, channel: Boolean) {
-        if (channel) video.channelUrl?.let { channels[it] = Unit } else videos[video.id] = Unit
+        if (channel) channelKey(video)?.let { channels[it] = Unit } else videos[video.id] = Unit
+        if (videos.size > MAX_VIDEOS) videos.keys.take(videos.size - MAX_VIDEOS).forEach(videos::remove)
+        if (channels.size > MAX_CHANNELS) channels.keys.take(channels.size - MAX_CHANNELS).forEach(channels::remove)
+        save()
     }
 
     fun restore(video: VideoItem, channel: Boolean) {
-        if (channel) video.channelUrl?.let(channels::remove) else videos.remove(video.id)
+        if (channel) channelKey(video)?.let(channels::remove) else videos.remove(video.id)
+        save()
+    }
+
+    private fun save() {
+        prefs?.edit()
+            ?.putString("videos", videos.keys.joinToString(","))
+            ?.putString("channels", channels.keys.joinToString(","))
+            ?.apply()
     }
 }
 

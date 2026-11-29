@@ -207,6 +207,19 @@ fun PlayerScreen(
 
     val pageColor = c.surface
     val miniColor = c.surfaceContainerHighest
+    // Ambient light (Appearance): the wash behind the video is the video's own colour, sampled once a second.
+    val wash by animateColorAsState(
+        if (Ambient.on && Ambient.tint != 0) Color(Ambient.tint) else c.primaryContainer,
+        tween(700), label = "ambientWash",
+    )
+    LaunchedEffect(item.id) { Ambient.clear() }
+    LaunchedEffect(state.expanded, Ambient.on, AudioOnly.enabled) {
+        if (!Ambient.on || !state.expanded || AudioOnly.enabled) return@LaunchedEffect
+        while (true) {
+            Ambient.sample()
+            kotlinx.coroutines.delay(1_200)
+        }
+    }
     Box(
         Modifier
             .fillMaxSize()
@@ -234,11 +247,19 @@ fun PlayerScreen(
             // Collapsing: no hit target at all, so touches fall through to the mini-player.
             .then(if (interactive) Modifier.pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } } else Modifier),
     ) {
-        // Soft tint behind the video, fading into the page.
+        // Soft tint behind the video, fading into the page: the theme's, or the video's own (ambient light).
         Box(
             Modifier.fillMaxWidth().height(520.dp)
                 .graphicsLayer { alpha = ramp(morph.progress.value, DetailsFadeStart) }
-                .background(Brush.verticalGradient(listOf(c.primaryContainer.copy(alpha = 0.75f), c.surface))),
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            if (Ambient.on && !AudioOnly.enabled && Ambient.tint != 0) wash.copy(alpha = 0.55f)
+                            else c.primaryContainer.copy(alpha = 0.75f),
+                            c.surface,
+                        ),
+                    ),
+                ),
         )
         ActionMessage(state, Modifier.align(Alignment.BottomCenter).zIndex(1f).padding(bottom = bottomClearance + 8.dp))
         UpNextPill(
@@ -401,7 +422,8 @@ fun PlayerScreen(
                     }
             }
             if (layout == PlayerLayout.Phone) {
-                    val related = details?.related.orEmpty()
+                    // Blocked channels and "not interested" cards stay out of More videos too.
+                    val related = details?.related.orEmpty().filterNot { FeedFilters.blocksChannel(it) || Dismissed.hides(it) }
                     if (related.isNotEmpty()) {
                         item(key = "moreTitle") { SectionTitle(stringResource(R.string.player_more_videos)) }
                         items(related, key = { "rel-" + it.id }) { video ->
@@ -533,7 +555,7 @@ fun PlayerScreen(
 @Composable
 private fun MoreVideosColumn(state: PlayerState, onOpen: (VideoItem) -> Unit, contentPadding: PaddingValues, modifier: Modifier) {
     val c = MaterialTheme.colorScheme
-    val related = state.details?.related.orEmpty()
+    val related = state.details?.related.orEmpty().filterNot { FeedFilters.blocksChannel(it) || Dismissed.hides(it) }
     val channel = state.current?.channel.orEmpty()
     val fromChannel = remember(related, channel) { related.filter { channel.isNotBlank() && it.channel == channel } }
     // 0 all, 1 from this channel, 2 the rest; back to all for each video.
@@ -842,7 +864,8 @@ private fun AccountActions(state: PlayerState) {
         ) { state.setLike(LikeStatus.Like) }
         ActionPill(
             icon = if (like == LikeStatus.Dislike) Icons.Rounded.ThumbDown else Icons.Outlined.ThumbDown,
-            label = null,
+            // Return YouTube Dislike's count (Dislikes.kt); no number when it doesn't know the video.
+            label = state.displayDislikes?.takeIf { it > 0 }?.let { formatCount(it) },
             active = like == LikeStatus.Dislike,
             flourish = Flourish.Droop,
             shape = RoundedCornerShape(topStart = 8.dp, bottomStart = 8.dp, topEnd = 22.dp, bottomEnd = 22.dp),

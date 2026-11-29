@@ -38,6 +38,15 @@ object SharedVideoTexture {
     var version by mutableIntStateOf(0)
         private set
 
+    private var lastShown: java.lang.ref.WeakReference<TextureView>? = null
+    /** The TextureView showing the video now (ambient light reads its frames); never keeps a view alive. */
+    val shown: TextureView? get() = lastShown?.get()?.takeIf { it.isAttachedToWindow }
+
+    /** A view drawing the shared texture (called by [VideoSurface]'s factory). */
+    fun shownBy(view: TextureView) {
+        lastShown = java.lang.ref.WeakReference(view)
+    }
+
     fun adopt(view: TextureView, fresh: SurfaceTexture) {
         val kept = texture
         if (kept == null) {
@@ -62,6 +71,7 @@ fun VideoSurface(player: Player?, modifier: Modifier = Modifier) {
         modifier = modifier,
         factory = { context ->
             TextureView(context).apply {
+                SharedVideoTexture.shownBy(this)
                 // A view created after the texture exists shows it straight away.
                 SharedVideoTexture.texture?.let { runCatching { setSurfaceTexture(it) } }
                 surfaceTextureListener = object : TextureView.SurfaceTextureListener {

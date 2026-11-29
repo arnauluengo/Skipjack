@@ -29,6 +29,11 @@ for d in sorted(glob.glob("values-*/")):
     have = {}
     for f in glob.glob(d + "strings*.xml"):
         have.update(read(f))
+    for f in glob.glob(d + "strings*.xml") + glob.glob("values/strings*.xml"):
+        for m in re.finditer(r'<(?:string|item)\s+name="([^"]+)"[^>]*>(.*?)</(?:string|item)>', open(f, encoding="utf-8").read(), re.S):
+            if re.search(r"(?<!\\)'", m.group(2)) and not m.group(2).startswith("<!["):
+                print(f"{f} {m.group(1)}: unescaped apostrophe (write \\')")
+                bad = 1
     for name, marks in base.items():
         if name not in have:
             print(f"{d} missing {name}")

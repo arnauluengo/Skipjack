@@ -23,6 +23,9 @@ jobs:
 
       - uses: android-actions/setup-android@v3
 
+      - name: Translations
+        run: ./scripts/check-strings.sh
+
       - name: Unit tests
         run: ./gradlew testDebugUnitTest --console=plain
 

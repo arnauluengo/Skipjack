@@ -72,7 +72,7 @@ private enum class DrawerTab { Queue, More, Channel }
 @Composable
 fun FullscreenDrawer(state: PlayerState, onDrag: (Float) -> Unit, onDragEnd: (Float) -> Unit, onPicked: () -> Unit, modifier: Modifier = Modifier) {
     val view = LocalView.current
-    val related = state.details?.related.orEmpty().filterNot(Dismissed::hides)
+    val related = state.details?.related.orEmpty().filterNot { Dismissed.hides(it) || FeedFilters.blocksChannel(it) }
     val channel = state.current?.channel.orEmpty()
     val fromChannel = related.filter { channel.isNotBlank() && it.channel == channel }
     val tabs = buildList {

@@ -114,4 +114,6 @@
     <string name="report_stuck">Video này đang mất nhiều thời gian để bắt đầu.</string>
     <string name="settings_quality_title">Chất lượng video</string>
     <string name="settings_quality_line">Chất lượng mỗi video mới bắt đầu. Tự động thích ứng khi phát.</string>
+    <string name="settings_ambient_title">Ánh sáng xung quanh</string>
+    <string name="settings_ambient_line">Nền trình phát lấy màu của video, như chế độ ánh sáng xung quanh của YouTube</string>
 </resources>

@@ -19,14 +19,14 @@
     <string name="feed_word_hint">単語やフレーズ</string>
     <string name="feed_add_word">ワードを追加</string>
     <!-- Remove a muted word or channel (for screen readers). -->
-    <string name="feed_unmute">%1$s のミュートを解除</string>
-    <string name="feed_muted_channels">ミュートしたチャンネル</string>
-    <string name="feed_muted_channels_none">動画を長押しするとチャンネルをミュートできます</string>
+    <string name="feed_unmute">%1$s のブロックを解除</string>
+    <string name="feed_muted_channels">ブロックしたチャンネル</string>
+    <string name="feed_muted_channels_none">動画を長押しするとチャンネルをブロックできます</string>
     <string name="feed_subscription_shorts">登録チャンネルのショート</string>
     <string name="feed_subscription_shorts_line">ショートタブがオフでも、ホームと登録チャンネルに登録チャンネルのショートの行を表示します</string>
     <!-- Long-press menu row, and its note. -->
-    <string name="feed_mute_channel">このチャンネルをミュート</string>
-    <string name="feed_muted">%1$s をミュートしました</string>
+    <string name="feed_mute_channel">このチャンネルをブロック</string>
+    <string name="feed_muted">%1$s をブロックしました</string>
     <string name="feed_filtered_out_title">ここにある動画はすべて非表示です</string>
     <string name="feed_filtered_out_body">これまでに読み込んだ動画がすべてフィルターで非表示になっています。</string>
     <string name="feed_edit_filters">フィルターを編集</string>

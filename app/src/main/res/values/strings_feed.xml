@@ -20,14 +20,14 @@
     <string name="feed_word_hint">A word or phrase</string>
     <string name="feed_add_word">Add word</string>
     <!-- Remove a muted word or channel (for screen readers). -->
-    <string name="feed_unmute">Unmute %1$s</string>
-    <string name="feed_muted_channels">Muted channels</string>
-    <string name="feed_muted_channels_none">Hold any video to mute its channel</string>
+    <string name="feed_unmute">Unblock %1$s</string>
+    <string name="feed_muted_channels">Blocked channels</string>
+    <string name="feed_muted_channels_none">Hold any video to block its channel</string>
     <string name="feed_subscription_shorts">Shorts from subscriptions</string>
     <string name="feed_subscription_shorts_line">A row of your subscriptions\' Shorts on Home and Subscriptions, even with the Shorts tab off</string>
     <!-- Long-press menu row, and its note. -->
-    <string name="feed_mute_channel">Mute this channel</string>
-    <string name="feed_muted">%1$s muted</string>
+    <string name="feed_mute_channel">Block this channel</string>
+    <string name="feed_muted">%1$s blocked</string>
     <string name="feed_filtered_out_title">Everything here is filtered out</string>
     <string name="feed_filtered_out_body">Your filters hide every video loaded so far.</string>
     <string name="feed_edit_filters">Edit filters</string>

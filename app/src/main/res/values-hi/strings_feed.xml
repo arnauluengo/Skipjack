@@ -20,14 +20,14 @@
     <string name="feed_word_hint">कोई शब्द या वाक्यांश</string>
     <string name="feed_add_word">शब्द जोड़ें</string>
     <!-- Remove a muted word or channel (for screen readers). -->
-    <string name="feed_unmute">%1$s को अनम्यूट करें</string>
-    <string name="feed_muted_channels">म्यूट किए गए चैनल</string>
-    <string name="feed_muted_channels_none">किसी चैनल को म्यूट करने के लिए उसके वीडियो को दबाकर रखें</string>
+    <string name="feed_unmute">%1$s अनब्लॉक करें</string>
+    <string name="feed_muted_channels">ब्लॉक किए गए चैनल</string>
+    <string name="feed_muted_channels_none">किसी चैनल को ब्लॉक करने के लिए उसके वीडियो को दबाकर रखें</string>
     <string name="feed_subscription_shorts">सदस्यताओं के Shorts</string>
     <string name="feed_subscription_shorts_line">होम और सदस्यताएं पर आपकी सदस्यताओं के Shorts की एक पंक्ति, भले ही Shorts टैब बंद हो</string>
     <!-- Long-press menu row, and its note. -->
-    <string name="feed_mute_channel">इस चैनल को म्यूट करें</string>
-    <string name="feed_muted">%1$s म्यूट हो गया</string>
+    <string name="feed_mute_channel">इस चैनल को ब्लॉक करें</string>
+    <string name="feed_muted">%1$s ब्लॉक किया गया</string>
     <string name="feed_filtered_out_title">यहां सब कुछ फ़िल्टर हो गया है</string>
     <string name="feed_filtered_out_body">आपके फ़िल्टर अब तक लोड हुए सभी वीडियो छिपा रहे हैं.</string>
     <string name="feed_edit_filters">फ़िल्टर बदलें</string>

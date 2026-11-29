@@ -46,6 +46,8 @@ class PlayerState(private val scope: CoroutineScope) {
     var current by mutableStateOf<VideoItem?>(null)
         private set
     var details by mutableStateOf<VideoDetails?>(null)
+    /** Return YouTube Dislike's count for the open video (null until it answers, or when there's none). */
+    var dislikes by mutableStateOf<Long?>(null)
         private set
     var loading by mutableStateOf(false)
         private set
@@ -324,7 +326,9 @@ class PlayerState(private val scope: CoroutineScope) {
         comments.clearFor(item.id)
         captions.clear()
         accountState = null
+        dislikes = null
         loadAccountState(item.id)
+        loadDislikes(item.id)
         loadJob?.cancel()
         // Hasn't begun: nothing to extract yet (YouTube answers LIVE_STREAM_OFFLINE); count down to it instead.
         if (item.upcoming) { waitForStart(item); return }
@@ -647,6 +651,26 @@ class PlayerState(private val scope: CoroutineScope) {
         }
     }
 
+    private fun loadDislikes(id: String) {
+        Dislikes.cached(id)?.let { dislikes = it; return }
+        scope.launch {
+            val n = Dislikes.count(id) ?: return@launch
+            if (current?.id == id) dislikes = n
+        }
+    }
+
+    /** Dislikes adjusted for the user's own change since the video opened (null when unknown). */
+    val displayDislikes: Long?
+        get() {
+            val base = dislikes ?: return null
+            val now = accountState?.like ?: return base
+            return base + when {
+                now == LikeStatus.Dislike && originalLike != LikeStatus.Dislike -> 1
+                now != LikeStatus.Dislike && originalLike == LikeStatus.Dislike -> -1
+                else -> 0
+            }
+        }
+
     /** Like count adjusted for the user's own change since the video opened. */
     val displayLikes: Long
         get() {
@@ -700,16 +724,17 @@ class PlayerState(private val scope: CoroutineScope) {
     fun dontRecommendChannel(video: VideoItem) = sendFeedback(video, video.feedback?.dontRecommend, channel = true)
 
     private fun sendFeedback(video: VideoItem, token: String?, channel: Boolean) {
-        token ?: return
+        // It counts on the phone first, even with no tokens (signed out): that is what makes it stick (Dismissed).
         Dismissed.hide(video, channel)
+        if (token == null) {
+            actionMessage = str(if (channel) R.string.player_channel_not_recommended else R.string.player_not_interested_done)
+            return
+        }
         scope.launch {
+            // Whether or not YouTube took it, it stays out of this phone's feeds: that is what was asked for.
             runCatching { InnerTube.sendFeedback(token) }
                 .onSuccess { actionMessage = str(if (channel) R.string.player_channel_not_recommended else R.string.player_not_interested_done) }
-                .onFailure {
-                    Dismissed.restore(video, channel)
-                    actionMessage = str(R.string.player_feedback_failed)
-                    AppLog.w(TAG, "feedback for ${video.id} (channel: $channel)", it)
-                }
+                .onFailure { AppLog.w(TAG, "feedback for ${video.id} (channel: $channel) not sent", it) }
         }
     }
 

@@ -117,4 +117,6 @@
     <string name="report_stuck">Это видео слишком долго запускается.</string>
     <string name="settings_quality_title">Качество видео</string>
     <string name="settings_quality_line">С каким начинается каждое новое видео. «Авто» подстраивается на ходу.</string>
+    <string name="settings_ambient_title">Фоновая подсветка</string>
+    <string name="settings_ambient_line">Фон плеера принимает цвета видео, как подсветка в YouTube</string>
 </resources>

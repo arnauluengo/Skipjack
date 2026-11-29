@@ -20,14 +20,14 @@
     <string name="feed_word_hint">Ein Wort oder Ausdruck</string>
     <string name="feed_add_word">Wort hinzufügen</string>
     <!-- Remove a muted word or channel (for screen readers). -->
-    <string name="feed_unmute">Stummschaltung für %1$s aufheben</string>
-    <string name="feed_muted_channels">Stummgeschaltete Kanäle</string>
-    <string name="feed_muted_channels_none">Halte ein Video gedrückt, um den Kanal stummzuschalten</string>
+    <string name="feed_unmute">Blockierung für %1$s aufheben</string>
+    <string name="feed_muted_channels">Blockierte Kanäle</string>
+    <string name="feed_muted_channels_none">Halte ein Video gedrückt, um seinen Kanal zu blockieren</string>
     <string name="feed_subscription_shorts">Shorts aus Abos</string>
     <string name="feed_subscription_shorts_line">Eine Reihe mit Shorts deiner Abos auf der Startseite und unter Abos, auch wenn der Shorts-Tab aus ist</string>
     <!-- Long-press menu row, and its note. -->
-    <string name="feed_mute_channel">Diesen Kanal stummschalten</string>
-    <string name="feed_muted">%1$s stummgeschaltet</string>
+    <string name="feed_mute_channel">Diesen Kanal blockieren</string>
+    <string name="feed_muted">%1$s blockiert</string>
     <string name="feed_filtered_out_title">Alles hier ist herausgefiltert</string>
     <string name="feed_filtered_out_body">Deine Filter blenden alle bisher geladenen Videos aus.</string>
     <string name="feed_edit_filters">Filter bearbeiten</string>

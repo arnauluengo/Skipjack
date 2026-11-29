@@ -116,4 +116,6 @@
     <string name="report_stuck">Este vídeo está demorando muito para começar.</string>
     <string name="settings_quality_title">Qualidade do vídeo</string>
     <string name="settings_quality_line">Com que começa cada vídeo novo. Auto adapta-se enquanto reproduz.</string>
+    <string name="settings_ambient_title">Luz ambiente</string>
+    <string name="settings_ambient_line">O fundo do reprodutor ganha as cores do vídeo, como o modo ambiente do YouTube</string>
 </resources>

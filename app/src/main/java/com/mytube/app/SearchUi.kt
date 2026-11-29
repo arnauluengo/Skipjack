@@ -459,7 +459,7 @@ private fun rowsOf(hits: List<SearchHit>, columns: Int): List<ResultRow> {
     fun flush() { run.chunked(columns).forEach { out += ResultRow.Videos(it) }; run.clear() }
     hits.forEach { h ->
         when (h) {
-            is SearchHit.Video -> if (!Dismissed.hides(h.video)) run += h.video
+            is SearchHit.Video -> if (!Dismissed.hides(h.video) && !FeedFilters.blocksChannel(h.video)) run += h.video
             else -> { flush(); out += ResultRow.One(h) }
         }
     }

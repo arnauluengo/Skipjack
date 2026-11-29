@@ -119,4 +119,6 @@
     <string name="report_stuck">يستغرق هذا الفيديو وقتًا طويلًا ليبدأ.</string>
     <string name="settings_quality_title">جودة الفيديو</string>
     <string name="settings_quality_line">الجودة التي يبدأ بها كل فيديو جديد. «تلقائي» يتكيف أثناء التشغيل.</string>
+    <string name="settings_ambient_title">إضاءة محيطة</string>
+    <string name="settings_ambient_line">تأخذ خلفية المشغّل ألوان الفيديو، مثل الوضع المحيط في YouTube</string>
 </resources>

@@ -24,14 +24,14 @@
     <string name="feed_word_hint">كلمة أو عبارة</string>
     <string name="feed_add_word">إضافة كلمة</string>
     <!-- Remove a muted word or channel (for screen readers). -->
-    <string name="feed_unmute">إلغاء كتم %1$s</string>
-    <string name="feed_muted_channels">القنوات المكتومة</string>
-    <string name="feed_muted_channels_none">اضغط مطولًا على أي فيديو لكتم قناته</string>
+    <string name="feed_unmute">إلغاء حظر %1$s</string>
+    <string name="feed_muted_channels">القنوات المحظورة</string>
+    <string name="feed_muted_channels_none">اضغط مطولًا على أي فيديو لحظر قناته</string>
     <string name="feed_subscription_shorts">Shorts من الاشتراكات</string>
     <string name="feed_subscription_shorts_line">صف من Shorts لاشتراكاتك في الصفحة الرئيسية والاشتراكات، حتى مع إيقاف تبويب Shorts</string>
     <!-- Long-press menu row, and its note. -->
-    <string name="feed_mute_channel">كتم هذه القناة</string>
-    <string name="feed_muted">تم كتم %1$s</string>
+    <string name="feed_mute_channel">حظر هذه القناة</string>
+    <string name="feed_muted">تم حظر %1$s</string>
     <string name="feed_filtered_out_title">تمت تصفية كل شيء هنا</string>
     <string name="feed_filtered_out_body">فلاترك تخفي جميع الفيديوهات المحمّلة حتى الآن.</string>
     <string name="feed_edit_filters">تعديل الفلاتر</string>

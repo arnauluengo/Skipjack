@@ -99,6 +99,7 @@ import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.MailOutline
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.NotificationsNone
+import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PlayCircle
@@ -876,6 +877,7 @@ private fun summaryOf(page: SettingsPage): String = when (page) {
         themeName(),
         modeLabel(ThemeSettings.mode),
         if (ThemeSettings.amoled && ThemeSettings.mode != "light") "AMOLED" else null,
+        if (Ambient.on) stringResource(R.string.settings_ambient_title) else null,
     ).joinDots()
     SettingsPage.Language -> AppLanguage.choices.firstOrNull { it.tag == AppLanguage.pickedChoice }?.name ?: phoneLanguageLabel()
     SettingsPage.Notifications -> Bells.on.size.let { n ->
@@ -969,6 +971,7 @@ private fun entries(): List<Entry> = buildList {
     val ap = SettingsPage.Appearance
     add(Entry(ap, "mode", str(R.string.settings_mode), listOf(str(R.string.ui_mode_system), str(R.string.ui_mode_light), str(R.string.ui_mode_dark))))
     add(Entry(ap, "amoled", str(R.string.settings_amoled_title), listOf(str(R.string.settings_amoled_line), "AMOLED", "OLED")))
+    add(Entry(ap, "ambient", str(R.string.settings_ambient_title), listOf(str(R.string.settings_ambient_line))))
     add(Entry(ap, "theme", str(R.string.settings_theme), listOf(str(R.string.ui_theme_wallpaper)) + SKIPII_THEMES.map { it.name }))
     add(Entry(SettingsPage.Language, "lang", str(R.string.language_title), AppLanguage.choices.map { it.name } + str(R.string.language_phone)))
     val nt = SettingsPage.Notifications
@@ -1830,7 +1833,7 @@ private fun AppearancePage() {
     val context = LocalContext.current
     val dark = isDarkTheme()
     Spacer(Modifier.height(14.dp))
-    Joined(3) { i, shape ->
+    Joined(4) { i, shape ->
         if (i == 0) {
             ChipsSetting(
                 "mode", shape, stringResource(R.string.settings_mode), null,
@@ -1846,6 +1849,13 @@ private fun AppearancePage() {
                 stringResource(if (light) R.string.settings_amoled_light_line else R.string.settings_amoled_line),
                 ThemeSettings.amoled, icon = Icons.Rounded.Contrast, enabled = !light,
             ) { ThemeSettings.chooseAmoled(it) }
+        } else if (i == 3) {
+            // Ambient light (Ambient.kt): the player's background takes the video's colours.
+            SwitchSetting(
+                "ambient", shape, stringResource(R.string.settings_ambient_title),
+                stringResource(R.string.settings_ambient_line),
+                Ambient.on, icon = Icons.Rounded.LightMode,
+            ) { Ambient.set(it) }
         } else {
             SettingBox("theme", shape) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

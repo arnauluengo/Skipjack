@@ -115,4 +115,6 @@
     <string name="report_stuck">Bu videonun başlaması çok uzun sürüyor.</string>
     <string name="settings_quality_title">Video kalitesi</string>
     <string name="settings_quality_line">Her yeni videonun başladığı kalite. Otomatik, oynarken uyum sağlar.</string>
+    <string name="settings_ambient_title">Ortam ışığı</string>
+    <string name="settings_ambient_line">Oynatıcının arka planı videonun renklerini alır, YouTube\'un ortam modu gibi</string>
 </resources>

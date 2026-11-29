@@ -19,14 +19,14 @@
     <string name="feed_word_hint">Một từ hoặc cụm từ</string>
     <string name="feed_add_word">Thêm từ</string>
     <!-- Remove a muted word or channel (for screen readers). -->
-    <string name="feed_unmute">Bỏ ẩn %1$s</string>
-    <string name="feed_muted_channels">Kênh đã ẩn</string>
-    <string name="feed_muted_channels_none">Nhấn giữ video bất kỳ để ẩn kênh đó</string>
+    <string name="feed_unmute">Bỏ chặn %1$s</string>
+    <string name="feed_muted_channels">Kênh bị chặn</string>
+    <string name="feed_muted_channels_none">Nhấn giữ video bất kỳ để chặn kênh đó</string>
     <string name="feed_subscription_shorts">Shorts từ kênh đăng ký</string>
     <string name="feed_subscription_shorts_line">Một hàng Shorts từ kênh bạn đăng ký trên Trang chủ và Kênh đăng ký, ngay cả khi tab Shorts đang tắt</string>
     <!-- Long-press menu row, and its note. -->
-    <string name="feed_mute_channel">Ẩn kênh này</string>
-    <string name="feed_muted">Đã ẩn %1$s</string>
+    <string name="feed_mute_channel">Chặn kênh này</string>
+    <string name="feed_muted">Đã chặn %1$s</string>
     <string name="feed_filtered_out_title">Mọi thứ ở đây đều bị lọc</string>
     <string name="feed_filtered_out_body">Bộ lọc của bạn đang ẩn toàn bộ video đã tải cho đến lúc này.</string>
     <string name="feed_edit_filters">Sửa bộ lọc</string>

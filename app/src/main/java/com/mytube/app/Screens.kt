@@ -251,7 +251,8 @@ fun SubscriptionsScreen(
                     }
                     item(key = "unwatched") { UnwatchedChip() }
                     if (FeedFilters.subscriptionShorts && subs.shorts.isNotEmpty()) item(key = "shorts") {
-                        SubscriptionShortsRow(subs.shorts) { i -> onOpenShorts(ShortsList(subs.shorts, i)) }
+                        val shown = subs.shorts.filterNot(FeedFilters::blocksChannel)
+                        if (shown.isNotEmpty()) SubscriptionShortsRow(shown) { i -> onOpenShorts(ShortsList(shown, i)) }
                     }
                 },
                 scrollToTop = scrollToTop, indicatorTop = top,

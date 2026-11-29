@@ -8,6 +8,21 @@ Add every change someone would notice under **Unreleased**, under `### New`, `##
 `### Fixed`. Publishing renames Unreleased to the version. Leave out under-the-hood work unless it
 changes something people see or feel (faster, fewer errors); then say that.
 
+## Unreleased
+
+
+## 1.1.0
+
+### New
+- **Block a channel** from any video's menu: its videos stop appearing in Home, Subscriptions, search and More videos. The filter button on Home (**Your feed**) lists them, one tap to unblock.
+- **Dislike counts.** The dislike button shows how many people disliked the video, from Return YouTube Dislike (the video id is all it sends, like SponsorBlock).
+- **Ambient light** (Appearance): the player's background takes the video's own colours and follows them as it plays, like YouTube's ambient mode. Off in one switch.
+
+### Fixed
+- **"Not interested" and "Don't recommend channel" now stick.** Before, they only lasted until the app restarted (YouTube's own feedback can lag or be forgotten for anonymous sessions); MyTube keeps them on the phone and applies them to search and More videos too.
+
+
+
 ## 1.0.0
 
 ### New
@@ -29,7 +44,6 @@ changes something people see or feel (faster, fewer errors); then say that.
 ### Fixed
 - The About page no longer shows the upstream developer's social links, and problem reports go through the share sheet instead of an email address that isn't ours.
 
-## Unreleased
 
 ## 0.6.9
 
@@ -39,6 +53,7 @@ changes something people see or feel (faster, fewer errors); then say that.
 - **Scheduled streams and premieres.** They show when they start, with a **Notify me** button right on the card. Opening one shows a countdown; Skipii sends you a notification when it begins (signed in or not), and the page starts playing by itself if it's open.
 - **Settings › Playback › Live streams** turns all of this off, if you'd rather never see live streams.
 - **Skipii in Polish.** Pick **Polski** in **Settings › Language**, or it's used by itself when your phone is set to Polish.
+
 
 ## 0.6.7
 
@@ -59,6 +74,7 @@ changes something people see or feel (faster, fewer errors); then say that.
 - **Problem reports say more:** which YouTube requests were slow or failed, which video the player was really on, and which Skipii version a saved crash came from.
 - **Leaving fullscreen doesn't flip straight back.** After you swipe down (or tap exit, or press Back) from a sideways fullscreen video, the player stays upright for 5 seconds whatever the phone does, so you have time to turn it upright without it rotating back into fullscreen.
 
+
 ## 0.6.3
 
 ### Improved
@@ -66,10 +82,12 @@ changes something people see or feel (faster, fewer errors); then say that.
 - **Brightness back to automatic:** in fullscreen, pull the brightness a little past 0% until it clicks and it shows **Auto**: the screen follows your phone's own brightness again.
 - Small taps you can feel at each volume step, every 10% of brightness and at 0% and 100%. TalkBack reads the level.
 
+
 ## 0.6.2
 
 ### New
 - **Send a problem report.** When a video won't start, a note under it after 20 seconds offers **Send report**; an error over the video has the button too, and it's always in **Settings › About › Problem report**. It opens your email app with a report to the developer already written: what Skipii noted on the way (what it asked YouTube for, what came back, why loading stopped), your phone model and Skipii's settings. Add a line about what happened if you like, then tap Send. No account details, no addresses; videos only by their ID (#102).
+
 
 ## 0.6.1
 
@@ -88,6 +106,7 @@ changes something people see or feel (faster, fewer errors); then say that.
 - **Shorts from your subscriptions** now show on Home too (above your recommendations) when that switch is on in Your feed.
 - The **Your feed** button on Home and Subscriptions stays plain instead of turning coloured while a filter is on.
 
+
 ## 0.5.129
 
 ### New
@@ -102,6 +121,7 @@ changes something people see or feel (faster, fewer errors); then say that.
 - **Swiping down to leave fullscreen** (#94) no longer slides the video down and shows the top of the Home page behind it. The video now shrinks in place over black as you pull, the mirror of how it grows when you swipe up into fullscreen, and eases back if you let go early.
 - **Leaving fullscreen is quicker.** Skipii now asks the phone to turn back the moment you let go, and brings the status and navigation bars back first, so the pause before the screen turns is about a quarter shorter.
 - **A rare crash when opening a video** while YouTube was checking the connection is fixed.
+
 
 ## 0.5.120
 
@@ -132,15 +152,18 @@ changes something people see or feel (faster, fewer errors); then say that.
 - Going back from a playlist slides it away, as a channel page does. It used to vanish with no animation.
 - A video added to the queue while YouTube was checking the connection is kept, and loads when its turn comes. It used to disappear even though Skipii said "Added to queue".
 
+
 ## 0.5.114
 
 ### Fixed
 - Skipii no longer closes by itself when you open it again after leaving it with Back.
 
+
 ## 0.5.113
 
 ### New
 - **Swipe to adjust brightness** and **Swipe to adjust volume** in **Settings › Playback** (#62, thanks @sushi1579). Turn either one off if you set it off by accident; that side of the fullscreen video then works like the middle (swipe down to leave fullscreen). Both stay on unless you change them.
+
 
 ## 0.5.112
 
@@ -151,10 +174,12 @@ changes something people see or feel (faster, fewer errors); then say that.
 ### Improved
 - AMOLED is now a switch in **Settings › Appearance** instead of a fourth mode. Turn on **AMOLED black** and dark mode is pure black, whether you picked Dark or System (when your phone is dark). If you used AMOLED before, you're on Dark with the switch on.
 
+
 ## 0.5.109
 
 ### New
 - **Crash report** in **Settings › About** (#55). If Skipii closes by itself, open it again, tap Crash report and paste what it shares into a GitHub issue. It says what went wrong and how Android closed the app, with your phone's model and Android version, and nothing about your account or what you watched. Settings › About says "Crash report saved" after a crash.
+
 
 ## 0.5.108
 
@@ -166,6 +191,7 @@ changes something people see or feel (faster, fewer errors); then say that.
 ### Fixed
 
 - Tablets held upright now show videos two to a row, instead of one huge card across the screen.
+
 
 ## 0.5.106
 
@@ -191,6 +217,7 @@ changes something people see or feel (faster, fewer errors); then say that.
 - On a Galaxy Z Flip's cover screen, videos no longer get stuck in full screen. The player opens normally there, and the full screen button goes in and out again.
 - Tapping a channel at the top of Subscriptions now opens it (#37, thanks @Rooknee56, and #32, thanks @ganapathi-subramanian).
 
+
 ## 0.5.99
 
 ### New
@@ -200,10 +227,12 @@ changes something people see or feel (faster, fewer errors); then say that.
 - Liking a short (double tap or the like button) works the moment it comes on screen. It used to do nothing for about two seconds after each swipe.
 - Closing the comments brought the player's controls back with their top half cut off for a moment. They now come back whole.
 
+
 ## 0.5.94
 
 ### Fixed
 - On near-square phones like the Unihertz Titan 2 Elite and other keyboard phones, fullscreen no longer turns the screen sideways. The video fills the screen the way you're holding it, and you can still turn the phone sideways for landscape.
+
 
 ## 0.5.93
 
@@ -226,6 +255,7 @@ changes something people see or feel (faster, fewer errors); then say that.
 - Galaxy Z Fold: a video no longer gets stuck sideways in fullscreen on the cover screen after you fold the phone. The screen you switch to follows how you're holding it.
 - Coming back to the app while a video plays in the background now loads that video's comments again.
 
+
 ## 0.5.84
 
 ### New
@@ -234,10 +264,12 @@ changes something people see or feel (faster, fewer errors); then say that.
 - About shows your version and checks for an update when you tap it.
 - Say hi to the developer from the bottom of Settings: Instagram, Threads, X, or an email.
 
+
 ## 0.5.80
 
 ### New
 - Skipii in your language: Spanish, Portuguese, French, German, Italian, Indonesian, Turkish, Vietnamese, Russian, Arabic, Hindi and Japanese. It follows your phone's language; pick another in the new Language card at the top of the account sheet (on Android 13 and later also in Settings › Apps › Skipii › Language). Views, subscriber counts and "3 days ago" are written in your language too. Videos, titles and comments stay as their creators wrote them.
+
 
 ## 0.5.78
 
@@ -245,6 +277,7 @@ changes something people see or feel (faster, fewer errors); then say that.
 - Captions show like YouTube's: two whole lines at a time, switching straight to the next two as they're said, instead of one word at a time.
 - The captions button turns captions on with one press; the list it opens is there to pick another language.
 - The two caption lines sit together in one box, with no gap between them.
+
 
 ## 0.5.75
 
@@ -254,6 +287,7 @@ changes something people see or feel (faster, fewer errors); then say that.
 - Captions turn themselves on when a video isn't in your phone's language. Change that, their look (Skipii, Classic, Outline or Android's own caption settings) and their size in the new Captions card in the account sheet.
 - Transcript: every line of a video's captions, under the video like the comments. The line being said lights up as it's said, tap any line to jump there, and search finds a word.
 - The bell. Once you're subscribed, a bell sits next to Subscribed (on the video, the channel page and the Shorts channel card). Turn it on and Skipii sends a notification for every new video from that channel; tap one to play it. It's your YouTube account's own bell ("All"), so channels you've already belled in the YouTube app show up within a day, and turning it on here turns it on there.
+
 
 ## 0.5.74
 
@@ -265,11 +299,13 @@ changes something people see or feel (faster, fewer errors); then say that.
 - The player's Save (Watch later) button is gone: Watch later is the first row of Playlist.
 - Picking a playlist animates (the check pops in), "Saved to …" shows right over the list, and the video above stays bright while it's open.
 
+
 ## 0.5.69
 
 ### Fixed
 - In fullscreen, Speed opens a small list of speeds under its button, like Quality, instead of a sheet over the whole video. "Every video" at the bottom keeps the speed for every video (#31, thanks @nsk-47).
 - Swiping the video down to the mini-player with the comments open now takes the comments along and closes them, instead of leaving them open over the mini-player (#33, thanks @BaooRaami).
+
 
 ## 0.5.68
 
