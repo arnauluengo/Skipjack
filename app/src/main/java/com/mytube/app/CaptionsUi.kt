@@ -434,7 +434,7 @@ fun TranscriptPanel(state: PlayerState, partialTop: Dp, onClose: () -> Unit) {
                 )
             }
             Spacer(Modifier.weight(1f))
-            CopyAction(cap.cues.orEmpty().joinToString("\n") { it.text }, compact = true)
+            cap.cues?.takeIf { it.isNotEmpty() }?.let { cues -> CopyAction(cues.joinToString("\n") { it.text }, compact = true) }
         },
     ) { listModifier ->
         TranscriptSearch(query) { query = it }

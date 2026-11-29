@@ -875,6 +875,11 @@ fun PlaylistScreen(
                             )
                         }
                     }
+                    if (feed.videos.isNotEmpty()) item(key = "download-all") {
+                        Row(Modifier.padding(start = 14.dp, end = 14.dp, bottom = 10.dp)) {
+                            DownloadAllPill { height -> bulkHeight = height; bulkOn = true; feed.loadAll() }
+                        }
+                    }
                     if (wl && feed.videos.isNotEmpty()) item(key = "wlPick") {
                         PickOneButton(enabled = matches.isNotEmpty()) {
                             val pool = matches.filter { it.id != current }.ifEmpty { matches }
@@ -973,7 +978,6 @@ private fun PickOneButton(enabled: Boolean, onClick: () -> Unit) {
 @Composable
 private fun PlayAllRow(onPlayAll: (shuffle: Boolean) -> Unit, onDownloadAll: (Int?) -> Unit) {
     val c = MaterialTheme.colorScheme
-    var choosing by remember { mutableStateOf(false) }
     Row(
         Modifier.padding(start = 14.dp, end = 14.dp, top = 2.dp, bottom = 6.dp).horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -994,20 +998,28 @@ private fun PlayAllRow(onPlayAll: (shuffle: Boolean) -> Unit, onDownloadAll: (In
                 )
             }
         }
-        Row(
-            Modifier.pressable { choosing = true }.height(44.dp).clip(CircleShape).background(c.surfaceContainerHigh)
-                .padding(start = 14.dp, end = 18.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(Icons.Rounded.Download, null, tint = c.onSurface, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(stringResource(R.string.ui_download_all), color = c.onSurface, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, maxLines = 1)
-        }
+        DownloadAllPill(onPick = onDownloadAll)
+    }
+}
+
+/** "Download all" and the quality it then asks for; used by playlists and by Watch later / Liked. */
+@Composable
+private fun DownloadAllPill(modifier: Modifier = Modifier, onPick: (Int?) -> Unit) {
+    val c = MaterialTheme.colorScheme
+    var choosing by remember { mutableStateOf(false) }
+    Row(
+        modifier.pressable { choosing = true }.height(44.dp).clip(CircleShape).background(c.surfaceContainerHigh)
+            .padding(start = 14.dp, end = 18.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Rounded.Download, null, tint = c.onSurface, modifier = Modifier.size(20.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(stringResource(R.string.ui_download_all), color = c.onSurface, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, maxLines = 1)
     }
     if (choosing) DownloadAllSheet(
         title = stringResource(R.string.ui_download_all),
         onDismiss = { choosing = false },
-        onPick = { height -> choosing = false; onDownloadAll(height) },
+        onPick = { height -> choosing = false; onPick(height) },
     )
 }
 
