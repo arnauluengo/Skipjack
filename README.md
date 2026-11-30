@@ -2,7 +2,7 @@
 
 ![Skipino](docs/screenshots/hero.png)
 
-**A YouTube player for Android, without the ads, the tracking or the clutter.**
+**YouTube with the lights off.** An ad-free YouTube player for Android.
 
 Website: **<https://arnauluengo.github.io/Skipino/>** · Download: [releases](../../releases/latest)
 

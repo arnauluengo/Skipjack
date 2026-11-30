@@ -156,15 +156,18 @@ fun ScreenHeader(
 
 @Composable
 fun BrandMark() {
-    // The launcher's mark, fixed colours: the brand reads the same in every theme.
+    // The launcher's mark: the viewfinder and skip chevrons, green on the dark tile.
     Box(
         modifier = Modifier
             .size(width = 40.dp, height = 30.dp)
             .clip(RoundedCornerShape(11.dp))
-            .background(Brush.linearGradient(listOf(Color(0xFF7C4DFF), Color(0xFFFF2D78)))),
+            .background(Color(0xFF070C08)),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(Icons.Rounded.FastForward, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+        Icon(
+            androidx.compose.ui.res.painterResource(R.drawable.ic_launcher_foreground), contentDescription = null,
+            tint = Color(0xFF7BFF96), modifier = Modifier.size(26.dp),
+        )
     }
 }
 
