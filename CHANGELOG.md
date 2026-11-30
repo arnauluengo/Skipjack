@@ -10,6 +10,11 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.8.4
+
+### Improved
+- **The tab bar's light travels**: picking a tab now slides the tubelight pill and its glow from the old tab to the new one, in a spring, instead of cutting across. It respects "remove animations".
+
 ## 1.8.3
 
 ### New

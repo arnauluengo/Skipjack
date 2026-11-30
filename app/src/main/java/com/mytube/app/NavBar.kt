@@ -161,7 +161,8 @@ private const val BarBurstWindowMs = 700L
  *
  * Tabs: tonal surfaceVariant with a wide, very soft shadow; the active tab grows (weight
  * 2.2) and reveals its label on a primary-tinted pill lit by a small tube at its top — the
- * tubelight bar. No ripple, no outline.
+ * tubelight bar — and that pill slides to the tab picked instead of fading in place. No ripple,
+ * no outline.
  *
  * Player: as the player opens, the same capsule narrows into a compact −10 · play · +10. Everything
  * follows [PlayerMorph.progress] (read only in layer/draw lambdas), so a swipe down scrubs
@@ -244,6 +245,15 @@ internal fun NavPill(
         }
     }
 
+    // The tabs on screen (Shorts can be off) and where the tubelight's pill sits among them: a tab
+    // switch springs the light across instead of cutting it.
+    val shown = remember(ShortsSetting.enabled) { Tab.entries.filter { it != Tab.Shorts || ShortsSetting.enabled } }
+    val pillAt = remember(ShortsSetting.enabled) { Animatable(shown.indexOf(selected).coerceAtLeast(0).toFloat()) }
+    LaunchedEffect(selected, shown) {
+        val to = shown.indexOf(selected).coerceAtLeast(0).toFloat()
+        if (reduced) pillAt.snapTo(to) else pillAt.animateTo(to, spring(dampingRatio = 1f, stiffness = 600f))
+    }
+
     Box(modifier.widthIn(max = NavWidth).height(NavHeight).fillMaxWidth().onPlaced { anchors.outer = it }) {
         Box(
             modifier = Modifier
@@ -302,18 +312,54 @@ internal fun NavPill(
                         layout(constraints.maxWidth, constraints.maxHeight) { placeable.place(0, 0) }
                     }
                     .onPlaced { anchors.bar = it }
-                    // The moving pill: the selected tab's pill on its way to becoming Play
-                    // (at rest in tabs the tab draws its own, so tab switches keep their fade).
+                    // Tabs at rest: the tubelight pill and its tube, sliding between tabs. Player
+                    // open: the same slot becomes Play (see [BarAnchors.pillRect]).
                     .drawBehind {
                         val p = progress()
-                        if (p <= 0f) return@drawBehind
-                        val rect = anchors.pillRect(selected, p, playScale.value) ?: return@drawBehind
-                        // Scrubbing: the chapter track grows out of play (PlayerBar.kt), so play fades
-                        // under it rather than showing around its thinner edges.
-                        val shown = 1f - ramp(bar.scrub.value, 0f, 0.3f)
-                        if (shown <= 0f) return@drawBehind
-                        // A plain filled button: the progress hairline under the row shows how far in (0.5.37).
-                        drawRoundRect(c.primary, rect.topLeft, rect.size, CornerRadius(rect.height / 2f), alpha = shown)
+                        if (p > 0f) {
+                            val rect = anchors.pillRect(selected, p, playScale.value) ?: return@drawBehind
+                            // Scrubbing: the chapter track grows out of play (PlayerBar.kt), so play fades
+                            // under it rather than showing around its thinner edges.
+                            val playShown = 1f - ramp(bar.scrub.value, 0f, 0.3f)
+                            if (playShown <= 0f) return@drawBehind
+                            // A plain filled button: the progress hairline under the row shows how far in (0.5.37).
+                            drawRoundRect(c.primary, rect.topLeft, rect.size, CornerRadius(rect.height / 2f), alpha = playShown)
+                            return@drawBehind
+                        }
+                        val lit = 1f - ramp(shorts(), 0f, 0.25f) // the Shorts glass takes the bar over
+                        if (lit <= 0f) return@drawBehind
+                        val at = pillAt.value.coerceIn(0f, (shown.size - 1).toFloat())
+                        val i = at.toInt().coerceIn(0, shown.size - 1)
+                        val j = (i + 1).coerceAtMost(shown.size - 1)
+                        val from = anchors.rect(anchors.tabs[shown[i].ordinal]) ?: return@drawBehind
+                        val to = anchors.rect(anchors.tabs[shown[j].ordinal]) ?: from
+                        val pill = lerpRect(from, to, at - i)
+                        drawRoundRect(c.primary.copy(alpha = 0.12f * lit), pill.topLeft, pill.size, CornerRadius(pill.height / 2f))
+                        // The tube at the top of the pill and the light it throws into it, kept
+                        // inside the pill so nothing is cropped at the bar's own outline.
+                        val tubeW = 26.dp.toPx()
+                        val tubeH = 3.dp.toPx()
+                        val cx = pill.center.x
+                        val top = pill.top + 4.dp.toPx()
+                        val r = 30.dp.toPx()
+                        val shape = Path().apply {
+                            addRoundRect(RoundRect(pill.left, pill.top, pill.right, pill.bottom, CornerRadius(pill.height / 2f)))
+                        }
+                        clipPath(shape) {
+                            drawRect(
+                                brush = Brush.radialGradient(
+                                    colors = listOf(c.primary.copy(alpha = 0.34f * lit), c.primary.copy(alpha = 0f)),
+                                    center = Offset(cx, top + tubeH / 2f),
+                                    radius = r,
+                                ),
+                                topLeft = Offset(cx - r, top + tubeH / 2f - r),
+                                size = Size(r * 2, r * 2),
+                            )
+                        }
+                        drawRoundRect(
+                            c.primary.copy(alpha = lit),
+                            Offset(cx - tubeW / 2f, top), Size(tubeW, tubeH), CornerRadius(tubeH / 2f),
+                        )
                     },
             ) {
                 // ── Tabs ── (kept at the full width, centred, while the bar narrows under them)
@@ -330,7 +376,6 @@ internal fun NavPill(
                     horizontalArrangement = Arrangement.spacedBy(BarGap),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    val shown = Tab.entries.filter { it != Tab.Shorts || ShortsSetting.enabled }
                     // The selected tab's label in full when it fits its pill (at its settled width), else its
                     // short form (GitHub #39 / #70: "Subscriptions" filled or clipped its pill, worse with big fonts).
                     val labelStyle = LocalTextStyle.current.merge(TextStyle(fontWeight = FontWeight.Bold, fontSize = 14.sp))
@@ -352,16 +397,6 @@ internal fun NavPill(
                         val labelColor by animateColorAsState(
                             if (active) c.primary else c.onSurfaceVariant,
                             if (reduced) snap() else tween(220, easing = Motion.Emphasized), label = "tabContent",
-                        )
-                        // The tubelight: a tint, with the tube and its bloom drawn on top.
-                        // Fade the pill by alpha of the same color (never toward Color.Transparent).
-                        val pillColor by animateColorAsState(
-                            if (active) c.primary.copy(alpha = 0.12f) else c.primary.copy(alpha = 0f),
-                            if (reduced) snap() else tween(220, easing = Motion.Emphasized), label = "tabPill",
-                        )
-                        val lamp by animateFloatAsState(
-                            if (active) 1f else 0f,
-                            if (reduced) snap() else tween(260, easing = Motion.Emphasized), label = "tabLamp",
                         )
                         val weight by animateFloatAsState(if (active) selectedTabWeight(shown.size) else 1f, spec, label = "tabWeight")
                         val interaction = remember(t) { MutableInteractionSource() }
@@ -387,37 +422,7 @@ internal fun NavPill(
                                         view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
                                         onSelect(t)
                                     },
-                                )
-                                .drawBehind {
-                                    if (progress() > 0f) return@drawBehind
-                                    drawRoundRect(pillColor, cornerRadius = CornerRadius(size.height / 2f))
-                                    if (lamp <= 0.01f) return@drawBehind
-                                    // The tube at the top of the pill and the light it throws into it, kept
-                                    // inside the pill so nothing is cropped at the bar's own outline.
-                                    val tubeW = 26.dp.toPx()
-                                    val tubeH = 3.dp.toPx()
-                                    val cx = size.width / 2f
-                                    val top = 4.dp.toPx()
-                                    val r = 30.dp.toPx()
-                                    val pill = Path().apply {
-                                        addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(size.height / 2f)))
-                                    }
-                                    clipPath(pill) {
-                                        drawRect(
-                                            brush = Brush.radialGradient(
-                                                colors = listOf(c.primary.copy(alpha = 0.34f * lamp), c.primary.copy(alpha = 0f)),
-                                                center = Offset(cx, top + tubeH / 2f),
-                                                radius = r,
-                                            ),
-                                            topLeft = Offset(cx - r, top + tubeH / 2f - r),
-                                            size = Size(r * 2, r * 2),
-                                        )
-                                    }
-                                    drawRoundRect(
-                                        c.primary.copy(alpha = lamp),
-                                        Offset(cx - tubeW / 2f, top), Size(tubeW, tubeH), CornerRadius(tubeH / 2f),
-                                    )
-                                },
+                                ),
                         ) {
                             CompositionLocalProvider(LocalContentColor provides labelColor) {
                                 Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
