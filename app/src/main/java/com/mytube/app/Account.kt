@@ -63,7 +63,7 @@ data class PlaylistPage(val playlists: List<PlaylistRef>, val next: String?)
  * The channel page's tabs Skipjack shows (GitHub #53), by YouTube's English titles. Posts, Store,
  * Playables, Live and the rest hold nothing Skipjack plays.
  */
-enum class ChannelTab(val title: String) { Home("Home"), Videos("Videos"), Shorts("Shorts"), Playlists("Playlists") }
+enum class ChannelTab(val title: String) { Home("Home"), Videos("Videos"), Shorts("Shorts"), Playlists("Playlists"), Search("Search") }
 
 /** Where a channel shelf's "See all" goes: one of the channel's tabs, or a playlist page. */
 sealed interface ShelfLink {
@@ -517,6 +517,48 @@ object InnerTube {
         val body = if (continuation != null) JSONObject().put("continuation", continuation)
         else JSONObject().put("browseId", channelId).put("params", params)
         parseChannelShorts(postAny("browse", body))
+    }
+
+    /**
+     * YouTube's own "Search this channel" box (the page's /channel/<id>/search?query=), captured from
+     * the web player on 2026-11-30: one browse continuation holding the channel, the "search" tab and
+     * the query. Later pages come from the answer's own continuation.
+     */
+    suspend fun channelSearch(channelId: String, query: String, continuation: String? = null): FeedPage = withContext(Dispatchers.IO) {
+        val body = if (continuation != null) JSONObject().put("continuation", continuation)
+        else JSONObject().put("continuation", channelSearchToken(channelId, query))
+        parseFeed(postAny("browse", body))
+    }
+
+    /** The opaque protobuf YouTube builds for [channelSearch], one field at a time. */
+    internal fun channelSearchToken(channelId: String, query: String): String {
+        fun varint(value: Long): ByteArray {
+            var v = value
+            val out = java.io.ByteArrayOutputStream()
+            do {
+                var byte = (v and 0x7f).toInt()
+                v = v ushr 7
+                if (v != 0L) byte = byte or 0x80
+                out.write(byte)
+            } while (v != 0L)
+            return out.toByteArray()
+        }
+        fun tagged(field: Int, wire: Int, payload: ByteArray) =
+            varint((field.toLong() shl 3) or wire.toLong()) + payload
+        fun text(field: Int, value: String): ByteArray {
+            val bytes = value.toByteArray(Charsets.UTF_8)
+            return tagged(field, 2, varint(bytes.size.toLong()) + bytes)
+        }
+        fun number(field: Int, value: Long) = tagged(field, 0, varint(value))
+        /** A nested message carried as its own URL-safe base64 text (what YouTube's tokens do). */
+        fun wrapped(field: Int, inner: ByteArray) = text(field, java.util.Base64.getUrlEncoder().encodeToString(inner))
+
+        // "browse-feed<id>search": the channel's search tab, page 1.
+        val searchTab = text(2, "search") + number(6, 1) + number(7, 1) + number(12, 1) +
+            wrapped(15, number(3, 0)) + number(23, 0)
+        val inner = text(2, channelId) + wrapped(3, searchTab) + text(11, query) +
+            text(35, "browse-feed${channelId}search")
+        return java.util.Base64.getUrlEncoder().encodeToString(tagged(80226972, 2, varint(inner.size.toLong()) + inner))
     }
 
     /** A channel's Playlists tab, a page at a time. */

@@ -10,6 +10,11 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.8.3
+
+### New
+- **Search inside a channel**: the channel page has a Search tab beside Playlists. It asks YouTube for that creator's videos only, pages on as you scroll, and says so when nothing in the channel matches. Works signed out too.
+
 ## 1.8.2
 
 ### New

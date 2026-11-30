@@ -63,6 +63,10 @@ repository's GitHub releases, and the app updates itself from them.
   `Downloads.requestAll` saves and schedules once, and every page is added as it loads.
 - **Remove all downloads**: the broom in Downloads' header, with a confirmation that says how much
   space it frees (each row's bytes go after the Undo window, as a single removal does).
+- **Search inside a channel** (`ChannelState.runSearch`, `InnerTube.channelSearch`): the channel's
+  Search tab, beside Playlists. YouTube's own channel box is a browse continuation holding the
+  channel, the "search" tab and the query, built in `channelSearchToken` (its format is pinned by
+  `ChannelSearchTest`); later pages come from the answer's own continuation.
 - **Home topics** (`curatedChips`, `Screens.kt`): All, Recently updated, the first two topics
   YouTube sent, New to you.
 

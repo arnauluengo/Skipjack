@@ -40,6 +40,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material.icons.rounded.VideoLibrary
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -109,6 +110,11 @@ class ChannelState(val url: String, private val scope: CoroutineScope) {
 
     val videos = FeedState(scope) { token -> filled(InnerTube.channelVideos(channelId(), token)) }
     val shorts = FeedState(scope) { token -> InnerTube.channelShorts(channelId(), tabParams(ChannelTab.Shorts), token) }
+    /** The search tab: what's typed, and the query whose results are shown (blank = none asked yet). */
+    var searchQuery by mutableStateOf("")
+    var searchedQuery by mutableStateOf("")
+        private set
+    val search = FeedState(scope) { token -> filled(InnerTube.channelSearch(channelId(), searchedQuery, token)) }
     var playlists by mutableStateOf<List<PlaylistRef>>(emptyList())
         private set
     var playlistsLoading by mutableStateOf(false)
@@ -138,10 +144,12 @@ class ChannelState(val url: String, private val scope: CoroutineScope) {
                 when (t) {
                     ChannelTab.Home -> h.featured != null || shelves.isNotEmpty()
                     ChannelTab.Shorts -> ShortsSetting.enabled && t in h.tabs
+                    ChannelTab.Search -> false
                     else -> t in h.tabs
                 }
             }
-            return shown.ifEmpty { listOf(ChannelTab.Videos) }
+            // Search is the app's own tab, always last: beside Playlists, where YouTube keeps its box.
+            return shown.ifEmpty { listOf(ChannelTab.Videos) } + ChannelTab.Search
         }
 
     val current: ChannelTab get() = tabs.let { t -> tab.takeIf { it in t } ?: t.first() }
@@ -184,6 +192,14 @@ class ChannelState(val url: String, private val scope: CoroutineScope) {
 
     fun show(t: ChannelTab) { tab = t }
 
+    /** Runs the Search tab's box; the results replace the last search's. */
+    fun runSearch() {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) return
+        searchedQuery = q
+        search.refresh()
+    }
+
     /** What [t] shows, loaded the first time it's shown. */
     fun ensureLoaded(t: ChannelTab) {
         if (details == null) return
@@ -191,7 +207,7 @@ class ChannelState(val url: String, private val scope: CoroutineScope) {
             ChannelTab.Videos -> videos.ensureLoaded()
             ChannelTab.Shorts -> shorts.ensureLoaded()
             ChannelTab.Playlists -> if (!playlistsLoaded) loadPlaylists(more = false)
-            ChannelTab.Home -> Unit
+            ChannelTab.Home, ChannelTab.Search -> Unit
         }
     }
 
@@ -200,6 +216,7 @@ class ChannelState(val url: String, private val scope: CoroutineScope) {
             ChannelTab.Videos -> videos.loadMore()
             ChannelTab.Shorts -> shorts.loadMore()
             ChannelTab.Playlists -> loadPlaylists(more = true)
+            ChannelTab.Search -> search.loadMore()
             ChannelTab.Home -> Unit
         }
     }
@@ -269,6 +286,7 @@ fun ChannelScreen(
         ChannelTab.Videos -> state.videos.videos.size
         ChannelTab.Shorts -> state.shorts.videos.size
         ChannelTab.Playlists -> state.playlists.size
+        ChannelTab.Search -> state.search.videos.size
         ChannelTab.Home -> 0
     }
     val nearEnd by remember {
@@ -381,6 +399,33 @@ fun ChannelScreen(
                             { state.loadPlaylists(more = false) }, empty = if (state.playlistsEmpty) R.string.ui_channel_no_playlists else null,
                             alone = state.playlists.isEmpty())
                     }
+                    ChannelTab.Search -> {
+                        item(key = "channelSearch") {
+                            ListSearchField(
+                                state.searchQuery, { state.searchQuery = it },
+                                stringResource(R.string.ui_search_in_list, d.name),
+                                onSubmit = state::runSearch,
+                            )
+                        }
+                        val feed = state.search
+                        if (state.searchedQuery.isNotBlank()) {
+                            videoCards(feed.videos, columns, onOpen)
+                            feedTail(
+                                feed.loading || feed.hasMore || feed.waiting,
+                                feed.error.takeIf { feed.videos.isEmpty() }, feed::refresh,
+                                empty = null, alone = feed.videos.isEmpty(),
+                            )
+                            if (feed.loadedEmpty) item {
+                                Box(Modifier.fillParentMaxHeight()) {
+                                    EmptyState(
+                                        Icons.Rounded.SearchOff,
+                                        stringResource(R.string.ui_search_nothing_found),
+                                        stringResource(R.string.ui_search_no_matches_in, d.name, state.searchedQuery),
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -397,6 +442,7 @@ private fun tabLabel(t: ChannelTab) = when (t) {
     ChannelTab.Videos -> stringResource(R.string.ui_videos)
     ChannelTab.Shorts -> stringResource(R.string.app_tab_shorts)
     ChannelTab.Playlists -> stringResource(R.string.ui_playlists)
+    ChannelTab.Search -> stringResource(R.string.app_tab_search)
 }
 
 @Composable

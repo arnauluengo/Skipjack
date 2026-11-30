@@ -32,6 +32,7 @@ Chromecast-free TV build, widgets, tablet/fold/TV layouts.
 - Comments beside the video in fullscreen (Twitch-style pane), plus a comments tile on the portrait video.
 - Comment translation into the app's language (ML Kit, on the phone), one tap per comment.
 - Blocking from Shorts and from a channel's page (the long-press menu, the short's channel card, the channel header).
+- Search inside a channel (the channel page's Search tab, beside Playlists).
 
 ## Requested, worth doing (ranked)
 
@@ -44,9 +45,7 @@ hand, launcher shortcuts, "Open in YouTube".
    Big; skip unless it becomes the main ask.
 3. **AI-content filter / slop blocklists** (SmartTube #6023, LibreTube #8534): a channel list
    imported from the community lists, on top of the existing muted words/channels.
-4. **Search inside a channel** (asked on r/NewPipe): YouTube's channel page has a search
-   endpoint; NewPipeExtractor doesn't expose it, so it needs the InnerTube request captured.
-5. **New videos from belled channels as a page** (notifications exist already): read the RSS
+4. **New videos from belled channels as a page** (notifications exist already): read the RSS
    feeds the worker already fetches into one list.
 
 ## Rejected or out of reach
