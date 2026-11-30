@@ -136,6 +136,31 @@ html.still { scroll-behavior: auto; }
 .still .draw { animation: none !important; stroke-dashoffset: 0 !important; }
 @media (prefers-reduced-motion: reduce) { .screen-row .shot:nth-child(2), .screen-row .shot:nth-child(2):hover { transform: none; } }
 
+/* carousel */
+.carousel { position: relative; margin-top: 44px; }
+.ctrack { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none; -ms-overflow-style: none; padding: 6px 2px 26px; }
+.ctrack::-webkit-scrollbar { display: none; }
+.ctrack:focus-visible { outline: 2px solid var(--green); outline-offset: 6px; border-radius: 30px; }
+.slide { flex: 0 0 auto; width: min(300px, 74vw); scroll-snap-align: center; border-radius: 36px; background: #020503; padding: 8px;
+  box-shadow: 0 0 0 1px #ffffff12, 0 40px 90px #000a; margin: 0; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+.slide img { width: 100%; display: block; border-radius: 29px; }
+.slide:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px #7fff9c33, 0 50px 110px #000c, 0 0 60px #7fff9c12; }
+.cbtn { position: absolute; top: calc(50% - 30px); z-index: 3; width: 52px; height: 52px; border-radius: 50%; border: 0;
+  background: #0e1711; color: var(--ink); font: 700 26px/1 'Ruboto', system-ui; cursor: pointer; display: grid; place-items: center;
+  box-shadow: inset 0 0 0 1px var(--line), 0 12px 30px #0009; transition: background .2s, transform .2s, box-shadow .2s; }
+.cbtn:hover { background: var(--green); color: #04170a; transform: translateY(-1px); box-shadow: 0 14px 34px #7fff9c26; }
+.cbtn:active { transform: translateY(1px); }
+.cbtn:disabled { opacity: .25; cursor: default; }
+.cbtn.prev { left: -18px; } .cbtn.next { right: -18px; }
+.dots { display: flex; gap: 8px; justify-content: center; margin-top: 6px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: #2b3a2f; transition: width .25s, background .25s; }
+.dots i.on { width: 22px; border-radius: 4px; background: var(--green); }
+@media (max-width: 900px) {
+  .cbtn { display: none; }
+  .slide { width: min(300px, 78vw); }
+}
+
 /* features */
 .features { border-top: 1px solid var(--line); }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 56px; }
@@ -210,8 +235,8 @@ footer .right { margin-left: auto; text-align: right; }
   </a>
   <div class="links">
     <a href="#skip">Skipping</a>
-    <a href="#screens">Screens</a>
     <a href="#features">Features</a>
+    <a href="#screens">Screens</a>
     <a href="#install">Install</a>
     <a class="dl" href="https://github.com/arnauluengo/Skipjack/releases/latest/download/Skipjack.apk" download>Download</a>
   </div>
@@ -264,17 +289,7 @@ footer .right { margin-left: auto; text-align: right; }
 
 
 
-<section class="screens" id="screens">
-  <div class="wrap">
-    <div class="kicker">The app</div>
-    <h2>It looks like this.</h2>
-    <div class="screen-row">
-      <div class="shot"><img src="screenshots/home.jpg" alt="Home: topics, video cards and the five tabs"></div>
-      <div class="shot"><img src="screenshots/player.jpg" alt="The player: the picture, the bar with the three dots, comments and more videos"></div>
-      <div class="shot"><img src="screenshots/settings.jpg" alt="Settings: account, quick toggles and the category list"></div>
-    </div>
-  </div>
-</section>
+
 
 <section class="features" id="features">
   <div class="wrap">
@@ -291,6 +306,27 @@ footer .right { margin-left: auto; text-align: right; }
       <div class="fcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div><h3>Ambient light</h3><p>The page takes the bottom edge of the picture and follows it as the video plays.</p></div>
       <div class="fcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5M17 5.5a3.5 3.5 0 010 6.6M18 20c0-2.4-.7-4.2-2-5.4"/></svg></div><h3>Several accounts</h3><p>Sign in with more than one, switch from the avatar with a double tap or a hold.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="screens" id="screens">
+  <div class="wrap">
+    <div class="kicker">The app</div>
+    <h2>It looks like this.</h2>
+    <div class="carousel">
+      <button class="cbtn prev" id="shotPrev" aria-label="Previous screenshot">‹</button>
+      <div class="ctrack" id="shotTrack" tabindex="0" aria-label="Screenshots of the app">
+        <figure class="slide"><img src="screenshots/home.jpg" alt="Home: topics, video cards and the five tabs"></figure>
+        <figure class="slide"><img src="screenshots/player.jpg" alt="The player: picture, the bar with the three dots, comments and more videos"></figure>
+        <figure class="slide"><img src="screenshots/settings.jpg" alt="Settings: account, quick toggles and the categories"></figure>
+        <figure class="slide"><img src="screenshots/library.jpg" alt="Library: continue watching, lists and downloads"></figure>
+        <figure class="slide"><img src="screenshots/search.jpg" alt="Search: an ad-free search page"></figure>
+        <figure class="slide"><img src="screenshots/focus.jpg" alt="Focus mode: a search button instead of the feed"></figure>
+        <figure class="slide"><img src="screenshots/fullscreen.jpg" alt="Fullscreen: the player settings card over the picture"></figure>
+      </div>
+      <button class="cbtn next" id="shotNext" aria-label="Next screenshot">›</button>
+    </div>
+    <div class="dots" id="shotDots" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -377,6 +413,33 @@ if (c && !reduce) {
     if (document.hidden) cancelAnimationFrame(raf); else raf = requestAnimationFrame(tick);
   });
 }
+
+// screenshots: arrows, dots, drag and the keyboard move one slide at a time
+(() => {
+  const track = document.getElementById('shotTrack');
+  if (!track) return;
+  const slides = [...track.querySelectorAll('.slide')];
+  const dots = document.getElementById('shotDots');
+  const prev = document.getElementById('shotPrev');
+  const next = document.getElementById('shotNext');
+  slides.forEach(() => dots.appendChild(document.createElement('i')));
+  const at = () => Math.round(track.scrollLeft / (slides[0].offsetWidth + 22));
+  const paint = () => {
+    const i = Math.max(0, Math.min(slides.length - 1, at()));
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+    if (prev) prev.disabled = track.scrollLeft < 8;
+    if (next) next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8;
+  };
+  const go = i => track.scrollTo({ left: i * (slides[0].offsetWidth + 22), behavior: 'smooth' });
+  prev && prev.addEventListener('click', () => go(at() - 1));
+  next && next.addEventListener('click', () => go(at() + 1));
+  track.addEventListener('scroll', paint, { passive: true });
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(at() + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(at() - 1); }
+  });
+  paint(); addEventListener('resize', paint);
+})();
 </script>
 </body>
 </html>
