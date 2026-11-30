@@ -81,3 +81,5 @@ Open issues ranked by reactions, from the clients people use instead of the YouT
 ## 2026-11-30T08:07Z
 
 - [[BUG]: playback error after a few minutes](https://github.com/yuliskov/SmartTube/issues/5963) — yuliskov/SmartTube, 17 pts
+
+<!-- 2026-11-30T11:07Z: nothing new -->
