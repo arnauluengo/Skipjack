@@ -128,4 +128,6 @@
     <string name="settings_focus_note">Suscripciones, búsqueda, Biblioteca y el reproductor funcionan igual. También vale un tramo que cruza la medianoche (22:00 a 06:00).</string>
     <string name="settings_focus_summary_on">Activo hasta que lo desactives</string>
     <string name="settings_focus_summary_hours">%1$s a %2$s todos los días</string>
+    <string name="settings_auto_update">Instalar actualizaciones sola</string>
+    <string name="settings_auto_update_line">Al salir de la app, una actualización descargada se instala sola; no mientras suena algo ni con datos móviles. Desactivado: el botón Update espera tu toque.</string>
 </resources>

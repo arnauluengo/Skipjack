@@ -128,4 +128,6 @@
     <string name="settings_focus_note">Inscrições, pesquisa, Biblioteca e o player funcionam normalmente. Um período que passa da meia-noite (22:00 a 06:00) também vale.</string>
     <string name="settings_focus_summary_on">Ativo até você desativar</string>
     <string name="settings_focus_summary_hours">%1$s até %2$s todos os dias</string>
+    <string name="settings_auto_update">Instalar atualizações sozinho</string>
+    <string name="settings_auto_update_line">Ao sair do app, uma atualização baixada se instala sozinha; não enquanto algo está tocando nem em dados móveis. Desligado: o botão Update espera o seu toque.</string>
 </resources>

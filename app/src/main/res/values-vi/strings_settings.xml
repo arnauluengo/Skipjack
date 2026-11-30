@@ -126,4 +126,6 @@
     <string name="settings_focus_note">Đăng ký, tìm kiếm, Thư viện và trình phát vẫn như thường. Khoảng qua nửa đêm (22:00–06:00) cũng được.</string>
     <string name="settings_focus_summary_on">Bật cho đến khi bạn tắt</string>
     <string name="settings_focus_summary_hours">%1$s đến %2$s mỗi ngày</string>
+    <string name="settings_auto_update">Tự cài bản cập nhật</string>
+    <string name="settings_auto_update_line">Khi bạn rời ứng dụng, bản cập nhật đã tải sẽ tự cài — không khi đang phát hay dùng dữ liệu di động. Tắt: nút Update chờ bạn nhấn.</string>
 </resources>

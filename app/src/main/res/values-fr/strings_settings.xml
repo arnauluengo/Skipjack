@@ -128,4 +128,6 @@
     <string name="settings_focus_note">Abonnements, recherche, Bibliothèque et lecteur fonctionnent normalement. Une plage qui passe minuit (22:00 à 06:00) marche aussi.</string>
     <string name="settings_focus_summary_on">Actif jusqu’à ce que vous le désactiviez</string>
     <string name="settings_focus_summary_hours">%1$s à %2$s chaque jour</string>
+    <string name="settings_auto_update">Installer les mises à jour tout seul</string>
+    <string name="settings_auto_update_line">En quittant l’app, une mise à jour téléchargée s’installe seule — pas pendant une lecture ni en données mobiles. Désactivé : le bouton Update attend votre appui.</string>
 </resources>

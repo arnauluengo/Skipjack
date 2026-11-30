@@ -129,4 +129,6 @@
     <string name="settings_focus_note">Подписки, поиск, Библиотека и плеер работают как обычно. Подойдёт и промежуток через полночь (22:00–06:00).</string>
     <string name="settings_focus_summary_on">Включён, пока вы его не выключите</string>
     <string name="settings_focus_summary_hours">%1$s – %2$s каждый день</string>
+    <string name="settings_auto_update">Устанавливать обновления самому</string>
+    <string name="settings_auto_update_line">При выходе из приложения скачанное обновление установится само — не во время воспроизведения и не через мобильные данные. Выключено: кнопка Update ждёт нажатия.</string>
 </resources>

@@ -96,9 +96,11 @@ Google's ML Kit, on the device. There is no analytics and no tracking SDK.
 Hosting or redistributing the media is not covered by that. SponsorBlock's data is CC BY-NC-SA,
 so this app must not be used commercially.
 
-**How do updates work?** Once a day, and on the first start after a new version, MyTube asks
-GitHub for its latest release. A newer one shows an **Update** pill on Home: tap it to read the
-notes and install in place.
+**How do updates work?** Every six hours (and on the first start after a new version) MyTube asks
+its own GitHub releases for the latest. A newer one downloads over Wi-Fi and **installs by itself
+when you leave the app** (Settings › About turns that off; it never installs while something is
+playing or on mobile data). The **Update** pill on Home shows what's new and installs on a tap if
+you'd rather do it now.
 
 **Known limits**: videos that need a PO token (age-restricted, some live) can't play — that's
 upstream NewPipeExtractor's open issue, same as every other third-party client.
@@ -110,6 +112,12 @@ upstream NewPipeExtractor's open issue, same as every other third-party client.
 `https://api.github.com/repos/arnauluengo/MyTube/releases`. Publishing from a fork means replacing
 that URL in `AppUpdate.RELEASES_URL`, and **always sign with the same key**: a release signed with
 another one can't install over the app already on the phone.
+
+## Contact
+
+Bugs and ideas: the **Email the developer** row in Settings › About, or
+[an issue](https://github.com/arnauluengo/MyTube/issues). The in-app problem report
+(Settings › About) comes with the log already attached.
 
 ## Credits
 

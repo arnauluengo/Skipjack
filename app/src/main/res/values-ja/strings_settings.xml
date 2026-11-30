@@ -126,4 +126,6 @@
     <string name="settings_focus_note">登録チャンネル、検索、ライブラリ、プレーヤーは通常どおりです。日をまたぐ時間帯（22:00〜06:00）も使えます。</string>
     <string name="settings_focus_summary_on">オフにするまでオン</string>
     <string name="settings_focus_summary_hours">毎日 %1$s〜%2$s</string>
+    <string name="settings_auto_update">更新を自動でインストール</string>
+    <string name="settings_auto_update_line">アプリを離れると、ダウンロード済みの更新が自動でインストールされます（再生中やモバイルデータでは行いません）。オフ：Update ボタンがタップを待ちます。</string>
 </resources>

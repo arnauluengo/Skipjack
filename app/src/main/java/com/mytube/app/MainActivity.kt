@@ -198,6 +198,12 @@ class MainActivity : ComponentActivity() {
         AppUpdate.onWindowResumed(this)
     }
 
+    override fun onStop() {
+        super.onStop()
+        // Leaving: an update that's ready installs itself (unless something's playing; Updater.installIfDue).
+        if (!isChangingConfigurations) AppUpdate.installIfDue(this)
+    }
+
     override fun onDestroy() {
         if (current?.get() === this) current = null
         super.onDestroy()

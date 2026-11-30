@@ -145,4 +145,6 @@
     <string name="settings_focus_note">Subskrypcje, wyszukiwanie, Biblioteka i odtwarzacz działają jak zwykle. Przedział przez północ (22:00–06:00) też działa.</string>
     <string name="settings_focus_summary_on">Włączony, dopóki go nie wyłączysz</string>
     <string name="settings_focus_summary_hours">%1$s–%2$s codziennie</string>
+    <string name="settings_auto_update">Instaluj aktualizacje sam</string>
+    <string name="settings_auto_update_line">Po wyjściu z aplikacji pobrana aktualizacja instaluje się sama — nie w trakcie odtwarzania ani przez dane komórkowe. Wyłączone: przycisk Update czeka na dotknięcie.</string>
 </resources>

@@ -61,6 +61,10 @@ import java.util.concurrent.Executors
  */
 @OptIn(UnstableApi::class)
 class PlaybackService : MediaSessionService() {
+    companion object {
+        /** The engine is playing right now: the automatic update waits for it to be quiet. */
+        @Volatile var playing = false
+    }
 
     private var session: MediaSession? = null
     private val resolver = MoreExecutors.listeningDecorator(Executors.newFixedThreadPool(2))
@@ -168,6 +172,7 @@ class PlaybackService : MediaSessionService() {
     private var widgets: WidgetBridge? = null
 
     override fun onDestroy() {
+        playing = false
         UpNextHold.unbind()
         SleepTimer.unbind()
         liveGuard?.release()

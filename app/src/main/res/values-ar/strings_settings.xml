@@ -131,4 +131,6 @@
     <string name="settings_focus_note">الاشتراكات والبحث والمكتبة والمشغّل تعمل كالمعتاد. الفترة التي تعبر منتصف الليل (22:00 إلى 06:00) مناسبة أيضًا.</string>
     <string name="settings_focus_summary_on">مفعّل حتى توقفه</string>
     <string name="settings_focus_summary_hours">من %1$s إلى %2$s يوميًا</string>
+    <string name="settings_auto_update">تثبيت التحديثات تلقائيًا</string>
+    <string name="settings_auto_update_line">عند مغادرة التطبيق يُثبَّت التحديث الذي تم تنزيله تلقائيًا — ليس أثناء التشغيل أو عبر بيانات الجوال. مغلق: ينتظر زر Update لمستك.</string>
 </resources>

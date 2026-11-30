@@ -563,7 +563,7 @@ private fun deliverReport(context: Context, player: PlayerState?, title: String,
 }
 
 /** The developer's address for problem reports; empty in a fork = the share sheet. */
-internal const val DeveloperEmail = ""
+internal const val DeveloperEmail = "arnauluengo5@gmail.com"
 
 /**
  * Under a video that has shown the spinner for [StuckAfterMs] ([PlayerState.stuck]): it says so and offers

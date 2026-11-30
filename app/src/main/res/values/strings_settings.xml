@@ -144,4 +144,6 @@
     <string name="settings_focus_note">Subscriptions, search, Library and the player work as usual. A stretch past midnight (22:00 to 06:00) works too.</string>
     <string name="settings_focus_summary_on">On until you turn it off</string>
     <string name="settings_focus_summary_hours">%1$s to %2$s every day</string>
+    <string name="settings_auto_update">Install updates by itself</string>
+    <string name="settings_auto_update_line">When you leave the app, a downloaded update installs itself — not while something is playing or on mobile data. Off: the Update button waits for your tap.</string>
 </resources>

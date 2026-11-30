@@ -10,6 +10,12 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.6.0
+
+### New
+- **Updates install by themselves.** With **Install updates by itself** on (Settings › About, on by default), a release published on GitHub downloads over Wi-Fi and installs when you leave the app — never while something is playing, on mobile data, or without the install permission. The check runs every six hours now, not once a day.
+- **Contact**: About has an **Email the developer** row, and problem reports go to it too.
+
 ## 1.5.0
 
 ### New

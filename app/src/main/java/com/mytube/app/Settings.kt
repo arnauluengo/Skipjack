@@ -101,6 +101,7 @@ import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.NotificationsNone
 import androidx.compose.material.icons.rounded.FilterCenterFocus
 import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Person
@@ -988,6 +989,8 @@ private fun entries(): List<Entry> = buildList {
     add(Entry(ap, "ambient", str(R.string.settings_ambient_title), listOf(str(R.string.settings_ambient_line))))
     add(Entry(ap, "theme", str(R.string.settings_theme), listOf(str(R.string.ui_theme_wallpaper)) + SKIPII_THEMES.map { it.name }))
     add(Entry(SettingsPage.Language, "lang", str(R.string.language_title), AppLanguage.choices.map { it.name } + str(R.string.language_phone)))
+    add(Entry(SettingsPage.About, "auto_update", str(R.string.settings_auto_update), listOf(str(R.string.settings_auto_update_line))))
+    add(Entry(SettingsPage.About, "contact", str(R.string.settings_email_developer), listOf(DeveloperEmail)))
     val nt = SettingsPage.Notifications
     add(Entry(nt, "system", str(R.string.settings_system_notifications), listOf(str(R.string.settings_system_notifications_line))))
     Bells.on.values.forEach { ch -> ch.name?.let { add(Entry(nt, "bell_${ch.id}", it, listOf(str(R.string.settings_bell_line)))) } }
@@ -2095,7 +2098,7 @@ private fun AboutPage(player: PlayerState) {
     var whatsNew by remember { mutableStateOf(false) }
     Spacer(Modifier.height(14.dp))
     val sendReport = rememberProblemReportSender(player)
-    Joined(3) { i, shape ->
+    Joined(4) { i, shape ->
         if (i == 0) {
             LinkSetting("version", shape, Icons.Rounded.SystemUpdateAlt, stringResource(R.string.settings_version, BuildConfig.VERSION_NAME), updateStatus()) {
                 if (AppUpdate.available != null) whatsNew = true else AppUpdate.checkNow()
@@ -2105,11 +2108,26 @@ private fun AboutPage(player: PlayerState) {
             // to paste into an issue or an e-mail.
             val line = stringResource(if (CrashLog.unshared) R.string.settings_crash_saved else R.string.settings_crash_none)
             LinkSetting("crash", shape, Icons.Rounded.BugReport, stringResource(R.string.settings_crash_title), line, onClick = sendReport)
-        } else {
+        } else if (i == 2) {
             LinkSetting("source", shape, Icons.Rounded.Code, stringResource(R.string.settings_source), stringResource(R.string.settings_source_line)) {
                 context.openOrSay(Intent(Intent.ACTION_VIEW, Uri.parse(SourceUrl))) { player.actionMessage = it }
             }
+        } else {
+            // Straight to the fork's own address (the problem report goes there too).
+            LinkSetting("contact", shape, Icons.Rounded.Email, stringResource(R.string.settings_email_developer), DeveloperEmail) {
+                context.openOrSay(
+                    Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$DeveloperEmail")).putExtra(Intent.EXTRA_SUBJECT, "MyTube"),
+                ) { player.actionMessage = it }
+            }
         }
+    }
+    Spacer(Modifier.height(14.dp))
+    Joined(1) { _, shape ->
+        SwitchSetting(
+            "auto_update", shape,
+            stringResource(R.string.settings_auto_update), stringResource(R.string.settings_auto_update_line),
+            AppUpdate.auto, icon = Icons.Rounded.SystemUpdateAlt,
+        ) { AppUpdate.chooseAuto(it) }
     }
     // GitHub #59: Skipii takes youtube.com / youtu.be links, but Android 12+ only hands them over once allowed
     // under the app's "Open by default" (an app can't verify a domain that isn't its own), and never while the

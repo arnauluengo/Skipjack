@@ -126,4 +126,6 @@
     <string name="settings_focus_note">Langganan, pencarian, Pustaka, dan pemutar tetap seperti biasa. Rentang yang melewati tengah malam (22:00–06:00) juga bisa.</string>
     <string name="settings_focus_summary_on">Aktif sampai Anda mematikannya</string>
     <string name="settings_focus_summary_hours">%1$s sampai %2$s setiap hari</string>
+    <string name="settings_auto_update">Pasang pembaruan sendiri</string>
+    <string name="settings_auto_update_line">Saat Anda keluar dari aplikasi, pembaruan yang sudah diunduh dipasang sendiri — tidak saat sedang memutar atau di data seluler. Mati: tombol Update menunggu ketukan Anda.</string>
 </resources>

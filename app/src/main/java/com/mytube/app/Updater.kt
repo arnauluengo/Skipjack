@@ -91,7 +91,7 @@ object AppUpdate {
      */
     private const val RELEASES_URL = "https://api.github.com/repos/arnauluengo/MyTube/releases"
     private const val APK_ASSET = "MyTube.apk"
-    private const val CHECK_EVERY_MS = 24 * 60 * 60 * 1000L
+    private const val CHECK_EVERY_MS = 6 * 60 * 60 * 1000L
     /** A check that failed (offline, rate limit) tries again after this, not a day later. */
     private const val RETRY_AFTER_MS = 60 * 60 * 1000L
     private const val KEY_NEXT_CHECK = "next_check"
@@ -139,6 +139,9 @@ object AppUpdate {
     /** A check is on its way (Settings › About shows it). */
     var checking by mutableStateOf(false)
         private set
+    /** A ready update installs by itself when the app is left (Settings › About). */
+    var auto by mutableStateOf(true)
+        private set
     /** The button pops in only the first time it shows in this process. */
     internal var announced = false
 
@@ -153,6 +156,7 @@ object AppUpdate {
     fun init(context: Context) {
         app = context.applicationContext
         prefs = app.getSharedPreferences("update", Context.MODE_PRIVATE)
+        auto = prefs.getBoolean("auto", true)
         // Shown straight away from the last check; the daily check corrects it.
         available = savedRelease()?.takeIf { isNewer(it.version) }
         // An installed update leaves its APK behind; keep only the one still to install.
@@ -191,6 +195,25 @@ object AppUpdate {
             if (newer != available) { available = newer; phase = Phase.Ready }
             if (newer != null && !metered()) apkFor(newer)
         }
+    }
+
+    fun chooseAuto(value: Boolean) {
+        auto = value
+        prefs.edit().putBoolean("auto", value).apply()
+    }
+
+    /**
+     * Called as the app is left (MainActivity.onStop): a newer release that's already there installs without a
+     * tap. Never while the engine is playing (the install would cut the sound off), never without the unknown-apps
+     * permission (that page would open over Home), and never on a metered connection (the download waits for Wi-Fi).
+     */
+    fun installIfDue(context: Context) {
+        if (!auto) return
+        if (available == null || phase == Phase.Downloading || phase == Phase.Installing) return
+        if (PlaybackService.playing || metered()) return
+        if (!app.packageManager.canRequestPackageInstalls()) return
+        AppLog.i(TAG, "update: installing ${available?.version} by itself")
+        install(context)
     }
 
     /** The What's new sheet's Update button. */

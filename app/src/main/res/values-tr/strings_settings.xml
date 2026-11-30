@@ -127,4 +127,6 @@
     <string name="settings_focus_note">Abonelikler, arama, Kitaplık ve oynatıcı normal çalışır. Gece yarısını geçen aralık (22:00–06:00) da olur.</string>
     <string name="settings_focus_summary_on">Kapatana kadar açık</string>
     <string name="settings_focus_summary_hours">Her gün %1$s – %2$s</string>
+    <string name="settings_auto_update">Güncellemeleri kendi kur</string>
+    <string name="settings_auto_update_line">Uygulamadan çıkınca indirilen güncelleme kendiliğinden kurulur — bir şey çalarken veya mobil veride değil. Kapalı: Update düğmesi dokunuşunu bekler.</string>
 </resources>

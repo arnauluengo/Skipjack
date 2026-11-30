@@ -128,4 +128,6 @@
     <string name="settings_focus_note">Iscrizioni, ricerca, Libreria e lettore funzionano come sempre. Va bene anche un intervallo oltre la mezzanotte (22:00–06:00).</string>
     <string name="settings_focus_summary_on">Attiva finché non la disattivi</string>
     <string name="settings_focus_summary_hours">%1$s–%2$s ogni giorno</string>
+    <string name="settings_auto_update">Installa gli aggiornamenti da solo</string>
+    <string name="settings_auto_update_line">Uscendo dall’app, un aggiornamento scaricato si installa da solo — non mentre qualcosa suona o con i dati mobili. Spento: il pulsante Update aspetta il tuo tocco.</string>
 </resources>

@@ -127,4 +127,6 @@
     <string name="settings_focus_note">Abos, Suche, Bibliothek und Player funktionieren wie immer. Ein Zeitraum über Mitternacht (22:00 bis 06:00) geht auch.</string>
     <string name="settings_focus_summary_on">An, bis du ihn ausschaltest</string>
     <string name="settings_focus_summary_hours">%1$s bis %2$s täglich</string>
+    <string name="settings_auto_update">Updates selbst installieren</string>
+    <string name="settings_auto_update_line">Beim Verlassen der App installiert sich ein heruntergeladenes Update selbst — nicht während einer Wiedergabe oder über mobile Daten. Aus: der Update-Knopf wartet auf dich.</string>
 </resources>

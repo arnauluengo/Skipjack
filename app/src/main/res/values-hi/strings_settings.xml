@@ -127,4 +127,6 @@
     <string name="settings_focus_note">सदस्यताएँ, खोज, लाइब्रेरी और प्लेयर सामान्य रूप से चलते हैं। आधी रात पार करने वाला समय (22:00 से 06:00) भी ठीक है।</string>
     <string name="settings_focus_summary_on">जब तक आप बंद न करें, चालू</string>
     <string name="settings_focus_summary_hours">हर दिन %1$s से %2$s</string>
+    <string name="settings_auto_update">अपडेट अपने आप इंस्टॉल करें</string>
+    <string name="settings_auto_update_line">ऐप छोड़ते ही डाउनलोड किया गया अपडेट अपने आप इंस्टॉल हो जाता है — चलते समय या मोबाइल डेटा पर नहीं। बंद: Update बटन आपके टैप का इंतज़ार करता है।</string>
 </resources>

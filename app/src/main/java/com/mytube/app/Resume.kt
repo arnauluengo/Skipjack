@@ -197,6 +197,7 @@ class ResumeSaver(private val player: Player) : Player.Listener {
     }
 
     override fun onIsPlayingChanged(isPlaying: Boolean) {
+        PlaybackService.playing = isPlaying
         handler.removeCallbacks(tick)
         if (isPlaying) handler.postDelayed(tick, 5_000) else saveNow()
     }
