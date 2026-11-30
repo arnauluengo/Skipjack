@@ -15,7 +15,7 @@ import javax.crypto.spec.GCMParameterSpec
  * encrypted with a key that lives in the Android Keystore (never in app storage), so the
  * cookies on disk are useless without this device's hardware-backed key.
  */
-class SecureStore(context: Context, name: String) {
+class SecureStore(context: Context, private val name: String) {
     private val prefs = context.getSharedPreferences(name, Context.MODE_PRIVATE)
 
     fun put(key: String, value: String?) {
