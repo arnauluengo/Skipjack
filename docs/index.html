@@ -71,7 +71,20 @@ h1 .cur { display: inline-block; width: .46em; height: .78em; background: var(--
 .actions { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
 .btn { display: inline-flex; align-items: center; gap: 9px; padding: 15px 24px; border-radius: 12px; font-weight: 800; font-size: 15px;
   transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s, background .18s; }
-.btn.primary { background: var(--green); color: #04170a; box-shadow: 0 0 0 0 #7fff9c00, 0 14px 40px #7fff9c22; }
+.btn.primary { position: relative; overflow: hidden; background: var(--green); color: #04170a;
+  box-shadow: 0 0 0 0 #7fff9c00, 0 14px 40px #7fff9c22; animation: call 3.6s ease-in-out infinite; }
+.btn.primary > * { position: relative; z-index: 1; }
+.btn.primary::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 32%, #ffffff66 50%, transparent 68%);
+  transform: translateX(-130%); animation: sheen 3.6s ease-in-out infinite; }
+@keyframes call {
+  0%, 100% { box-shadow: 0 0 0 0 #7fff9c00, 0 14px 40px #7fff9c22; }
+  42% { box-shadow: 0 0 0 9px #7fff9c14, 0 16px 54px #7fff9c40; }
+  56% { box-shadow: 0 0 0 0 #7fff9c00, 0 14px 40px #7fff9c22; }
+}
+@keyframes sheen { 0%, 52% { transform: translateX(-130%) } 72%, 100% { transform: translateX(130%) } }
+.btn.primary:hover { animation: none; transform: translateY(-2px); }
+.btn.primary:hover::after { animation: none; }
 .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 0 0 6px #7fff9c14, 0 18px 44px #7fff9c2b; text-decoration: none; }
 .btn.ghost { background: #0e1711; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .btn.ghost:hover { transform: translateY(-2px); background: #132016; text-decoration: none; }
@@ -82,8 +95,6 @@ h1 .cur { display: inline-block; width: .46em; height: .78em; background: var(--
 .phone-hero { display: flex; justify-content: center; position: relative; }
 .phone { width: min(320px, 88%); border-radius: 44px; background: #020503; padding: 9px; box-shadow: 0 0 0 1px #ffffff14, 0 50px 120px #000c, 0 0 80px #7fff9c14; }
 .phone img { width: 100%; border-radius: 36px; display: block; }
-.hero .scroll { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 2; font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: #5d7262; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.hero .scroll i { width: 1px; height: 34px; background: linear-gradient(var(--green-dim), transparent); display: block; animation: drip 2.2s ease-in-out infinite; transform-origin: top; }
 @keyframes drip { 0% { transform: scaleY(.2); opacity: .2 } 50% { transform: scaleY(1); opacity: 1 } 100% { transform: scaleY(.2); opacity: .2 } }
 
 /* section base */
@@ -170,8 +181,7 @@ footer .right { margin-left: auto; text-align: right; }
 @keyframes draw { to { stroke-dashoffset: 0 } }
 @media (prefers-reduced-motion: reduce) {
   [data-enter], .draw { animation: none; opacity: 1; transform: none; stroke-dashoffset: 0 }
-  .playhead, .track .played, .ambient .glow, h1 .cur, .hero .scroll i { animation: none }
-  html { scroll-behavior: auto }
+  .playhead, .track .played, .ambient .glow, h1 .cur,   html { scroll-behavior: auto }
 }
 
 @media (max-width: 900px) {
@@ -203,7 +213,7 @@ footer .right { margin-left: auto; text-align: right; }
     <a href="#screens">Screens</a>
     <a href="#features">Features</a>
     <a href="#install">Install</a>
-    <a class="dl" href="https://github.com/arnauluengo/Skipjack/releases/latest/download/Skipjack.apk">Download</a>
+    <a class="dl" href="https://github.com/arnauluengo/Skipjack/releases/latest/download/Skipjack.apk" download>Download</a>
   </div>
 </nav>
 
@@ -215,7 +225,7 @@ footer .right { margin-left: auto; text-align: right; }
       <h1 data-enter="2">skipjack<span class="cur" aria-hidden="true"></span></h1>
       <p class="lead" data-enter="3">YouTube with the lights off. <b>No ads, no tracking</b>, no feed fighting you — your subscriptions, downloads and Shorts, quietly.</p>
       <div class="actions" data-enter="4">
-        <a class="btn primary" href="https://github.com/arnauluengo/Skipjack/releases/latest/download/Skipjack.apk">
+        <a class="btn primary" href="https://github.com/arnauluengo/Skipjack/releases/latest/download/Skipjack.apk" download>
           <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
           Download Skipjack.apk
         </a>
@@ -230,7 +240,6 @@ footer .right { margin-left: auto; text-align: right; }
       <div class="phone"><img src="screenshots/home.jpg" alt="Skipjack's Home feed: topics, video cards and the tab bar"></div>
     </div>
   </div>
-  <div class="scroll" aria-hidden="true">SCROLL<i></i></div>
 </header>
 
 <section class="skip" id="skip">
@@ -307,7 +316,7 @@ footer .right { margin-left: auto; text-align: right; }
       <div class="step"><h3>Open it</h3><p>Sign in with Google if you want your feeds, or use search and channels signed out. New releases install themselves.</p></div>
     </div>
     <div class="call">
-      <a class="btn primary" href="https://github.com/arnauluengo/Skipjack/releases/latest/download/Skipjack.apk">Download Skipjack.apk</a>
+      <a class="btn primary" href="https://github.com/arnauluengo/Skipjack/releases/latest/download/Skipjack.apk" download>Download Skipjack.apk</a>
       <a class="btn ghost" href="https://github.com/arnauluengo/Skipjack/releases">All releases</a>
       <span class="small">Android 8.0 or newer · 20 MB · signed with the same key every time</span>
     </div>
