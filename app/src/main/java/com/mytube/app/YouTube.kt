@@ -64,6 +64,8 @@ data class VideoItem(
     val upcoming: Boolean = false,
     /** When an [upcoming] stream is due to start, epoch seconds; 0 when the card didn't say. */
     val startsAt: Long = 0,
+    /** YouTube labels it as made with AI (altered or synthetic content); read from the card's badges only. */
+    val ai: Boolean = false,
 )
 
 /** Tokens YouTube puts on a signed-in card for its feedback items; sent back as they are ([InnerTube.sendFeedback]). */

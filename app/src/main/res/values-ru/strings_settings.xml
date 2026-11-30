@@ -133,4 +133,10 @@
     <string name="settings_auto_update_line">При выходе из приложения скачанное обновление установится само — не во время воспроизведения и не через мобильные данные. Выключено: кнопка Update ждёт нажатия.</string>
     <string name="settings_contact_title">Написать автору</string>
     <string name="settings_contact_line">Ошибка, идея или просто привет — напишите, я отвечу.</string>
+    <string name="settings_your_feed">Ваша лента</string>
+    <string name="settings_ai_title">Скрывать видео, сделанные ИИ</string>
+    <string name="settings_ai_line">По метке YouTube на видео; только Главная и Подписки</string>
+    <string name="settings_blocked_count">Заблокировано: %1$s</string>
+    <string name="settings_ai_hidden">Видео ИИ скрыты</string>
+    <string name="settings_your_feed_note">Блокировка убирает видео канала с Главной, из Подписок, поиска и «Других видео» — но не из истории и сохранённых списков.</string>
 </resources>

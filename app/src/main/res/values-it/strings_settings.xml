@@ -132,4 +132,10 @@
     <string name="settings_auto_update_line">Uscendo dall’app, un aggiornamento scaricato si installa da solo — non mentre qualcosa suona o con i dati mobili. Spento: il pulsante Update aspetta il tuo tocco.</string>
     <string name="settings_contact_title">Contatta chi ha fatto l’app</string>
     <string name="settings_contact_line">Un bug, un’idea o solo un saluto: scrivimi e ti rispondo.</string>
+    <string name="settings_your_feed">Il tuo feed</string>
+    <string name="settings_ai_title">Nascondi i video fatti con l’IA</string>
+    <string name="settings_ai_line">Segue l’etichetta di YouTube sul video; solo Home e Iscrizioni</string>
+    <string name="settings_blocked_count">Bloccati: %1$s</string>
+    <string name="settings_ai_hidden">Video IA nascosti</string>
+    <string name="settings_your_feed_note">Bloccare toglie i video di un canale da Home, Iscrizioni, ricerca e Altri video; non dalla cronologia o dalle liste salvate.</string>
 </resources>

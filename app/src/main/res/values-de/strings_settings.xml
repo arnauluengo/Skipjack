@@ -131,4 +131,10 @@
     <string name="settings_auto_update_line">Beim Verlassen der App installiert sich ein heruntergeladenes Update selbst — nicht während einer Wiedergabe oder über mobile Daten. Aus: der Update-Knopf wartet auf dich.</string>
     <string name="settings_contact_title">Den Entwickler kontaktieren</string>
     <string name="settings_contact_line">Ein Fehler, eine Idee oder ein Hallo: schreib mir, ich antworte.</string>
+    <string name="settings_your_feed">Dein Feed</string>
+    <string name="settings_ai_title">Mit KI gemachte Videos ausblenden</string>
+    <string name="settings_ai_line">Folgt YouTubes eigener Kennzeichnung; nur Start und Abos</string>
+    <string name="settings_blocked_count">Blockiert: %1$s</string>
+    <string name="settings_ai_hidden">KI-Videos ausgeblendet</string>
+    <string name="settings_your_feed_note">Blockieren hält die Videos eines Kanals aus Start, Abos, Suche und Weitere Videos heraus — nicht aus deinem Verlauf oder gespeicherten Listen.</string>
 </resources>

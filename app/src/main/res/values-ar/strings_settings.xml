@@ -135,4 +135,10 @@
     <string name="settings_auto_update_line">عند مغادرة التطبيق يُثبَّت التحديث الذي تم تنزيله تلقائيًا — ليس أثناء التشغيل أو عبر بيانات الجوال. مغلق: ينتظر زر Update لمستك.</string>
     <string name="settings_contact_title">تواصل مع من صنع التطبيق</string>
     <string name="settings_contact_line">خطأ أو فكرة أو مجرد تحية: راسلني وسأرد.</string>
+    <string name="settings_your_feed">موجزك</string>
+    <string name="settings_ai_title">إخفاء الفيديوهات المصنوعة بالذكاء الاصطناعي</string>
+    <string name="settings_ai_line">يتبع علامة YouTube على الفيديو؛ الرئيسية والاشتراكات فقط</string>
+    <string name="settings_blocked_count">المحظورة: %1$s</string>
+    <string name="settings_ai_hidden">فيديوهات الذكاء الاصطناعي مخفية</string>
+    <string name="settings_your_feed_note">الحظر يبعد فيديوهات القناة عن الرئيسية والاشتراكات والبحث والمزيد من الفيديوهات، لا عن سجلك أو قوائمك المحفوظة.</string>
 </resources>

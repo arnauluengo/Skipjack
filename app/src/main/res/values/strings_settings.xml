@@ -148,4 +148,10 @@
     <string name="settings_auto_update_line">When you leave the app, a downloaded update installs itself — not while something is playing or on mobile data. Off: the Update button waits for your tap.</string>
     <string name="settings_contact_title">Contact the creator</string>
     <string name="settings_contact_line">A bug, an idea, or a hello: write to me and I’ll answer.</string>
+    <string name="settings_your_feed">Your feed</string>
+    <string name="settings_ai_title">Hide videos made with AI</string>
+    <string name="settings_ai_line">Follows YouTube\'s own label on the video; Home and Subscriptions only</string>
+    <string name="settings_blocked_count">Blocked: %1$s</string>
+    <string name="settings_ai_hidden">AI videos hidden</string>
+    <string name="settings_your_feed_note">Blocking keeps a channel\'s videos out of Home, Subscriptions, search and More videos — not out of your History or the lists you saved.</string>
 </resources>

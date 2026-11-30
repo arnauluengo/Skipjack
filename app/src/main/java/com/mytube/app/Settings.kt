@@ -88,6 +88,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ClosedCaption
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Contrast
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.FastForward
 import androidx.compose.material.icons.rounded.Headphones
@@ -120,6 +121,7 @@ import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.SystemUpdateAlt
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.rounded.ZoomOutMap
 import androidx.compose.material.icons.rounded.BrightnessMedium
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -207,6 +209,7 @@ enum class SettingsPage(@StringRes val titleRes: Int, val icon: ImageVector) {
     SponsorBlock(R.string.settings_sponsorblock, Icons.Rounded.FastForward),
     Shorts(R.string.ui_shorts, Icons.Rounded.SlowMotionVideo),
     Focus(R.string.settings_focus, Icons.Rounded.FilterCenterFocus),
+    YourFeed(R.string.settings_your_feed, Icons.Rounded.Tune),
     Appearance(R.string.ui_appearance, Icons.Rounded.Palette),
     Language(R.string.language_title, Icons.Rounded.Translate),
     Notifications(R.string.settings_notifications, Icons.Rounded.Notifications),
@@ -321,6 +324,7 @@ fun SettingsScreen(
                     SettingsPage.SponsorBlock -> SponsorBlockPage()
                     SettingsPage.Shorts -> ShortsPage()
                     SettingsPage.Focus -> FocusPage()
+                    SettingsPage.YourFeed -> YourFeedPage()
                     SettingsPage.Appearance -> AppearancePage()
                     SettingsPage.Language -> LanguagePage()
                     SettingsPage.Notifications -> NotificationsPage(player)
@@ -611,7 +615,7 @@ private fun FrontPage(player: PlayerState, entered: Boolean, selected: SettingsP
     Box(Modifier.riseIn(entered, 3)) { QuickToggles(player) }
     Column(Modifier.riseIn(entered, 4)) {
         GroupLabel(stringResource(R.string.settings_group_watching))
-        CategoryTiles(listOf(SettingsPage.Playback, SettingsPage.Downloads, SettingsPage.Captions, SettingsPage.SponsorBlock, SettingsPage.Shorts, SettingsPage.Focus), selected, onOpen)
+        CategoryTiles(listOf(SettingsPage.Playback, SettingsPage.Downloads, SettingsPage.Captions, SettingsPage.SponsorBlock, SettingsPage.Shorts, SettingsPage.Focus, SettingsPage.YourFeed), selected, onOpen)
     }
     Column(Modifier.riseIn(entered, 5)) {
         GroupLabel(stringResource(R.string.settings_group_look))
@@ -919,6 +923,11 @@ private fun summaryOf(page: SettingsPage): String = when (page) {
             SponsorBlock.Category.entries.count { SponsorBlock.actionFor(it) == SponsorBlock.Action.Button }.toString(),
         )
     SettingsPage.Shorts -> stringResource(if (ShortsSetting.enabled) R.string.ui_shorts_on_line else R.string.settings_off)
+    SettingsPage.YourFeed -> listOfNotNull(
+        if (FeedFilters.mutedChannels.isNotEmpty()) stringResource(R.string.settings_blocked_count, FeedFilters.mutedChannels.size.toString()) else null,
+        if (FeedFilters.hideAi) stringResource(R.string.settings_ai_hidden) else null,
+        if (FeedFilters.hideWatched) stringResource(R.string.feed_hide_watched) else null,
+    ).joinDots().ifBlank { stringResource(R.string.settings_off) }
     SettingsPage.Focus -> when {
         FocusMode.on -> stringResource(R.string.settings_focus_summary_on)
         FocusMode.scheduled -> stringResource(R.string.settings_focus_summary_hours, FocusMode.label(FocusMode.startMinute), FocusMode.label(FocusMode.endMinute))
@@ -1024,6 +1033,10 @@ private fun entries(): List<Entry> = buildList {
     add(Entry(fc, "focus_schedule", str(R.string.settings_focus_schedule), listOf(str(R.string.settings_focus_schedule_line))))
     add(Entry(fc, "focus_from", str(R.string.settings_focus_from), listOf(FocusMode.label(FocusMode.startMinute))))
     add(Entry(fc, "focus_to", str(R.string.settings_focus_to), listOf(FocusMode.label(FocusMode.endMinute))))
+    val yf = SettingsPage.YourFeed
+    add(Entry(yf, "feed_watched", str(R.string.feed_hide_watched), listOf(str(R.string.feed_hide_watched_line))))
+    add(Entry(yf, "feed_ai", str(R.string.settings_ai_title), listOf(str(R.string.settings_ai_line))))
+    add(Entry(yf, "feed_blocked", str(R.string.feed_muted_channels), FeedFilters.mutedChannels.map { it.name }))
     val ap = SettingsPage.Appearance
     add(Entry(ap, "mode", str(R.string.settings_mode), listOf(str(R.string.ui_mode_system), str(R.string.ui_mode_light), str(R.string.ui_mode_dark))))
     add(Entry(ap, "amoled", str(R.string.settings_amoled_title), listOf(str(R.string.settings_amoled_line), "AMOLED", "OLED")))
@@ -1882,6 +1895,56 @@ private fun ShortsPage() {
             ShortsSetting.enabled, icon = Icons.Rounded.SlowMotionVideo,
         ) { ShortsSetting.set(context, it) }
     }
+}
+
+/** This phone's feed rules and the channels it blocks, with one-tap unblocking. */
+@Composable
+private fun YourFeedPage() {
+    val c = MaterialTheme.colorScheme
+    Spacer(Modifier.height(14.dp))
+    Joined(2) { i, shape ->
+        if (i == 0) SwitchSetting(
+            "feed_watched", shape, stringResource(R.string.feed_hide_watched), stringResource(R.string.feed_hide_watched_line),
+            FeedFilters.hideWatched, icon = Icons.Rounded.VisibilityOff,
+        ) { FeedFilters.chooseHideWatched(it) }
+        else SwitchSetting(
+            "feed_ai", shape, stringResource(R.string.settings_ai_title), stringResource(R.string.settings_ai_line),
+            FeedFilters.hideAi, icon = Icons.Rounded.AutoAwesome,
+        ) { FeedFilters.chooseHideAi(it) }
+    }
+    Spacer(Modifier.height(20.dp))
+    Text(
+        stringResource(R.string.feed_muted_channels), fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold,
+        fontSize = 18.sp, modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp),
+    )
+    val blocked = FeedFilters.mutedChannels
+    if (blocked.isEmpty()) {
+        Text(
+            stringResource(R.string.feed_muted_channels_none), color = c.onSurfaceVariant, fontSize = 13.sp,
+            modifier = Modifier.padding(horizontal = 20.dp),
+        )
+    } else {
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(OuterCorner)).background(c.surfaceContainerLow),
+        ) {
+            blocked.forEach { ch ->
+                Row(
+                    Modifier.fillMaxWidth().padding(start = 14.dp, end = 6.dp, top = 8.dp, bottom = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    ChannelAvatar(ch.avatar, ch.name, size = 38)
+                    Spacer(Modifier.width(12.dp))
+                    Text(ch.name, fontWeight = FontWeight.Bold, fontSize = 14.5.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                    Text(
+                        stringResource(R.string.feed_unmute, ch.name),
+                        color = c.primary, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp,
+                        modifier = Modifier.pressable { FeedFilters.unmute(ch) }.padding(horizontal = 10.dp, vertical = 8.dp),
+                    )
+                }
+            }
+        }
+    }
+    Note(stringResource(R.string.settings_your_feed_note))
 }
 
 /** Focus mode (FocusMode.kt): on now, or between two hours every day. */

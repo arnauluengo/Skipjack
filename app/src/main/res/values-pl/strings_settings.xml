@@ -149,4 +149,10 @@
     <string name="settings_auto_update_line">Po wyjściu z aplikacji pobrana aktualizacja instaluje się sama — nie w trakcie odtwarzania ani przez dane komórkowe. Wyłączone: przycisk Update czeka na dotknięcie.</string>
     <string name="settings_contact_title">Napisz do twórcy</string>
     <string name="settings_contact_line">Błąd, pomysł albo po prostu cześć: napisz, odpowiem.</string>
+    <string name="settings_your_feed">Twój feed</string>
+    <string name="settings_ai_title">Ukrywaj filmy zrobione z AI</string>
+    <string name="settings_ai_line">Kieruje się etykietą YouTube na filmie; tylko strona główna i subskrypcje</string>
+    <string name="settings_blocked_count">Zablokowane: %1$s</string>
+    <string name="settings_ai_hidden">Filmy AI ukryte</string>
+    <string name="settings_your_feed_note">Blokowanie usuwa filmy kanału ze strony głównej, subskrypcji, wyszukiwania i „Więcej filmów”; nie z historii ani zapisanych list.</string>
 </resources>

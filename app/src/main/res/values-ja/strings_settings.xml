@@ -130,4 +130,10 @@
     <string name="settings_auto_update_line">アプリを離れると、ダウンロード済みの更新が自動でインストールされます（再生中やモバイルデータでは行いません）。オフ：Update ボタンがタップを待ちます。</string>
     <string name="settings_contact_title">作った人に連絡</string>
     <string name="settings_contact_line">不具合、アイデア、ただの挨拶でも。書いてくれたら返事します。</string>
+    <string name="settings_your_feed">あなたのフィード</string>
+    <string name="settings_ai_title">AI で作られた動画を非表示</string>
+    <string name="settings_ai_line">動画の YouTube のラベルに従います（ホームと登録チャンネルのみ）</string>
+    <string name="settings_blocked_count">ブロック: %1$s</string>
+    <string name="settings_ai_hidden">AI 動画は非表示</string>
+    <string name="settings_your_feed_note">ブロックするとチャンネルの動画がホーム、登録チャンネル、検索、関連動画から消えます（履歴や保存したリストからは消えません）。</string>
 </resources>

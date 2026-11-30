@@ -97,6 +97,9 @@ object FeedFilters {
     /** Videos shorter than this many seconds are hidden; 0 = off. A video of unknown length always shows. */
     var minSeconds by mutableIntStateOf(0)
         private set
+    /** Videos YouTube labels as made with AI are left out (Home and Subscriptions). */
+    var hideAi by mutableStateOf(false)
+        private set
     var mutedWords by mutableStateOf<List<String>>(emptyList())
         private set
     var mutedChannels by mutableStateOf<List<ChannelRef>>(emptyList())
@@ -109,6 +112,7 @@ object FeedFilters {
     fun init(context: Context) {
         val p = context.getSharedPreferences("feed", Context.MODE_PRIVATE).also { prefs = it }
         hideWatched = p.getBoolean("hide_watched", false)
+        hideAi = p.getBoolean("hide_ai", false)
         minSeconds = p.getInt("min_seconds", 0).takeIf { it in minChoices } ?: 0
         mutedWords = p.getString("muted_words", null)?.let { s -> runCatching { JSONArray(s).let { a -> List(a.length()) { a.getString(it) } } }.getOrNull() }.orEmpty()
         mutedChannels = p.getString("muted_channels", null)?.let { s ->
@@ -118,9 +122,10 @@ object FeedFilters {
     }
 
     /** Any rule is on (feeds page on past pages that show nothing new, [FeedList] `filtered`). */
-    val active get() = hideWatched || minSeconds > 0 || mutedWords.isNotEmpty() || mutedChannels.isNotEmpty()
+    val active get() = hideWatched || hideAi || minSeconds > 0 || mutedWords.isNotEmpty() || mutedChannels.isNotEmpty()
 
     fun chooseHideWatched(on: Boolean) { hideWatched = on; prefs?.edit()?.putBoolean("hide_watched", on)?.apply() }
+    fun chooseHideAi(on: Boolean) { hideAi = on; prefs?.edit()?.putBoolean("hide_ai", on)?.apply() }
     fun chooseMinSeconds(s: Int) { minSeconds = s; prefs?.edit()?.putInt("min_seconds", s)?.apply() }
     fun chooseSubscriptionShorts(on: Boolean) { subscriptionShorts = on; prefs?.edit()?.putBoolean("subscription_shorts", on)?.apply() }
 
@@ -169,6 +174,7 @@ object FeedFilters {
 
     fun hides(v: VideoItem): Boolean {
         if (hideWatched && WatchedStore.watched(v.id)) return true
+        if (hideAi && v.ai) return true
         if (minSeconds > 0 && v.durationSec in 1 until minSeconds) return true
         if (blocksChannel(v)) return true
         if (mutedWords.isNotEmpty()) {
@@ -338,6 +344,7 @@ fun FeedFiltersSheet(hidden: Int, onDismiss: () -> Unit) {
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 6.dp),
             )
             SheetSwitch(stringResource(R.string.feed_hide_watched), stringResource(R.string.feed_hide_watched_line), FeedFilters.hideWatched) { FeedFilters.chooseHideWatched(it) }
+            SheetSwitch(stringResource(R.string.settings_ai_title), stringResource(R.string.settings_ai_line), FeedFilters.hideAi) { FeedFilters.chooseHideAi(it) }
             SheetLabel(stringResource(R.string.feed_shorter_than))
             LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(FeedFilters.minChoices) { s ->

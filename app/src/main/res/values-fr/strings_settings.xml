@@ -132,4 +132,10 @@
     <string name="settings_auto_update_line">En quittant l’app, une mise à jour téléchargée s’installe seule — pas pendant une lecture ni en données mobiles. Désactivé : le bouton Update attend votre appui.</string>
     <string name="settings_contact_title">Contacter le créateur</string>
     <string name="settings_contact_line">Un bug, une idée ou un bonjour : écrivez-moi, je réponds.</string>
+    <string name="settings_your_feed">Votre fil</string>
+    <string name="settings_ai_title">Masquer les vidéos faites avec l’IA</string>
+    <string name="settings_ai_line">Suit l’étiquette de YouTube sur la vidéo ; seulement l’accueil et les abonnements</string>
+    <string name="settings_blocked_count">Bloquées : %1$s</string>
+    <string name="settings_ai_hidden">Vidéos IA masquées</string>
+    <string name="settings_your_feed_note">Bloquer retire les vidéos d’une chaîne de l’accueil, des abonnements, de la recherche et des vidéos suggérées ; pas de votre historique ni des listes enregistrées.</string>
 </resources>

@@ -15,6 +15,8 @@ changes something people see or feel (faster, fewer errors); then say that.
 ### New
 - **The app is Skipino now** — skip, as in skipping the ads — with a new icon: a violet-to-pink tile with two plays (the skip glyph). Same package as before, so it updates in place and keeps everything.
 - **Contact**: the card at the bottom of Settings goes straight to the person behind the app (no address on screen).
+- **Settings › Your feed**: the channels you've blocked, each with one tap to unblock, plus the Hide watched switch.
+- **Hide videos made with AI** (Your feed, off by default): follows YouTube's own label on the card, so Home and Subscriptions leave them out when you ask.
 
 ### Improved
 - **Ambient light, redone the way the "Ambient Light for YouTube" extension does it**: a tiny copy of the **whole** picture (not a strip), scaled up across the page so the scaling is the blur, a little more saturated, with the previous frame blended underneath so colour changes glide. It updates with the video — up to **30 frames a second**, slowing only if reading a frame turns out to cost too much — instead of once a second. And a wash of the page colour over it keeps the title readable.

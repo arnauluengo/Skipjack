@@ -131,4 +131,10 @@
     <string name="settings_auto_update_line">Uygulamadan çıkınca indirilen güncelleme kendiliğinden kurulur — bir şey çalarken veya mobil veride değil. Kapalı: Update düğmesi dokunuşunu bekler.</string>
     <string name="settings_contact_title">Yapımcıya ulaş</string>
     <string name="settings_contact_line">Hata, fikir ya da sadece bir merhaba: yaz, cevap veririm.</string>
+    <string name="settings_your_feed">Akışın</string>
+    <string name="settings_ai_title">Yapay zekâyla yapılan videoları gizle</string>
+    <string name="settings_ai_line">YouTube\'un videodaki etiketini izler; yalnızca Ana sayfa ve Abonelikler</string>
+    <string name="settings_blocked_count">Engellenen: %1$s</string>
+    <string name="settings_ai_hidden">YZ videoları gizli</string>
+    <string name="settings_your_feed_note">Engellemek bir kanalın videolarını Ana sayfa, Abonelikler, arama ve Diğer videolardan çıkarır — Geçmişinden veya kaydettiğin listelerden değil.</string>
 </resources>

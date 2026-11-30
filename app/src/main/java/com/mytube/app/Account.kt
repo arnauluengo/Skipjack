@@ -1255,6 +1255,7 @@ object InnerTube {
             live = live && !upcoming,
             upcoming = upcoming,
             startsAt = o.optJSONObject("upcomingEventData")?.optString("startTime")?.toLongOrNull() ?: 0L,
+            ai = isAiLabeled(o),
         )
     }
 
@@ -1290,8 +1291,36 @@ object InnerTube {
             feedback = feedbackOf(o),
             live = live && !upcoming,
             upcoming = upcoming,
+            ai = isAiLabeled(o),
         )
     }
+
+    /**
+     * Whether YouTube labels the card as made with AI. Only the card's badges are read (never its title or
+     * description, where "AI" is just a word people type), matched by YouTube's English labels and keys.
+     */
+    internal fun isAiLabeled(o: JSONObject): Boolean {
+        var found = false
+        o.walk { key, item ->
+            if (found) return@walk
+            if (key in AI_BADGE_KEYS) {
+                val s = item.toString().lowercase(java.util.Locale.US)
+                if (AI_MARKERS.any { s.contains(it) }) found = true
+            }
+        }
+        return found
+    }
+
+    private val AI_BADGE_KEYS = setOf(
+        "metadataBadgeRenderer", "thumbnailOverlayBadgeRenderer", "badgeRenderer",
+        "thumbnailBadgeViewModel", "badgeViewModel", "metadataBadgeViewModel", "standaloneBadgeViewModel",
+    )
+
+    /** YouTube's own words for the label (the app always asks in English), plus a bare "AI" badge. */
+    private val AI_MARKERS = listOf(
+        "altered or synthetic", "ai-generated", "ai generated", "made with ai", "synthetic media", "generative ai",
+        "\"label\":\"ai\"", "\"text\":\"ai\"", "\"content\":\"ai\"",
+    )
 
     /**
      * A card's "Not interested" and "Don't recommend channel" (#16): items of its ⋮ menu that carry a

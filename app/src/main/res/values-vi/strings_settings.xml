@@ -130,4 +130,10 @@
     <string name="settings_auto_update_line">Khi bạn rời ứng dụng, bản cập nhật đã tải sẽ tự cài — không khi đang phát hay dùng dữ liệu di động. Tắt: nút Update chờ bạn nhấn.</string>
     <string name="settings_contact_title">Liên hệ người làm app</string>
     <string name="settings_contact_line">Lỗi, ý tưởng hay chỉ một lời chào: nhắn cho tôi, tôi trả lời.</string>
+    <string name="settings_your_feed">Bảng tin của bạn</string>
+    <string name="settings_ai_title">Ẩn video làm bằng AI</string>
+    <string name="settings_ai_line">Theo nhãn của YouTube trên video; chỉ Trang chủ và Đăng ký</string>
+    <string name="settings_blocked_count">Đã chặn: %1$s</string>
+    <string name="settings_ai_hidden">Đã ẩn video AI</string>
+    <string name="settings_your_feed_note">Chặn sẽ giữ video của kênh khỏi Trang chủ, Đăng ký, tìm kiếm và Video khác — không khỏi Lịch sử hay danh sách bạn đã lưu.</string>
 </resources>

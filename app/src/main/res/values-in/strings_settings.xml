@@ -130,4 +130,10 @@
     <string name="settings_auto_update_line">Saat Anda keluar dari aplikasi, pembaruan yang sudah diunduh dipasang sendiri — tidak saat sedang memutar atau di data seluler. Mati: tombol Update menunggu ketukan Anda.</string>
     <string name="settings_contact_title">Hubungi pembuatnya</string>
     <string name="settings_contact_line">Bug, ide, atau sekadar sapaan: kirim pesan, saya balas.</string>
+    <string name="settings_your_feed">Feed Anda</string>
+    <string name="settings_ai_title">Sembunyikan video buatan AI</string>
+    <string name="settings_ai_line">Mengikuti label YouTube pada video; hanya Beranda dan Langganan</string>
+    <string name="settings_blocked_count">Diblokir: %1$s</string>
+    <string name="settings_ai_hidden">Video AI disembunyikan</string>
+    <string name="settings_your_feed_note">Memblokir menyembunyikan video channel dari Beranda, Langganan, penelusuran, dan Video lainnya — bukan dari Riwayat atau daftar yang Anda simpan.</string>
 </resources>
