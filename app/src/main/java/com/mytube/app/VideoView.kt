@@ -451,14 +451,6 @@ fun VideoContent(
             if (fullscreen && state.fullscreenChat && state.liveChat.entry?.off == false) {
                 LiveChatColumn(state.liveChat, Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(0.34f))
             }
-            // Twitch's pane, for a normal video: the comments beside the picture (the overlay's Comments tile).
-            if (fullscreen && state.fullscreenComments) {
-                CommentsColumn(
-                    state.comments,
-                    onClose = { state.fullscreenComments = false },
-                    modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(0.38f),
-                )
-            }
             // Where the burst has got to, while the controls (and their scrubber) are hidden. The
             // playback head on the edge (on-video controls) already shows it.
             if (edge == null) Canvas(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(3.dp).graphicsLayer { alpha = peekAlpha }) {
@@ -1358,6 +1350,10 @@ fun FullscreenPlayer(state: PlayerState, onExit: () -> Unit) {
         val drawerHeight = minOf(196.dp, maxHeight * 0.56f)
         val density = LocalDensity.current
         drawerPx = with(density) { drawerHeight.toPx() }
+        // Comments open: the picture shrinks to its own side and the comments get a column of their own, so
+        // nothing of the video is ever covered.
+        Row(Modifier.fillMaxSize()) {
+        Box(Modifier.weight(1f).fillMaxHeight()) {
         VideoContent(
             state = state,
             fullscreen = true,
@@ -1392,6 +1388,15 @@ fun FullscreenPlayer(state: PlayerState, onExit: () -> Unit) {
                     scaleY = k
                 },
         )
+        }
+        if (state.fullscreenComments) {
+            CommentsColumn(
+                state.comments,
+                onClose = { state.fullscreenComments = false },
+                modifier = Modifier.fillMaxHeight().width(minOf(340.dp, maxWidth * 0.42f)),
+            )
+        }
+        }
         LevelStack(sliders)
         if (drawerOpen || drawer.value > 0f) {
             // Above the drawer: a tap on the picture closes it (and does nothing else).
