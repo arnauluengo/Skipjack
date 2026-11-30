@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arnauluengo.github.io/Skipino/sitemap.xml

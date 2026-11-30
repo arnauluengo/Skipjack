@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skipino — an ad-free YouTube player for Android</title>
+<meta name="description" content="Skipino is a free, ad-free YouTube player for Android: background play, downloads, SponsorBlock, Shorts, live streams, captions and more. Sideloaded, no ads, no tracking.">
+<link rel="canonical" href="https://arnauluengo.github.io/Skipino/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Skipino — an ad-free YouTube player for Android">
+<meta property="og:description" content="A YouTube player for Android without the ads, the tracking or the clutter. Download the APK from GitHub.">
+<meta property="og:url" content="https://arnauluengo.github.io/Skipino/">
+<meta property="og:image" content="https://arnauluengo.github.io/Skipino/screenshots/hero.png">
+<link rel="icon" href="screenshots/icon.png">
+<style>
+  :root { --violet:#7C4DFF; --pink:#FF2D78; --ink:#1b1420; --muted:#6c6274; --page:#fffafc; --card:#ffffff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--page); }
+  a { color:var(--violet); }
+  .hero { padding:64px 24px 48px; text-align:center; background:radial-gradient(120% 90% at 50% 0%, #efe6ff 0%, var(--page) 60%); }
+  .hero img.mark { width:104px; height:104px; filter:drop-shadow(0 18px 30px rgba(124,77,255,.25)); border-radius:26px; }
+  h1 { font-size:clamp(40px,8vw,64px); margin:18px 0 6px; letter-spacing:-1.5px;
+       background:linear-gradient(100deg,var(--violet),var(--pink)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .tagline { font-size:clamp(18px,3vw,22px); color:var(--muted); margin:0 auto; max-width:620px; }
+  .cta { display:inline-flex; align-items:center; gap:10px; margin-top:28px; padding:16px 26px; border-radius:999px;
+         background:linear-gradient(100deg,var(--violet),var(--pink)); color:#fff; font-weight:800; text-decoration:none;
+         box-shadow:0 14px 30px rgba(255,45,120,.28); }
+  .cta:hover { filter:brightness(1.06); }
+  .note { color:var(--muted); font-size:14px; margin-top:12px; }
+  main { max-width:1000px; margin:0 auto; padding:8px 24px 72px; }
+  h2 { font-size:26px; letter-spacing:-.5px; margin:48px 0 16px; }
+  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+  .card { background:var(--card); border-radius:20px; padding:20px 22px; box-shadow:0 1px 0 #f0e7ef; }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .shots { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  .shots img { width:100%; border-radius:18px; display:block; }
+  footer { border-top:1px solid #f0e7ef; padding:28px 24px 48px; text-align:center; color:var(--muted); font-size:14px; }
+  footer a { margin:0 8px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="mark" src="screenshots/icon.png" alt="Skipino app icon">
+  <h1>Skipino</h1>
+  <p class="tagline">A YouTube player for Android, without the ads, the tracking or the clutter.</p>
+  <a class="cta" href="https://github.com/arnauluengo/Skipino/releases/latest/download/Skipino.apk">Download Skipino.apk</a>
+  <p class="note">Android 8.0 or newer · sideloaded · free and open source (GPL-3.0)</p>
+</header>
+
+<main>
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><h3>No ads, ever</h3><p>Plays YouTube's own streams directly. No ad SDK, no analytics, no tracking.</p></div>
+    <div class="card"><h3>Background audio &amp; downloads</h3><p>Keep listening with the screen off, download videos or just the sound, and keep a queue offline.</p></div>
+    <div class="card"><h3>SponsorBlock</h3><p>Skips sponsor segments, with per-category rules and marks on the progress bar.</p></div>
+    <div class="card"><h3>Shorts, live and captions</h3><p>Shorts (or turn them off), live streams with chat, captions with on-phone translation.</p></div>
+    <div class="card"><h3>Built for your phone</h3><p>Several Google accounts, Focus mode, ambient light, phone/tablet/foldable/TV layouts.</p></div>
+    <div class="card"><h3>Updates itself</h3><p>New releases from GitHub install in the background, and the changelog shows what changed.</p></div>
+  </div>
+
+  <h2>Try it</h2>
+  <p>Install <a href="https://github.com/arnauluengo/Skipino/releases/latest/download/Skipino.apk">Skipino.apk</a>
+  (allow installs from your browser or file manager), or read the
+  <a href="https://github.com/arnauluengo/Skipino">source and documentation on GitHub</a>.</p>
+  <p class="note">Skipino plays publicly available streams the way a browser does. It is not affiliated with YouTube.</p>
+</main>
+
+<footer>
+  <a href="https://github.com/arnauluengo/Skipino">GitHub</a>
+  <a href="https://github.com/arnauluengo/Skipino/releases">Releases</a>
+  <a href="https://github.com/arnauluengo/Skipino/issues">Issues</a>
+  <p>Made by <a href="https://github.com/arnauluengo">arnauluengo</a>.</p>
+</footer>
+</body>
+</html>
