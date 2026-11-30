@@ -52,7 +52,11 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.focus.focusRequester
@@ -66,6 +70,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -226,6 +232,46 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
         fontWeight = FontWeight.ExtraBold,
         fontSize = 21.sp,
         letterSpacing = (-0.6).sp,
+    )
+}
+
+// ── Skeletons ──────────────────────────────────────────────────────────────────
+
+/**
+ * The sweep every placeholder on a screen shares: one animation for all of them, and a still one
+ * when the phone asks for reduced motion.
+ */
+@Composable
+internal fun rememberSkeletonPhase(): Float {
+    val reduced = rememberReducedMotion()
+    val phase by rememberInfiniteTransition(label = "skeleton").animateFloat(
+        initialValue = 0f, targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(1500, easing = LinearEasing)),
+        label = "skeletonPhase",
+    )
+    return if (reduced) 0.45f else phase
+}
+
+/** One placeholder shape: the card tone for its fill, with a band of light sweeping across it. */
+@Composable
+internal fun SkeletonBlock(modifier: Modifier, shape: Shape, phase: Float) {
+    val c = MaterialTheme.colorScheme
+    Box(
+        modifier
+            .clip(shape)
+            .background(c.surfaceContainerHighest.copy(alpha = 0.6f))
+            .drawWithContent {
+                drawContent()
+                val band = size.width * 0.55f
+                val x = -band + (size.width + band * 2f) * phase
+                drawRect(
+                    Brush.linearGradient(
+                        listOf(c.onSurface.copy(alpha = 0f), c.onSurface.copy(alpha = 0.10f), c.onSurface.copy(alpha = 0f)),
+                        start = Offset(x, 0f),
+                        end = Offset(x + band, size.height),
+                    ),
+                )
+            },
     )
 }
 

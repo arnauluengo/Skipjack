@@ -267,8 +267,9 @@ fun SearchScreen(
                     onFill = { state.type(it) },
                     onChannel = { ch -> dismissKeyboard(); openChannel("https://www.youtube.com/channel/${ch.id}") },
                 )
-                state.loading && state.hits.isEmpty() -> Box(Modifier.fillMaxWidth().padding(top = top + 48.dp), Alignment.Center) {
-                    CircularProgressIndicator(color = c.primary, strokeWidth = 4.dp, modifier = Modifier.size(36.dp))
+                state.loading && state.hits.isEmpty() -> LazyColumn(contentPadding = contentPadding.withTop(top)) {
+                    item(key = "typesSkeleton") { SearchChipsSkeleton() }
+                    item { FeedSkeleton(gridColumns()) }
                 }
                 state.error != null -> Box(Modifier.padding(top = top)) {
                     EmptyState(
@@ -532,6 +533,18 @@ private fun Results(
                 }
             }
         }
+    }
+}
+
+/** The type chips while a fresh search's first page is on its way. */
+@Composable
+private fun SearchChipsSkeleton() {
+    val phase = rememberSkeletonPhase()
+    Row(
+        Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        repeat(4) { SkeletonBlock(Modifier.width(74.dp).height(36.dp), RoundedCornerShape(18.dp), phase) }
     }
 }
 

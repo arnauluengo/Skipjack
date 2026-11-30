@@ -636,3 +636,26 @@ fun SubscriptionShortsRow(shorts: List<VideoItem>, onOpen: (Int) -> Unit) {
         }
     }
 }
+
+/** [SubscriptionShortsRow]'s own frame while the subscriptions' Shorts are on their way. */
+@Composable
+fun ShortsShelfSkeleton() {
+    val phase = rememberSkeletonPhase()
+    Column(Modifier.padding(bottom = 8.dp)) {
+        SkeletonBlock(
+            Modifier.padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 10.dp).width(84.dp).height(24.dp),
+            RoundedCornerShape(12.dp), phase,
+        )
+        Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            repeat(4) {
+                Column(Modifier.width(112.dp)) {
+                    SkeletonBlock(Modifier.fillMaxWidth().aspectRatio(9f / 16f), RoundedCornerShape(18.dp), phase)
+                    Spacer(Modifier.height(6.dp))
+                    SkeletonBlock(Modifier.fillMaxWidth(0.95f).height(11.dp), RoundedCornerShape(5.dp), phase)
+                    Spacer(Modifier.height(4.dp))
+                    SkeletonBlock(Modifier.fillMaxWidth(0.6f).height(11.dp), RoundedCornerShape(5.dp), phase)
+                }
+            }
+        }
+    }
+}

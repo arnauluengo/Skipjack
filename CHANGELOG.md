@@ -10,6 +10,11 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.8.2
+
+### New
+- **A skeleton while a feed loads**: the first page of Home, Subscriptions, Search, a playlist or History now shows placeholder cards in the shape of the real ones (a grid on wide screens), with Home's chip row and, when subscriptions' Shorts are on, the Shorts shelf above them. No spinner, no jump when the videos land.
+
 ## 1.8.1
 
 ### Changed

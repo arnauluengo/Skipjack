@@ -2,20 +2,26 @@ package com.mytube.app
 
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material3.CircularProgressIndicator
@@ -509,6 +515,53 @@ object Dismissed {
     }
 }
 
+/**
+ * A feed's first load drawn as the cards it's about to get (a grid on wide windows), so the page
+ * never jumps from a spinner to a full list.
+ */
+@Composable
+fun FeedSkeleton(columns: Int = 1, cards: Int = 6) {
+    val phase = rememberSkeletonPhase()
+    Column(Modifier.fillMaxWidth()) {
+        if (columns <= 1) {
+            repeat(cards) { SkeletonCard(phase) }
+        } else {
+            repeat((cards + columns - 1) / columns) {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 5.dp)) {
+                    repeat(columns) {
+                        Box(Modifier.weight(1f)) { SkeletonCard(phase) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** [VideoCard]'s own frame, empty: the 28 dp card, the 16:9 thumbnail, the avatar and the title lines. */
+@Composable
+private fun SkeletonCard(phase: Float, modifier: Modifier = Modifier) {
+    Column(
+        modifier
+            .padding(VideoCardInset)
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainerLow, RoundedCornerShape(VideoCardCorner))
+            .padding(5.dp),
+    ) {
+        SkeletonBlock(Modifier.fillMaxWidth().aspectRatio(16f / 9f), RoundedCornerShape(23.dp), phase)
+        Row(Modifier.padding(start = 8.dp, end = 6.dp, top = 12.dp, bottom = 10.dp)) {
+            SkeletonBlock(Modifier.size(40.dp), CircleShape, phase)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                SkeletonBlock(Modifier.fillMaxWidth(0.92f).height(14.dp), RoundedCornerShape(7.dp), phase)
+                Spacer(Modifier.height(6.dp))
+                SkeletonBlock(Modifier.fillMaxWidth(0.58f).height(14.dp), RoundedCornerShape(7.dp), phase)
+                Spacer(Modifier.height(9.dp))
+                SkeletonBlock(Modifier.fillMaxWidth(0.4f).height(11.dp), RoundedCornerShape(6.dp), phase)
+            }
+        }
+    }
+}
+
 /** A feed as a column of video cards with infinite scroll and designed loading/error states. */
 @Composable
 fun FeedList(
@@ -620,6 +673,8 @@ fun FeedList(
             paused && !feed.loading -> item {
                 Box(Modifier.fillMaxWidth().padding(20.dp), Alignment.Center) { PillButton(stringResource(R.string.feed_load_more), loadOn) }
             }
+            // The first page: the cards it's about to fill the list with, not a spinner.
+            showLoader && feed.loading && feed.videos.isEmpty() -> item { FeedSkeleton(columns) }
             showLoader && (feed.loading || feed.hasMore) -> item {
                 Box(Modifier.fillMaxWidth().padding(28.dp), Alignment.Center) {
                     CircularProgressIndicator(color = c.primary, strokeWidth = 4.dp, modifier = Modifier.size(32.dp))

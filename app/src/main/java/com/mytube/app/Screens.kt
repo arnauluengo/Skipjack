@@ -162,11 +162,18 @@ fun HomeScreen(
                 },
                 header = {
                 // Always present (empty until YouTube sends chips) so their arrival never shifts the list.
-                item(key = "chips") { if (home.chips.isNotEmpty()) HomeChips(home.chips, home.chip, home::selectChip) }
+                item(key = "chips") {
+                    if (home.chips.isNotEmpty()) HomeChips(home.chips, home.chip, home::selectChip)
+                    else if (home.waiting || (home.loading && home.videos.isEmpty())) HomeChipsSkeleton()
+                }
                 // Only on the plain feed ("All"), never under a topic chip.
                 val subShorts = lib.subscriptions.shorts
-                if (subsShorts && home.chip?.token == null && subShorts.isNotEmpty()) item(key = "subShorts") {
-                    SubscriptionShortsRow(subShorts) { i -> onOpenShorts(ShortsList(subShorts, i)) }
+                if (subsShorts && home.chip?.token == null) {
+                    if (subShorts.isNotEmpty()) item(key = "subShorts") {
+                        SubscriptionShortsRow(subShorts) { i -> onOpenShorts(ShortsList(subShorts, i)) }
+                    } else if (lib.subscriptions.waiting || (lib.subscriptions.loading && lib.subscriptions.videos.isEmpty())) {
+                        item(key = "subShorts") { ShortsShelfSkeleton() }
+                    }
                 }
                 // A chip whose page held no videos: say so, never a blank page.
                 val chosen = home.chip
@@ -257,9 +264,13 @@ fun SubscriptionsScreen(
                         if (shown.isNotEmpty()) ChannelRail(shown)
                     }
                     item(key = "unwatched") { UnwatchedChip() }
-                    if (FeedFilters.subscriptionShorts && subs.shorts.isNotEmpty()) item(key = "shorts") {
+                    if (FeedFilters.subscriptionShorts) {
                         val shown = subs.shorts.filterNot(FeedFilters::blocksChannel)
-                        if (shown.isNotEmpty()) SubscriptionShortsRow(shown) { i -> onOpenShorts(ShortsList(shown, i)) }
+                        if (shown.isNotEmpty()) item(key = "shorts") {
+                            SubscriptionShortsRow(shown) { i -> onOpenShorts(ShortsList(shown, i)) }
+                        } else if (subs.waiting || (subs.loading && subs.videos.isEmpty())) item(key = "shorts") {
+                            ShortsShelfSkeleton()
+                        }
                     }
                 },
                 scrollToTop = scrollToTop, indicatorTop = top,
@@ -292,6 +303,24 @@ private fun HomeChips(chips: List<FeedChip>, chosen: FeedChip?, onPick: (FeedChi
     val shown = remember(chips, chosen) { curatedChips(chips, chosen) }
     val selected = shown.indexOfFirst { chosen?.let { ch -> ch.title == it.title } ?: (it.token == null) }
     UnderlineTabs(shown.map { homeChipLabel(it.title) }, selected, { onPick(shown[it]) }, Modifier.padding(top = 2.dp, bottom = 10.dp))
+}
+
+/** Home's chip row while the first page (which carries the chips) is on its way. */
+@Composable
+private fun HomeChipsSkeleton() {
+    val phase = rememberSkeletonPhase()
+    Row(
+        Modifier.fillMaxWidth()
+            .padding(start = ChipRowPadding, end = ChipRowPadding, top = 2.dp, bottom = 10.dp)
+            .height(ChipRowHeight),
+        horizontalArrangement = Arrangement.spacedBy(22.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        SkeletonBlock(Modifier.width(54.dp).height(16.dp), RoundedCornerShape(8.dp), phase)
+        SkeletonBlock(Modifier.width(104.dp).height(16.dp), RoundedCornerShape(8.dp), phase)
+        SkeletonBlock(Modifier.width(62.dp).height(16.dp), RoundedCornerShape(8.dp), phase)
+        SkeletonBlock(Modifier.width(80.dp).height(16.dp), RoundedCornerShape(8.dp), phase)
+    }
 }
 
 /** YouTube's chip titles in the app's language; a person's or a creator's own topic stays as written. */
