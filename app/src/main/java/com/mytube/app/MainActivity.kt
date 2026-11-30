@@ -715,9 +715,16 @@ fun MyTubeApp() {
             targetState = tab,
             transitionSpec = {
                 if (reduced) fadeIn(snap()) togetherWith fadeOut(snap())
-                else (fadeIn(tween(Motion.PageEnterMs, easing = Motion.Emphasized)) +
-                    slideInVertically(tween(Motion.PageRiseMs, easing = Motion.Emphasized)) { (it / 35).coerceIn(8, 24) }) togetherWith
-                    fadeOut(tween(Motion.PageExitMs))
+                else {
+                    // A short slide in the direction of travel (later tabs come from the right), the page
+                    // itself fading and settling in: the change reads as a move, never as a cut.
+                    val forward = Tab.entries.indexOf(targetState) > Tab.entries.indexOf(initialState)
+                    val dir = if (forward) 1 else -1
+                    (fadeIn(tween(Motion.PageEnterMs, easing = Motion.Emphasized)) +
+                        slideInHorizontally(tween(Motion.PageRiseMs, easing = Motion.Emphasized)) { dir * it / 16 } +
+                        scaleIn(tween(Motion.PageRiseMs, easing = Motion.Emphasized), initialScale = 0.97f)) togetherWith
+                        fadeOut(tween(150, easing = Motion.Emphasized))
+                }
             },
             label = "tabs",
         ) { t ->

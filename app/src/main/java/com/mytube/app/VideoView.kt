@@ -1348,6 +1348,7 @@ fun FullscreenPlayer(state: PlayerState, onExit: () -> Unit) {
     LaunchedEffect(state.current?.id) { if (drawerOpen) settleDrawer(false) }
     BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)) {
         val drawerHeight = minOf(196.dp, maxHeight * 0.56f)
+        val commentsWidth = minOf(340.dp, maxWidth * 0.42f)
         val density = LocalDensity.current
         drawerPx = with(density) { drawerHeight.toPx() }
         // Comments open: the picture shrinks to its own side and the comments get a column of their own, so
@@ -1393,7 +1394,7 @@ fun FullscreenPlayer(state: PlayerState, onExit: () -> Unit) {
             CommentsColumn(
                 state.comments,
                 onClose = { state.fullscreenComments = false },
-                modifier = Modifier.fillMaxHeight().width(minOf(340.dp, maxWidth * 0.42f)),
+                modifier = Modifier.fillMaxHeight().width(commentsWidth),
             )
         }
         }

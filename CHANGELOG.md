@@ -13,6 +13,7 @@ changes something people see or feel (faster, fewer errors); then say that.
 ## 1.7.2
 
 ### Improved
+- **Switching tabs has a short slide now**: the page comes in from the side you're moving towards, fading and settling in over ~280 ms, instead of appearing in place. It gives way at once if the phone asks for reduced motion.
 - **Fullscreen comments sit beside the video**, not over it: the picture shrinks to its own side and the comments get a column of their own, so the video is never covered.
 - **Ambient light is the video's own palette now**: instead of the whole picture stretched, it takes the **last rows** of the frame, squeezes them into 16 colours and stretches those down the page — soft vertical bands in the colours of the picture's bottom edge, following it at up to 30 frames a second.
 
