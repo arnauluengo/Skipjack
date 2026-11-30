@@ -69,6 +69,15 @@ object Ambient {
         image = bitmap
     }
 
+    /** The bottom of [frame] as one row of 16 colours: the video's own edge, which the page then elongates. */
+    private fun paletteOf(frame: Bitmap): ImageBitmap {
+        val top = (frame.height * 0.85f).toInt().coerceIn(0, frame.height - 1)
+        val band = Bitmap.createBitmap(frame, 0, top, frame.width, frame.height - top)
+        val row = Bitmap.createScaledBitmap(band, 16, 1, true)
+        band.recycle()
+        return row.asImageBitmap()
+    }
+
     /** A frame was drawn by [view] (from the TextureView's own callback): keep the blur up to date. */
     fun onFrame(view: TextureView) {
         if (!sampling || !on) return
@@ -81,8 +90,9 @@ object Ambient {
         // Reading a frame should cost a fraction of the gap; if it doesn't, slow down rather than drop frames.
         gapMs = (cost * 3).coerceIn(33L, 150L)
         if (!ok) return
-        // A new bitmap each time: a reused one is already a GPU texture and wouldn't refresh.
-        keep(scratch.copy(Bitmap.Config.ARGB_8888, false).asImageBitmap())
+        // The colour palette: the video's last rows, squeezed into one row of 16 — drawn stretched down the page
+        // it becomes vertical bands of the picture's own edge, soft between neighbours.
+        keep(paletteOf(scratch))
     }
 
     /** Fallback while nothing draws (a still frame, a view that never reported): reads the shown view now. */

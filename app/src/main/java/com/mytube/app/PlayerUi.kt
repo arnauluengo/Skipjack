@@ -256,7 +256,7 @@ fun PlayerScreen(
                     val lift = ramp(p, 0.55f, 1f)
                     if (image != null && lift > 0f) {
                         val dark = pageColor.luminance() < 0.3f
-                        val strength = if (dark) 0.6f else 0.7f
+                        val strength = if (dark) 0.5f else 0.58f
                         val to = androidx.compose.ui.unit.IntSize(size.width.toInt(), size.height.toInt())
                         val at = androidx.compose.ui.unit.IntOffset.Zero
                         // The previous frame underneath and this one over it: colour changes glide (smooth motion).

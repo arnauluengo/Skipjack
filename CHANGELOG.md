@@ -10,6 +10,11 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.7.2
+
+### Improved
+- **Ambient light is the video's own palette now**: instead of the whole picture stretched, it takes the **last rows** of the frame, squeezes them into 16 colours and stretches those down the page — soft vertical bands in the colours of the picture's bottom edge, following it at up to 30 frames a second.
+
 ## 1.7.1
 
 ### Improved
