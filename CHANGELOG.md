@@ -1,4 +1,4 @@
-# Skipino changes
+# Skipjack changes
 
 What each release brings, in a line or two per change, written for the people using the app.
 `scripts/publish-apk.sh` posts a version's section as its GitHub release notes, and the app's
@@ -9,6 +9,15 @@ Add every change someone would notice under **Unreleased**, under `### New`, `##
 changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
+
+## 1.8.0
+
+### New
+- **A new look, and a new name: Skipjack.** Night-vision green, a viewfinder around the skip chevrons, and the line "YouTube with the lights off." The app does the same things and keeps its package, so it updates over the old one.
+- **The website has screens of the app now**, and both are at `arnauluengo.github.io/Skipjack` (the repository is Skipjack too).
+
+### Improved
+- The in-app brand mark matches the launcher icon, and the About page and banners carry the new name.
 
 ## 1.7.2
 
@@ -22,12 +31,12 @@ changes something people see or feel (faster, fewer errors); then say that.
 ### Improved
 - **Ambient light fills the whole page now**, from the video down to the last card, instead of stopping at a hard edge under the comments. The page's own colour is laid over it, faint at the top and stronger at the bottom, so More videos still reads while the picture shows through everywhere.
 - **Portrait player**: the audio-only and comments keys sit right next to the ⋮ instead of floating in the middle of the picture.
-- **The launcher icon's skip glyph is smaller and centred**, with room on every side; the GitHub repository is called Skipino too.
+- **The launcher icon's skip glyph is smaller and centred**, with room on every side; the GitHub repository is called Skipjack too.
 
 ## 1.7.0
 
 ### New
-- **The app is Skipino now** — skip, as in skipping the ads — with a new icon: a violet-to-pink tile with two plays (the skip glyph). Same package as before, so it updates in place and keeps everything.
+- **The app is Skipjack now** — skip, as in skipping the ads — with a new icon: a violet-to-pink tile with two plays (the skip glyph). Same package as before, so it updates in place and keeps everything.
 - **Contact**: the card at the bottom of Settings goes straight to the person behind the app (no address on screen).
 - **Settings › Your feed**: the channels you've blocked, each with one tap to unblock, plus the Hide watched switch.
 - **Hide videos made with AI** (Your feed, off by default): follows YouTube's own label on the card, so Home and Subscriptions leave them out when you ask.

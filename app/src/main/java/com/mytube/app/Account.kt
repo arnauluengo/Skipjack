@@ -60,8 +60,8 @@ data class FeedChip(val title: String, val token: String?)
 data class PlaylistPage(val playlists: List<PlaylistRef>, val next: String?)
 
 /**
- * The channel page's tabs Skipino shows (GitHub #53), by YouTube's English titles. Posts, Store,
- * Playables, Live and the rest hold nothing Skipino plays.
+ * The channel page's tabs Skipjack shows (GitHub #53), by YouTube's English titles. Posts, Store,
+ * Playables, Live and the rest hold nothing Skipjack plays.
  */
 enum class ChannelTab(val title: String) { Home("Home"), Videos("Videos"), Shorts("Shorts"), Playlists("Playlists") }
 
@@ -1044,7 +1044,7 @@ object InnerTube {
     }
 
     /**
-     * Home chips Skipino can't fill: "Your custom feed" is a prompt box with no videos (the author,
+     * Home chips Skipjack can't fill: "Your custom feed" is a prompt box with no videos (the author,
      * 6632.png), and "Live" (all live streams) only while live streams are turned off (6633.png; Live.kt).
      */
     private val SKIPPED_CHIPS get() = if (LiveSetting.show) listOf("Your custom feed") else listOf("Your custom feed", "Live")
@@ -1169,7 +1169,7 @@ object InnerTube {
     }
 
     /**
-     * A live or upcoming stream (Skipino plays neither, as search already drops them). Lockups: a
+     * A live or upcoming stream (Skipjack plays neither, as search already drops them). Lockups: a
      * LIVE badge on the THUMBNAIL ("LIVE" / "Now playing"); an avatar's `liveData` only means the
      * channel is live now and its other videos play fine. Older renderers: BADGE_STYLE_TYPE_LIVE_NOW,
      * the time overlay styled LIVE / UPCOMING, or `upcomingEventData` (the markers NewPipe reads).

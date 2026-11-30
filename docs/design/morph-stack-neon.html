@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Morph Stack — Brightness &amp; Volume · Skipino #88</title>
+<title>Morph Stack — Brightness &amp; Volume · Skipjack #88</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..1000&family=Roboto+Flex:wght@400..1000&display=swap" rel="stylesheet">
@@ -787,7 +787,7 @@ body.reduced-motion .haptic-pill{transition-duration:0s!important}
   <div class="top-bar">
     <div class="eyebrow-row">
       <span class="pill-tag">GitHub #88 · Morph Stack</span>
-      <span class="pill-tag soft">Skipino Fullscreen Gestures</span>
+      <span class="pill-tag soft">Skipjack Fullscreen Gestures</span>
     </div>
     <button class="theme-btn" id="pageThemeBtn" type="button" aria-label="Switch light or dark page theme">
       <span id="pageThemeIcon">◐</span>
@@ -1100,7 +1100,7 @@ body.reduced-motion .haptic-pill{transition-duration:0s!important}
         <div class="swatch">
           <div class="sw-chip" style="background:#D0BCFF;color:#381E72">Aa</div>
           <div class="sw-info">
-            <strong>Volume · Skipino Primary</strong>
+            <strong>Volume · Skipjack Primary</strong>
             <span>#D0BCFF / #381E72</span>
             <small>Crest highlight #EAE0FF</small>
           </div>
@@ -1329,7 +1329,7 @@ body.reduced-motion .haptic-pill{transition-duration:0s!important}
           </svg>
         </div>
         <h3>Split-screen &amp; narrow windows</h3>
-        <p>When Skipino shares the screen and width drops under <b>520 dp</b>, the two lanes nudge outward from 34%/66% to <b>24%/76%</b> so the center stays clear for play/pause taps, and the stack scales gently to <b>0.85×</b> if height drops below 320 dp.</p>
+        <p>When Skipjack shares the screen and width drops under <b>520 dp</b>, the two lanes nudge outward from 34%/66% to <b>24%/76%</b> so the center stays clear for play/pause taps, and the stack scales gently to <b>0.85×</b> if height drops below 320 dp.</p>
       </article>
 
       <!-- 2. Very tall or short screens -->
@@ -1950,7 +1950,7 @@ body.reduced-motion .haptic-pill{transition-duration:0s!important}
   }
 
   // =========================================================
-  // POINTER INTERACTION (Real Skipino rules: 35% sides, 28 dp edge guard)
+  // POINTER INTERACTION (Real Skipjack rules: 35% sides, 28 dp edge guard)
   // =========================================================
   function pointerToScreen(e){
     const r = heroScreen.getBoundingClientRect();
@@ -1964,7 +1964,7 @@ body.reduced-motion .haptic-pill{transition-duration:0s!important}
   heroScreen.addEventListener('pointerdown', e => {
     const p = pointerToScreen(e);
     if (p.y < EDGE_GUARD || p.y > H - EDGE_GUARD){
-      fireHaptic('System edge (ignored by Skipino)');
+      fireHaptic('System edge (ignored by Skipjack)');
       return;
     }
     const xFrac = p.x / W;

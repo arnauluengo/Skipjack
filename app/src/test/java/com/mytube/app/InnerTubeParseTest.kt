@@ -100,7 +100,7 @@ class InnerTubeParseTest {
         assertTrue(InnerTube.parseHomeChips(fixture("search")).isEmpty())
     }
 
-    /** "Your custom feed" opens a prompt box Skipino can't show (its page had no videos), so it's left out. */
+    /** "Your custom feed" opens a prompt box Skipjack can't show (its page had no videos), so it's left out. */
     @Test fun promptChipDropped() {
         val root = fixture("home_chips")
         val bar = root.findObject("feedFilterChipBarRenderer")!!.getJSONArray("contents")

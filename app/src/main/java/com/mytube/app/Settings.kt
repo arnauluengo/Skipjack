@@ -223,7 +223,7 @@ private val FoldDistance = 70.dp
 private val OuterCorner = 21.dp
 private val InnerCorner = 7.dp
 private val JoinGap = 3.dp
-private const val SourceUrl = "https://github.com/arnauluengo/Skipino"
+private const val SourceUrl = "https://github.com/arnauluengo/Skipjack"
 
 /**
  * The whole page. [active] is false while it slides away (its Back stops catching). Back goes up one
@@ -638,7 +638,7 @@ private fun ContactCard(player: PlayerState) {
             .padding(horizontal = 16.dp)
             .pressable(pressedScale = 0.985f) {
                 context.openOrSay(
-                    Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$DeveloperEmail")).putExtra(Intent.EXTRA_SUBJECT, "Skipino"),
+                    Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$DeveloperEmail")).putExtra(Intent.EXTRA_SUBJECT, "Skipjack"),
                 ) { player.actionMessage = it }
             }
             .clip(RoundedCornerShape(OuterCorner))
@@ -1663,7 +1663,7 @@ private fun DubLanguageSheet(selectedTag: String?, onPick: (String) -> Unit, onD
 
 /**
  * Playback controls in a live activity once the app is off screen (LiveActivity.kt). Turning it on asks for
- * notifications (Android 13+); with Live Updates off for Skipino in Android's settings, a row under it opens that page.
+ * notifications (Android 13+); with Live Updates off for Skipjack in Android's settings, a row under it opens that page.
  */
 @Composable
 private fun LiveActivitySetting(player: PlayerState) {
@@ -2207,7 +2207,7 @@ private fun AboutPage(player: PlayerState) {
                 if (AppUpdate.available != null) whatsNew = true else AppUpdate.checkNow()
             }
         } else if (i == 1) {
-            // GitHub #55 / #102: what Skipino noted lately, what crashed and how Android closed it (Diagnostics.kt),
+            // GitHub #55 / #102: what Skipjack noted lately, what crashed and how Android closed it (Diagnostics.kt),
             // to paste into an issue or an e-mail.
             val line = stringResource(if (CrashLog.unshared) R.string.settings_crash_saved else R.string.settings_crash_none)
             LinkSetting("crash", shape, Icons.Rounded.BugReport, stringResource(R.string.settings_crash_title), line, onClick = sendReport)
@@ -2225,7 +2225,7 @@ private fun AboutPage(player: PlayerState) {
             AppUpdate.auto, icon = Icons.Rounded.SystemUpdateAlt,
         ) { AppUpdate.chooseAuto(it) }
     }
-    // GitHub #59: Skipino takes youtube.com / youtu.be links, but Android 12+ only hands them over once allowed
+    // GitHub #59: Skipjack takes youtube.com / youtu.be links, but Android 12+ only hands them over once allowed
     // under the app's "Open by default" (an app can't verify a domain that isn't its own), and never while the
     // YouTube app still has its own links on (YouTubeLinks). Not on a TV (no links there).
     if (!LocalWindowLayout.current.tv) {
@@ -2237,8 +2237,8 @@ private fun AboutPage(player: PlayerState) {
 
 /**
  * Who opens YouTube links now, read again whenever the page comes back from Android's settings. While another
- * app (the YouTube app) has them, two step rows: turn its links off, then add Skipino's — in that order, since
- * Android keeps the YouTube app's verified links over Skipino's.
+ * app (the YouTube app) has them, two step rows: turn its links off, then add Skipjack's — in that order, since
+ * Android keeps the YouTube app's verified links over Skipjack's.
  */
 @Composable
 private fun OpenLinksSetting(player: PlayerState) {
@@ -2268,7 +2268,7 @@ private fun OpenLinksSetting(player: PlayerState) {
                 stringResource(R.string.settings_open_links_step1_line, other.label),
             ) { open(other.packageName) }
             else -> LinkSetting(
-                "links_skipino", shape, Icons.Rounded.AddLink,
+                "links_skipjack", shape, Icons.Rounded.AddLink,
                 stringResource(R.string.settings_open_links_step2_title),
                 stringResource(R.string.settings_open_links_step2_line),
             ) { open(context.packageName) }

@@ -182,7 +182,7 @@ private fun latinDigitsLocale(locale: java.util.Locale): android.icu.util.ULocal
 // ── Reminders ───────────────────────────────────────────────────────────────
 
 /**
- * "Notify me" on a scheduled stream (the author: Skipino's own reminder, signed in or not). Kept in prefs "live_reminders"
+ * "Notify me" on a scheduled stream (the author: Skipjack's own reminder, signed in or not). Kept in prefs "live_reminders"
  * (id → JSON) and fired by WorkManager at the start time ([LiveReminderWorker], unique work "live-reminder-<id>",
  * network required). At the time it asks YouTube ([LiveSchedule]): begun = a notification ("… is live"); moved later =
  * wait for the new time; not begun yet = look again every 90 s for up to 30 min, then say it's starting anyway.

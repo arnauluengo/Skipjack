@@ -18,7 +18,7 @@ import java.util.Locale
 import kotlin.system.exitProcess
 
 /**
- * Crash reports (0.5.109, GitHub #55: an OPPO K13 Turbo Pro that "keeps closing"). Skipino has no crash
+ * Crash reports (0.5.109, GitHub #55: an OPPO K13 Turbo Pro that "keeps closing"). Skipjack has no crash
  * service, so a crash only ever reached us as words. [install] (first thing in MyTubeApplication) keeps
  * the stack trace of every uncaught exception in filesDir/crashes (the newest [Kept]), then hands the
  * crash on to Android as before. [report] adds the phone, the build and Android's own record of how the

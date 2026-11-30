@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Skipino Themes III · Claude</title>
+<title>Skipjack Themes III · Claude</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,400..1000,0..100&family=Inter+Tight:wght@400..800&family=Fraunces:opsz,wght,SOFT@9..144,500..700,100&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -165,13 +165,13 @@ summary{cursor:pointer;font-weight:700;padding:12px 0}
 </style>
 <body>
 <div class="wrap">
-  <div class="eyebrow">Skipino · themes, round 3 · Claude</div>
+  <div class="eyebrow">Skipjack · themes, round 3 · Claude</div>
   <h1>Three frames for the videos</h1>
-  <p class="lede">You said the last round went too far. This round has no textures at all. Glow is held back to the one or two things you’re about to press, and it stays still. Before the themes, here is what I think a Skipino theme should be.</p>
+  <p class="lede">You said the last round went too far. This round has no textures at all. Glow is held back to the one or two things you’re about to press, and it stays still. Before the themes, here is what I think a Skipjack theme should be.</p>
 
   <section class="idea" aria-labelledby="idea-h">
     <h2 id="idea-h">The idea</h2>
-    <p class="big">The videos are the colour. Skipino is the frame around them. A good theme changes the frame’s character (its shape, its type, how it sits) and keeps it quiet enough that every thumbnail still looks like the brightest thing on the screen.</p>
+    <p class="big">The videos are the colour. Skipjack is the frame around them. A good theme changes the frame’s character (its shape, its type, how it sits) and keeps it quiet enough that every thumbnail still looks like the brightest thing on the screen.</p>
     <div class="dials">
       <div class="dial"><b><span class="ms">palette</span>Colour</b><span>A page tone and one accent. The accent appears only where you act: play, the selected tab, chosen filters, what’s switched on, progress.</span></div>
       <div class="dial"><b><span class="ms">rounded_corner</span>Shape</b><span>How round the corners are, from crisp to soft. It is one set of five sizes for each theme, and the whole app follows it.</span></div>
@@ -188,7 +188,7 @@ summary{cursor:pointer;font-weight:700;padding:12px 0}
 
   <section class="once" aria-labelledby="once-h">
     <h2 id="once-h">What building any of these needs, once</h2>
-    <p class="lede">Today a theme in Skipino can only change colours. Lagoon was quick to build for that reason. To let a theme change shape, type and depth, the app needs three switches built in once. After that, each new theme is a short list of numbers, as quick as Lagoon was.</p>
+    <p class="lede">Today a theme in Skipjack can only change colours. Lagoon was quick to build for that reason. To let a theme change shape, type and depth, the app needs three switches built in once. After that, each new theme is a short list of numbers, as quick as Lagoon was.</p>
     <ol>
       <li><b>Corner sizes become part of the theme.</b> About 85 places in the app write their corner size directly. They would read one of five sizes from the theme instead. This is a careful job of medium size. Existing themes keep exactly today’s sizes, so they don’t change.</li>
       <li><b>The heading font becomes part of the theme.</b> Headings name the rounded font directly today. They would ask the theme instead, and the new fonts ship inside the app, adding about 0.3 MB each.</li>
@@ -234,7 +234,7 @@ const THEMES = [
   build:[['Colours','s','small'],['Crisp corners','','needs the one-time corner switch'],['Inter Tight font','','needs the one-time font switch'],['Small-capital tab labels','s','small'],['No shadows','s','small: the bar’s shadow turns off for this theme']],
 },
 { id:'streetlight', name:'Streetlight', dot:'linear-gradient(135deg,#0A1120 50%,#FFB547 50%)',
-  pitch:'Driving at night. Deep navy pages with a faint sky at the top, and warm sodium-orange light on the one thing you’re about to press: play and the selected tab give off a soft, steady glow. The shapes and font are Skipino’s own as they are today, so this is the closest to what you already know. It is made for the dark, and the light version is a cool morning with the same amber.',
+  pitch:'Driving at night. Deep navy pages with a faint sky at the top, and warm sodium-orange light on the one thing you’re about to press: play and the selected tab give off a soft, steady glow. The shapes and font are Skipjack’s own as they are today, so this is the closest to what you already know. It is made for the dark, and the light version is a cool morning with the same amber.',
   chips:['Shape: today’s','Type: today’s rounded','Depth: tone','Glow: play + selected tab','Amber + navy'],
   feed:[['dusk','18:42',64,'F','f','Driving the coast road at golden hour, no music, just the engine','Field Notes · 412K views · 2 days ago'],['neon','22:31',0,'N','n','I restored a 1987 arcade cabinet and it still eats quarters','Night Shift · 690K views · 4 days ago'],['space','41:10',0,'O','o','What the new telescope actually saw','Orbit Weekly · 860K views · 5 days ago']],
   chap:'Intro · The road north · Fuel stop · Golden hour · …', comment:'The sound of the engine with no music is weirdly calming.', scene:'dusk', ptitle:'Driving the coast road at golden hour, no music, just the engine', chan:['F','f','Field Notes','412K subscribers'],
@@ -304,7 +304,7 @@ function vars(t, m){
 }
 function status(onVideo){ return `<div class="sb${onVideo ? ' vid' : ''}"><span>9:41</span><span>${I('signal_cellular_alt')} ${I('wifi')} ${I('battery_full',1)}</span></div>`; }
 function card([scene,dur,resume,av,avc,title,sub]){ return `<div class="card"><div class="th" style="--scene:${SCENES[scene]}"><span class="dur">${dur}</span>${resume ? `<div class="resume"><i style="width:${resume}%"></i></div>` : ''}</div><div class="meta"><div class="av" style="background:${AV[avc]}">${av}</div><div><div class="tt">${title}</div><div class="sub">${sub}</div></div>${I('more_vert')}</div></div>`; }
-function home(t){ return `<div class="scr">${status()}<div class="hdr"><div class="mark">${I('fast_forward',1)}</div><div class="word">Skipino</div><div class="me">D</div></div>
+function home(t){ return `<div class="scr">${status()}<div class="hdr"><div class="mark">${I('fast_forward',1)}</div><div class="word">Skipjack</div><div class="me">D</div></div>
   <div class="tabs-words"><b>All</b><span>Music</span><span>Science</span><span>Cooking</span><span>Travel</span></div>
   ${t.feed.map(card).join('')}
   <div class="vig"></div><div class="nav"><div class="tab sel">${I('home',1)}Home</div><div class="tab">${I('subscriptions')}</div><div class="tab">${I('smart_display')}</div><div class="tab">${I('search')}</div><div class="tab">${I('video_library')}</div></div></div>`; }

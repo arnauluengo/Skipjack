@@ -133,7 +133,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Android 13+ rebuilds the window after a change in Settings › Apps › Skipino › Language too.
+        // Android 13+ rebuilds the window after a change in Settings › Apps › Skipjack › Language too.
         AppLanguage.refresh()
         // One window at a time (one player, one video texture): a newer one closes the one before.
         // That's a bubble opened while the app is open, or the app opened from Home while it sits
@@ -507,7 +507,7 @@ fun MyTubeApp() {
                 search.submit(target.query)
                 openHistory = false; openDownloads = false; openPlaylist = null; openChannel = null; tab = Tab.Search
             }
-            // Never handed back to ACTION_VIEW: with Skipino as YouTube's default it would come straight back here.
+            // Never handed back to ACTION_VIEW: with Skipjack as YouTube's default it would come straight back here.
             is LinkTarget.Web -> player.actionMessage = str(R.string.app_link_unsupported)
         }
     }

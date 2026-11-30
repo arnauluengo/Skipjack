@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://arnauluengo.github.io/Skipino/sitemap.xml
+Sitemap: https://arnauluengo.github.io/Skipjack/sitemap.xml

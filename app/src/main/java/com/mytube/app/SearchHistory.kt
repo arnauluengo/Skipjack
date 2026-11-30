@@ -8,7 +8,7 @@ import androidx.compose.runtime.setValue
 import org.json.JSONArray
 
 /**
- * What was searched in Skipino, newest first (local only, never sent to the account). A repeat
+ * What was searched in Skipjack, newest first (local only, never sent to the account). A repeat
  * moves to the top; matching ignores case, the latest spelling wins.
  */
 object SearchHistory {

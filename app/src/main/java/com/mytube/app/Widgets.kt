@@ -27,7 +27,7 @@ import coil.request.SuccessResult
 import java.util.concurrent.Executors
 
 /**
- * Home-screen widgets (0.6.0; the author approved section 8 of docs/design/skipino-2.html, layout per Neon's spec). RemoteViews,
+ * Home-screen widgets (0.6.0; the author approved section 8 of docs/design/skipjack-2.html, layout per Neon's spec). RemoteViews,
  * no new library. The player widget: what's playing (thumbnail, title, channel · time, the progress with SponsorBlock's
  * marks, −step · play · +step), then Continue watching from [RecentVideos] (works signed out and offline). Up next: the
  * queue's next video. Search: opens the Search tab. Colours: the wallpaper's on Android 12+ (values-v31).
@@ -239,7 +239,7 @@ object WidgetUpdater {
     private fun openVideo(context: Context, item: VideoItem, code: Int): PendingIntent = PendingIntent.getActivity(
         context, code,
         Intent(context, MainActivity::class.java)
-            .setData(Uri.parse("skipino://widget/$code/${item.id}"))
+            .setData(Uri.parse("skipjack://widget/$code/${item.id}"))
             .putExtra(NewVideos.EXTRA_ID, item.id)
             .putExtra(NewVideos.EXTRA_TITLE, item.title)
             .putExtra(NewVideos.EXTRA_CHANNEL, item.channel)

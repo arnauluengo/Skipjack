@@ -60,7 +60,7 @@ private fun signInUrl() =
         "&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Dm%26hl%3Den%26next%3D%252F"
 
 /**
- * Google's own sign-in page. Skipino never sees the password; once the page lands back on
+ * Google's own sign-in page. Skipjack never sees the password; once the page lands back on
  * YouTube signed in, the youtube.com cookies are taken over (encrypted) and the WebView's
  * copy is wiped.
  */

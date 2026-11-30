@@ -670,7 +670,7 @@ fun metaLine(channel: String, views: Long, uploaded: String?): String =
 private val ENGLISH_AGE = Regex("^(?:(streamed(?: live)?|premiered)\\s+)?(\\d+)\\s+(second|minute|hour|day|week|month|year)s?\\s+ago$", RegexOption.IGNORE_CASE)
 
 /**
- * An age as YouTube writes it in English ("3 days ago", "Streamed 2 hours ago", "just now" — Skipino asks for
+ * An age as YouTube writes it in English ("3 days ago", "Streamed 2 hours ago", "just now" — Skipjack asks for
  * English and keeps it so: NewVideos reads those ages) in the app's language ("hace 3 días"). Anything else
  * (a date) is shown as it came.
  */

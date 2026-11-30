@@ -47,7 +47,7 @@ import java.util.Locale
 import java.util.concurrent.Executors
 
 /**
- * Skipino's own notebook (GitHub #102, 2026-11-24: "the red play button stays, it never plays", and nothing
+ * Skipjack's own notebook (GitHub #102, 2026-11-24: "the red play button stays, it never plays", and nothing
  * on the phone to tell us why). Every line the app logs (tags "MyTube" / "MyTubeTime") goes through here
  * too: kept in memory and in filesDir/diagnostics/log.txt (it outlives a force stop, so the run before the
  * report is still there), the newest [KeptLines]. Lines are cleaned as they're written ([clean]): links lose
@@ -63,7 +63,7 @@ object AppLog {
     private val lock = Any()
     private val lines = ArrayDeque<String>(KeptLines)
     private var file: File? = null
-    private val writer = Executors.newSingleThreadExecutor { r -> Thread(r, "skipino-log").apply { isDaemon = true } }
+    private val writer = Executors.newSingleThreadExecutor { r -> Thread(r, "skipjack-log").apply { isDaemon = true } }
     private val stampFormat = SimpleDateFormat("MM-dd HH:mm:ss.SSS", Locale.US)
 
     /** Loads what the last runs noted, then appends from here on. Right after [CrashLog.install]. */
@@ -74,7 +74,7 @@ object AppLog {
             val now = lines.toList()
             lines.clear()
             earlier.takeLast(KeptLines).forEach(lines::addLast)
-            lines.addLast("${stamp()} - ── Skipino ${BuildConfig.VERSION_NAME} started ──")
+            lines.addLast("${stamp()} - ── Skipjack ${BuildConfig.VERSION_NAME} started ──")
             now.forEach(lines::addLast)
             while (lines.size > KeptLines) lines.removeFirst()
             file = f
@@ -370,7 +370,7 @@ internal class PlaybackDiagnostics(private val player: ExoPlayer) : AnalyticsLis
 
 /**
  * The report a person e-mails to the developer (Settings › About › Problem report, the player's error panel, and the note under
- * a video that won't start): the phone, Skipino's settings, the connection, what the player is doing right
+ * a video that won't start): the phone, Skipjack's settings, the connection, what the player is doing right
  * now, the recent notebook ([AppLog]) and the crash record ([CrashLog]). Markdown, under GitHub's 65,536
  * characters for a comment. Never the account (no name, e-mail or cookies); videos appear only as their
  * IDs in the recent lines, which is what makes a stuck one reproducible.
@@ -409,7 +409,7 @@ object ProblemReport {
     /** Everything else; reads files and Android's records, so off the main thread. */
     fun build(context: Context, playerPart: String): String {
         val head = buildString {
-            appendLine("**Skipino problem report** · ${SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z", Locale.US).format(Date())}")
+            appendLine("**Skipjack problem report** · ${SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z", Locale.US).format(Date())}")
             appendLine()
             appendLine(CrashLog.header(context))
             appendLine("Settings: quality ${QualityPreference.height?.let { "${it}p" } ?: "Auto"}, audio track ${AudioTrackPreference.mode.name}${AudioTrackPreference.preferredLanguage?.let { " ($it)" }.orEmpty()}, " +
@@ -446,7 +446,7 @@ object ProblemReport {
 
     private val VideoId = Regex("(?<![A-Za-z0-9_-])[A-Za-z0-9_-]{11}(?![A-Za-z0-9_-])")
     private val Digits = Regex("\\d+")
-    private val OpenedId = Regex("(?:SkipinoTime: open|media source) ([A-Za-z0-9_-]{11})\\b")
+    private val OpenedId = Regex("(?:SkipjackTime: open|media source) ([A-Za-z0-9_-]{11})\\b")
 
     /**
      * Background work that keeps failing the same way (the Shorts bank under a bot check: three lines every
@@ -486,7 +486,7 @@ object ProblemReport {
         }.ifEmpty { listOf("other") }
         val saver = when (cm.restrictBackgroundStatus) {
             ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED -> "on"
-            ConnectivityManager.RESTRICT_BACKGROUND_STATUS_WHITELISTED -> "on (Skipino allowed)"
+            ConnectivityManager.RESTRICT_BACKGROUND_STATUS_WHITELISTED -> "on (Skipjack allowed)"
             else -> "off"
         }
         val power = context.getSystemService(PowerManager::class.java)
@@ -524,7 +524,7 @@ fun rememberProblemReportSender(player: PlayerState?): () -> Unit {
                         if (BuildConfig.DEBUG) runCatching { File(context.cacheDir, "last-report.md").writeText(it) }
                     }
                 }
-                deliverReport(context, player, title, "Skipino ${BuildConfig.VERSION_NAME} problem report", prompt, report)
+                deliverReport(context, player, title, "Skipjack ${BuildConfig.VERSION_NAME} problem report", prompt, report)
                 CrashLog.markShared()
             }
         }

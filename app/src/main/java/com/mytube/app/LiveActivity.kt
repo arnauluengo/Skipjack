@@ -32,7 +32,7 @@ import okhttp3.Request
 import java.util.concurrent.Executor
 
 /**
- * Playback controls in a live activity while Skipino is off screen (2026-11-05, the author; a switch in Settings ›
+ * Playback controls in a live activity while Skipjack is off screen (2026-11-05, the author; a switch in Settings ›
  * Playback, off by default). Android 16 QPR1 promotes an ongoing notification that asks for it into a Live
  * Update: a chip at the left of the status bar, the card first in the shade and on the lock screen. Pixel
  * shows all three; One UI 8 shows the chip and the card (its Now Bar keeps the media session, as it does for
@@ -42,7 +42,7 @@ import java.util.concurrent.Executor
  * The media notification can't be it: MediaStyle isn't a style Android promotes, and without it Pixel's
  * media player and One UI's Now Bar would lose the session. So [LiveActivity] posts a second notification,
  * and only where it's promoted: a phone that shows it as a plain notification (below Android 16 QPR1, Live
- * Updates turned off for Skipino, an OEM that keeps them to its own apps) would just get a copy of the media
+ * Updates turned off for Skipjack, an OEM that keeps them to its own apps) would just get a copy of the media
  * controls, so it's taken down again (see [LiveActivity.checkPromoted]).
  */
 object LiveControls {
@@ -95,7 +95,7 @@ object LiveControls {
         target?.update()
     }
 
-    /** Notifications allowed and Live Updates not turned off for Skipino in Android's settings. */
+    /** Notifications allowed and Live Updates not turned off for Skipjack in Android's settings. */
     fun canPromote(context: Context): Boolean {
         if (!supported(context) || !NotificationManagerCompat.from(context).areNotificationsEnabled()) return false
         val manager = context.getSystemService(NotificationManager::class.java) ?: return false
@@ -103,7 +103,7 @@ object LiveControls {
         return manager.getNotificationChannel(CHANNEL)?.importance != NotificationManager.IMPORTANCE_NONE
     }
 
-    /** Android's page for Skipino's Live Updates (the app's notification page if it has none, or notifications are off). */
+    /** Android's page for Skipjack's Live Updates (the app's notification page if it has none, or notifications are off). */
     fun openSettings(context: Context) {
         val appOff = !NotificationManagerCompat.from(context).areNotificationsEnabled()
         val action = if (!appOff && Build.VERSION.SDK_INT >= 36 && Build.VERSION.SDK_INT_FULL >= SDK_36_1) Settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS else Settings.ACTION_APP_NOTIFICATION_SETTINGS
@@ -201,7 +201,7 @@ class LiveActivity(
         val allowed = wanted && LiveControls.canPromote(service)
         if (wanted && !allowed && !saidNotAllowed) {
             saidNotAllowed = true
-            AppLog.i(TAG, "live activity: not allowed (Android ${Build.VERSION.SDK_INT}, notifications or Live Updates off for Skipino)")
+            AppLog.i(TAG, "live activity: not allowed (Android ${Build.VERSION.SDK_INT}, notifications or Live Updates off for Skipjack)")
         }
         if (!allowed) cancel() else schedulePost()
     }
@@ -268,7 +268,7 @@ class LiveActivity(
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             .putExtra(LiveControls.EXTRA_OPEN, true)
         return Notification.Builder(service, LiveControls.CHANNEL)
-            // The chip shows the small icon: Skipino's glyph while playing, the pause glyph while paused.
+            // The chip shows the small icon: Skipjack's glyph while playing, the pause glyph while paused.
             .setSmallIcon(if (playing) R.drawable.ic_stat_mytube else androidx.media3.session.R.drawable.media3_icon_pause)
             .setColor(service.getColor(R.color.brand))
             .setContentTitle(title.ifEmpty { str(R.string.app_name) })
@@ -312,7 +312,7 @@ class LiveActivity(
 
     /**
      * The position as a progress bar, in seconds. SponsorBlock's segments (the ones not turned off) are drawn in
-     * their colours, the rest in Skipino's; Android limits the pieces, so a video with too many gets one plain bar.
+     * their colours, the rest in Skipjack's; Android limits the pieces, so a video with too many gets one plain bar.
      */
     @RequiresApi(36)
     private fun progressStyle(videoId: String, duration: Long?, position: Long): Notification.ProgressStyle {
@@ -428,7 +428,7 @@ class LiveActivity(
         const val TAG = "MyTube"
         const val ID = 0x5C1B
         const val REFRESH_MS = 5_000L
-        /** Notification.EXTRA_REQUEST_PROMOTED_ONGOING, named in the SDK from 36.1 (Skipino compiles against 36). */
+        /** Notification.EXTRA_REQUEST_PROMOTED_ONGOING, named in the SDK from 36.1 (Skipjack compiles against 36). */
         const val EXTRA_REQUEST_PROMOTED_ONGOING = "android.requestPromotedOngoing"
         /** Android draws at most this many pieces in a ProgressStyle bar. */
         const val MAX_SEGMENTS = 15

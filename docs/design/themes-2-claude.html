@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Skipino Themes II · Claude</title>
+<title>Skipjack Themes II · Claude</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -250,7 +250,7 @@ pre{font-family:var(--mono);font-size:12px;line-height:1.55;background:var(--pan
 
 <main class="wrap">
   <header class="intro">
-    <div class="eyebrow">Skipino · theme round 2 · Claude's three</div>
+    <div class="eyebrow">Skipjack · theme round 2 · Claude's three</div>
     <h1>Glasshouse, Afterglow and Arcade</h1>
     <p>This round each theme is a material, not only a set of colours. Glasshouse is frosted glass in dappled daylight. Afterglow lets the video light the room around it, through a fine film grain. Arcade is neon tubes over a glowing floor grid.</p>
     <p>Every effect stays off the video picture itself and behind the words. Each theme has light, dark and AMOLED versions. Under each one: what every effect is made of, what it costs the phone, and what happens when Android's reduce-motion setting is on.</p>
@@ -345,7 +345,7 @@ function nav(){ return `<div class="vig"></div><div class="nav"><div class="tab 
 function card([scene, dur, resume, av, avc, title, sub]){ return `<div class="card" style="--scene:${SCENES[scene]}"><div class="halo"></div><div class="th"><span class="dur">${dur}</span>${resume ? `<div class="resume"><i style="width:${resume}%"></i></div>` : ''}</div>
   <div class="meta"><div class="av" style="background:${AV[avc]}">${av}</div><div><div class="tt">${title}</div><div class="sub">${sub}</div></div>${I('more_vert')}</div></div>`; }
 function home(t){ return `<div class="scr"><div class="art"></div>${status()}
-  <div class="hdr"><div class="brand"><span class="bm">${I('fast_forward',1)}</span>Skipino</div><div class="hdr-act"><span class="ib">${I('tune')}</span><span class="me">D</span></div></div>
+  <div class="hdr"><div class="brand"><span class="bm">${I('fast_forward',1)}</span>Skipjack</div><div class="hdr-act"><span class="ib">${I('tune')}</span><span class="me">D</span></div></div>
   <div class="hchips"><span class="on">All</span><span>Music</span><span>Science</span><span>Cooking</span><span>Travel</span></div>
   ${FEED[t.id].map(card).join('')}${nav()}</div>`; }
 function player(t){ const sc = SCENES[PLAYER[t.id]]; return `<div class="scr" style="--scene:${sc}"><div class="art"></div><div class="amb"></div>${status(true)}
@@ -370,7 +370,7 @@ function settings(t){ return `<div class="scr"><div class="art"></div>${status()
   <div class="glabel">Watching</div>
   <div class="joined">
    <div class="tile"><span class="ic">${I('play_circle',1)}</span><div class="tx"><div class="k">Playback</div><div class="s">Controls in the pill · 10 s steps</div></div>${I('chevron_right')}</div>
-   <div class="tile"><span class="ic">${I('closed_caption',1)}</span><div class="tx"><div class="k">Captions &amp; Dubbing</div><div class="s">Foreign languages · Skipino look</div></div>${I('chevron_right')}</div>
+   <div class="tile"><span class="ic">${I('closed_caption',1)}</span><div class="tx"><div class="k">Captions &amp; Dubbing</div><div class="s">Foreign languages · Skipjack look</div></div>${I('chevron_right')}</div>
    <div class="tile"><span class="ic">${I('fast_forward',1)}</span><div class="tx"><div class="k">SponsorBlock</div><div class="s">Skips sponsors · asks on self-promo</div></div>${I('chevron_right')}</div>
   </div>
   <div class="glabel">Look &amp; language</div>

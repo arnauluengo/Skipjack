@@ -38,7 +38,7 @@ internal data class FeedEntry(val id: String, val title: String, val publishedMs
 
 /**
  * New videos from the channels whose bell is on (Bells): a notification for each, tap = play it.
- * YouTube's own pushes only reach the YouTube app, so Skipino looks for itself: every 15 minutes
+ * YouTube's own pushes only reach the YouTube app, so Skipjack looks for itself: every 15 minutes
  * (WorkManager; Android stretches that when the phone sleeps) it reads each belled channel's
  * public RSS feed, no cookies, only as far as the first video it has already seen. A channel's
  * first check only notes what's there; videos from before the bell went on are never announced.

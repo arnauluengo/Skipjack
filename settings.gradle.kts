@@ -14,5 +14,5 @@ dependencyResolutionManagement {
         maven("https://jitpack.io")
     }
 }
-rootProject.name = "Skipino"
+rootProject.name = "Skipjack"
 include(":app")

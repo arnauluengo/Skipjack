@@ -224,7 +224,7 @@ class ResumeSaver(private val player: Player) : Player.Listener {
  * Videos watched to the end, or past [Share] of their length (0.6.0): "Hide videos I've watched" on Home and
  * Subscriptions, Watch later's "Hide watched", Subscriptions' "Unwatched only", and Downloads' "Delete after
  * watching". [ResumeStore] forgets a finished video (so it restarts from 0), so it can't answer this. Only what
- * Skipino played counts. Written by the service (main looper), read by the UI.
+ * Skipjack played counts. Written by the service (main looper), read by the UI.
  */
 object WatchedStore {
     const val Share = 0.9f

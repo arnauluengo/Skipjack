@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .pbar { position:absolute; left:19px; right:19px; bottom:16px; height:66px; border-radius:33px; background:#152123; display:flex; align-items:center; gap:6px; padding:0 4px; box-shadow:0 14px 34px rgba(0,0,0,.65); }
+  .pbar .b { width:52px; height:52px; border-radius:50%; display:grid; place-items:center; }
+  .pbar .b .icon { width:24px; height:24px; }
+  .pbar .play { width:58px; height:58px; border-radius:50%; background:var(--primary); color:var(--onPrimary); display:grid; place-items:center; }
+  .pbar .play svg { width:26px; height:26px; }
+  .pbar .gap { flex:1; }
+  .ticks { position:absolute; left:38px; right:38px; bottom:9px; height:3px; border-radius:2px; background:rgba(255,255,255,.18); }
+  .ticks::before { content:""; position:absolute; left:0; top:0; bottom:0; width:37%; border-radius:2px; background:var(--primary); }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="status"><span>12:30</span><span class="icons">
+    <svg viewBox="0 0 24 16"><path d="M12 2C7.5 2 3.7 3.6 1 6l11 8 11-8c-2.7-2.4-6.5-4-11-4z"/></svg>
+    <svg viewBox="0 0 20 14"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/></svg>
+    <svg viewBox="0 0 26 14"><rect x="0.5" y="0.5" width="22" height="13" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="17" height="10" rx="2"/><rect x="23.5" y="5" width="2" height="4" rx="1"/></svg>
+  </span></div>
+
+  <div class="stage">
+    <img src="img/player.jpg" alt="">
+    <div class="bar"></div>
+    <div class="ptiles">
+      <div style="flex:1"></div>
+      <div class="tile"><svg class="icon" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="2.5" y="13" width="4" height="7" rx="2"/><rect x="17.5" y="13" width="4" height="7" rx="2"/></svg></div>
+      <div class="tile"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
+      <div class="tile"><svg class="icon fill" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg></div>
+    </div>
+    <div class="playrow">
+      <div class="skipbtn"><svg class="icon" viewBox="0 0 24 24" style="width:27px;height:27px"><path d="M4 9a8 8 0 108-8"/><path d="M4 3v6h6"/><text x="12" y="16" text-anchor="middle" font-size="7" font-family="Roboto" font-weight="800" fill="currentColor" stroke="none">10</text></svg></div>
+      <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></div>
+      <div class="skipbtn"><svg class="icon" viewBox="0 0 24 24" style="width:27px;height:27px"><path d="M20 9a8 8 0 10-8-8"/><path d="M20 3v6h-6"/><text x="12" y="16" text-anchor="middle" font-size="7" font-family="Roboto" font-weight="800" fill="currentColor" stroke="none">10</text></svg></div>
+    </div>
+    <div class="stage-foot"><span class="time">4:26 / 11:45</span>
+      <div class="tile" style="width:32px;height:32px"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M3 9V4h5M21 9V4h-5M3 15v5h5M21 15v5h-5"/></svg></div>
+    </div>
+  </div>
+
+  <div class="details">
+    <h2 class="title">Our first look at the night market</h2>
+    <div class="stats">2M views · 1 day ago · 22.4K likes</div>
+    <div class="channel">
+      <img class="avatar" src="img/night2.jpg" alt="">
+      <div><div class="name">Lowlight</div><div class="subs">6.6M subscribers</div></div>
+      <div class="subscribe">Subscribe</div>
+    </div>
+    <div class="actions">
+      <div class="action active"><svg class="icon" viewBox="0 0 24 24"><path d="M7 21V9l5-6 1 1-1 5h6l-2 12z" fill="currentColor" stroke="none"/></svg>22.4K</div>
+      <div class="action"><svg class="icon" viewBox="0 0 24 24"><path d="M17 3v12l-5 6-1-1 1-5H6l2-12z" fill="currentColor" stroke="none"/></svg>532</div>
+      <div class="action"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h12M4 10h12M4 15h7"/><circle cx="19" cy="15" r="2.4"/><path d="M19 17.5V22"/></svg>Playlist</div>
+      <div class="action"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v11M8 10l4 4 4-4M4 19h16"/></svg></div>
+    </div>
+
+    <div class="comments">
+      <div class="row"><h4>Comments</h4><span class="count">1.7K</span></div>
+      <p>bro this sounds like a film score, not a vlog</p>
+    </div>
+    <div class="more">
+      <h4>More videos</h4>
+      <div class="mrow">
+        <div style="position:relative"><img class="thumb" src="img/forest.jpg" alt=""><span class="dur">15:15</span></div>
+        <div><div class="t">The quietest road in the country</div><div class="c">Field Notes · 589K views</div></div>
+      </div>
+      <div class="mrow">
+        <div style="position:relative"><img class="thumb" src="img/waves.jpg" alt=""><span class="dur">11:36</span></div>
+        <div><div class="t">Everything the sea keeps at night</div><div class="c">Quiet Hours · 105K views</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pbar">
+    <div class="b"><svg class="icon" viewBox="0 0 24 24"><path d="M11 5a8 8 0 108 8"/><path d="M11 1v4h-4"/><text x="12" y="16" text-anchor="middle" font-size="7" font-family="Roboto" font-weight="800" fill="currentColor" stroke="none">10</text></svg></div>
+    <div class="gap"></div>
+    <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></div>
+    <div class="gap"></div>
+    <div class="b"><svg class="icon" viewBox="0 0 24 24"><path d="M13 5a8 8 0 11-8 8"/><path d="M13 1v4h4"/><text x="12" y="16" text-anchor="middle" font-size="7" font-family="Roboto" font-weight="800" fill="currentColor" stroke="none">10</text></svg></div>
+    <div class="b"><svg class="icon fill" viewBox="0 0 24 24" style="width:20px;height:20px"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg></div>
+  </div>
+  <div class="ticks"></div>
+  <div class="homebar"></div>
+</div>
+</body>
+</html>

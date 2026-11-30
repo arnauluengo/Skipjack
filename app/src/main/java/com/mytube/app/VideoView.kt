@@ -575,7 +575,9 @@ fun VideoContent(
                             ) { ink -> Icon(Icons.Rounded.ChatBubble, null, tint = ink, modifier = Modifier.size(tool * 0.46f)) }
                         }
                     } else {
-                        // Portrait: audio only and comments sit right next to the ⋮, not adrift in the middle.
+                        // Portrait: a spacer on the left, then audio only, comments and the ⋮ as one group at the
+                        // right edge.
+                        Spacer(Modifier.weight(1f))
                         // Audio only has no fullscreen, so it's offered in portrait only.
                         OverlayTile(stringResource(R.string.video_audio_only), enabled, tool, filled = AudioOnly.enabled, onClick = { touched(); state.setAudioOnly(!AudioOnly.enabled) }) { ink ->
                             Icon(Icons.Outlined.Headphones, null, tint = ink, modifier = Modifier.size(tool * 0.5f))
@@ -586,7 +588,7 @@ fun VideoContent(
                         }
                     }
                     if (fullscreen) {
-                        // 0.6.0 (the author approved section 5 of docs/design/skipino-2.html): fullscreen's speed, quality,
+                        // 0.6.0 (the author approved section 5 of docs/design/skipjack-2.html): fullscreen's speed, quality,
                         // captions and audio live behind one gear; a dot says one of them isn't at its default.
                         if (pip?.supported == true) {
                             OverlayTile(stringResource(R.string.video_pip), enabled, tool, onClick = {
@@ -608,7 +610,6 @@ fun VideoContent(
                     } else {
                         // Portrait keeps one key: the video's own settings (quality, speed, captions,
                         // audio track) plus audio only and PiP, behind a ⋮. Everything else is on the picture.
-                        Spacer(Modifier.weight(1f))
                         val changed = !PlaybackSpeed.isNormal(state.speed) || state.captions.on || state.isDubbedAudio || AudioOnly.enabled
                         Box {
                             OverlayTile(
@@ -2072,7 +2073,7 @@ internal fun BoxScope.ErrorPanel(message: String, state: PlayerState, onCollapse
                     Modifier.pressable(onClick = { state.openInYouTube(context) }).clip(CircleShape).background(Color.White.copy(alpha = 0.2f)).padding(horizontal = 18.dp, vertical = 9.dp),
                 ) { Text(stringResource(R.string.video_open_in_youtube), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1) }
             }
-            // GitHub #102: what Skipino noted on the way here, for an issue or an e-mail (Diagnostics.kt).
+            // GitHub #102: what Skipjack noted on the way here, for an issue or an e-mail (Diagnostics.kt).
             val sendReport = rememberProblemReportSender(state)
             Box(
                 Modifier.pressable(onClick = sendReport).clip(CircleShape).background(Color.White.copy(alpha = 0.2f)).padding(horizontal = 18.dp, vertical = 9.dp),

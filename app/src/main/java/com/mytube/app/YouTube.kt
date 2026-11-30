@@ -360,7 +360,7 @@ object YouTube {
         is SignInConfirmNotBotException ->
             str(R.string.player_error_bot_check) + "\n" + str(R.string.player_error_bot_check_hint)
         is org.schabi.newpipe.extractor.exceptions.PrivateContentException -> str(R.string.player_error_private)
-        // Members-only videos (e.g. "Insider Edition") need a channel membership; Skipino's
+        // Members-only videos (e.g. "Insider Edition") need a channel membership; Skipjack's
         // stream extraction is anonymous, so it can't play them even when you're a member.
         is ContentNotAvailableException ->
             if (t.message.orEmpty().contains("member", ignoreCase = true) || t is org.schabi.newpipe.extractor.exceptions.PaidContentException)

@@ -1,4 +1,4 @@
-# Skipino — working notes
+# Skipjack — working notes
 
 A native YouTube **player** for Android (not a YouTube client with uploads): Kotlin, Jetpack Compose,
 Media3, NewPipeExtractor. Sideloaded, no ads, no analytics, single user. The app id is
@@ -60,9 +60,9 @@ export ANDROID_HOME=/path/to/android-sdk
 
 ## Releases
 
-`scripts/publish-apk.sh` builds, tags `v<versionName>` and publishes `Skipino.apk` (plus a legacy
+`scripts/publish-apk.sh` builds, tags `v<versionName>` and publishes `Skipjack.apk` (plus a legacy
 `MyTube.apk` with the same bytes) with the notes in `CHANGELOG.md`. The app checks
-`api.github.com/repos/arnauluengo/Skipino/releases` every six hours and installs a newer release by
+`api.github.com/repos/arnauluengo/Skipjack/releases` every six hours and installs a newer release by
 itself when the app is left.
 
 ## Map (`app/src/main/java/com/mytube/app/`)

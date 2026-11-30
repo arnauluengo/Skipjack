@@ -1,6 +1,6 @@
-# Skipino 0.6.0 — merged plan (Claude + Neon)
+# Skipjack 0.6.0 — merged plan (Claude + Neon)
 
-the author approved sections 1, 2 (without DeArrow), 3 (five tabs kept), 5, 7, 8 of `skipino-2.html`, and asked that the
+the author approved sections 1, 2 (without DeArrow), 3 (five tabs kept), 5, 7, 8 of `skipjack-2.html`, and asked that the
 Settings › Downloads page match the real Settings design. Neon wrote the UI spec; Claude checked it against the
 code and live YouTube. Where they differ, the decision and the reason are noted (**Changed**).
 

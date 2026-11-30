@@ -420,7 +420,7 @@ fun seedScheme(seedHex: String, dark: Boolean): ColorScheme {
 /**
  * Ledgii's palettes leave some Material roles unset (Cream Rose, Erica and Lilac Air skip
  * surfaceVariant; none set tertiaryContainer), which would fall back to Material's stock
- * purple. Skipino uses those roles for the nav bar, avatars and tiles, so they're filled
+ * purple. Skipjack uses those roles for the nav bar, avatars and tiles, so they're filled
  * from each theme's own colors.
  */
 private fun completeLedgiiScheme(seedHex: String, cs: ColorScheme): ColorScheme {
@@ -481,7 +481,7 @@ object ThemeSettings {
     }
 }
 
-/** Skipino's own addition to the Ledgii set: YouTube's red on YouTube's white / near-black. */
+/** Skipjack's own addition to the Ledgii set: YouTube's red on YouTube's white / near-black. */
 const val SEED_YOUTUBE = "#FF0033"
 
 private fun youTubeScheme(dark: Boolean): ColorScheme = if (!dark) lightColorScheme(
@@ -513,7 +513,7 @@ private fun youTubeScheme(dark: Boolean): ColorScheme = if (!dark) lightColorSch
 )
 
 /**
- * Lagoon (the author picked it from the 2026-11-26 theme round, `docs/design/themes-claude.html`): Skipino's own,
+ * Lagoon (the author picked it from the 2026-11-26 theme round, `docs/design/themes-claude.html`): Skipjack's own,
  * clear tropical water. Deep teal on a page with a breath of the same hue by day, a bright aqua on near-black
  * blue-green by night. Written out like YouTube's; every text pair is at least 4.5:1 (AMOLED included).
  */
@@ -553,7 +553,7 @@ private fun lagoonScheme(dark: Boolean): ColorScheme = if (!dark) lightColorSche
     errorContainer = Color(0xFF93000A), onErrorContainer = Color(0xFFFFDAD6),
 )
 
-/** Every pickable theme: Skipino's own (YouTube, Lagoon) first, then Ledgii's in Ledgii's order. */
+/** Every pickable theme: Skipjack's own (YouTube, Lagoon) first, then Ledgii's in Ledgii's order. */
 val BRAND_THEMES = listOf(ThemeChoice("YouTube", SEED_YOUTUBE), ThemeChoice("Lagoon", SEED_LAGOON, isNew = true)) + THEME_CHOICES
 
 /** The scheme for a choice, also used to paint the theme picker's swatches. */

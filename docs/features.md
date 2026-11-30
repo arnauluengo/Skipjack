@@ -1,10 +1,10 @@
-# How Skipino is put together
+# How Skipjack is put together
 
-Skipino is a native YouTube player for Android. This page is for whoever works on the code next:
+Skipjack is a native YouTube player for Android. This page is for whoever works on the code next:
 what each feature is, and where it lives.
 
 The app id is `com.mytube.app` (kept from an earlier name so installed copies update in place) and
-the display name, launcher icon, TV banner and strings are Skipino's. Releases come from this
+the display name, launcher icon, TV banner and strings are Skipjack's. Releases come from this
 repository's GitHub releases, and the app updates itself from them.
 
 ## Player
@@ -73,15 +73,15 @@ repository's GitHub releases, and the app updates itself from them.
   (MainActivity watches `Account.revision`). The switcher is `AccountSwitcherSheet` (`SignIn.kt`),
   opened by double-tapping the avatar or from Settings › Account.
 - **Own releases and in-app updates**: `AppUpdate.RELEASES_URL` points at
-  `api.github.com/repos/arnauluengo/Skipino/releases`; releases are published by
-  `scripts/publish-apk.sh` (tag `v<versionName>`, asset `Skipino.apk` and a legacy `MyTube.apk`) with notes from
+  `api.github.com/repos/arnauluengo/Skipjack/releases`; releases are published by
+  `scripts/publish-apk.sh` (tag `v<versionName>`, asset `Skipjack.apk` and a legacy `MyTube.apk`) with notes from
   `CHANGELOG.md`. **Every release must be signed with the same key** or Android refuses to install
   it over the app.
 - **Launcher shortcuts** (`res/xml/shortcuts.xml`, the `shortcut` intent extra): Search,
   Downloads, Shorts.
 - **Focus mode** (`FocusMode.kt`): by hand or between two hours every day (start after end =
   overnight), Home (`FocusHome` in `Screens.kt`) shows one card and a search button instead of the
-  feed. The clock ticks from `SkipinoApp` every 30 s; "Turn off for now" skips the rest of a
+  feed. The clock ticks from `SkipjackApp` every 30 s; "Turn off for now" skips the rest of a
   scheduled stretch (`skippedUntil`). Settings › Focus mode has the switches and two
   `TimePickerDialog`s. It only changes Home: search, Subscriptions, Library and the player are as
   usual.

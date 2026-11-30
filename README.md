@@ -1,10 +1,10 @@
-# Skipino
+# Skipjack
 
-![Skipino](docs/screenshots/hero.png)
+![Skipjack](docs/screenshots/hero.png)
 
 **YouTube with the lights off.** An ad-free YouTube player for Android.
 
-Website: **<https://arnauluengo.github.io/Skipino/>** · Download: [releases](../../releases/latest)
+Website: **<https://arnauluengo.github.io/Skipjack/>** · Download: [releases](../../releases/latest)
 
 Native Kotlin + Jetpack Compose on top of Media3, with the streams read by
 [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor). Sideloaded, no Play Store,
@@ -15,9 +15,9 @@ lists the pieces and the files behind them. Licensed GPL-3.0.
 
 ## Install
 
-1. Download **Skipino.apk** from [Releases](../../releases/latest).
+1. Download **Skipjack.apk** from [Releases](../../releases/latest).
 2. Allow installs from your browser or file manager, then open the file.
-   (Or `adb install -r Skipino.apk`.)
+   (Or `adb install -r Skipjack.apk`.)
 
 Android 8.0 or newer. Works signed out; signing in with Google adds the account feeds and sync.
 
@@ -63,8 +63,12 @@ Android 8.0 or newer. Works signed out; signing in with Google adds the account 
 
 ## Screenshots
 
-Screenshots of the app (Home, player, Settings) are on their way — they have to be taken on a
-phone with an account, so they aren't placeholder feeds.
+| Home | Player | Settings |
+|---|---|---|
+| <img src="docs/screenshots/screen-home.png" width="260" alt="Home"> | <img src="docs/screenshots/screen-player.png" width="260" alt="Player"> | <img src="docs/screenshots/screen-settings.png" width="260" alt="Settings"> |
+
+The screens are rebuilt for the web from the app's own layout; the photographs in them are
+stand-ins from Unsplash.
 
 ## Build
 
@@ -95,7 +99,7 @@ Google's ML Kit, on the device. There is no analytics and no tracking SDK.
 Hosting or redistributing the media is not covered by that. SponsorBlock's data is CC BY-NC-SA,
 so this app must not be used commercially.
 
-**How do updates work?** Every six hours (and on the first start after a new version) Skipino asks
+**How do updates work?** Every six hours (and on the first start after a new version) Skipjack asks
 its own GitHub releases for the latest. A newer one downloads over Wi-Fi and **installs by itself
 when you leave the app** (Settings › About turns that off; it never installs while something is
 playing or on mobile data). The **Update** pill on Home shows what's new and installs on a tap if
@@ -107,15 +111,15 @@ upstream NewPipeExtractor's open issue, same as every other third-party client.
 ## Releases
 
 `scripts/publish-apk.sh` builds the release APK and publishes it as a GitHub Release
-(tag `v<versionName>`, asset `Skipino.apk`, plus `MyTube.apk` with the same bytes so installs from
+(tag `v<versionName>`, asset `Skipjack.apk`, plus `MyTube.apk` with the same bytes so installs from
 before the rename still find it); the app's updater reads
-`https://api.github.com/repos/arnauluengo/Skipino/releases`. **Always sign with the same key**: a
+`https://api.github.com/repos/arnauluengo/Skipjack/releases`. **Always sign with the same key**: a
 release signed with another one can't install over the app already on the phone.
 
 ## Contact
 
 Bugs and ideas: the card at the bottom of Settings, or
-[an issue](https://github.com/arnauluengo/Skipino/issues). The in-app problem report
+[an issue](https://github.com/arnauluengo/Skipjack/issues). The in-app problem report
 (Settings › About) comes with the log already attached.
 
 ## Thanks

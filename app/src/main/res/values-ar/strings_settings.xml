@@ -52,7 +52,7 @@
         <item quantity="other">%1$s قناة جرسها مفعّل</item>
     </plurals>
     <string name="settings_bells_none">لم يُفعَّل أي جرس بعد</string>
-    <string name="settings_bells_empty">فعّل الجرس على زر الاشتراك في قناة، وسيخبرك Skipino بكل فيديو جديد لها.</string>
+    <string name="settings_bells_empty">فعّل الجرس على زر الاشتراك في قناة، وسيخبرك Skipjack بكل فيديو جديد لها.</string>
     <string name="settings_bell_line">كل فيديو جديد</string>
     <string name="settings_system_notifications">إعدادات الإشعارات في Android</string>
     <string name="settings_system_notifications_line">الصوت، الاهتزاز، عدم الإزعاج</string>
@@ -66,7 +66,7 @@
     <string name="settings_source_line">أبلغ عن مشكلة أو اطلب ميزة</string>
     <string name="settings_crash_title">تقرير مشكلة</string>
     <string name="settings_crash_saved">يتضمن آخر عطل. يرسله إلى المطوّر بالبريد الإلكتروني</string>
-    <string name="settings_crash_none">يرسل ما سجّله Skipino مؤخرًا إلى المطوّر بالبريد الإلكتروني لمعرفة سبب المشكلة. بدون أي بيانات للحساب</string>
+    <string name="settings_crash_none">يرسل ما سجّله Skipjack مؤخرًا إلى المطوّر بالبريد الإلكتروني لمعرفة سبب المشكلة. بدون أي بيانات للحساب</string>
     <string name="settings_crash_tile">تم حفظ تقرير عطل</string>
     <string name="settings_crash_share">مشاركة تقرير المشكلة</string>
     <string name="settings_made_by">من صنع %1$s</string>
@@ -89,11 +89,11 @@
     <string name="settings_auto_pip_line">عند الذهاب إلى الشاشة الرئيسية أثناء تشغيل فيديو، يستمر في نافذة صغيرة</string>
     <!-- Settings › Playback: playback controls as a live activity (Android's Live Updates) while the app is off screen. -->
     <string name="settings_live_title">نشاط مباشر</string>
-    <string name="settings_live_line">عند مغادرة Skipino أثناء تشغيل فيديو، تظهر عناصر التحكم في شريط الحالة وعلى شاشة القفل</string>
+    <string name="settings_live_line">عند مغادرة Skipjack أثناء تشغيل فيديو، تظهر عناصر التحكم في شريط الحالة وعلى شاشة القفل</string>
     <string name="settings_live_needs">يتطلب Android 16 QPR1 أو أحدث</string>
     <string name="settings_live_refused">يعرضه هذا الهاتف كإشعار عادي فقط، لذا تبقى عناصر التحكم في الوسائط وحدها</string>
     <string name="settings_live_allow_title">السماح بالتحديثات المباشرة</string>
-    <string name="settings_live_allow_line">التحديثات المباشرة متوقفة لـ Skipino في إعدادات Android</string>
+    <string name="settings_live_allow_line">التحديثات المباشرة متوقفة لـ Skipjack في إعدادات Android</string>
     <!-- Only for Settings' search: other words people use for it. -->
     <string name="settings_live_words">تحديث مباشر، Now Bar، شريط الحالة، شاشة القفل</string>
     <string name="settings_swipe_brightness_title">السحب لضبط السطوع</string>
@@ -103,15 +103,15 @@
     <!-- Only for Settings' search: other words people use for them. -->
     <string name="settings_swipe_words">إيماءة، إيماءات، سحب، تمرير، السطوع، مستوى الصوت، الصوت</string>
     <string name="settings_background_play_title">التشغيل في الخلفية</string>
-    <string name="settings_background_play_on">يستمر التشغيل عند مغادرة Skipino أو انطفاء الشاشة</string>
-    <string name="settings_background_play_off">يتوقف مؤقتًا عند مغادرة Skipino أو انطفاء الشاشة (وضع الصوت فقط يستمر)</string>
+    <string name="settings_background_play_on">يستمر التشغيل عند مغادرة Skipjack أو انطفاء الشاشة</string>
+    <string name="settings_background_play_off">يتوقف مؤقتًا عند مغادرة Skipjack أو انطفاء الشاشة (وضع الصوت فقط يستمر)</string>
     <string name="settings_open_links_title">فتح روابط YouTube</string>
-    <string name="settings_open_links_line">دع Skipino يفتح روابط youtube.com وyoutu.be من التطبيقات الأخرى: الفتح تلقائيًا › إضافة روابط</string>
-    <string name="settings_open_links_done">تُفتح روابط YouTube في Skipino</string>
+    <string name="settings_open_links_line">دع Skipjack يفتح روابط youtube.com وyoutu.be من التطبيقات الأخرى: الفتح تلقائيًا › إضافة روابط</string>
+    <string name="settings_open_links_done">تُفتح روابط YouTube في Skipjack</string>
     <string name="settings_open_links_other">تُفتح الآن في %1$s: خطوتان بالأسفل</string>
     <string name="settings_open_links_step1_title">1. أوقِف فتحها في %1$s</string>
     <string name="settings_open_links_step1_line">الفتح تلقائيًا › في المتصفّح، أو أوقِف فتح الروابط المتوافقة</string>
-    <string name="settings_open_links_step2_title">2. دع Skipino يفتحها</string>
+    <string name="settings_open_links_step2_title">2. دع Skipjack يفتحها</string>
     <string name="settings_open_links_step2_line">الفتح تلقائيًا › إضافة روابط › حدّدها كلها</string>
     <!-- The problem report (GitHub #102): the player's button and the note under a video that won't start. -->
     <string name="report_send">إرسال تقرير</string>

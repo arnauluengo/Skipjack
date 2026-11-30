@@ -64,7 +64,7 @@ object MediaDatabase {
 }
 
 /**
- * Downloads (0.6.0; the author approved section 1 of docs/design/skipino-2.html, plan in docs/design/skipino-0.6-plan.md).
+ * Downloads (0.6.0; the author approved section 1 of docs/design/skipjack-2.html, plan in docs/design/skipjack-0.6-plan.md).
  *
  * A video (or its sound alone) kept whole on the phone with what it needs to play with no connection: its
  * details, captions and SponsorBlock segments. Bytes live in their own media cache in filesDir (Android
@@ -546,7 +546,7 @@ object Downloads {
     internal fun testCache(): SimpleCache? = cache
     internal fun putReadyForTest(e: Entry) = main.post { entries[e.id] = e; save() }
 
-    private fun keyOf(id: String, itag: Int) = "skipino-dl://$id/$itag"
+    private fun keyOf(id: String, itag: Int) = "skipjack-dl://$id/$itag"
 
     /** A stream as kept: its manifest with the stable key as its BaseURL, so playback reads the cache under that key. */
     private fun trackOf(id: String, s: Stream, seconds: Long): Track {
@@ -562,7 +562,7 @@ object Downloads {
         val c = cache ?: return
         listOfNotNull(e.video, e.audio).forEach { runCatching { c.removeResource(it.key) } }
         // Keys of an earlier pick (another itag) may linger too.
-        c.keys.filter { it.startsWith("skipino-dl://${e.id}/") }.forEach { runCatching { c.removeResource(it) } }
+        c.keys.filter { it.startsWith("skipjack-dl://${e.id}/") }.forEach { runCatching { c.removeResource(it) } }
         File(dir, "thumbs/${e.id}.jpg").delete()
         File(dir, "captions").listFiles()?.filter { it.name.startsWith(e.id + "_") }?.forEach { it.delete() }
     }
@@ -692,8 +692,8 @@ object Downloads {
         Thread({
             runCatching {
                 var freed = 0L
-                c.keys.filter { it.startsWith("skipino-dl://") }.forEach { key ->
-                    val id = key.removePrefix("skipino-dl://").substringBefore('/')
+                c.keys.filter { it.startsWith("skipjack-dl://") }.forEach { key ->
+                    val id = key.removePrefix("skipjack-dl://").substringBefore('/')
                     if (!keeps(id, key)) { freed += c.getCachedBytes(key, 0, Long.MAX_VALUE).coerceAtLeast(0); c.removeResource(key) }
                 }
                 File(dir, "thumbs").listFiles()?.filter { !keeps(it.nameWithoutExtension, null) }?.forEach { it.delete() }

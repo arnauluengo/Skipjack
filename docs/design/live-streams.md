@@ -1,4 +1,4 @@
-# Live streams in Skipino — findings and plan
+# Live streams in Skipjack — findings and plan
 
 > **Built in 0.6.8 (2026-11-27), all four steps.** One finding changed the plan while building: signed out, the DASH
 > manifest's segment links are refused (HTTP 403) about 45 s after extraction, so playback drained and stalled. The HLS
@@ -11,13 +11,13 @@ Mockups: `docs/design/live-streams.html`.
 
 ## In plain words
 
-- **Live streams can play in Skipino.** YouTube hands Skipino the same kind of live video it gives its own app, with
+- **Live streams can play in Skipjack.** YouTube hands Skipjack the same kind of live video it gives its own app, with
   up to **4 hours of rewind**. I loaded pieces from the start, the middle and the newest end of a live news stream,
-  all without signing in. The player inside Skipino already knows how to play this kind of stream; Skipino just never
+  all without signing in. The player inside Skipjack already knows how to play this kind of stream; Skipjack just never
   asks it to, because it hides every live stream today.
 - **Live chat works without signing in**: names, profile pictures and messages, about every 10 seconds. Past
   streams can replay their chat in time with the video. Some channels (ABC News, FOX) switch chat off.
-- **Scheduled streams** ("Starts tomorrow at 9:00 · 11 waiting") come with their start time, so Skipino can show a
+- **Scheduled streams** ("Starts tomorrow at 9:00 · 11 waiting") come with their start time, so Skipjack can show a
   countdown and remind you when one starts. They can't be played before they start.
 - **Cheapest first step (about 1–2 days):** live streams show up in feeds with a red LIVE badge and play. You can
   rewind, pause and jump back to live, and a setting can keep hiding them. Chat, scheduled streams and reminders
@@ -27,7 +27,7 @@ Mockups: `docs/design/live-streams.html`.
 
 ## What I probed (2026-11-26, from this Mac, signed out)
 
-Throwaway probe: `app/src/test/java/com/decio/skipino/LiveProbeClaudeTest.kt` (NewPipeExtractor 0.26.5) + curl.
+Throwaway probe: `app/src/test/java/com/decio/skipjack/LiveProbeClaudeTest.kt` (NewPipeExtractor 0.26.5) + curl.
 
 | What | Result |
 |---|---|
@@ -44,7 +44,7 @@ Throwaway probe: `app/src/test/java/com/decio/skipino/LiveProbeClaudeTest.kt` (N
 | `StreamInfo` for an upcoming stream (GYOTAkowUV4) | `ContentNotAvailableException: LIVE_STREAM_OFFLINE "This live event will begin in 14 hours."` |
 
 **Assumed, not tried:** that Media3 1.10.1's `DashMediaSource` plays YouTube's dynamic manifest with rewind
-(NewPipe's own app plays live this way: `dashMpdUrl` first, else HLS; Skipino already ships `media3-exoplayer-dash`
+(NewPipe's own app plays live this way: `dashMpdUrl` first, else HLS; Skipjack already ships `media3-exoplayer-dash`
 and `-hls`, `app/build.gradle.kts:76-77`). Also not tried: low-latency streams (gaming), 1080p live, playback under
 the bot check, anything signed in, a live stream in the app on an emulator.
 
@@ -72,7 +72,7 @@ What needs a live rule once it plays:
 - **Speed** (`SpeedKeeper` :563): a remembered 1.5× on live runs into the edge and stalls. Rule: live starts at
   1×; speeds above 1× only while behind, dropping to 1× on reaching the edge.
 - **SponsorBlock** (:587): no segments exist for live. Skip the lookup. The broadcasters' own ad breaks (the
-  cue points) are part of the picture; Skipino can't remove them. The VOD that a stream becomes later gets segments
+  cue points) are part of the picture; Skipjack can't remove them. The VOD that a stream becomes later gets segments
   as usual.
 - **WatchTimeReporter** (:393): the web player's live pings use different fields (assumed). Phase 1 sends the
   history start ping only, as Shorts do.

@@ -219,7 +219,7 @@ fun CaptionTrack.title(all: List<CaptionTrack>): String =
 object CaptionSettings {
     enum class Show { Never, Always, Foreign }
     enum class Look(@StringRes val labelRes: Int) {
-        Skipino(R.string.captions_look_skipino), Classic(R.string.captions_look_classic),
+        Skipjack(R.string.captions_look_skipjack), Classic(R.string.captions_look_classic),
         Outline(R.string.captions_look_outline), System(R.string.captions_look_system),
     }
     /** Each size and its label (a string resource). */
@@ -238,7 +238,7 @@ object CaptionSettings {
 
     var show by mutableStateOf(Show.Foreign)
         private set
-    var look by mutableStateOf(Look.Skipino)
+    var look by mutableStateOf(Look.Skipjack)
         private set
     var size by mutableFloatStateOf(1f)
         private set
@@ -250,13 +250,13 @@ object CaptionSettings {
     /** The language captions are shown in when the video has it (or it can be translated into): the last picked, else the app's. */
     val language: String get() = pickedLanguage ?: appLanguage
 
-    /** The app's language (the one picked in Skipino, else the phone's): "When it isn't in English" compares the video's with this. */
+    /** The app's language (the one picked in Skipjack, else the phone's): "When it isn't in English" compares the video's with this. */
     val appLanguage: String get() = AppLanguage.locale.language.ifBlank { "en" }
 
     fun init(context: Context) {
         prefs = context.getSharedPreferences("captions", Context.MODE_PRIVATE)
         show = prefs?.getString(KEY_SHOW, null)?.let { s -> Show.entries.firstOrNull { it.name == s } } ?: Show.Foreign
-        look = prefs?.getString(KEY_LOOK, null)?.let { s -> Look.entries.firstOrNull { it.name == s } } ?: Look.Skipino
+        look = prefs?.getString(KEY_LOOK, null)?.let { s -> Look.entries.firstOrNull { it.name == s } } ?: Look.Skipjack
         size = prefs?.getFloat(KEY_SIZE, 1f) ?: 1f
         wordByWord = prefs?.getBoolean(KEY_WORD_BY_WORD, false) == true
         pickedLanguage = prefs?.getString(KEY_LANGUAGE, null)

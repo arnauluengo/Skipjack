@@ -971,7 +971,7 @@ class PlayerState(private val scope: CoroutineScope) {
 
     /**
      * The video in YouTube's own app (or the browser), from where it stopped: the way out when
-     * YouTube's bot check refuses Skipino's requests ([botCheck]).
+     * YouTube's bot check refuses Skipjack's requests ([botCheck]).
      */
     fun openInYouTube(context: android.content.Context) {
         val item = current ?: return

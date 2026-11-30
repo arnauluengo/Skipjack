@@ -1,75 +1,371 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skipino — an ad-free YouTube player for Android</title>
-<meta name="description" content="Skipino is a free, ad-free YouTube player for Android. YouTube with the lights off: background play, downloads, SponsorBlock, Shorts, live streams and captions.">
-<link rel="canonical" href="https://github.com/arnauluengo/Skipino">
+<title>Skipjack — an ad-free YouTube player for Android</title>
+<meta name="description" content="Skipjack is a free, ad-free YouTube player for Android. Skip the ads, keep the video: background play, downloads, SponsorBlock, Shorts, live streams, captions and a page that takes the video's light.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<link rel="canonical" href="https://arnauluengo.github.io/Skipjack/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Skipino — an ad-free YouTube player for Android">
-<meta property="og:description" content="A YouTube player for Android without the ads, the tracking or the clutter. Download the APK from GitHub.">
-<meta property="og:url" content="https://arnauluengo.github.io/Skipino/">
-<meta property="og:image" content="https://arnauluengo.github.io/Skipino/screenshots/hero.png">
+<meta property="og:title" content="Skipjack — YouTube with the lights off">
+<meta property="og:description" content="An ad-free YouTube player for Android. Skip the ads, keep the video.">
+<meta property="og:url" content="https://arnauluengo.github.io/Skipjack/">
+<meta property="og:image" content="https://arnauluengo.github.io/Skipjack/screenshots/hero.png">
+<meta name="theme-color" content="#070c08">
 <link rel="icon" href="screenshots/icon.png">
 <style>
-  :root { --green:#7BFF96; --dim:#2E6E3A; --ink:#E9F5EA; --muted:#9DB6A2; --page:#070C08; --card:#0E160F; --line:#16241A; }
-  * { box-sizing:border-box; }
-  body { margin:0; font:16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--page); }
-  a { color:var(--green); }
-  .hero { padding:64px 24px 48px; text-align:center; background:radial-gradient(110% 80% at 50% 0%, #0F1D12 0%, var(--page) 65%); }
-  .hero img.mark { width:112px; height:112px; border-radius:28px; box-shadow:0 18px 40px #000; }
-  h1 { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size:clamp(40px,8vw,62px);
-       margin:20px 0 6px; letter-spacing:-1px; color:var(--green); font-weight:700; }
-  h1::after { content:"▌"; margin-left:6px; animation:blink 1.1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity:0; } }
-  .tagline { font-size:clamp(17px,3vw,21px); color:var(--muted); margin:0 auto; max-width:620px; }
-  .cta { display:inline-flex; align-items:center; gap:10px; margin-top:28px; padding:16px 26px; border-radius:14px;
-         background:var(--green); color:#061007; font-weight:800; text-decoration:none; box-shadow:0 0 0 6px #7bff9612, 0 16px 40px #7bff9622; }
-  .cta:hover { filter:brightness(1.05); }
-  .note { color:var(--muted); font-size:14px; margin-top:12px; }
-  main { max-width:1000px; margin:0 auto; padding:8px 24px 72px; }
-  h2 { font-size:26px; letter-spacing:-.4px; margin:48px 0 16px; color:var(--ink); }
-  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
-  .card { background:var(--card); border-radius:16px; padding:20px 22px; border:1px solid var(--line); }
-  .card h3 { margin:0 0 6px; font-size:17px; color:var(--green); }
-  .card p { margin:0; color:var(--muted); font-size:15px; }
-  footer { border-top:1px solid var(--line); padding:28px 24px 48px; text-align:center; color:var(--muted); font-size:14px; }
-  footer a { margin:0 8px; }
+@font-face { font-family: 'Roboto'; src: url('site/fonts/Roboto-var.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Rubik'; src: url('site/fonts/Rubik.ttf') format('truetype'); font-weight: 300 900; font-display: swap; }
+:root {
+  --green: #7fff9c; --green-dim: #3f7a4d; --ink: #e9f4ea; --muted: #93a896; --page: #070c08; --card: #0c130e;
+  --line: #17251b; --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--page); color: var(--ink); font: 16px/1.6 'Roboto', system-ui, sans-serif; overflow-x: hidden; }
+a { color: var(--green); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+::selection { background: #7fff9c33; }
+.wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+
+/* grain + scanlines over the whole page, very quiet */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1;
+  background: repeating-linear-gradient(0deg, transparent 0 2px, #0000000f 2px 3px);
+}
+
+/* nav */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; gap: 24px;
+  padding: 18px max(24px, calc((100vw - 1160px) / 2)); background: #070c0800; transition: background .3s, box-shadow .3s, padding .3s; }
+.nav.solid { background: #070c08f2; box-shadow: 0 1px 0 var(--line); padding-top: 12px; padding-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+.brand .mk { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: #000; box-shadow: inset 0 0 0 1px #7fff9c22; }
+.brand svg { width: 18px; height: 18px; }
+.brand b { font-family: var(--mono); font-weight: 700; font-size: 17px; letter-spacing: .5px; }
+.nav .links { display: flex; gap: 22px; margin-left: auto; align-items: center; font-size: 14px; }
+.nav .links a { color: var(--muted); }
+.nav .links a.dl { color: #04170a; }
+.nav .links a:hover { color: var(--ink); text-decoration: none; }
+.nav .dl { background: var(--green); color: #04170a; font-weight: 800; padding: 9px 16px; border-radius: 10px; }
+.nav .dl:hover { filter: brightness(1.07); text-decoration: none; }
+
+/* hero */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
+.hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 50% at 30% 45%, #0d2413 0%, #070c08 70%); z-index: -1; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; position: relative; z-index: 2; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--green); display: flex; align-items: center; gap: 9px; }
+.eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--green-dim); }
+h1 { font-family: var(--mono); font-size: clamp(54px, 8.2vw, 104px); line-height: .95; letter-spacing: -4px; font-weight: 700; margin: 18px 0 0; color: var(--ink); }
+h1 .cur { display: inline-block; width: .46em; height: .78em; background: var(--green); margin-left: .06em; transform: translateY(.06em); animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0 } }
+.hero p.lead { margin-top: 22px; font-size: clamp(18px, 2.2vw, 23px); line-height: 1.45; color: var(--muted); max-width: 30ch; }
+.hero p.lead b { color: var(--ink); font-weight: 600; }
+.actions { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 9px; padding: 15px 24px; border-radius: 12px; font-weight: 800; font-size: 15px;
+  transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s, background .18s; }
+.btn.primary { background: var(--green); color: #04170a; box-shadow: 0 0 0 0 #7fff9c00, 0 14px 40px #7fff9c22; }
+.btn.primary:hover { transform: translateY(-2px); box-shadow: 0 0 0 6px #7fff9c14, 0 18px 44px #7fff9c2b; text-decoration: none; }
+.btn.ghost { background: #0e1711; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.ghost:hover { transform: translateY(-2px); background: #132016; text-decoration: none; }
+.btn .i { width: 18px; height: 18px; }
+.facts { margin-top: 26px; display: flex; gap: 18px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; color: #6f8474; }
+.facts span { display: flex; align-items: center; gap: 7px; }
+.facts span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--green-dim); }
+.phone-hero { display: flex; justify-content: center; position: relative; }
+.phone { width: min(320px, 88%); border-radius: 44px; background: #020503; padding: 9px; box-shadow: 0 0 0 1px #ffffff14, 0 50px 120px #000c, 0 0 80px #7fff9c14; }
+.phone img { width: 100%; border-radius: 36px; display: block; }
+.hero .scroll { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 2; font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: #5d7262; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.hero .scroll i { width: 1px; height: 34px; background: linear-gradient(var(--green-dim), transparent); display: block; animation: drip 2.2s ease-in-out infinite; transform-origin: top; }
+@keyframes drip { 0% { transform: scaleY(.2); opacity: .2 } 50% { transform: scaleY(1); opacity: 1 } 100% { transform: scaleY(.2); opacity: .2 } }
+
+/* section base */
+section { position: relative; padding: 130px 0; }
+section > .wrap { position: relative; z-index: 2; }
+.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--green); }
+h2 { font-family: 'Rubik', sans-serif; font-weight: 800; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.03; letter-spacing: -1.6px; margin: 14px 0 0; }
+.sub { margin-top: 18px; font-size: 18px; line-height: 1.55; color: var(--muted); max-width: 56ch; }
+
+/* skip demo */
+.skip { border-top: 1px solid var(--line); }
+.demo { margin-top: 54px; background: var(--card); border-radius: 26px; padding: 30px; box-shadow: inset 0 0 0 1px var(--line); }
+.track { position: relative; height: 60px; border-radius: 14px; background: #0a120c; overflow: hidden; box-shadow: inset 0 0 0 1px #ffffff0a; }
+.track .played { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #7fff9c2b, #7fff9c14); animation: fill 4.2s linear infinite; }
+.track .ad { position: absolute; top: 0; bottom: 0; left: 34%; width: 26%; background: repeating-linear-gradient(135deg, #ff5c6c26 0 8px, #ff5c6c10 8px 16px); border-left: 1px solid #ff5c6c55; border-right: 1px solid #ff5c6c55; }
+.track .ad span { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-family: var(--mono); font-size: 10px; letter-spacing: 1.6px; color: #ff8a95; }
+.playhead { position: absolute; top: -6px; bottom: -6px; width: 3px; border-radius: 2px; background: var(--green); box-shadow: 0 0 14px #7fff9c99; animation: head 4.2s cubic-bezier(.4,0,.2,1) infinite; }
+@keyframes head {
+  0% { left: 0 } 34% { left: 34% }
+  34.01% { left: 60% } 100% { left: 100% }
+}
+@keyframes fill { 0% { width: 0 } 34% { width: 34% } 34.01% { width: 60% } 100% { width: 100% } }
+.demo .readout { display: flex; gap: 18px; align-items: center; margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.demo .readout .skipped { color: var(--green); display: flex; align-items: center; gap: 8px; }
+.demo .readout .skipped::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+.demo .readout .time { margin-left: auto; }
+.mono-note { font-family: var(--mono); font-size: 12px; color: #6f8474; margin-top: 14px; }
+
+/* screens */
+.screens { border-top: 1px solid var(--line); overflow: hidden; }
+.screen-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 60px; align-items: end; }
+.shot { position: relative; border-radius: 36px; background: #020503; padding: 8px; box-shadow: 0 0 0 1px #ffffff12, 0 40px 90px #000a; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+.shot img { width: 100%; display: block; border-radius: 29px; }
+.shot:hover { transform: translateY(-8px); box-shadow: 0 0 0 1px #7fff9c33, 0 50px 110px #000c, 0 0 60px #7fff9c12; }
+.screen-row .shot:nth-child(2) { transform: translateY(-26px); }
+.screen-row .shot:nth-child(2):hover { transform: translateY(-34px); }
+html.still { scroll-behavior: auto; }
+.still [data-enter] { animation: none !important; opacity: 1 !important; transform: none !important; }
+.still .draw { animation: none !important; stroke-dashoffset: 0 !important; }
+@media (prefers-reduced-motion: reduce) { .screen-row .shot:nth-child(2), .screen-row .shot:nth-child(2):hover { transform: none; } }
+
+/* features */
+.features { border-top: 1px solid var(--line); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 56px; }
+.fcard { background: var(--card); border-radius: 20px; padding: 26px 24px; box-shadow: inset 0 0 0 1px var(--line); transition: transform .22s ease, box-shadow .22s ease, background .22s; }
+.fcard:hover { transform: translateY(-3px); background: #0f1811; box-shadow: inset 0 0 0 1px #7fff9c26; }
+.fcard .ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: #0e2a16; color: var(--green); margin-bottom: 18px; }
+.fcard .ic svg { width: 20px; height: 20px; }
+.fcard h3 { font-size: 17px; font-weight: 700; letter-spacing: -.2px; }
+.fcard p { margin-top: 7px; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+
+/* ambient */
+.night { border-top: 1px solid var(--line); overflow: hidden; }
+.ambient { position: relative; margin-top: 56px; height: 420px; border-radius: 28px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); background: #000; }
+.ambient .pic { position: absolute; inset: 0; background: url('site/img/player.jpg') center/cover; filter: saturate(1.2) brightness(.55); transform: scale(1.1); }
+.ambient .wash { position: absolute; inset: 0; background: linear-gradient(180deg, #0000 0%, #070c08cc 60%, #070c08 100%); }
+.ambient .glow { position: absolute; left: 50%; top: 46%; width: 420px; height: 240px; transform: translate(-50%,-50%); border-radius: 50%; background: radial-gradient(closest-side, #ffb46a55, #ff6a3d22 55%, transparent 75%); filter: blur(30px); animation: breathe 6s ease-in-out infinite alternate; }
+@keyframes breathe { from { opacity: .55; transform: translate(-50%,-50%) scale(.9) } to { opacity: 1; transform: translate(-50%,-50%) scale(1.08) } }
+.ambient .line { position: absolute; left: 34px; right: 34px; bottom: 34px; display: flex; align-items: end; gap: 20px; }
+.ambient .line .t { font-family: 'Rubik', sans-serif; font-weight: 800; font-size: clamp(24px, 3vw, 38px); letter-spacing: -1px; }
+.ambient .line .tag { margin-left: auto; font-family: var(--mono); font-size: 12px; color: #d9e8dc; background: #0b120dcc; padding: 8px 12px; border-radius: 9px; box-shadow: inset 0 0 0 1px #ffffff14; }
+
+/* install */
+.install { border-top: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 54px; counter-reset: step; }
+.step { position: relative; background: var(--card); border-radius: 20px; padding: 26px 24px; box-shadow: inset 0 0 0 1px var(--line); }
+.step::before { counter-increment: step; content: "0" counter(step); font-family: var(--mono); font-size: 12px; color: var(--green); letter-spacing: 1px; }
+.step h3 { margin-top: 14px; font-size: 17px; }
+.step p { margin-top: 7px; color: var(--muted); font-size: 14.5px; }
+.install .call { margin-top: 34px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.install .call .small { font-family: var(--mono); font-size: 12px; color: #6f8474; }
+
+footer { border-top: 1px solid var(--line); padding: 46px 0 60px; font-size: 13.5px; color: #6f8474; }
+footer .wrap { display: flex; gap: 26px; flex-wrap: wrap; align-items: center; }
+footer a { color: var(--muted); }
+footer a:hover { color: var(--ink); text-decoration: none; }
+footer .right { margin-left: auto; text-align: right; }
+
+/* entrance (once, on load) */
+[data-enter] { opacity: 0; transform: translateY(18px); animation: enter .9s cubic-bezier(.16,1,.3,1) forwards; }
+[data-enter="2"] { animation-delay: .12s } [data-enter="3"] { animation-delay: .24s } [data-enter="4"] { animation-delay: .36s } [data-enter="5"] { animation-delay: .5s }
+@keyframes enter { to { opacity: 1; transform: none } }
+.draw { stroke-dasharray: 120; stroke-dashoffset: 120; animation: draw 1.4s cubic-bezier(.16,1,.3,1) .2s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0 } }
+@media (prefers-reduced-motion: reduce) {
+  [data-enter], .draw { animation: none; opacity: 1; transform: none; stroke-dashoffset: 0 }
+  .playhead, .track .played, .ambient .glow, h1 .cur, .hero .scroll i { animation: none }
+  html { scroll-behavior: auto }
+}
+
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-top: 110px; text-align: left; }
+  .phone-hero { margin-top: 30px; }
+  .phone { width: 240px; }
+  .screen-row { grid-template-columns: 1fr; max-width: 320px; margin: 44px auto 0; gap: 22px; }
+  .screen-row .shot:nth-child(2), .screen-row .shot:nth-child(2):hover { transform: none; }
+  .grid, .steps { grid-template-columns: 1fr; }
+  section { padding: 88px 0; }
+  .nav .links a:not(.dl) { display: none; }
+  .demo { padding: 20px; }
+  .ambient { height: 340px; }
+  .ambient .line { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .ambient .line .tag { margin-left: 0; }
+  footer .right { margin-left: 0; text-align: left; }
+}
 </style>
 </head>
 <body>
-<header class="hero">
-  <img class="mark" src="screenshots/icon.png" alt="Skipino app icon">
-  <h1>Skipino</h1>
-  <p class="tagline">YouTube with the lights off.</p>
-  <a class="cta" href="https://github.com/arnauluengo/Skipino/releases/latest/download/Skipino.apk">Download Skipino.apk</a>
-  <p class="note">Android 8.0 or newer · sideloaded · free and open source (GPL-3.0)</p>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top">
+    <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="#7bff96" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M20 15v5h-5"/><path d="M9 8l3 4-3 4M13 8l3 4-3 4"/></svg></span>
+    <b>skipjack</b>
+  </a>
+  <div class="links">
+    <a href="#skip">Skipping</a>
+    <a href="#screens">Screens</a>
+    <a href="#features">Features</a>
+    <a href="#install">Install</a>
+    <a class="dl" href="https://github.com/arnauluengo/Skipjack/releases/latest/download/Skipjack.apk">Download</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="fireflies"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" data-enter="1">An ad-free YouTube player for Android</div>
+      <h1 data-enter="2">skipjack<span class="cur" aria-hidden="true"></span></h1>
+      <p class="lead" data-enter="3">YouTube with the lights off. <b>No ads, no tracking</b>, no feed fighting you — your subscriptions, downloads and Shorts, quietly.</p>
+      <div class="actions" data-enter="4">
+        <a class="btn primary" href="https://github.com/arnauluengo/Skipjack/releases/latest/download/Skipjack.apk">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+          Download Skipjack.apk
+        </a>
+        <a class="btn ghost" href="https://github.com/arnauluengo/Skipjack">
+          <svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7 0-.7 0-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>
+          Source
+        </a>
+      </div>
+      <div class="facts" data-enter="5"><span>Android 8+</span><span>No ads</span><span>GPL-3.0</span><span>Updates itself</span></div>
+    </div>
+    <div class="phone-hero" data-enter="3">
+      <div class="phone"><img src="screenshots/screen-home.png" alt="Skipjack's Home feed: topics, video cards and the tab bar"></div>
+    </div>
+  </div>
+  <div class="scroll" aria-hidden="true">SCROLL<i></i></div>
 </header>
 
-<main>
-  <h2>What it does</h2>
-  <div class="grid">
-    <div class="card"><h3>No ads, ever</h3><p>Plays YouTube's own streams directly. No ad SDK, no analytics, no tracking.</p></div>
-    <div class="card"><h3>Background audio &amp; downloads</h3><p>Keep listening with the screen off, download videos or just the sound, and keep a queue offline.</p></div>
-    <div class="card"><h3>SponsorBlock</h3><p>Skips sponsor segments, with per-category rules and marks on the progress bar.</p></div>
-    <div class="card"><h3>Shorts, live and captions</h3><p>Shorts (or turn them off), live streams with chat, captions with on-phone translation.</p></div>
-    <div class="card"><h3>Built for your phone</h3><p>Several Google accounts, Focus mode, ambient light, phone/tablet/foldable/TV layouts.</p></div>
-    <div class="card"><h3>Updates itself</h3><p>New releases from GitHub install in the background, and the changelog shows what changed.</p></div>
+<section class="skip" id="skip">
+  <div class="wrap">
+    <div class="kicker">SponsorBlock</div>
+    <h2>The break is the part you skip.</h2>
+    <p class="sub">Skipjack reads YouTube's own timeline and jumps the sponsor read, the intro, the self-promo. You keep the video; the ads don't get their minute.</p>
+    <div class="demo" aria-label="An animation of a video timeline jumping over a sponsor segment">
+      <div class="track">
+        <div class="played"></div>
+        <div class="ad"><span>SPONSOR</span></div>
+        <div class="playhead"></div>
+      </div>
+      <div class="readout">
+        <span class="skipped">Skipped 0:24</span>
+        <span class="mono-note">the jump happens on its own</span>
+        <span class="time">4:26 / 11:45</span>
+      </div>
+    </div>
   </div>
+</section>
 
-  <h2>Try it</h2>
-  <p>Install <a href="https://github.com/arnauluengo/Skipino/releases/latest/download/Skipino.apk">Skipino.apk</a>
-  (allow installs from your browser or file manager), or read the
-  <a href="https://github.com/arnauluengo/Skipino">source and documentation on GitHub</a>.</p>
-  <p class="note">Skipino plays publicly available streams the way a browser does. It is not affiliated with YouTube.</p>
-</main>
+<section class="screens" id="screens">
+  <div class="wrap">
+    <div class="kicker">The app</div>
+    <h2>It looks like this.</h2>
+    <div class="screen-row">
+      <div class="shot"><img src="screenshots/screen-home.png" alt="Home: topics, cards and the five tabs"></div>
+      <div class="shot"><img src="screenshots/screen-player.png" alt="Player: the picture, the bar with the three dots, comments and more videos"></div>
+      <div class="shot"><img src="screenshots/screen-settings.png" alt="Settings: account, quick toggles and the category list"></div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="kicker">What it does</div>
+    <h2>Everything a player should, and none of the rest.</h2>
+    <div class="grid">
+      <div class="fcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5l6 7-6 7M13 5l6 7-6 7"/></svg></div><h3>Ads gone</h3><p>Plays YouTube's own streams directly. No ad SDK, no analytics.</p></div>
+      <div class="fcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="2.5" y="13" width="4" height="7" rx="2"/><rect x="17.5" y="13" width="4" height="7" rx="2"/></svg></div><h3>Plays in the background</h3><p>The screen off, the video on. Audio only when you want just the sound.</p></div>
+      <div class="fcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v11M8 10l4 4 4-4M4 19h16"/></svg></div><h3>Offline downloads</h3><p>A video, a whole playlist, or only the audio. It resumes where it stopped.</p></div>
+      <div class="fcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l6 7-6 7M13 5l6 7-6 7"/></svg></div><h3>SponsorBlock</h3><p>Skip, ask or show, for each kind of segment. The marks sit on the bar.</p></div>
+      <div class="fcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h4M13 12h4M12 9v6"/></svg></div><h3>Captions and dubbing</h3><p>Creator and auto tracks, transcript search, translation on the phone, and every dub the video has.</p></div>
+      <div class="fcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none"/></svg></div><h3>Shorts and live</h3><p>The vertical feed at speed, live streams with chat, and a switch for when you want neither.</p></div>
+      <div class="fcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5h3M17 5h3v3M4 16v3h3M17 19h3v-3"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Focus mode</h3><p>Home becomes a search button, by hand or between two hours every day.</p></div>
+      <div class="fcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div><h3>Ambient light</h3><p>The page takes the bottom edge of the picture and follows it as the video plays.</p></div>
+      <div class="fcard"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5M17 5.5a3.5 3.5 0 010 6.6M18 20c0-2.4-.7-4.2-2-5.4"/></svg></div><h3>Several accounts</h3><p>Sign in with more than one, switch from the avatar with a double tap or a hold.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="night">
+  <div class="wrap">
+    <div class="kicker">Ambient light</div>
+    <h2>The page takes the picture's light.</h2>
+    <p class="sub">The video's bottom edge, 16 colours of it, stretched under everything — so the dark is never a black rectangle and the film follows you down the page.</p>
+    <div class="ambient">
+      <div class="pic"></div><div class="glow"></div><div class="wash"></div>
+      <div class="line"><div class="t">Our first look at the night market</div><div class="tag">12:30 · 1080p · 1.0×</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <div class="wrap">
+    <div class="kicker">Install</div>
+    <h2>Three taps and it's yours.</h2>
+    <div class="steps">
+      <div class="step"><h3>Download the APK</h3><p>From the button below, on the phone. It's the release from this repository.</p></div>
+      <div class="step"><h3>Allow installs</h3><p>Android asks once for your browser or file manager. Skipjack is sideloaded, not on the Play Store.</p></div>
+      <div class="step"><h3>Open it</h3><p>Sign in with Google if you want your feeds, or use search and channels signed out. New releases install themselves.</p></div>
+    </div>
+    <div class="call">
+      <a class="btn primary" href="https://github.com/arnauluengo/Skipjack/releases/latest/download/Skipjack.apk">Download Skipjack.apk</a>
+      <a class="btn ghost" href="https://github.com/arnauluengo/Skipjack/releases">All releases</a>
+      <span class="small">Android 8.0 or newer · 20 MB · signed with the same key every time</span>
+    </div>
+  </div>
+</section>
 
 <footer>
-  <a href="https://github.com/arnauluengo/Skipino">GitHub</a>
-  <a href="https://github.com/arnauluengo/Skipino/releases">Releases</a>
-  <a href="https://github.com/arnauluengo/Skipino/issues">Issues</a>
-  <p>Made by <a href="https://github.com/arnauluengo">arnauluengo</a>.</p>
+  <div class="wrap">
+    <span>Made by <a href="https://github.com/arnauluengo">arnauluengo</a>.</span>
+    <a href="https://github.com/arnauluengo/Skipjack">GitHub</a>
+    <a href="https://github.com/arnauluengo/Skipjack/releases">Releases</a>
+    <a href="https://github.com/arnauluengo/Skipjack/issues">Issues</a>
+    <span class="right">Skipjack plays public streams the way a browser does; not affiliated with YouTube. Screens rebuilt for the web; photos from Unsplash.</span>
+  </div>
 </footer>
+
+<script>
+if (location.search.includes("still")) document.documentElement.classList.add("still");
+// nav gets a ground once the hero is behind it
+const nav = document.getElementById('nav');
+const solid = () => nav.classList.toggle('solid', window.scrollY > 40);
+solid(); addEventListener('scroll', solid, { passive: true });
+
+// quiet fireflies: a few green points drifting in the dark, and nothing else
+const c = document.getElementById('fireflies');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (c && !reduce) {
+  const x = c.getContext('2d');
+  let w, h, dots = [];
+  const make = () => {
+    w = c.width = c.offsetWidth * devicePixelRatio;
+    h = c.height = c.offsetHeight * devicePixelRatio;
+    dots = Array.from({ length: 26 }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: (0.8 + Math.random() * 1.6) * devicePixelRatio,
+      vx: (Math.random() - .5) * .12 * devicePixelRatio,
+      vy: (Math.random() - .5) * .08 * devicePixelRatio,
+      a: .15 + Math.random() * .5,
+      p: Math.random() * Math.PI * 2
+    }));
+  };
+  make(); addEventListener('resize', make);
+  let raf;
+  const tick = t => {
+    x.clearRect(0, 0, w, h);
+    for (const d of dots) {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0) d.x = w; if (d.x > w) d.x = 0;
+      if (d.y < 0) d.y = h; if (d.y > h) d.y = 0;
+      const a = d.a * (.6 + .4 * Math.sin(t / 1400 + d.p));
+      x.beginPath(); x.arc(d.x, d.y, d.r, 0, 6.283);
+      x.fillStyle = `rgba(127,255,156,${a})`; x.fill();
+    }
+    raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAnimationFrame(raf); else raf = requestAnimationFrame(tick);
+  });
+}
+</script>
 </body>
 </html>

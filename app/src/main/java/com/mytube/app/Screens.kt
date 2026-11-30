@@ -147,7 +147,7 @@ fun HomeScreen(
     CollapsingHeaderLayout(
         resetKey = scrollToTop to lib.home.generation,
         header = {
-            ScreenHeader(title = "Skipino", brandMark = true) {
+            ScreenHeader(title = "Skipjack", brandMark = true) {
                 UpdateAction()
                 if (signedIn) FeedFilterAction { showFilters = true }
                 AccountAction(onAccount)
@@ -945,7 +945,7 @@ fun PlaylistScreen(
 private fun FocusHome(onSearch: () -> Unit, onAccount: () -> Unit) {
     val c = MaterialTheme.colorScheme
     Column(Modifier.fillMaxSize()) {
-        ScreenHeader(title = "Skipino", brandMark = true) { AccountAction(onAccount) }
+        ScreenHeader(title = "Skipjack", brandMark = true) { AccountAction(onAccount) }
         Column(
             Modifier.weight(1f).fillMaxWidth().padding(horizontal = 28.dp),
             verticalArrangement = Arrangement.Center,
