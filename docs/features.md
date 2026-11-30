@@ -16,11 +16,12 @@ repository's GitHub releases, and the app updates itself from them.
 - **Sleep timer** (`SleepTimer`, `PlaybackService.kt`): lives in the service so background audio
   stops too; 15/30/45/60 minutes or the end of the video, and the last four seconds fade the volume
   down. Rows in the settings card (`SleepRows`) and a panel on TV (`TvPanel.Sleep`).
-- **Ambient light** (`Ambient.kt`, on by default), the "Ambient Light for YouTube" extension's way:
-  every frame the TextureView draws (`onFrame`, throttled to 33 ms and slower if a read costs too
-  much) is copied into a 32×18 bitmap; `PlayerScreen`'s `drawBehind` draws the latest and the one
-  before it (smooth motion) across the top 62% of the page, scaled to cover (bilinear = the blur),
-  through a 1.7× saturation ColorMatrix, with a wash of the page colour so the title stays readable.
+- **Ambient light** (`Ambient.kt`, on by default): every frame the TextureView draws (`onFrame`,
+  throttled to 33 ms and slower if a read costs too much) is copied into a 32×18 bitmap; its bottom
+  15% is squeezed into one row of 16 colours (`paletteOf`), and `PlayerScreen`'s `drawBehind` draws
+  that row stretched down the whole page (bilinear, so it reads as soft vertical bands of the
+  picture's edge), the previous frame underneath it (smooth motion), through a 1.7× saturation
+  ColorMatrix and under a page-colour wash that is stronger toward the bottom so the words read.
   A poll every 2 s is the fallback for a still picture. Switch in Settings › Appearance.
 - **Comments beside the video** (fullscreen): `PlayerState.fullscreenComments` + `CommentsColumn`
   (`Comments.kt`) draw a Twitch-like pane over the picture's right edge; the overlay's Comments
