@@ -66,6 +66,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
@@ -159,7 +160,8 @@ private const val BarBurstWindowMs = 700L
  * mockup A in docs/design/player-bar.html, without its next button and time label).
  *
  * Tabs: tonal surfaceVariant with a wide, very soft shadow; the active tab grows (weight
- * 2.2) and reveals its label on a full-primary pill. No ripple, no outline.
+ * 2.2) and reveals its label on a primary-tinted pill lit by a small tube at its top — the
+ * tubelight bar. No ripple, no outline.
  *
  * Player: as the player opens, the same capsule narrows into a compact −10 · play · +10. Everything
  * follows [PlayerMorph.progress] (read only in layer/draw lambdas), so a swipe down scrubs
@@ -348,15 +350,18 @@ internal fun NavPill(
                         val active = t == selected
                         val spec = if (reduced) snap<Float>() else tween(260, easing = Motion.Emphasized)
                         val labelColor by animateColorAsState(
-                            if (active) c.onPrimary else c.onSurfaceVariant,
+                            if (active) c.primary else c.onSurfaceVariant,
                             if (reduced) snap() else tween(220, easing = Motion.Emphasized), label = "tabContent",
                         )
+                        // The tubelight: a tint, with the tube and its bloom drawn on top.
                         // Fade the pill by alpha of the same color (never toward Color.Transparent).
                         val pillColor by animateColorAsState(
-                            // Full primary (not the pale container tone) so the selected tab stands
-                            // out clearly against the bar in light and dark (the author, 2026-10-05).
-                            if (active) c.primary else c.primary.copy(alpha = 0f),
+                            if (active) c.primary.copy(alpha = 0.12f) else c.primary.copy(alpha = 0f),
                             if (reduced) snap() else tween(220, easing = Motion.Emphasized), label = "tabPill",
+                        )
+                        val lamp by animateFloatAsState(
+                            if (active) 1f else 0f,
+                            if (reduced) snap() else tween(260, easing = Motion.Emphasized), label = "tabLamp",
                         )
                         val weight by animateFloatAsState(if (active) selectedTabWeight(shown.size) else 1f, spec, label = "tabWeight")
                         val interaction = remember(t) { MutableInteractionSource() }
@@ -384,7 +389,34 @@ internal fun NavPill(
                                     },
                                 )
                                 .drawBehind {
-                                    if (progress() <= 0f) drawRoundRect(pillColor, cornerRadius = CornerRadius(size.height / 2f))
+                                    if (progress() > 0f) return@drawBehind
+                                    drawRoundRect(pillColor, cornerRadius = CornerRadius(size.height / 2f))
+                                    if (lamp <= 0.01f) return@drawBehind
+                                    // The tube at the top of the pill and the light it throws into it, kept
+                                    // inside the pill so nothing is cropped at the bar's own outline.
+                                    val tubeW = 26.dp.toPx()
+                                    val tubeH = 3.dp.toPx()
+                                    val cx = size.width / 2f
+                                    val top = 4.dp.toPx()
+                                    val r = 30.dp.toPx()
+                                    val pill = Path().apply {
+                                        addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(size.height / 2f)))
+                                    }
+                                    clipPath(pill) {
+                                        drawRect(
+                                            brush = Brush.radialGradient(
+                                                colors = listOf(c.primary.copy(alpha = 0.34f * lamp), c.primary.copy(alpha = 0f)),
+                                                center = Offset(cx, top + tubeH / 2f),
+                                                radius = r,
+                                            ),
+                                            topLeft = Offset(cx - r, top + tubeH / 2f - r),
+                                            size = Size(r * 2, r * 2),
+                                        )
+                                    }
+                                    drawRoundRect(
+                                        c.primary.copy(alpha = lamp),
+                                        Offset(cx - tubeW / 2f, top), Size(tubeW, tubeH), CornerRadius(tubeH / 2f),
+                                    )
                                 },
                         ) {
                             CompositionLocalProvider(LocalContentColor provides labelColor) {

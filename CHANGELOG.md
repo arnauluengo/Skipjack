@@ -12,6 +12,9 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## 1.8.1
 
+### Changed
+- **The tab bar's selected tab is a tubelight**: a softly tinted pill with the icon and label in the theme's accent, under a small glowing tube at the top of the pill.
+
 ### Fixed
 - **Home's topic chips are in the app's language**: "All", "Recently uploaded", "New to you" and the common topics (Gaming, Music, Movies, News, Sports, Comedy, Learning, Podcasts, Live, Fashion & beauty, Food, Travel) are translated; a creator's or a person's own topic keeps its name.
 - **An update can't sign you out any more**: the encrypted account was deleted when the phone's Keystore was briefly unavailable (a reboot, a restore); now it's kept and read again. Updating itself keeps the account and downloads — uninstalling is what erases them.
