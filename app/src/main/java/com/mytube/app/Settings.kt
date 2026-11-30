@@ -95,6 +95,7 @@ import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.Subtitles
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.InstallMobile
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.MailOutline
@@ -2218,13 +2219,23 @@ private fun AboutPage(player: PlayerState) {
         }
     }
     Spacer(Modifier.height(14.dp))
-    Joined(1) { _, shape ->
-        SwitchSetting(
+    Joined(2) { i, shape ->
+        if (i == 0) SwitchSetting(
             "auto_update", shape,
             stringResource(R.string.settings_auto_update), stringResource(R.string.settings_auto_update_line),
             AppUpdate.auto, icon = Icons.Rounded.SystemUpdateAlt,
         ) { AppUpdate.chooseAuto(it) }
+        else LinkSetting(
+            "install_permission", shape, Icons.Rounded.InstallMobile,
+            stringResource(R.string.settings_install_title), stringResource(R.string.settings_install_line),
+        ) {
+            // Android's own page for this app: allowed once, the in-app installer updates silently after.
+            context.openOrSay(
+                Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}")),
+            ) { player.actionMessage = it }
+        }
     }
+    Note(stringResource(R.string.settings_update_note))
     // GitHub #59: Skipjack takes youtube.com / youtu.be links, but Android 12+ only hands them over once allowed
     // under the app's "Open by default" (an app can't verify a domain that isn't its own), and never while the
     // YouTube app still has its own links on (YouTubeLinks). Not on a TV (no links there).

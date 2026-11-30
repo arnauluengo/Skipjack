@@ -221,7 +221,7 @@
     <string name="ui_chip_learning">Lernen</string>
     <string name="ui_chip_podcasts">Podcasts</string>
     <string name="ui_chip_live">Live</string>
-    <string name="ui_chip_fashion">Mode & Beauty</string>
+    <string name="ui_chip_fashion">Mode &amp; Beauty</string>
     <string name="ui_chip_food">Essen</string>
     <string name="ui_chip_travel">Reisen</string>
 </resources>

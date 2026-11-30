@@ -216,7 +216,7 @@
     <string name="ui_chip_learning">Học tập</string>
     <string name="ui_chip_podcasts">Podcast</string>
     <string name="ui_chip_live">Trực tiếp</string>
-    <string name="ui_chip_fashion">Thời trang & làm đẹp</string>
+    <string name="ui_chip_fashion">Thời trang &amp; làm đẹp</string>
     <string name="ui_chip_food">Đồ ăn</string>
     <string name="ui_chip_travel">Du lịch</string>
 </resources>

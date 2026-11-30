@@ -138,4 +138,7 @@
     <string name="settings_blocked_count">Bloquées : %1$s</string>
     <string name="settings_ai_hidden">Vidéos IA masquées</string>
     <string name="settings_your_feed_note">Bloquer retire les vidéos d’une chaîne de l’accueil, des abonnements, de la recherche et des vidéos suggérées ; pas de votre historique ni des listes enregistrées.</string>
+    <string name="settings_install_title">Autoriser Skipjack à installer les mises à jour</string>
+    <string name="settings_install_line">La page Android de cette app. À autoriser une fois ; les suivantes s’installent depuis l’app, sans le navigateur.</string>
+    <string name="settings_update_note">Mettre à jour garde votre compte et vos téléchargements. C’est désinstaller qui les efface, et Android ne le demande que si une APK est signée avec une autre clé. L’avertissement de virus vient de Play Protect, pour toute app hors Play Store.</string>
 </resources>

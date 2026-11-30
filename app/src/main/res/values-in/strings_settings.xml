@@ -136,4 +136,7 @@
     <string name="settings_blocked_count">Diblokir: %1$s</string>
     <string name="settings_ai_hidden">Video AI disembunyikan</string>
     <string name="settings_your_feed_note">Memblokir menyembunyikan video channel dari Beranda, Langganan, penelusuran, dan Video lainnya — bukan dari Riwayat atau daftar yang Anda simpan.</string>
+    <string name="settings_install_title">Izinkan Skipjack memasang pembaruan</string>
+    <string name="settings_install_line">Halaman Android untuk aplikasi ini. Izinkan sekali; pembaruan berikutnya dipasang dari aplikasi, tanpa peramban.</string>
+    <string name="settings_update_note">Memperbarui mempertahankan akun dan unduhan Anda. Menghapus aplikasi yang menghilangkannya, dan Android hanya memintanya bila APK ditandatangani dengan kunci lain. Peringatan virus berasal dari Play Protect, untuk aplikasi di luar Play Store.</string>
 </resources>

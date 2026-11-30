@@ -154,4 +154,7 @@
     <string name="settings_blocked_count">Blocked: %1$s</string>
     <string name="settings_ai_hidden">AI videos hidden</string>
     <string name="settings_your_feed_note">Blocking keeps a channel\'s videos out of Home, Subscriptions, search and More videos — not out of your History or the lists you saved.</string>
+    <string name="settings_install_title">Let Skipjack install updates</string>
+    <string name="settings_install_line">Android\'s page for this app. Allowed once; later updates install from the app, without the browser.</string>
+    <string name="settings_update_note">Updates keep your account and your downloads. Uninstalling is what erases them, and Android only asks for that when an APK is signed with a different key. The virus warning is Play Protect\'s, for any app outside the Play Store.</string>
 </resources>

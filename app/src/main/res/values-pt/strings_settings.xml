@@ -138,4 +138,7 @@
     <string name="settings_blocked_count">Bloqueados: %1$s</string>
     <string name="settings_ai_hidden">Vídeos de IA ocultos</string>
     <string name="settings_your_feed_note">Bloquear tira os vídeos de um canal do Início, Inscrições, pesquisa e Mais vídeos; não do seu histórico nem das listas salvas.</string>
+    <string name="settings_install_title">Deixe o Skipjack instalar atualizações</string>
+    <string name="settings_install_line">A página do Android para este app. Permita uma vez; as próximas são instaladas pelo app, sem o navegador.</string>
+    <string name="settings_update_note">Atualizar mantém sua conta e seus downloads. Desinstalar é o que apaga tudo, e o Android só pede isso quando um APK está assinado com outra chave. O aviso de vírus é do Play Protect, para qualquer app fora da Play Store.</string>
 </resources>

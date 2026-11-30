@@ -38,7 +38,9 @@ class SecureStore(context: Context, name: String) {
             cipher.init(Cipher.DECRYPT_MODE, secretKey(), GCMParameterSpec(128, sealed, 0, IV_BYTES))
             String(cipher.doFinal(sealed, IV_BYTES, sealed.size - IV_BYTES), Charsets.UTF_8)
         }.getOrElse {
-            prefs.edit().remove(key).apply()
+            // Never delete what can't be decrypted right now: the Keystore can be briefly unavailable
+            // (a reboot, a data restore). Deleting it here is what signed people out for good.
+            AppLog.w("MyTube", "secure store '$name': '$key' couldn't be read back; keeping it", it)
             null
         }
     }

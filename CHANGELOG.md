@@ -14,6 +14,8 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ### Fixed
 - **Home's topic chips are in the app's language**: "All", "Recently uploaded", "New to you" and the common topics (Gaming, Music, Movies, News, Sports, Comedy, Learning, Podcasts, Live, Fashion & beauty, Food, Travel) are translated; a creator's or a person's own topic keeps its name.
+- **An update can't sign you out any more**: the encrypted account was deleted when the phone's Keystore was briefly unavailable (a reboot, a restore); now it's kept and read again. Updating itself keeps the account and downloads — uninstalling is what erases them.
+- **Install help in Settings › About**: one row opens Android's "allow this app to install unknown apps" page, and a note explains the Play Protect virus warning (it's for any app outside the Play Store) and that the in-app installer updates silently after that.
 
 ## 1.8.0
 

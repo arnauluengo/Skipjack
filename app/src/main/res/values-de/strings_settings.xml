@@ -137,4 +137,7 @@
     <string name="settings_blocked_count">Blockiert: %1$s</string>
     <string name="settings_ai_hidden">KI-Videos ausgeblendet</string>
     <string name="settings_your_feed_note">Blockieren hält die Videos eines Kanals aus Start, Abos, Suche und Weitere Videos heraus — nicht aus deinem Verlauf oder gespeicherten Listen.</string>
+    <string name="settings_install_title">Skipjack Updates installieren lassen</string>
+    <string name="settings_install_line">Androids Seite für diese App. Einmal erlauben; spätere Updates installiert die App selbst, ohne den Browser.</string>
+    <string name="settings_update_note">Updates behalten dein Konto und deine Downloads. Erst ein Deinstallieren löscht sie, und Android fragt nur danach, wenn eine APK mit einem anderen Schlüssel signiert ist. Die Virenwarnung kommt von Play Protect, für jede App außerhalb des Play Store.</string>
 </resources>

@@ -139,4 +139,7 @@
     <string name="settings_blocked_count">Заблокировано: %1$s</string>
     <string name="settings_ai_hidden">Видео ИИ скрыты</string>
     <string name="settings_your_feed_note">Блокировка убирает видео канала с Главной, из Подписок, поиска и «Других видео» — но не из истории и сохранённых списков.</string>
+    <string name="settings_install_title">Разрешить Skipjack устанавливать обновления</string>
+    <string name="settings_install_line">Страница Android для этого приложения. Разрешается один раз; дальше приложение ставит обновления само, без браузера.</string>
+    <string name="settings_update_note">Обновление сохраняет аккаунт и загрузки. Стирает их удаление приложения, и Android просит его только если APK подписан другим ключом. Предупреждение о вирусе — от Play Protect, для любого приложения вне Play Store.</string>
 </resources>

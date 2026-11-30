@@ -137,4 +137,7 @@
     <string name="settings_blocked_count">Engellenen: %1$s</string>
     <string name="settings_ai_hidden">YZ videoları gizli</string>
     <string name="settings_your_feed_note">Engellemek bir kanalın videolarını Ana sayfa, Abonelikler, arama ve Diğer videolardan çıkarır — Geçmişinden veya kaydettiğin listelerden değil.</string>
+    <string name="settings_install_title">Skipjack güncellemeleri yüklesin</string>
+    <string name="settings_install_line">Bu uygulama için Android sayfası. Bir kez izin verin; sonrakiler tarayıcı olmadan uygulamadan yüklenir.</string>
+    <string name="settings_update_note">Güncellemek hesabınızı ve indirmelerinizi korur. Onları silen şey kaldırmaktır ve Android bunu yalnızca APK başka bir anahtarla imzalandığında ister. Virüs uyarısı Play Store dışındaki her uygulama için Play Protect’ten gelir.</string>
 </resources>

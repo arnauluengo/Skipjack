@@ -137,4 +137,7 @@
     <string name="settings_blocked_count">ब्लॉक: %1$s</string>
     <string name="settings_ai_hidden">AI वीडियो छिपे</string>
     <string name="settings_your_feed_note">ब्लॉक करने से चैनल के वीडियो होम, सदस्यताओं, खोज और और वीडियो से हटते हैं — आपके इतिहास या सहेजी गई सूचियों से नहीं।</string>
+    <string name="settings_install_title">Skipjack को अपडेट इंस्टॉल करने दें</string>
+    <string name="settings_install_line">इस ऐप के लिए Android का पेज। एक बार अनुमति दें; आगे के अपडेट ऐप से ही लगते हैं, ब्राउज़र से नहीं।</string>
+    <string name="settings_update_note">अपडेट करने से आपका खाता और डाउनलोड बने रहते हैं। उन्हें अनइंस्टॉल करना मिटाता है, और Android यह तभी माँगता है जब APK किसी दूसरी कुंजी से साइन हो। वायरस चेतावनी Play Store के बाहर हर ऐप के लिए Play Protect की होती है।</string>
 </resources>

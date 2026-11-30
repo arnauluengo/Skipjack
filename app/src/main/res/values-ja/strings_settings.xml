@@ -136,4 +136,7 @@
     <string name="settings_blocked_count">ブロック: %1$s</string>
     <string name="settings_ai_hidden">AI 動画は非表示</string>
     <string name="settings_your_feed_note">ブロックするとチャンネルの動画がホーム、登録チャンネル、検索、関連動画から消えます（履歴や保存したリストからは消えません）。</string>
+    <string name="settings_install_title">Skipjack に更新のインストールを許可</string>
+    <string name="settings_install_line">このアプリの Android のページです。一度許可すれば、以後はブラウザを使わずアプリからインストールします。</string>
+    <string name="settings_update_note">更新してもアカウントとダウンロードは残ります。消えるのはアンインストールしたときで、Android がそれを求めるのは APK が別の鍵で署名されている場合だけです。ウイルスの警告は Play ストア外のアプリに対する Play Protect のものです。</string>
 </resources>

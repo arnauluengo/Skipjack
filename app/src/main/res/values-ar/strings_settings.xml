@@ -141,4 +141,7 @@
     <string name="settings_blocked_count">المحظورة: %1$s</string>
     <string name="settings_ai_hidden">فيديوهات الذكاء الاصطناعي مخفية</string>
     <string name="settings_your_feed_note">الحظر يبعد فيديوهات القناة عن الرئيسية والاشتراكات والبحث والمزيد من الفيديوهات، لا عن سجلك أو قوائمك المحفوظة.</string>
+    <string name="settings_install_title">اسمح لـ Skipjack بتثبيت التحديثات</string>
+    <string name="settings_install_line">صفحة Android لهذا التطبيق. اسمح مرة واحدة؛ التحديثات التالية يثبّتها التطبيق دون المتصفح.</string>
+    <string name="settings_update_note">التحديث يحفظ حسابك وتنزيلاتك. إزالة التطبيق هي التي تمحوها، ولا يطلبها Android إلا إذا كانت APK موقّعة بمفتاح آخر. تحذير الفيروس من Play Protect لكل تطبيق خارج Play Store.</string>
 </resources>
