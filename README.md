@@ -63,8 +63,12 @@ Android 8.0 or newer. Works signed out; signing in with Google adds the account 
 
 ## Screenshots
 
-Real screenshots from the phone are on their way: they have to show the new name and icon, so a
-deliberate capture run comes first.
+| Home | Player | Settings |
+|---|---|---|
+| <img src="docs/screenshots/home.jpg" width="260" alt="Home"> | <img src="docs/screenshots/player.jpg" width="260" alt="Player"> | <img src="docs/screenshots/settings.jpg" width="260" alt="Settings"> |
+
+More: [Library](docs/screenshots/library.jpg) · [Search](docs/screenshots/search.jpg) ·
+[Focus mode](docs/screenshots/focus.jpg) · [Fullscreen](docs/screenshots/fullscreen.jpg).
 
 ## Build
 
