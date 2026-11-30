@@ -203,4 +203,8 @@
     <string name="ui_download_all">सभी डाउनलोड करें</string>
     <string name="ui_download_all_note_hint">इस सूची का हर वीडियो, आपकी चुनी क्वालिटी में</string>
     <string name="ui_download_all_note">%1$s डाउनलोड में जोड़े गए</string>
+    <string name="focus_title">फ़ोकस मोड चालू</string>
+    <string name="focus_body">गिरने के लिए कोई फ़ीड नहीं। जिस वीडियो के लिए आए हैं उसे खोजें, या नीचे से बंद करें।</string>
+    <string name="focus_search">वीडियो खोजें</string>
+    <string name="focus_off">अभी के लिए बंद करें</string>
 </resources>

@@ -215,9 +215,13 @@ fun AccountAction(onClick: () -> Unit) {
         Box(
             Modifier
                 .size(44.dp)
-                // One tap opens Settings as before; two, the account list (Instagram's gesture).
+                // One tap opens Settings as before; two, or a long press, the account list.
                 .pointerInput(Account.accounts.size) {
-                    detectTapGestures(onTap = { onClick() }, onDoubleTap = { AccountSwitcher.open = true })
+                    detectTapGestures(
+                        onTap = { onClick() },
+                        onDoubleTap = { AccountSwitcher.open = true },
+                        onLongPress = { AccountSwitcher.open = true },
+                    )
                 },
             contentAlignment = Alignment.Center,
         ) {

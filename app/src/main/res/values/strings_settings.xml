@@ -134,4 +134,14 @@
     <string name="settings_quality_line">What every new video starts at. Auto adapts as it plays.</string>
     <string name="settings_ambient_title">Ambient light</string>
     <string name="settings_ambient_line">The player\'s background takes the video\'s colours, like YouTube\'s ambient mode</string>
+    <string name="settings_focus">Focus mode</string>
+    <string name="settings_focus_now">Focus mode now</string>
+    <string name="settings_focus_now_line">Home is one card and a search button, until you turn it off</string>
+    <string name="settings_focus_schedule">On a schedule</string>
+    <string name="settings_focus_schedule_line">Turns itself on between these hours, every day</string>
+    <string name="settings_focus_from">From</string>
+    <string name="settings_focus_to">To</string>
+    <string name="settings_focus_note">Subscriptions, search, Library and the player work as usual. A stretch past midnight (22:00 to 06:00) works too.</string>
+    <string name="settings_focus_summary_on">On until you turn it off</string>
+    <string name="settings_focus_summary_hours">%1$s to %2$s every day</string>
 </resources>

@@ -207,4 +207,8 @@
     <string name="ui_download_all">Scarica tutto</string>
     <string name="ui_download_all_note_hint">Tutti i video di questo elenco, nella qualità che scegli</string>
     <string name="ui_download_all_note">%1$s aggiunti ai download</string>
+    <string name="focus_title">Modalità concentrazione attiva</string>
+    <string name="focus_body">Nessun feed in cui cadere. Cerca il video per cui sei qui, o disattivala sotto.</string>
+    <string name="focus_search">Cerca un video</string>
+    <string name="focus_off">Disattiva per ora</string>
 </resources>

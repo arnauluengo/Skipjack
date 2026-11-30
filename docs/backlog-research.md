@@ -73,3 +73,7 @@ Open issues ranked by reactions, from the clients people use instead of the YouT
 - [D.tube support](https://github.com/TeamNewPipe/NewPipeExtractor/issues/420) — TeamNewPipe/NewPipeExtractor, 9 pts
 
 <!-- 2026-11-29T23:07Z: nothing new -->
+
+<!-- 2026-11-30T02:07Z: nothing new -->
+
+<!-- 2026-11-30T05:07Z: nothing new -->

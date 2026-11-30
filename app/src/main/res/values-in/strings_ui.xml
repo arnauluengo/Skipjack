@@ -199,4 +199,8 @@
     <string name="ui_download_all">Unduh semua</string>
     <string name="ui_download_all_note_hint">Semua video di daftar ini, dengan kualitas pilihan Anda</string>
     <string name="ui_download_all_note">%1$s ditambahkan ke Unduhan</string>
+    <string name="focus_title">Mode fokus aktif</string>
+    <string name="focus_body">Tidak ada feed untuk terjatuh. Cari video yang Anda tuju, atau matikan di bawah.</string>
+    <string name="focus_search">Cari video</string>
+    <string name="focus_off">Matikan untuk sementara</string>
 </resources>

@@ -116,4 +116,14 @@
     <string name="settings_quality_line">Kualitas awal setiap video baru. Auto menyesuaikan saat diputar.</string>
     <string name="settings_ambient_title">Cahaya ambien</string>
     <string name="settings_ambient_line">Latar pemutar mengambil warna video, seperti mode ambien YouTube</string>
+    <string name="settings_focus">Mode fokus</string>
+    <string name="settings_focus_now">Mode fokus sekarang</string>
+    <string name="settings_focus_now_line">Beranda hanya satu kartu dan tombol pencarian sampai Anda mematikannya</string>
+    <string name="settings_focus_schedule">Dengan jadwal</string>
+    <string name="settings_focus_schedule_line">Menyala sendiri di antara jam ini, setiap hari</string>
+    <string name="settings_focus_from">Dari</string>
+    <string name="settings_focus_to">Sampai</string>
+    <string name="settings_focus_note">Langganan, pencarian, Pustaka, dan pemutar tetap seperti biasa. Rentang yang melewati tengah malam (22:00–06:00) juga bisa.</string>
+    <string name="settings_focus_summary_on">Aktif sampai Anda mematikannya</string>
+    <string name="settings_focus_summary_hours">%1$s sampai %2$s setiap hari</string>
 </resources>

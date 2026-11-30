@@ -118,4 +118,14 @@
     <string name="settings_quality_line">Celle de départ de chaque nouvelle vidéo. Auto s\'adapte en lecture.</string>
     <string name="settings_ambient_title">Éclairage ambiant</string>
     <string name="settings_ambient_line">Le fond du lecteur prend les couleurs de la vidéo, comme le mode ambiant de YouTube</string>
+    <string name="settings_focus">Mode concentration</string>
+    <string name="settings_focus_now">Mode concentration maintenant</string>
+    <string name="settings_focus_now_line">L’accueil se résume à une carte et un bouton de recherche, jusqu’à ce que vous le désactiviez</string>
+    <string name="settings_focus_schedule">Avec un horaire</string>
+    <string name="settings_focus_schedule_line">S’active seul entre ces heures, chaque jour</string>
+    <string name="settings_focus_from">De</string>
+    <string name="settings_focus_to">À</string>
+    <string name="settings_focus_note">Abonnements, recherche, Bibliothèque et lecteur fonctionnent normalement. Une plage qui passe minuit (22:00 à 06:00) marche aussi.</string>
+    <string name="settings_focus_summary_on">Actif jusqu’à ce que vous le désactiviez</string>
+    <string name="settings_focus_summary_hours">%1$s à %2$s chaque jour</string>
 </resources>

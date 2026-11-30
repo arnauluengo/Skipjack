@@ -204,4 +204,8 @@
     <string name="ui_download_all">Alle herunterladen</string>
     <string name="ui_download_all_note_hint">Alle Videos dieser Liste in der gewählten Qualität</string>
     <string name="ui_download_all_note">%1$s zu Downloads hinzugefügt</string>
+    <string name="focus_title">Fokusmodus an</string>
+    <string name="focus_body">Kein Feed, in den man abrutscht. Suche das Video, für das du hier bist, oder schalte ihn unten aus.</string>
+    <string name="focus_search">Ein Video suchen</string>
+    <string name="focus_off">Für jetzt ausschalten</string>
 </resources>

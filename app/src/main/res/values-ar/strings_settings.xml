@@ -121,4 +121,14 @@
     <string name="settings_quality_line">الجودة التي يبدأ بها كل فيديو جديد. «تلقائي» يتكيف أثناء التشغيل.</string>
     <string name="settings_ambient_title">إضاءة محيطة</string>
     <string name="settings_ambient_line">تأخذ خلفية المشغّل ألوان الفيديو، مثل الوضع المحيط في YouTube</string>
+    <string name="settings_focus">وضع التركيز</string>
+    <string name="settings_focus_now">وضع التركيز الآن</string>
+    <string name="settings_focus_now_line">الرئيسية بطاقة واحدة وزر بحث حتى توقفه</string>
+    <string name="settings_focus_schedule">بجدول زمني</string>
+    <string name="settings_focus_schedule_line">يعمل تلقائيًا بين هذه الساعات كل يوم</string>
+    <string name="settings_focus_from">من</string>
+    <string name="settings_focus_to">إلى</string>
+    <string name="settings_focus_note">الاشتراكات والبحث والمكتبة والمشغّل تعمل كالمعتاد. الفترة التي تعبر منتصف الليل (22:00 إلى 06:00) مناسبة أيضًا.</string>
+    <string name="settings_focus_summary_on">مفعّل حتى توقفه</string>
+    <string name="settings_focus_summary_hours">من %1$s إلى %2$s يوميًا</string>
 </resources>

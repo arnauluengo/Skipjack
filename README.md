@@ -35,7 +35,10 @@ Android 8.0 or newer. Works signed out; signing in with Google adds the account 
 - Captions: creator and auto-generated tracks, transcript search (copyable in one tap), on-phone
   translation (ML Kit).
 - Video quality picked once in Settings, for every video after it.
-- Ambient light: the player's background takes the video's colours (Appearance, off in one switch).
+- Ambient light: the player's page is washed with the video's own lower edge, stretched from a tiny frame,
+  so it follows the picture as it plays (Appearance, off in one switch).
+- **Focus mode**: Home becomes one card and a search button — on by hand or between two hours every day
+  (Settings › Focus mode), for when the feed is what you came to avoid.
 - Translate a video's description and comments into the app's language, on the phone.
 - Comments beside the video in fullscreen, so you read and post without leaving the picture.
 
@@ -55,7 +58,7 @@ Android 8.0 or newer. Works signed out; signing in with Google adds the account 
   search and More videos), dislike counts, and "not interested" that stays put.
 
 **Everywhere**
-- **Multiple accounts** with a switcher (double-tap the avatar).
+- **Multiple accounts** with a switcher (double-tap or long-press the avatar).
 - Phone, tablet, foldable, TV (leanback) and split-screen layouts.
 - Home-screen widgets, Material 3 Expressive themes (incl. AMOLED), 13 languages.
 

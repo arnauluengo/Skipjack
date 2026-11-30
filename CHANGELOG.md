@@ -10,6 +10,15 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.5.0
+
+### New
+- **Focus mode.** Home shrinks to one card and a **Search** button (no feed to fall into), either until you turn it off or between two hours every day (7:00–14:00, or 22:00–06:00 and the like). Settings › Focus mode; "Turn off for now" on the card brings Home back for the rest of a scheduled stretch.
+- **Long-press the avatar** opens the account switcher too, not just a double tap.
+
+### Improved
+- **Ambient light actually washes the page**: it now takes the video's own lower edge (not an average of the whole picture), stretched from a 32-pixel frame, and paints the page behind the video and the details, following the picture as it changes. Much stronger than before, and it reads in light and dark themes.
+
 ## 1.4.1
 
 ### Improved

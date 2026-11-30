@@ -117,4 +117,14 @@
     <string name="settings_quality_line">Her yeni videonun başladığı kalite. Otomatik, oynarken uyum sağlar.</string>
     <string name="settings_ambient_title">Ortam ışığı</string>
     <string name="settings_ambient_line">Oynatıcının arka planı videonun renklerini alır, YouTube\'un ortam modu gibi</string>
+    <string name="settings_focus">Odak modu</string>
+    <string name="settings_focus_now">Odak modu şimdi</string>
+    <string name="settings_focus_now_line">Kapatana kadar Ana sayfa tek kart ve arama düğmesi</string>
+    <string name="settings_focus_schedule">Zamanlamayla</string>
+    <string name="settings_focus_schedule_line">Her gün bu saatler arasında kendiliğinden açılır</string>
+    <string name="settings_focus_from">Başlangıç</string>
+    <string name="settings_focus_to">Bitiş</string>
+    <string name="settings_focus_note">Abonelikler, arama, Kitaplık ve oynatıcı normal çalışır. Gece yarısını geçen aralık (22:00–06:00) da olur.</string>
+    <string name="settings_focus_summary_on">Kapatana kadar açık</string>
+    <string name="settings_focus_summary_hours">Her gün %1$s – %2$s</string>
 </resources>

@@ -199,4 +199,8 @@
     <string name="ui_download_all">Tải tất cả</string>
     <string name="ui_download_all_note_hint">Mọi video trong danh sách này, ở chất lượng bạn chọn</string>
     <string name="ui_download_all_note">Đã thêm %1$s vào Tải xuống</string>
+    <string name="focus_title">Chế độ tập trung đang bật</string>
+    <string name="focus_body">Không có bảng tin để trôi. Hãy tìm video bạn cần, hoặc tắt bên dưới.</string>
+    <string name="focus_search">Tìm một video</string>
+    <string name="focus_off">Tắt lúc này</string>
 </resources>

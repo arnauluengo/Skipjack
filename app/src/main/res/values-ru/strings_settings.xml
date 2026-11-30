@@ -119,4 +119,14 @@
     <string name="settings_quality_line">С каким начинается каждое новое видео. «Авто» подстраивается на ходу.</string>
     <string name="settings_ambient_title">Фоновая подсветка</string>
     <string name="settings_ambient_line">Фон плеера принимает цвета видео, как подсветка в YouTube</string>
+    <string name="settings_focus">Режим фокуса</string>
+    <string name="settings_focus_now">Режим фокуса сейчас</string>
+    <string name="settings_focus_now_line">Главная — одна карточка и кнопка поиска, пока вы его не выключите</string>
+    <string name="settings_focus_schedule">По расписанию</string>
+    <string name="settings_focus_schedule_line">Включается сам между этими часами каждый день</string>
+    <string name="settings_focus_from">С</string>
+    <string name="settings_focus_to">До</string>
+    <string name="settings_focus_note">Подписки, поиск, Библиотека и плеер работают как обычно. Подойдёт и промежуток через полночь (22:00–06:00).</string>
+    <string name="settings_focus_summary_on">Включён, пока вы его не выключите</string>
+    <string name="settings_focus_summary_hours">%1$s – %2$s каждый день</string>
 </resources>

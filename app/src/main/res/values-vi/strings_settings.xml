@@ -116,4 +116,14 @@
     <string name="settings_quality_line">Chất lượng mỗi video mới bắt đầu. Tự động thích ứng khi phát.</string>
     <string name="settings_ambient_title">Ánh sáng xung quanh</string>
     <string name="settings_ambient_line">Nền trình phát lấy màu của video, như chế độ ánh sáng xung quanh của YouTube</string>
+    <string name="settings_focus">Chế độ tập trung</string>
+    <string name="settings_focus_now">Chế độ tập trung ngay</string>
+    <string name="settings_focus_now_line">Trang chủ chỉ còn một thẻ và nút tìm kiếm cho đến khi bạn tắt</string>
+    <string name="settings_focus_schedule">Theo lịch</string>
+    <string name="settings_focus_schedule_line">Tự bật trong khoảng giờ này, mỗi ngày</string>
+    <string name="settings_focus_from">Từ</string>
+    <string name="settings_focus_to">Đến</string>
+    <string name="settings_focus_note">Đăng ký, tìm kiếm, Thư viện và trình phát vẫn như thường. Khoảng qua nửa đêm (22:00–06:00) cũng được.</string>
+    <string name="settings_focus_summary_on">Bật cho đến khi bạn tắt</string>
+    <string name="settings_focus_summary_hours">%1$s đến %2$s mỗi ngày</string>
 </resources>

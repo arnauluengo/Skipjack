@@ -116,4 +116,14 @@
     <string name="settings_quality_line">新しい動画はこの画質で始まります。自動は再生中に合わせて変わります。</string>
     <string name="settings_ambient_title">アンビエントライト</string>
     <string name="settings_ambient_line">プレーヤーの背景が動画の色になります（YouTube のアンビエントモード風）</string>
+    <string name="settings_focus">集中モード</string>
+    <string name="settings_focus_now">集中モードを今すぐ</string>
+    <string name="settings_focus_now_line">オフにするまでホームはカード1枚と検索ボタンだけ</string>
+    <string name="settings_focus_schedule">スケジュールで</string>
+    <string name="settings_focus_schedule_line">毎日この時間の間に自動でオン</string>
+    <string name="settings_focus_from">開始</string>
+    <string name="settings_focus_to">終了</string>
+    <string name="settings_focus_note">登録チャンネル、検索、ライブラリ、プレーヤーは通常どおりです。日をまたぐ時間帯（22:00〜06:00）も使えます。</string>
+    <string name="settings_focus_summary_on">オフにするまでオン</string>
+    <string name="settings_focus_summary_hours">毎日 %1$s〜%2$s</string>
 </resources>

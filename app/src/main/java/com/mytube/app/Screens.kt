@@ -43,6 +43,7 @@ import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Box
@@ -68,6 +69,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.FilterCenterFocus
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Subscriptions
@@ -128,6 +130,11 @@ fun HomeScreen(
     /** A subscriptions' Shorts row tile (#96): the row plays in the Shorts pager from it. */
     onOpenShorts: (ShortsList) -> Unit = {},
 ) {
+    // Focus mode (FocusMode.kt): Home is one card and a search button, so the feed can't pull you in.
+    if (FocusMode.active) {
+        FocusHome(onSearch = onSearch, onAccount = onAccount)
+        return
+    }
     val signedIn = Account.signedIn
     LaunchedEffect(signedIn) { if (signedIn) lib.home.ensureLoaded() }
     // "Shorts from subscriptions" on Home: the row comes from the Subscriptions feed (read ahead by warmUp);
@@ -927,6 +934,52 @@ fun PlaylistScreen(
         }
     }
     }
+    }
+}
+
+/**
+ * Home under focus mode: no feed, no topics — just the header, what the mode is, and a way to search for the
+ * one video you came for. "Turn off for now" brings Home back until a scheduled stretch would have ended.
+ */
+@Composable
+private fun FocusHome(onSearch: () -> Unit, onAccount: () -> Unit) {
+    val c = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxSize()) {
+        ScreenHeader(title = "MyTube", brandMark = true) { AccountAction(onAccount) }
+        Column(
+            Modifier.weight(1f).fillMaxWidth().padding(horizontal = 28.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Box(Modifier.size(66.dp).clip(CircleShape).background(c.surfaceContainerHigh), contentAlignment = Alignment.Center) {
+                Icon(Icons.Rounded.FilterCenterFocus, null, tint = c.primary, modifier = Modifier.size(30.dp))
+            }
+            Spacer(Modifier.height(22.dp))
+            Text(
+                stringResource(R.string.focus_title), fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold,
+                fontSize = 28.sp, letterSpacing = (-0.8).sp, textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                stringResource(R.string.focus_body), color = c.onSurfaceVariant, fontSize = 14.sp, lineHeight = 20.sp,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(28.dp))
+            Row(
+                Modifier.fillMaxWidth().height(56.dp).pressable(onClick = onSearch).clip(CircleShape).background(c.primary),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Rounded.Search, null, tint = c.onPrimary, modifier = Modifier.size(21.dp))
+                Spacer(Modifier.width(9.dp))
+                Text(stringResource(R.string.focus_search), color = c.onPrimary, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
+            }
+            Spacer(Modifier.height(14.dp))
+            Text(
+                stringResource(R.string.focus_off), color = c.onSurfaceVariant, fontWeight = FontWeight.Bold, fontSize = 13.sp,
+                modifier = Modifier.pressable { FocusMode.skipNow() }.padding(10.dp),
+            )
+        }
     }
 }
 

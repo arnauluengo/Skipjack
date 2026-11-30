@@ -99,6 +99,8 @@ import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.MailOutline
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.NotificationsNone
+import androidx.compose.material.icons.rounded.FilterCenterFocus
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Person
@@ -202,6 +204,7 @@ enum class SettingsPage(@StringRes val titleRes: Int, val icon: ImageVector) {
     Captions(R.string.settings_captions_dubbing, Icons.Rounded.ClosedCaption),
     SponsorBlock(R.string.settings_sponsorblock, Icons.Rounded.FastForward),
     Shorts(R.string.ui_shorts, Icons.Rounded.SlowMotionVideo),
+    Focus(R.string.settings_focus, Icons.Rounded.FilterCenterFocus),
     Appearance(R.string.ui_appearance, Icons.Rounded.Palette),
     Language(R.string.language_title, Icons.Rounded.Translate),
     Notifications(R.string.settings_notifications, Icons.Rounded.Notifications),
@@ -315,6 +318,7 @@ fun SettingsScreen(
                     SettingsPage.Captions -> CaptionsPage(player)
                     SettingsPage.SponsorBlock -> SponsorBlockPage()
                     SettingsPage.Shorts -> ShortsPage()
+                    SettingsPage.Focus -> FocusPage()
                     SettingsPage.Appearance -> AppearancePage()
                     SettingsPage.Language -> LanguagePage()
                     SettingsPage.Notifications -> NotificationsPage(player)
@@ -605,7 +609,7 @@ private fun FrontPage(player: PlayerState, entered: Boolean, selected: SettingsP
     Box(Modifier.riseIn(entered, 3)) { QuickToggles(player) }
     Column(Modifier.riseIn(entered, 4)) {
         GroupLabel(stringResource(R.string.settings_group_watching))
-        CategoryTiles(listOf(SettingsPage.Playback, SettingsPage.Downloads, SettingsPage.Captions, SettingsPage.SponsorBlock, SettingsPage.Shorts), selected, onOpen)
+        CategoryTiles(listOf(SettingsPage.Playback, SettingsPage.Downloads, SettingsPage.Captions, SettingsPage.SponsorBlock, SettingsPage.Shorts, SettingsPage.Focus), selected, onOpen)
     }
     Column(Modifier.riseIn(entered, 5)) {
         GroupLabel(stringResource(R.string.settings_group_look))
@@ -873,6 +877,11 @@ private fun summaryOf(page: SettingsPage): String = when (page) {
             SponsorBlock.Category.entries.count { SponsorBlock.actionFor(it) == SponsorBlock.Action.Button }.toString(),
         )
     SettingsPage.Shorts -> stringResource(if (ShortsSetting.enabled) R.string.ui_shorts_on_line else R.string.settings_off)
+    SettingsPage.Focus -> when {
+        FocusMode.on -> stringResource(R.string.settings_focus_summary_on)
+        FocusMode.scheduled -> stringResource(R.string.settings_focus_summary_hours, FocusMode.label(FocusMode.startMinute), FocusMode.label(FocusMode.endMinute))
+        else -> stringResource(R.string.settings_off)
+    }
     SettingsPage.Appearance -> listOfNotNull(
         themeName(),
         modeLabel(ThemeSettings.mode),
@@ -968,6 +977,11 @@ private fun entries(): List<Entry> = buildList {
     add(Entry(sb, "sb", str(R.string.settings_sponsorblock), listOf(str(R.string.ui_sponsorblock_line))))
     SponsorBlock.Category.entries.forEach { add(Entry(sb, "sb_${it.key}", it.label, listOf(str(it.shortRes)))) }
     add(Entry(SettingsPage.Shorts, "shorts", str(R.string.ui_shorts), listOf(str(R.string.ui_shorts_on_line))))
+    val fc = SettingsPage.Focus
+    add(Entry(fc, "focus_now", str(R.string.settings_focus_now), listOf(str(R.string.settings_focus_now_line))))
+    add(Entry(fc, "focus_schedule", str(R.string.settings_focus_schedule), listOf(str(R.string.settings_focus_schedule_line))))
+    add(Entry(fc, "focus_from", str(R.string.settings_focus_from), listOf(FocusMode.label(FocusMode.startMinute))))
+    add(Entry(fc, "focus_to", str(R.string.settings_focus_to), listOf(FocusMode.label(FocusMode.endMinute))))
     val ap = SettingsPage.Appearance
     add(Entry(ap, "mode", str(R.string.settings_mode), listOf(str(R.string.ui_mode_system), str(R.string.ui_mode_light), str(R.string.ui_mode_dark))))
     add(Entry(ap, "amoled", str(R.string.settings_amoled_title), listOf(str(R.string.settings_amoled_line), "AMOLED", "OLED")))
@@ -1825,6 +1839,39 @@ private fun ShortsPage() {
             ShortsSetting.enabled, icon = Icons.Rounded.SlowMotionVideo,
         ) { ShortsSetting.set(context, it) }
     }
+}
+
+/** Focus mode (FocusMode.kt): on now, or between two hours every day. */
+@Composable
+private fun FocusPage() {
+    val context = LocalContext.current
+    Spacer(Modifier.height(14.dp))
+    Joined(2) { i, shape ->
+        if (i == 0) SwitchSetting(
+            "focus_now", shape, stringResource(R.string.settings_focus_now), stringResource(R.string.settings_focus_now_line),
+            FocusMode.on, icon = Icons.Rounded.FilterCenterFocus,
+        ) { FocusMode.chooseOn(it) }
+        else SwitchSetting(
+            "focus_schedule", shape, stringResource(R.string.settings_focus_schedule), stringResource(R.string.settings_focus_schedule_line),
+            FocusMode.scheduled, icon = Icons.Rounded.Schedule,
+        ) { FocusMode.chooseScheduled(it) }
+    }
+    Spacer(Modifier.height(14.dp))
+    Joined(2) { i, shape ->
+        val minute = if (i == 0) FocusMode.startMinute else FocusMode.endMinute
+        fun pick() = android.app.TimePickerDialog(
+            context,
+            { _, hour, min -> if (i == 0) FocusMode.setStart(hour * 60 + min) else FocusMode.setEnd(hour * 60 + min) },
+            minute / 60, minute % 60, true,
+        ).show()
+        LinkSetting(
+            if (i == 0) "focus_from" else "focus_to", shape, Icons.Rounded.Schedule,
+            stringResource(if (i == 0) R.string.settings_focus_from else R.string.settings_focus_to),
+            FocusMode.label(minute),
+            onClick = { pick() },
+        )
+    }
+    Note(stringResource(R.string.settings_focus_note))
 }
 
 @Composable

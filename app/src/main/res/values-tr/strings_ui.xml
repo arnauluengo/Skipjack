@@ -203,4 +203,8 @@
     <string name="ui_download_all">Tümünü indir</string>
     <string name="ui_download_all_note_hint">Bu listedeki tüm videolar, seçtiğiniz kalitede</string>
     <string name="ui_download_all_note">İndirilenler listesine eklendi: %1$s</string>
+    <string name="focus_title">Odak modu açık</string>
+    <string name="focus_body">Dalacak bir akış yok. Aradığın videoyu ara ya da aşağıdan kapat.</string>
+    <string name="focus_search">Video ara</string>
+    <string name="focus_off">Şimdilik kapat</string>
 </resources>

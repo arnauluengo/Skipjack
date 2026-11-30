@@ -117,4 +117,14 @@
     <string name="settings_quality_line">हर नया वीडियो इसी क्वालिटी से शुरू होता है। ऑटो चलते-चलते ढल जाता है।</string>
     <string name="settings_ambient_title">एम्बिएंट लाइट</string>
     <string name="settings_ambient_line">प्लेयर की पृष्ठभूमि वीडियो के रंग ले लेती है, YouTube के एम्बिएंट मोड की तरह</string>
+    <string name="settings_focus">फ़ोकस मोड</string>
+    <string name="settings_focus_now">अभी फ़ोकस मोड</string>
+    <string name="settings_focus_now_line">होम एक कार्ड और खोज बटन तक सीमित, जब तक आप इसे बंद नहीं करते</string>
+    <string name="settings_focus_schedule">शेड्यूल पर</string>
+    <string name="settings_focus_schedule_line">हर दिन इन घंटों के बीच खुद चालू होता है</string>
+    <string name="settings_focus_from">से</string>
+    <string name="settings_focus_to">तक</string>
+    <string name="settings_focus_note">सदस्यताएँ, खोज, लाइब्रेरी और प्लेयर सामान्य रूप से चलते हैं। आधी रात पार करने वाला समय (22:00 से 06:00) भी ठीक है।</string>
+    <string name="settings_focus_summary_on">जब तक आप बंद न करें, चालू</string>
+    <string name="settings_focus_summary_hours">हर दिन %1$s से %2$s</string>
 </resources>

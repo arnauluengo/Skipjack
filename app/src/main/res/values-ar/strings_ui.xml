@@ -219,4 +219,8 @@
     <string name="ui_download_all">تنزيل الكل</string>
     <string name="ui_download_all_note_hint">كل فيديو في هذه القائمة بالجودة التي تختارها</string>
     <string name="ui_download_all_note">أُضيف %1$s إلى التنزيلات</string>
+    <string name="focus_title">وضع التركيز مفعّل</string>
+    <string name="focus_body">لا يوجد موجز تقع فيه. ابحث عن الفيديو الذي جئت من أجله، أو أوقفه أدناه.</string>
+    <string name="focus_search">ابحث عن فيديو</string>
+    <string name="focus_off">إيقاف مؤقت</string>
 </resources>

@@ -83,8 +83,10 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
@@ -208,17 +210,14 @@ fun PlayerScreen(
 
     val pageColor = c.surface
     val miniColor = c.surfaceContainerHighest
-    // Ambient light (Appearance): the wash behind the video is the video's own colour, sampled once a second.
-    val wash by animateColorAsState(
-        if (Ambient.on && Ambient.tint != 0) Color(Ambient.tint) else c.primaryContainer,
-        tween(700), label = "ambientWash",
-    )
+    // Ambient light (Appearance): the page is washed with the video itself (a tiny, stretched frame of its lower
+    // edge), sampled once a second while it's open.
     LaunchedEffect(item.id) { Ambient.clear() }
     LaunchedEffect(state.expanded, Ambient.on, AudioOnly.enabled) {
         if (!Ambient.on || !state.expanded || AudioOnly.enabled) return@LaunchedEffect
         while (true) {
             Ambient.sample()
-            kotlinx.coroutines.delay(1_200)
+            kotlinx.coroutines.delay(900)
         }
     }
     Box(
@@ -243,24 +242,41 @@ fun PlayerScreen(
                 val p = morph.progress.value
                 // Opaque throughout: at the small end it IS the mini-player card (same color).
                 drawRect(lerpColor(miniColor, pageColor, ramp(p, 0f, 0.6f)))
+                // Ambient light: the video's own lower edge, stretched (so it reads as a blur) and faded into the
+                // page before the title. Dark pages take less of it, so the words stay white.
+                if (Ambient.on) {
+                    val image = Ambient.image
+                    val lift = ramp(p, 0.55f, 1f)
+                    if (image != null && lift > 0f) {
+                        val bandHeight = size.height * 0.62f
+                        val strength = if (pageColor.luminance() < 0.3f) 0.5f else 0.62f
+                        drawImage(
+                            image,
+                            dstOffset = androidx.compose.ui.unit.IntOffset.Zero,
+                            dstSize = androidx.compose.ui.unit.IntSize(size.width.toInt(), bandHeight.toInt()),
+                            alpha = strength * lift,
+                            filterQuality = androidx.compose.ui.graphics.FilterQuality.Medium,
+                        )
+                        drawRect(
+                            brush = Brush.verticalGradient(
+                                0f to pageColor.copy(alpha = 0f),
+                                0.5f to pageColor.copy(alpha = 0.45f * lift),
+                                1f to pageColor.copy(alpha = lift),
+                            ),
+                            size = Size(size.width, bandHeight),
+                        )
+                    }
+                }
             }
             // Open: a hit target over the whole screen, so taps never reach the tabs beneath.
             // Collapsing: no hit target at all, so touches fall through to the mini-player.
             .then(if (interactive) Modifier.pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } } else Modifier),
     ) {
-        // Soft tint behind the video, fading into the page: the theme's, or the video's own (ambient light).
-        Box(
+        // Soft tint behind the video, fading into the page (ambient light paints the page itself instead).
+        if (!Ambient.on) Box(
             Modifier.fillMaxWidth().height(520.dp)
                 .graphicsLayer { alpha = ramp(morph.progress.value, DetailsFadeStart) }
-                .background(
-                    Brush.verticalGradient(
-                        listOf(
-                            if (Ambient.on && !AudioOnly.enabled && Ambient.tint != 0) wash.copy(alpha = 0.55f)
-                            else c.primaryContainer.copy(alpha = 0.75f),
-                            c.surface,
-                        ),
-                    ),
-                ),
+                .background(Brush.verticalGradient(listOf(c.primaryContainer.copy(alpha = 0.75f), c.surface))),
         )
         ActionMessage(state, Modifier.align(Alignment.BottomCenter).zIndex(1f).padding(bottom = bottomClearance + 8.dp))
         UpNextPill(

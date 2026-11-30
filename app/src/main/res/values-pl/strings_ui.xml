@@ -216,4 +216,8 @@
     <string name="ui_download_all">Pobierz wszystko</string>
     <string name="ui_download_all_note_hint">Wszystkie filmy z tej listy w wybranej jakości</string>
     <string name="ui_download_all_note">Dodano %1$s do pobranych</string>
+    <string name="focus_title">Tryb skupienia włączony</string>
+    <string name="focus_body">Bez feedu, w który można wpaść. Wyszukaj film, po który przyszedłeś, albo wyłącz go poniżej.</string>
+    <string name="focus_search">Wyszukaj film</string>
+    <string name="focus_off">Wyłącz na razie</string>
 </resources>

@@ -207,4 +207,8 @@
     <string name="ui_download_all">Baixar tudo</string>
     <string name="ui_download_all_note_hint">Todos os vídeos desta lista, na qualidade que escolher</string>
     <string name="ui_download_all_note">%1$s adicionados a Downloads</string>
+    <string name="focus_title">Modo concentração ativado</string>
+    <string name="focus_body">Sem feed para cair. Pesquise o vídeo que veio ver, ou desative abaixo.</string>
+    <string name="focus_search">Pesquisar um vídeo</string>
+    <string name="focus_off">Desativar por agora</string>
 </resources>

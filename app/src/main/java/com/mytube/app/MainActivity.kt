@@ -278,6 +278,13 @@ fun MyTubeApp() {
     // that page. [shortsListOnTab]: it was opened from Shorts itself (the channel page over a short).
     var shortsBackTo by rememberSaveable { mutableStateOf<String?>(null) }
     var shortsListOnTab by rememberSaveable { mutableStateOf(false) }
+    // Focus mode's schedule follows the clock while the app is open (FocusMode.kt).
+    LaunchedEffect(Unit) {
+        while (true) {
+            FocusMode.tick()
+            kotlinx.coroutines.delay(30_000)
+        }
+    }
     // A playlist opened from a channel page goes over it (else the channel goes over the playlist).
     var playlistOverChannel by remember { mutableStateOf(false) }
     // A new-video notification's tap: that video opens in the player (leaving Shorts, as a channel page's video does).

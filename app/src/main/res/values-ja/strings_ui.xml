@@ -199,4 +199,8 @@
     <string name="ui_download_all">すべてダウンロード</string>
     <string name="ui_download_all_note_hint">このリストのすべての動画を選んだ画質で</string>
     <string name="ui_download_all_note">%1$s 件をダウンロードに追加しました</string>
+    <string name="focus_title">集中モードはオンです</string>
+    <string name="focus_body">流れ込むフィードはありません。目的の動画を検索するか、下でオフにしてください。</string>
+    <string name="focus_search">動画を検索</string>
+    <string name="focus_off">今はオフにする</string>
 </resources>

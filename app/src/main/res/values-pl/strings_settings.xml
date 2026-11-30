@@ -135,4 +135,14 @@
     <string name="settings_quality_line">Od tej jakości zaczyna każdy nowy film. Auto dostosowuje się w trakcie.</string>
     <string name="settings_ambient_title">Światło ambientowe</string>
     <string name="settings_ambient_line">Tło odtwarzacza przybiera kolory filmu, jak tryb ambientowy YouTube</string>
+    <string name="settings_focus">Tryb skupienia</string>
+    <string name="settings_focus_now">Tryb skupienia teraz</string>
+    <string name="settings_focus_now_line">Strona główna to jedna karta i przycisk wyszukiwania, dopóki go nie wyłączysz</string>
+    <string name="settings_focus_schedule">Według harmonogramu</string>
+    <string name="settings_focus_schedule_line">Włącza się sam w tych godzinach, codziennie</string>
+    <string name="settings_focus_from">Od</string>
+    <string name="settings_focus_to">Do</string>
+    <string name="settings_focus_note">Subskrypcje, wyszukiwanie, Biblioteka i odtwarzacz działają jak zwykle. Przedział przez północ (22:00–06:00) też działa.</string>
+    <string name="settings_focus_summary_on">Włączony, dopóki go nie wyłączysz</string>
+    <string name="settings_focus_summary_hours">%1$s–%2$s codziennie</string>
 </resources>

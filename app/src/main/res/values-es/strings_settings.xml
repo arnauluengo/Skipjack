@@ -118,4 +118,14 @@
     <string name="settings_quality_line">Con la que empieza cada vídeo nuevo. Auto se adapta mientras se reproduce.</string>
     <string name="settings_ambient_title">Luz ambiental</string>
     <string name="settings_ambient_line">El fondo del reproductor toma los colores del vídeo, como el modo ambiental de YouTube</string>
+    <string name="settings_focus">Modo concentración</string>
+    <string name="settings_focus_now">Modo concentración ahora</string>
+    <string name="settings_focus_now_line">Inicio queda en una tarjeta y un botón de búsqueda hasta que lo desactives</string>
+    <string name="settings_focus_schedule">Con horario</string>
+    <string name="settings_focus_schedule_line">Se activa solo entre estas horas, todos los días</string>
+    <string name="settings_focus_from">Desde</string>
+    <string name="settings_focus_to">Hasta</string>
+    <string name="settings_focus_note">Suscripciones, búsqueda, Biblioteca y el reproductor funcionan igual. También vale un tramo que cruza la medianoche (22:00 a 06:00).</string>
+    <string name="settings_focus_summary_on">Activo hasta que lo desactives</string>
+    <string name="settings_focus_summary_hours">%1$s a %2$s todos los días</string>
 </resources>

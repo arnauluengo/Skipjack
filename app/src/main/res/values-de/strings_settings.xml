@@ -117,4 +117,14 @@
     <string name="settings_quality_line">Womit jedes neue Video startet. Auto passt sich beim Abspielen an.</string>
     <string name="settings_ambient_title">Umgebungslicht</string>
     <string name="settings_ambient_line">Der Hintergrund des Players nimmt die Farben des Videos an, wie YouTubes Umgebungsmodus</string>
+    <string name="settings_focus">Fokusmodus</string>
+    <string name="settings_focus_now">Fokusmodus jetzt</string>
+    <string name="settings_focus_now_line">Start ist eine Karte und eine Suche, bis du ihn ausschaltest</string>
+    <string name="settings_focus_schedule">Nach Zeitplan</string>
+    <string name="settings_focus_schedule_line">Schaltet sich täglich zwischen diesen Stunden ein</string>
+    <string name="settings_focus_from">Von</string>
+    <string name="settings_focus_to">Bis</string>
+    <string name="settings_focus_note">Abos, Suche, Bibliothek und Player funktionieren wie immer. Ein Zeitraum über Mitternacht (22:00 bis 06:00) geht auch.</string>
+    <string name="settings_focus_summary_on">An, bis du ihn ausschaltest</string>
+    <string name="settings_focus_summary_hours">%1$s bis %2$s täglich</string>
 </resources>

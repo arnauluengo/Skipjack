@@ -16,10 +16,11 @@ updater (which points at Skipii's releases) is replaced by one for this fork's r
 - **Sleep timer** (`SleepTimer`, `PlaybackService.kt`): lives in the service so background audio
   stops too; 15/30/45/60 minutes or the end of the video, and the last four seconds fade the volume
   down. Rows in the settings card (`SleepRows`) and a panel on TV (`TvPanel.Sleep`).
-- **Ambient light** (`Ambient.kt`, on by default): the open player's background wash takes the
-  video's average colour. One small frame is read from `SharedVideoTexture.shown` every 1.2 s; the
-  brightness/saturation are clamped so it reads on light and dark themes, and it animates
-  (`animateColorAsState`) instead of jumping. Switch in Settings › Appearance.
+- **Ambient light** (`Ambient.kt`, on by default): the page is washed with the video itself. One
+  32-px frame is read from `SharedVideoTexture.shown` every 0.9 s; its **lower 40%** is kept, and
+  `PlayerScreen`'s `drawBehind` stretches it across the top 62% of the page (bilinear, so it reads
+  as a blur) and fades it into the page colour before the title. Dark pages take less of it so
+  white text stays readable. Switch in Settings › Appearance.
 - **Comments beside the video** (fullscreen): `PlayerState.fullscreenComments` + `CommentsColumn`
   (`Comments.kt`) draw a Twitch-like pane over the picture's right edge; the overlay's Comments
   tile opens it (and the chat tile closes it, so the two never overlap). The portrait overlay has
@@ -70,6 +71,13 @@ updater (which points at Skipii's releases) is replaced by one for this fork's r
   it over the app.
 - **Launcher shortcuts** (`res/xml/shortcuts.xml`, the `shortcut` intent extra): Search,
   Downloads, Shorts.
+- **Focus mode** (`FocusMode.kt`): by hand or between two hours every day (start after end =
+  overnight), Home (`FocusHome` in `Screens.kt`) shows one card and a search button instead of the
+  feed. The clock ticks from `MyTubeApp` every 30 s; "Turn off for now" skips the rest of a
+  scheduled stretch (`skippedUntil`). Settings › Focus mode has the switches and two
+  `TimePickerDialog`s. It only changes Home: search, Subscriptions, Library and the player are as
+  usual.
+- **Long-press the avatar** opens the account switcher as well as a double tap (`AccountAction`).
 - **Strings**: `scripts/check-strings.sh` checks every translation has every name and the same
   placeholders; the CI workflow runs it, the unit tests and `assembleDebug`.
 - No upstream developer card, and problem reports go through the share sheet (`DeveloperEmail` is

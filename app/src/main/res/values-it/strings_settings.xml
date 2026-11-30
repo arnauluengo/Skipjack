@@ -118,4 +118,14 @@
     <string name="settings_quality_line">Con cui parte ogni nuovo video. Auto si adatta durante la riproduzione.</string>
     <string name="settings_ambient_title">Luce ambientale</string>
     <string name="settings_ambient_line">Lo sfondo del lettore prende i colori del video, come la modalità ambientale di YouTube</string>
+    <string name="settings_focus">Modalità concentrazione</string>
+    <string name="settings_focus_now">Modalità concentrazione ora</string>
+    <string name="settings_focus_now_line">La Home è una scheda e un pulsante di ricerca, finché non la disattivi</string>
+    <string name="settings_focus_schedule">Con orario</string>
+    <string name="settings_focus_schedule_line">Si attiva da sola tra queste ore, ogni giorno</string>
+    <string name="settings_focus_from">Dalle</string>
+    <string name="settings_focus_to">Alle</string>
+    <string name="settings_focus_note">Iscrizioni, ricerca, Libreria e lettore funzionano come sempre. Va bene anche un intervallo oltre la mezzanotte (22:00–06:00).</string>
+    <string name="settings_focus_summary_on">Attiva finché non la disattivi</string>
+    <string name="settings_focus_summary_hours">%1$s–%2$s ogni giorno</string>
 </resources>

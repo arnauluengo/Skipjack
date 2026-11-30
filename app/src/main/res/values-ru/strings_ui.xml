@@ -211,4 +211,8 @@
     <string name="ui_download_all">Скачать все</string>
     <string name="ui_download_all_note_hint">Все видео из списка в выбранном качестве</string>
     <string name="ui_download_all_note">Добавлено в загрузки: %1$s</string>
+    <string name="focus_title">Режим фокуса включён</string>
+    <string name="focus_body">Ленты нет. Найдите видео, за которым пришли, или выключите его ниже.</string>
+    <string name="focus_search">Найти видео</string>
+    <string name="focus_off">Выключить пока</string>
 </resources>
