@@ -72,7 +72,7 @@ repository's GitHub releases, and the app updates itself from them.
   (MainActivity watches `Account.revision`). The switcher is `AccountSwitcherSheet` (`SignIn.kt`),
   opened by double-tapping the avatar or from Settings › Account.
 - **Own releases and in-app updates**: `AppUpdate.RELEASES_URL` points at
-  `api.github.com/repos/arnauluengo/MyTube/releases`; releases are published by
+  `api.github.com/repos/arnauluengo/Skipino/releases`; releases are published by
   `scripts/publish-apk.sh` (tag `v<versionName>`, asset `Skipino.apk` and a legacy `MyTube.apk`) with notes from
   `CHANGELOG.md`. **Every release must be signed with the same key** or Android refuses to install
   it over the app.

@@ -89,7 +89,7 @@ object AppUpdate {
      * Newest first; enough to cover the notes of every release a phone may have skipped.
      * Empty in a private fork: the upstream releases are signed with another key and would not install.
      */
-    private const val RELEASES_URL = "https://api.github.com/repos/arnauluengo/MyTube/releases"
+    private const val RELEASES_URL = "https://api.github.com/repos/arnauluengo/Skipino/releases"
     private const val APK_ASSET = "Skipino.apk"
     private const val CHECK_EVERY_MS = 6 * 60 * 60 * 1000L
     /** A check that failed (offline, rate limit) tries again after this, not a day later. */

@@ -62,7 +62,7 @@ export ANDROID_HOME=/path/to/android-sdk
 
 `scripts/publish-apk.sh` builds, tags `v<versionName>` and publishes `Skipino.apk` (plus a legacy
 `MyTube.apk` with the same bytes) with the notes in `CHANGELOG.md`. The app checks
-`api.github.com/repos/arnauluengo/MyTube/releases` every six hours and installs a newer release by
+`api.github.com/repos/arnauluengo/Skipino/releases` every six hours and installs a newer release by
 itself when the app is left.
 
 ## Map (`app/src/main/java/com/mytube/app/`)

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The skip glyph: two rounded plays side by side, in the ~72 dp the launcher keeps. -->
+<!-- The skip glyph: two rounded plays side by side, centred in the adaptive icon's safe area. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <group android:pivotX="58.85" android:pivotY="55.4" android:scaleX="0.78" android:scaleY="0.78" android:translateX="-16.8" android:translateY="-1.4">
+    <group android:pivotX="58.86" android:pivotY="55.38" android:scaleX="0.6513" android:scaleY="0.7596" android:translateX="-15.86" android:translateY="-1.38">
         <path android:fillColor="#FFFFFF" android:pathData="M43.54,33 L74.18,51.24 Q78.82,54 74.18,56.76 L43.54,75 Q38.9,77.76 38.9,72.36 L38.9,35.64 Q38.9,30.24 43.54,33 Z" />
     </group>
-    <group android:pivotX="58.85" android:pivotY="55.4" android:scaleX="0.78" android:scaleY="0.78" android:translateX="7.2" android:translateY="-1.4">
+    <group android:pivotX="58.86" android:pivotY="55.38" android:scaleX="0.6513" android:scaleY="0.7596" android:translateX="6.14" android:translateY="-1.38">
         <path android:fillColor="#FFFFFF" android:pathData="M43.54,33 L74.18,51.24 Q78.82,54 74.18,56.76 L43.54,75 Q38.9,77.76 38.9,72.36 L38.9,35.64 Q38.9,30.24 43.54,33 Z" />
     </group>
 </vector>

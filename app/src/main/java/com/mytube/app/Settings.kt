@@ -223,7 +223,7 @@ private val FoldDistance = 70.dp
 private val OuterCorner = 21.dp
 private val InnerCorner = 7.dp
 private val JoinGap = 3.dp
-private const val SourceUrl = "https://github.com/arnauluengo/MyTube"
+private const val SourceUrl = "https://github.com/arnauluengo/Skipino"
 
 /**
  * The whole page. [active] is false while it slides away (its Back stops catching). Back goes up one

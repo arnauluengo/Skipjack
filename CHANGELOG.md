@@ -15,6 +15,7 @@ changes something people see or feel (faster, fewer errors); then say that.
 ### Improved
 - **Ambient light fills the whole page now**, from the video down to the last card, instead of stopping at a hard edge under the comments. The page's own colour is laid over it, faint at the top and stronger at the bottom, so More videos still reads while the picture shows through everywhere.
 - **Portrait player**: the audio-only and comments keys sit right next to the ⋮ instead of floating in the middle of the picture.
+- **The launcher icon's skip glyph is smaller and centred**, with room on every side; the GitHub repository is called Skipino too.
 
 ## 1.7.0
 

@@ -107,13 +107,13 @@ upstream NewPipeExtractor's open issue, same as every other third-party client.
 `scripts/publish-apk.sh` builds the release APK and publishes it as a GitHub Release
 (tag `v<versionName>`, asset `Skipino.apk`, plus `MyTube.apk` with the same bytes so installs from
 before the rename still find it); the app's updater reads
-`https://api.github.com/repos/arnauluengo/MyTube/releases`. **Always sign with the same key**: a
+`https://api.github.com/repos/arnauluengo/Skipino/releases`. **Always sign with the same key**: a
 release signed with another one can't install over the app already on the phone.
 
 ## Contact
 
 Bugs and ideas: the card at the bottom of Settings, or
-[an issue](https://github.com/arnauluengo/MyTube/issues). The in-app problem report
+[an issue](https://github.com/arnauluengo/Skipino/issues). The in-app problem report
 (Settings › About) comes with the log already attached.
 
 ## Thanks
