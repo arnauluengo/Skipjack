@@ -46,6 +46,12 @@ repository's GitHub releases, and the app updates itself from them.
   subscriptions' Shorts row and the TV/wide lists. The list lives in **Your feed** (the filter
   button on Home), one tap to unblock. Not filtered: the Shorts feed itself (its items carry no
   channel until their details load) and your own History / Watch later.
+- **Settings › Your feed** (`YourFeedPage`): Hide watched, Hide videos made with AI, and the blocked
+  channels with one-tap unblocking. The same switches also sit in Home's Your feed sheet.
+- **AI-labelled videos**: `InnerTube.isAiLabeled` reads YouTube's own label from a card's badges
+  only (never its title), `VideoItem.ai` carries it, and `FeedFilters.hideAi` (off by default)
+  leaves those cards out of Home and Subscriptions. If YouTube moves the label, add its words to
+  `AI_MARKERS` / `AI_BADGE_KEYS` in `Account.kt`.
 - **"Not interested" / "Don't recommend channel" that stick** (`Dismissed`, `Feeds.kt`): they apply
   on the phone first (and are kept in prefs `dismissed`, so a restart doesn't bring the card back),
   then tell YouTube when the card carried its feedback tokens. The note has an Undo. They are

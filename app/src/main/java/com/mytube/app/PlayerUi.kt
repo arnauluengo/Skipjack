@@ -248,21 +248,17 @@ fun PlayerScreen(
                 val p = morph.progress.value
                 // Opaque throughout: at the small end it IS the mini-player card (same color).
                 drawRect(lerpColor(miniColor, pageColor, ramp(p, 0f, 0.6f)))
-                // Ambient light, the extension's way: the whole picture, 32x18, drawn over the area and scaled up
-                // (bilinear = the blur), following the video. A wash of the page colour keeps the words readable.
+                // Ambient light, the extension's way: the whole picture, 32x18, stretched over the WHOLE page
+                // (the scaling is the blur), following the video. A wash of the page colour, stronger toward the
+                // bottom, keeps the words over it readable without hiding it.
                 if (Ambient.on) {
                     val image = Ambient.image
                     val lift = ramp(p, 0.55f, 1f)
                     if (image != null && lift > 0f) {
-                        val areaHeight = size.height * 0.62f
                         val dark = pageColor.luminance() < 0.3f
-                        val strength = if (dark) 0.62f else 0.72f
-                        // Cover the area: the video's own shape, cropped to the page's width.
-                        val scale = maxOf(size.width / 32f, areaHeight / 18f)
-                        val w = 32f * scale
-                        val h = 18f * scale
-                        val at = androidx.compose.ui.unit.IntOffset(((size.width - w) / 2f).toInt(), ((areaHeight - h) / 2f).toInt())
-                        val to = androidx.compose.ui.unit.IntSize(w.toInt(), h.toInt())
+                        val strength = if (dark) 0.6f else 0.7f
+                        val to = androidx.compose.ui.unit.IntSize(size.width.toInt(), size.height.toInt())
+                        val at = androidx.compose.ui.unit.IntOffset.Zero
                         // The previous frame underneath and this one over it: colour changes glide (smooth motion).
                         Ambient.previous?.let {
                             drawImage(it, dstOffset = at, dstSize = to, alpha = strength * lift, colorFilter = Ambient.filter, filterQuality = androidx.compose.ui.graphics.FilterQuality.Medium)
@@ -275,15 +271,15 @@ fun PlayerScreen(
                             colorFilter = Ambient.filter,
                             filterQuality = androidx.compose.ui.graphics.FilterQuality.Medium,
                         )
-                        // A light wash of the page colour over the blur, then the fade into the page before the list.
-                        drawRect(color = pageColor.copy(alpha = (if (dark) 0.16f else 0.3f) * lift), size = Size(size.width, areaHeight))
+                        // The page's own colour, faint at the top and stronger at the bottom: the picture shows
+                        // through everywhere, and the list below the video still reads.
                         drawRect(
                             brush = Brush.verticalGradient(
-                                0f to pageColor.copy(alpha = 0f),
-                                0.55f to pageColor.copy(alpha = 0.5f * lift),
-                                1f to pageColor.copy(alpha = lift),
+                                0f to pageColor.copy(alpha = 0.06f * lift),
+                                0.35f to pageColor.copy(alpha = (if (dark) 0.24f else 0.34f) * lift),
+                                1f to pageColor.copy(alpha = (if (dark) 0.62f else 0.72f) * lift),
                             ),
-                            size = Size(size.width, areaHeight),
+                            size = Size(size.width, size.height),
                         )
                     }
                 }

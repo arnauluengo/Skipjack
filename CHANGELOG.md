@@ -10,6 +10,11 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.7.1
+
+### Improved
+- **Ambient light fills the whole page now**, from the video down to the last card, instead of stopping at a hard edge under the comments. The page's own colour is laid over it, faint at the top and stronger at the bottom, so More videos still reads while the picture shows through everywhere.
+
 ## 1.7.0
 
 ### New
