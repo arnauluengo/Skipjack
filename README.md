@@ -63,12 +63,8 @@ Android 8.0 or newer. Works signed out; signing in with Google adds the account 
 
 ## Screenshots
 
-| Home | Player | Settings |
-|---|---|---|
-| <img src="docs/screenshots/screen-home.png" width="260" alt="Home"> | <img src="docs/screenshots/screen-player.png" width="260" alt="Player"> | <img src="docs/screenshots/screen-settings.png" width="260" alt="Settings"> |
-
-The screens are rebuilt for the web from the app's own layout; the photographs in them are
-stand-ins from Unsplash.
+Real screenshots from the phone are on their way: they have to show the new name and icon, so a
+deliberate capture run comes first.
 
 ## Build
 

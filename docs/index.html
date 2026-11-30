@@ -60,13 +60,13 @@ body::after {
 .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
 .hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 50% at 30% 45%, #0d2413 0%, #070c08 70%); z-index: -1; }
-.hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; position: relative; z-index: 2; }
+.hero .wrap { position: relative; z-index: 2; max-width: 860px; }
 .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--green); display: flex; align-items: center; gap: 9px; }
 .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--green-dim); }
 h1 { font-family: var(--mono); font-size: clamp(54px, 8.2vw, 104px); line-height: .95; letter-spacing: -4px; font-weight: 700; margin: 18px 0 0; color: var(--ink); }
 h1 .cur { display: inline-block; width: .46em; height: .78em; background: var(--green); margin-left: .06em; transform: translateY(.06em); animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0 } }
-.hero p.lead { margin-top: 22px; font-size: clamp(18px, 2.2vw, 23px); line-height: 1.45; color: var(--muted); max-width: 30ch; }
+.hero p.lead { margin-top: 22px; font-size: clamp(18px, 2.2vw, 23px); line-height: 1.45; color: var(--muted); max-width: 34ch; }
 .hero p.lead b { color: var(--ink); font-weight: 600; }
 .actions { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
 .btn { display: inline-flex; align-items: center; gap: 9px; padding: 15px 24px; border-radius: 12px; font-weight: 800; font-size: 15px;
@@ -200,7 +200,6 @@ footer .right { margin-left: auto; text-align: right; }
   </a>
   <div class="links">
     <a href="#skip">Skipping</a>
-    <a href="#screens">Screens</a>
     <a href="#features">Features</a>
     <a href="#install">Install</a>
     <a class="dl" href="https://github.com/arnauluengo/Skipjack/releases/latest/download/Skipjack.apk">Download</a>
@@ -226,9 +225,6 @@ footer .right { margin-left: auto; text-align: right; }
       </div>
       <div class="facts" data-enter="5"><span>Android 8+</span><span>No ads</span><span>GPL-3.0</span><span>Updates itself</span></div>
     </div>
-    <div class="phone-hero" data-enter="3">
-      <div class="phone"><img src="screenshots/screen-home.png" alt="Skipjack's Home feed: topics, video cards and the tab bar"></div>
-    </div>
   </div>
   <div class="scroll" aria-hidden="true">SCROLL<i></i></div>
 </header>
@@ -253,17 +249,7 @@ footer .right { margin-left: auto; text-align: right; }
   </div>
 </section>
 
-<section class="screens" id="screens">
-  <div class="wrap">
-    <div class="kicker">The app</div>
-    <h2>It looks like this.</h2>
-    <div class="screen-row">
-      <div class="shot"><img src="screenshots/screen-home.png" alt="Home: topics, cards and the five tabs"></div>
-      <div class="shot"><img src="screenshots/screen-player.png" alt="Player: the picture, the bar with the three dots, comments and more videos"></div>
-      <div class="shot"><img src="screenshots/screen-settings.png" alt="Settings: account, quick toggles and the category list"></div>
-    </div>
-  </div>
-</section>
+
 
 <section class="features" id="features">
   <div class="wrap">
