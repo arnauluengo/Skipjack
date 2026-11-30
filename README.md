@@ -4,6 +4,8 @@
 
 **A YouTube player for Android, without the ads, the tracking or the clutter.**
 
+Website: **<https://arnauluengo.github.io/Skipino/>** · Download: [releases](../../releases/latest)
+
 Native Kotlin + Jetpack Compose on top of Media3, with the streams read by
 [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor). Sideloaded, no Play Store,
 no ad SDK, no analytics.
