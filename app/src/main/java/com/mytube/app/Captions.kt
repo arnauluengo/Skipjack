@@ -30,7 +30,7 @@ import java.util.Locale
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
-// Captions (Derek, 2026-11-01; docs/design/captions.html). YouTube lists every track a video has with the
+// Captions (the author, 2026-11-01; docs/design/captions.html). YouTube lists every track a video has with the
 // player answer (NewPipe's `subtitles`): the creator's, and "asr" — auto-generated, in the language spoken.
 // The files (srv3 XML) need no sign-in or PO token. Auto-generated ones carry a time per word (the transcript
 // lights words with it); on the video they show two whole lines at a time, as YouTube does (`captionPages`). YouTube's own auto-translate (`tlang`) is refused (HTTP 429,
@@ -86,7 +86,7 @@ fun captionLinesAt(cues: List<CaptionCue>, t: Long): List<CaptionLine> {
 data class CaptionPage(val startMs: Long, val endMs: Long, val lines: List<CaptionLine>, val cues: List<CaptionCue> = emptyList())
 
 /**
- * An auto-generated track as YouTube shows it (Derek, 0.5.77): two lines at a time, both at once, then a hard cut
+ * An auto-generated track as YouTube shows it (the author, 0.5.77): two lines at a time, both at once, then a hard cut
  * to the next two as the first word of the next line is said. No roll, no word-by-word (0.5.75's word by word and
  * 0.5.76's roll-up were both hard to follow). Lines pair up in order; a pause over [PairGapMs] or a sound ("[Music]")
  * ends a pair early. A page stays until the next one starts, or until its own lines are over. [cues] sorted by start.
@@ -219,7 +219,7 @@ fun CaptionTrack.title(all: List<CaptionTrack>): String =
 object CaptionSettings {
     enum class Show { Never, Always, Foreign }
     enum class Look(@StringRes val labelRes: Int) {
-        Skipii(R.string.captions_look_skipii), Classic(R.string.captions_look_classic),
+        Skipino(R.string.captions_look_skipino), Classic(R.string.captions_look_classic),
         Outline(R.string.captions_look_outline), System(R.string.captions_look_system),
     }
     /** Each size and its label (a string resource). */
@@ -238,7 +238,7 @@ object CaptionSettings {
 
     var show by mutableStateOf(Show.Foreign)
         private set
-    var look by mutableStateOf(Look.Skipii)
+    var look by mutableStateOf(Look.Skipino)
         private set
     var size by mutableFloatStateOf(1f)
         private set
@@ -250,13 +250,13 @@ object CaptionSettings {
     /** The language captions are shown in when the video has it (or it can be translated into): the last picked, else the app's. */
     val language: String get() = pickedLanguage ?: appLanguage
 
-    /** The app's language (the one picked in Skipii, else the phone's): "When it isn't in English" compares the video's with this. */
+    /** The app's language (the one picked in Skipino, else the phone's): "When it isn't in English" compares the video's with this. */
     val appLanguage: String get() = AppLanguage.locale.language.ifBlank { "en" }
 
     fun init(context: Context) {
         prefs = context.getSharedPreferences("captions", Context.MODE_PRIVATE)
         show = prefs?.getString(KEY_SHOW, null)?.let { s -> Show.entries.firstOrNull { it.name == s } } ?: Show.Foreign
-        look = prefs?.getString(KEY_LOOK, null)?.let { s -> Look.entries.firstOrNull { it.name == s } } ?: Look.Skipii
+        look = prefs?.getString(KEY_LOOK, null)?.let { s -> Look.entries.firstOrNull { it.name == s } } ?: Look.Skipino
         size = prefs?.getFloat(KEY_SIZE, 1f) ?: 1f
         wordByWord = prefs?.getBoolean(KEY_WORD_BY_WORD, false) == true
         pickedLanguage = prefs?.getString(KEY_LANGUAGE, null)

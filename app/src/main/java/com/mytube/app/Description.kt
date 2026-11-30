@@ -104,11 +104,11 @@ internal fun unwrapRedirect(url: String): String {
     return queryParam(uri.rawQuery, "q")?.takeIf { it.startsWith("http") } ?: url
 }
 
-/** Where a description link goes in Skipii. */
+/** Where a description link goes in Skipino. */
 sealed interface LinkTarget {
     /** A timestamp of the video being watched. */
     data class Seek(val ms: Long) : LinkTarget
-    /** Another YouTube video (or short): plays in Skipii. */
+    /** Another YouTube video (or short): plays in Skipino. */
     data class Video(val id: String) : LinkTarget
     /** A YouTube channel (/channel/UC…, /@handle, /c/…, /user/…): the channel page. */
     data class Channel(val url: String) : LinkTarget
@@ -163,8 +163,8 @@ fun linkPlaylistId(url: String): String? {
 }
 
 /**
- * YouTube links opened in Skipii from other apps (GitHub #59): a link tapped in a browser / chat
- * (ACTION_VIEW, the manifest's youtube.com / youtu.be filters) or shared to Skipii as text
+ * YouTube links opened in Skipino from other apps (GitHub #59): a link tapped in a browser / chat
+ * (ACTION_VIEW, the manifest's youtube.com / youtu.be filters) or shared to Skipino as text
  * (ACTION_SEND). MainActivity routes [pending] like a description link.
  */
 object IncomingLinks {
@@ -211,21 +211,21 @@ internal fun fromVndYouTube(data: String): String? {
 
 /**
  * Which app opens YouTube links on this phone (Settings › About › Open YouTube links). An app can't verify a domain
- * that isn't its own, so on Android 12+ Skipii only gets youtube.com / youtu.be links once it's allowed under its
+ * that isn't its own, so on Android 12+ Skipino only gets youtube.com / youtu.be links once it's allowed under its
  * "Open by default" — and not even then while the YouTube app (verified for them) still has "Open supported links"
  * on: Android keeps a verified app over a picked one. Hence two steps when the YouTube app has them.
  */
 object YouTubeLinks {
     sealed interface Status {
-        /** Every kind of YouTube link opens in Skipii. */
-        data object Skipii : Status
+        /** Every kind of YouTube link opens in Skipino. */
+        data object Mine : Status
         /** Another app (the YouTube app, a mod of it) takes them: its links have to be turned off first. */
         data class OtherApp(val packageName: String, val label: String) : Status
-        /** A browser or Android's chooser takes them: only Skipii's own links to add. */
+        /** A browser or Android's chooser takes them: only Skipino's own links to add. */
         data object NotYet : Status
     }
 
-    /** One link per host Skipii takes (the hosts Android's Add links lists). */
+    /** One link per host Skipino takes (the hosts Android's Add links lists). */
     private val Samples = listOf(
         "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
         "https://youtube.com/watch?v=dQw4w9WgXcQ",
@@ -249,8 +249,8 @@ object YouTubeLinks {
                 return Status.OtherApp(picked, label)
             }
         }
-        AppLog.i("MyTube", "links: " + if (allOurs) "all open in Skipii" else "not all in Skipii, no other app")
-        return if (allOurs) Status.Skipii else Status.NotYet
+        AppLog.i("MyTube", "links: " + if (allOurs) "all open in Skipino" else "not all in Skipino, no other app")
+        return if (allOurs) Status.Mine else Status.NotYet
     }
 
     /** Android's "Open by default" page of [packageName] (app info below Android 12). */

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Skipii — Settings, A + C merged four ways</title>
+<title>Skipino — Settings, A + C merged four ways</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..900&family=Roboto+Flex:wght@400..900&display=swap" rel="stylesheet">
 <style>
@@ -152,8 +152,8 @@ svg{display:block;fill:currentColor;flex:none}
   linear-gradient(180deg,#2b2350 0%,#7b3f6e 40%,#e07a5f 64%,#f2b880 72%,#3a2a3f 73%,#1d1a2c 100%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px}
 .cap{display:flex;flex-direction:column;align-items:center}
 .cap span{color:#fff;font-weight:600;padding:1px 7px;line-height:1.35}
-.cap.Skipii span{background:rgba(8,8,10,.72)}
-.cap.Skipii span:first-child{border-radius:7px 7px 0 0}.cap.Skipii span:last-child{border-radius:0 0 7px 7px}
+.cap.Skipino span{background:rgba(8,8,10,.72)}
+.cap.Skipino span:first-child{border-radius:7px 7px 0 0}.cap.Skipino span:last-child{border-radius:0 0 7px 7px}
 .cap.Classic span{background:#000;font-family:'Roboto Mono',monospace;font-weight:500}
 .cap.Outline span{text-shadow:0 0 2px #000,0 0 2px #000,0 0 3px #000,0 0 4px #000}
 .cap.Androids span{background:rgba(0,0,0,.85);color:#ffe86b}
@@ -270,7 +270,7 @@ svg{display:block;fill:currentColor;flex:none}
 <div class="wrap">
   <div class="intro">
     <div>
-      <h1>Skipii Settings: A + C, four ways</h1>
+      <h1>Skipino Settings: A + C, four ways</h1>
       <p>From <b>A</b> (Ledgii): the account card, tiles that summarise what's set, Theme inline on the front page, Ledgii's header and motion. From <b>C</b>: a search field that finds any setting, labelled groups, rows that join into one block. Each example has three phones: the front page, a search in progress, and a category. Type in any search field. Tapping a result opens its category and highlights the setting.</p>
     </div>
     <div class="tools"><span>Phone</span><button class="chip" data-act="sys:light">Light</button><button class="chip" data-act="sys:dark">Dark</button></div>
@@ -331,7 +331,7 @@ svg{display:block;fill:currentColor;flex:none}
       <div class="notes">
         <div><b>From A</b><p>The account card, the tiles and summaries, Ledgii's header (where the title folds to), "most used up front".</p></div>
         <div><b>From C</b><p>The large title, search, labels, connected groups.</p></div>
-        <div><b>Trade-off</b><p>The most motion, and it matches the collapsing headers on Skipii's other tabs. You'd choose which four toggles go up front; I guessed Audio only, SponsorBlock, Shorts and Keep speed.</p></div>
+        <div><b>Trade-off</b><p>The most motion, and it matches the collapsing headers on Skipino's other tabs. You'd choose which four toggles go up front; I guessed Audio only, SponsorBlock, Shorts and Keep speed.</p></div>
       </div>
     </div>
   </section>
@@ -375,7 +375,7 @@ const CH_COL=["#c2410c","#0e7490","#7c3aed","#be185d"];
 
 const S={sysDark:matchMedia("(prefers-color-scheme: dark)").matches,theme:"Lilac Air",mode:"System",lang:"Phone's language",
  controls:"Playback pill",rememberSpeed:false,audioOnly:false,
- capShow:"Foreign",capLook:"Skipii",capSize:"Medium",capKept:["German","Spanish"],
+ capShow:"Foreign",capLook:"Skipino",capSize:"Medium",capKept:["German","Spanish"],
  sb:true,sbCats:{sponsor:"Skip",selfpromo:"Ask",interaction:"Ask",intro:"Show",outro:"Show",preview:"Show",music:"Off",filler:"Off"},
  shorts:true,bells:{"Veritasium":true,"Kurzgesagt – In a Nutshell":true,"Marques Brownlee":true,"Tom Scott":false},aTheme:false};
 let PREV=JSON.parse(JSON.stringify(S));
@@ -394,7 +394,7 @@ const CATS={
   groups:()=>[
    {rows:[{t:"cap"}]},
    {title:"Show captions",rows:[{t:"chips",k:"capShow",opts:[["Never","Never"],["Always","Always"],["Foreign","When it isn't in English"]]}]},
-   {title:"Look",rows:[{t:"chips",k:"capLook",title:"Style",opts:[["Skipii","Skipii"],["Classic","Classic"],["Outline","Outline"],["Androids","Android's"]]},{t:"chips",k:"capSize",title:"Size",opts:[["Small","Small"],["Medium","Medium"],["Large","Large"],["Huge","Huge"]]}]},
+   {title:"Look",rows:[{t:"chips",k:"capLook",title:"Style",opts:[["Skipino","Skipino"],["Classic","Classic"],["Outline","Outline"],["Androids","Android's"]]},{t:"chips",k:"capSize",title:"Size",opts:[["Small","Small"],["Medium","Medium"],["Large","Large"],["Huge","Huge"]]}]},
    {title:"Translated on your phone",rows:[{t:"kept"},{t:"note",text:"Each language is a ~30 MB download, kept for offline use. English is built in."}]},
   ]},
  sponsorblock:{name:"SponsorBlock",icon:"skip",sum:()=>S.sb?`On · skips ${sbCount("Skip")}, asks about ${sbCount("Ask")}`:"Off",
@@ -412,10 +412,10 @@ const CATS={
    {rows:[{t:"note",text:"Titles, descriptions and comments stay in the language they were written in."}]}]},
  notifications:{name:"Notifications",icon:"bell",sum:()=>`${Object.values(S.bells).filter(Boolean).length} channels with the bell on`,
   groups:()=>[{title:"New videos from",list:true,rows:Object.keys(S.bells).map((n,i)=>({t:"bell",name:n,i}))},
-   {rows:[{t:"note",text:"Skipii looks for new videos every 15 minutes. Ring the bell on any Subscribe button to add a channel."},{t:"link",icon:"open",title:"Android notification settings",line:"Sound, vibration, Do Not Disturb"}]}]},
- account:{name:"Account",icon:"person",sum:()=>"Derek · signed in with Google",
+   {rows:[{t:"note",text:"Skipino looks for new videos every 15 minutes. Ring the bell on any Subscribe button to add a channel."},{t:"link",icon:"open",title:"Android notification settings",line:"Sound, vibration, Do Not Disturb"}]}]},
+ account:{name:"Account",icon:"person",sum:()=>"the author · signed in with Google",
   groups:()=>[{rows:[{t:"acct"}]},{title:"Sync",rows:[{t:"warn"}]},{rows:[{t:"btn",label:"Sign out",icon:"logout"}]}]},
- about:{name:"About",icon:"info",sum:()=>"Skipii 0.5.80 · up to date",
+ about:{name:"About",icon:"info",sum:()=>"Skipino 0.5.80 · up to date",
   groups:()=>[{list:true,rows:[{t:"link",icon:"update",title:"Version 0.5.80",line:"Up to date · checked today"},{t:"link",icon:"news",title:"What's new",line:"Languages, captions, the bell"},{t:"link",icon:"open",title:"Source code on GitHub",line:"Report a problem or ask for a feature"}]},
    {title:"Credits",rows:[{t:"note",text:"Streams via NewPipe Extractor (GPLv3). Skip segments from SponsorBlock, CC BY-NC-SA 4.0. Themes shared with Ledgii."}]}]},
 };
@@ -448,7 +448,7 @@ function rowHTML(r){
   case "note": return `<div class="row note">${r.text}</div>`;
   case "cap": return `<div class="row col" style="padding:8px"><div class="capbox"><div class="cap ${S.capLook}" style="font-size:${capSizes[S.capSize]}px"><span>So the whole trick is</span><span>where you put the light</span></div></div></div>`;
   case "kept": return `<div class="row col"><div class="rt"><b>Kept on this phone</b></div><div class="chips">${S.capKept.length?S.capKept.map(l=>`<button class="ch x" data-act="kept:${l}">${l} ${ic("close",16)}</button>`).join(""):`<span class="note">Only English. Pick a language from the player's captions list to add one.</span>`}</div></div>`;
-  case "acct": return `<div class="row acct">${av(72)}<b>Derek</b><span>Signed in with Google</span></div>`;
+  case "acct": return `<div class="row acct">${av(72)}<b>the author</b><span>Signed in with Google</span></div>`;
   case "warn": return `<div class="row rowbtn"><div class="warn">${ic("warn",18)}<div>Full sync is on: likes, subscribes, Watch later and watch history go back to your account. Google treats unofficial apps as against its terms and can suspend accounts that use them.</div></div></div>`;
   case "btn": return `<div class="row rowbtn"><button class="pillbtn tap">${ic(r.icon,19)}${r.label}</button></div>`;
  }
@@ -494,10 +494,10 @@ const themeCard=asTile=>`<div class="m-theme ${asTile?"ti":""} ${S.aTheme?"open"
  ?`<div class="hd tap" data-act="sw:aTheme"><span class="ri">${ic("palette",22)}</span><div><b>Theme</b><span>${S.theme} · ${S.mode}</span></div>${ic("more",20)}</div>`
  :`<div class="hd tap" data-act="sw:aTheme"><b>Theme</b><i></i><em>${S.theme} · ${S.mode}</em>${ic("more",18)}</div>`}
  <div class="bd"><div>${seg("mode",["System","Light","Dark","AMOLED"])}${themeSwatches()}</div></div></div>`;
-const acctCard=()=>`<div class="m-acct tap" data-act="nav:account">${av(56)}<div><b>Derek</b><span>Signed in with Google · full sync</span></div><em>›</em></div>`;
+const acctCard=()=>`<div class="m-acct tap" data-act="nav:account">${av(56)}<div><b>the author</b><span>Signed in with Google · full sync</span></div><em>›</em></div>`;
 const QT=[["audioOnly","head","Audio only"],["sb","skip","SponsorBlock"],["shorts","shorts","Shorts tab"],["rememberSpeed","speed","Keep speed"]];
 const quick=()=>`<div class="m-quick">${QT.map(([k,i,l])=>`<button class="qt ${S[k]?"on":""}" data-act="sw:${k}">${ic(i,22)}<span><b>${l}</b><small>${S[k]?"On":"Off"}</small></span></button>`).join("")}</div>`;
-const searchField=(p,extra="")=>`<label class="m-search ${extra} ${p.q?"has":""}">${ic("search",22)}<input data-search placeholder="${extra?"Search Skipii settings":"Search settings"}" value="${esc(p.q)}"><button class="x" data-act="clearq">${ic("close",20)}</button>${extra?`<span data-act="nav:account">${av(34)}</span>`:""}</label>`;
+const searchField=(p,extra="")=>`<label class="m-search ${extra} ${p.q?"has":""}">${ic("search",22)}<input data-search placeholder="${extra?"Search Skipino settings":"Search settings"}" value="${esc(p.q)}"><button class="x" data-act="clearq">${ic("close",20)}</button>${extra?`<span data-act="nav:account">${av(34)}</span>`:""}</label>`;
 
 function results(p){
  const q=p.q.trim().toLowerCase(), hits=[];
@@ -525,7 +525,7 @@ function body(p){
  if(v.theme=="card") h+=themeCard(false);
  if(p.v==4) h+=quick();
  h+=v.groups.map(([t,ids])=>`<div class="m-grp ${t?"":"nolab"}">${t?`<h5>${t}</h5>`:""}<div class="m-list">${ids.map(id=>id=="@theme"?themeCard(true):tile(id)).join("")}</div></div>`).join("");
- return h+`<p class="ver">Skipii · v0.5.80</p>`;
+ return h+`<p class="ver">Skipino · v0.5.80</p>`;
 }
 function screenHTML(p){
  const c=p.page&&CATS[p.page];

@@ -12,7 +12,7 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /**
- * Playback speed (Derek, 2026-10-13): 0.5–3× in 0.05 steps, from the speed panel under the
+ * Playback speed (the author, 2026-10-13): 0.5–3× in 0.05 steps, from the speed panel under the
  * video. Normally a speed belongs to one video and the next one starts at 1×. With "Remember
  * for every video" it is saved and every video starts at it, until it is set back to 1×,
  * which ends remembering. Applied in the service (`SpeedKeeper`), so a queue advancing in
@@ -86,7 +86,7 @@ object PlaybackSpeed {
 }
 
 /**
- * Audio only (Derek, 2026-10-13): one switch for the whole app, kept until turned off. The
+ * Audio only (the author, 2026-10-13): one switch for the whole app, kept until turned off. The
  * player's video track is disabled (as in the background), so no video is fetched or
  * decoded; the open player shows only its playback controls and can't go fullscreen.
  */
@@ -109,7 +109,7 @@ object AudioOnly {
 }
 
 /**
- * Where the open portrait player's controls live (Derek, 2026-10-31; a choice in the account sheet):
+ * Where the open portrait player's controls live (the author, 2026-10-31; a choice in the account sheet):
  * in the playback pill the tab bar turns into (PlayerBar.kt, the default since 0.5.34), or on the
  * video itself (VideoContent's overlay, its bottom edge a playback head with a knob to scrub). On the
  * video, the tab bar steps down out of the open player's way. Fullscreen has its overlay either way.
@@ -206,7 +206,7 @@ object ChaptersStayOpen {
 
 /**
  * Picture-in-picture by itself (#42): leaving the app (Home, Recents, another app) while a video plays
- * turns it into the floating window. Off by default (Derek): background play is audio only then.
+ * turns it into the floating window. Off by default (the author): background play is audio only then.
  */
 object AutoPip {
     private const val KEY = "auto_pip"
@@ -227,7 +227,7 @@ object AutoPip {
 }
 
 /**
- * Zoom to fill in fullscreen (2026-11-02, Derek; asked for by many users), as YouTube's app does it:
+ * Zoom to fill in fullscreen (2026-11-02, the author; asked for by many users), as YouTube's app does it:
  * pinch out on the fullscreen video and it fills the screen (the edges past the screen are cropped),
  * pinch in and the whole picture is back with black bars. A pinch only changes that video
  * ([PlayerState.zoomedToFill]); this setting (Settings › Playback) is where every video starts.

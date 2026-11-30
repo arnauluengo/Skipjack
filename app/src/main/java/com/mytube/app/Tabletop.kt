@@ -62,7 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 
-/** The deck's own black, whatever the theme (Derek, 2026-11-02: "always OLED black"). */
+/** The deck's own black, whatever the theme (the author, 2026-11-02: "always OLED black"). */
 private val DeckBlack = Color.Black
 /** A button on the deck: a step up from black so it reads as a key, never an outline. */
 private val DeckKey = Color(0xFF1C1C1E)
@@ -74,7 +74,7 @@ private const val ScrubFrames = 10
 private val OneRowMin = 660.dp
 
 /**
- * Tabletop (Rail 3, Derek 2026-11-02): an open foldable stood half open on a table, its fold running
+ * Tabletop (Rail 3, the author 2026-11-02): an open foldable stood half open on a table, its fold running
  * across. The video fills the top half; the bottom half, always pure black, is the deck: the time and
  * chapter, a wide scrub surface of storyboard frames you drag across anywhere (seeks on release, a tap
  * jumps), and the transport with plain buttons — speed, quality, −10, play, +10, captions, audio only,
@@ -325,7 +325,7 @@ private fun RowScope.NextKey(player: PlayerState, tall: Boolean = false) {
 
 /**
  * A plain key: a dark tile with its symbol over a short label. While its mode is on it's tinted, primary
- * washed into the key with primary ink (Derek, 2026-11-04: full primary competed with play).
+ * washed into the key with primary ink (the author, 2026-11-04: full primary competed with play).
  */
 @Composable
 private fun RowScope.DeckKeyButton(label: String, on: Boolean = false, enabled: Boolean = true, tall: Boolean = false, onClick: () -> Unit, symbol: @Composable (Color) -> Unit) {

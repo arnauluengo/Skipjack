@@ -444,7 +444,7 @@ fun CommentsCard(state: CommentsState, onOpen: () -> Unit) {
  * (the video keeps playing above it). The comment box is pinned to the panel's bottom at
  * every size. Drag the top handle up to cover the screen, down to shrink or close; a fling
  * decides on its own. The list scrolls first: only once it's at the top does a further pull
- * down move the panel the same way (Derek, 2026-10-10).
+ * down move the panel the same way (the author, 2026-10-10).
  */
 @Composable
 fun CommentsPanel(state: CommentsState, partialTop: Dp, onClose: () -> Unit) {

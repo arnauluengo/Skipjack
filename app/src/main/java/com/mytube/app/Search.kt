@@ -7,7 +7,7 @@ import kotlinx.coroutines.withContext
 import org.schabi.newpipe.extractor.ServiceList
 
 /**
- * Search 2.0 (0.6.0; Derek approved section 3 of docs/design/skipii-2.html, keeping the five tabs as they are).
+ * Search 2.0 (0.6.0; the author approved section 3 of docs/design/skipino-2.html, keeping the five tabs as they are).
  * Results come from YouTube's own web search (InnerTube `search`, anonymous when signed out) instead of the
  * extractor's one page of videos: videos, channels and playlists in YouTube's order, page after page, with
  * YouTube's own filters. Suggestions while typing come from the extractor's suggestion list.

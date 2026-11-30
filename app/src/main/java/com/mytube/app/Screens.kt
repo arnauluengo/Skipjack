@@ -147,7 +147,7 @@ fun HomeScreen(
     CollapsingHeaderLayout(
         resetKey = scrollToTop to lib.home.generation,
         header = {
-            ScreenHeader(title = "MyTube", brandMark = true) {
+            ScreenHeader(title = "Skipino", brandMark = true) {
                 UpdateAction()
                 if (signedIn) FeedFilterAction { showFilters = true }
                 AccountAction(onAccount)
@@ -283,7 +283,7 @@ fun SubscriptionsScreen(
 
 /**
  * Home's category chips as YouTube sent them ("All", "Music", "Gaming"…): plain words in a row
- * that scrolls (Derek picked B "Underline" in docs/design/home-chips.html). The chosen word is
+ * that scrolls (the author picked B "Underline" in docs/design/home-chips.html). The chosen word is
  * primary and heavier, and a short rounded bar springs under it from the last pick. The row
  * fades out at whichever edge has more to scroll to.
  */
@@ -532,7 +532,7 @@ fun LibraryScreen(
                 }
             }
             item(key = "pinnedLists") {
-                // Watch later + Liked videos as the pre-0.5.118 tiles (Derek, 2026-11-20: back from the joined bar).
+                // Watch later + Liked videos as the pre-0.5.118 tiles (the author, 2026-11-20: back from the joined bar).
                 Row(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     listOf(PlaylistRef("WL", watchLater, null, null), PlaylistRef("LL", likedVideos, null, null)).forEach { pl ->
                         PinnedListTile(pl, Modifier.weight(1f)) { onOpenPlaylist(pl) }
@@ -637,7 +637,7 @@ private fun formatRemainingLabel(parts: CompactDuration): String = when {
 @Composable
 private fun PinnedListTile(playlist: PlaylistRef, modifier: Modifier, onClick: () -> Unit) {
     val c = MaterialTheme.colorScheme
-    // Bold on every theme (Derek, 7641.png: on surfaceContainerLow with a pale badge they blended into a light page):
+    // Bold on every theme (the author, 7641.png: on surfaceContainerLow with a pale badge they blended into a light page):
     // the tile takes its container tone, the badge the full colour.
     val wl = playlist.id == "WL"
     val icon = if (wl) Icons.Rounded.WatchLater else Icons.Rounded.ThumbUp
@@ -844,7 +844,7 @@ fun PlaylistScreen(
         if (feed.videos.isEmpty() && !feed.loading && feed.error == null && !feed.hasMore) {
             Box(Modifier.padding(top = top)) { EmptyState(Icons.Rounded.VideoLibrary, stringResource(R.string.ui_playlist_empty_title), stringResource(R.string.ui_playlist_empty_body)) }
         } else if (searchable) {
-            // Watch later / Liked videos aren't really playlists (Derek): no Play all / Shuffle, a search instead,
+            // Watch later / Liked videos aren't really playlists (the author): no Play all / Shuffle, a search instead,
             // over every video in the list — the first search pages it to its end (FeedState.loadAll).
             val words = remember(query) { queryWords(query) }
             // Watch later only (0.6.0): by length, without what's been watched, and "Pick one for me".
@@ -945,7 +945,7 @@ fun PlaylistScreen(
 private fun FocusHome(onSearch: () -> Unit, onAccount: () -> Unit) {
     val c = MaterialTheme.colorScheme
     Column(Modifier.fillMaxSize()) {
-        ScreenHeader(title = "MyTube", brandMark = true) { AccountAction(onAccount) }
+        ScreenHeader(title = "Skipino", brandMark = true) { AccountAction(onAccount) }
         Column(
             Modifier.weight(1f).fillMaxWidth().padding(horizontal = 28.dp),
             verticalArrangement = Arrangement.Center,

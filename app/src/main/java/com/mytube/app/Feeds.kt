@@ -198,7 +198,7 @@ class FeedState(
 
     /**
      * Pages on to the end of the list, each page shown as it lands: a search inside Watch later / Liked videos
-     * has to see every video (1,667 of them in 17 pages, ~11 s, on Derek's Watch later, 2026-11-20). Waits for a
+     * has to see every video (1,667 of them in 17 pages, ~11 s, on the author's Watch later, 2026-11-20). Waits for a
      * load already running; a refresh cancels it ([job]); stops at the first failure ([error] set, Try again
      * calls this again).
      */

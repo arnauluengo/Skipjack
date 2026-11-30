@@ -75,7 +75,7 @@ import java.util.Locale
  * looked up; when it's newer than this build, Home shows an Update button next to the profile
  * picture. Tapping it downloads the APK (checked against GitHub's size and sha256) and hands it to
  * PackageInstaller. The first update asks the user (and Android may first ask to allow installs from
- * Skipii); after that Skipii is its own installer and Android 12+ updates it without a prompt, then a
+ * Skipino); after that Skipino is its own installer and Android 12+ updates it without a prompt, then a
  * notification says it's done. Nothing newer = nothing shown. On Wi-Fi the APK is fetched ahead, so
  * the tap goes straight to installing. Logs "update check: …" / "update: …".
  *
@@ -90,7 +90,7 @@ object AppUpdate {
      * Empty in a private fork: the upstream releases are signed with another key and would not install.
      */
     private const val RELEASES_URL = "https://api.github.com/repos/arnauluengo/MyTube/releases"
-    private const val APK_ASSET = "MyTube.apk"
+    private const val APK_ASSET = "Skipino.apk"
     private const val CHECK_EVERY_MS = 6 * 60 * 60 * 1000L
     /** A check that failed (offline, rate limit) tries again after this, not a day later. */
     private const val RETRY_AFTER_MS = 60 * 60 * 1000L
@@ -309,7 +309,7 @@ object AppUpdate {
     }
 
     /**
-     * The releases list → the newest published release with a Skipii.apk, carrying the notes of every
+     * The releases list → the newest published release with a Skipino.apk, carrying the notes of every
      * release newer than [current] up to it (a phone that skipped versions sees all of their changes).
      */
     internal fun parseReleases(json: JSONArray, current: String): Release? {
@@ -325,7 +325,7 @@ object AppUpdate {
         return latest.copy(notes = notes)
     }
 
-    /** The latest-release JSON → its Skipii.apk, or null when it has none. */
+    /** The latest-release JSON → its Skipino.apk, or null when it has none. */
     internal fun parseRelease(json: JSONObject): Release? {
         val version = json.optString("tag_name").removePrefix("v").ifBlank { return null }
         val assets = json.optJSONArray("assets") ?: return null
@@ -438,7 +438,7 @@ object AppUpdate {
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
             setAppPackageName(app.packageName)
             setSize(apk.length())
-            // Once Skipii installed itself, Android 12+ lets it update without asking.
+            // Once Skipino installed itself, Android 12+ lets it update without asking.
             if (Build.VERSION.SDK_INT >= 31) setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
         }
         val id = installer.createSession(params)
@@ -462,7 +462,7 @@ object AppUpdate {
     }
 
     private fun dir() = File(app.cacheDir, "update").apply { mkdirs() }
-    private fun apkFile(release: Release) = File(dir(), "Skipii-${release.version}.apk")
+    private fun apkFile(release: Release) = File(dir(), "Skipino-${release.version}.apk")
 
     private fun savedRelease(): Release? = prefs.getString(KEY_RELEASE, null)?.let {
         runCatching {
@@ -590,7 +590,7 @@ internal fun WhatsNewSheet(release: AppUpdate.Release, onDismiss: () -> Unit) {
         )
         Text(
             listOfNotNull(
-                "MyTube ${release.version}",
+                "Skipino ${release.version}",
                 release.size.takeIf { it > 0 }?.let { stringResource(R.string.app_update_size_mb, "%.1f".format(Locale.US, it / 1_048_576.0)) },
             ).joinDots(),
             color = c.onSurfaceVariant, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,

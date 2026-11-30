@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.PathNode
 import androidx.compose.ui.graphics.vector.VectorPath
 import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
+import androidx.compose.material.icons.rounded.FastForward
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
@@ -160,10 +161,10 @@ fun BrandMark() {
         modifier = Modifier
             .size(width = 40.dp, height = 30.dp)
             .clip(RoundedCornerShape(11.dp))
-            .background(Brush.linearGradient(listOf(Color(0xFFFF2D55), Color(0xFFFF6A00)))),
+            .background(Brush.linearGradient(listOf(Color(0xFF7C4DFF), Color(0xFFFF2D78)))),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+        Icon(Icons.Rounded.FastForward, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
     }
 }
 
@@ -226,7 +227,7 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
 }
 
 /**
- * An invisible strip over the system's home-gesture zone at the very bottom (Derek,
+ * An invisible strip over the system's home-gesture zone at the very bottom (the author,
  * 2026-10-12). The page still draws through it, but a touch that starts there never reaches
  * the list beneath: the system only claims the swipe after a few moves, so without this every
  * swipe home first nudged the page up. Place it above the scrolling content, below anything
@@ -357,7 +358,7 @@ fun QueuedBadge(videoId: String, modifier: Modifier = Modifier, small: Boolean =
 }
 
 /**
- * A channel's (or the account's) picture: always a circle, as on YouTube (Derek, 2026-10-10).
+ * A channel's (or the account's) picture: always a circle, as on YouTube (the author, 2026-10-10).
  * Only someone with no picture at all gets the cookie-shaped initial.
  */
 @Composable
@@ -385,7 +386,7 @@ val VideoCardCorner = 28.dp
 
 /**
  * Full-width feed card: rounded thumbnail inside a 28 dp card, then avatar + title + meta.
- * The thumbnail sits 11 dp from the screen's edge (6 + 5), half the old 22 (Derek, 2026-10-31: wider thumbnails).
+ * The thumbnail sits 11 dp from the screen's edge (6 + 5), half the old 22 (the author, 2026-10-31: wider thumbnails).
  */
 @Composable
 fun VideoCard(video: VideoItem, onClick: () -> Unit, modifier: Modifier = Modifier) {
@@ -666,7 +667,7 @@ fun metaLine(channel: String, views: Long, uploaded: String?): String =
 private val ENGLISH_AGE = Regex("^(?:(streamed(?: live)?|premiered)\\s+)?(\\d+)\\s+(second|minute|hour|day|week|month|year)s?\\s+ago$", RegexOption.IGNORE_CASE)
 
 /**
- * An age as YouTube writes it in English ("3 days ago", "Streamed 2 hours ago", "just now" — Skipii asks for
+ * An age as YouTube writes it in English ("3 days ago", "Streamed 2 hours ago", "just now" — Skipino asks for
  * English and keeps it so: NewVideos reads those ages) in the app's language ("hace 3 días"). Anything else
  * (a date) is shown as it came.
  */

@@ -47,7 +47,7 @@
         <item quantity="other">%1$s kênh đã bật chuông</item>
     </plurals>
     <string name="settings_bells_none">Chưa bật chuông kênh nào</string>
-    <string name="settings_bells_empty">Bật chuông trên nút Đăng ký của một kênh, MyTube sẽ báo cho bạn mỗi video mới của kênh đó.</string>
+    <string name="settings_bells_empty">Bật chuông trên nút Đăng ký của một kênh, Skipino sẽ báo cho bạn mỗi video mới của kênh đó.</string>
     <string name="settings_bell_line">Mọi video mới</string>
     <string name="settings_system_notifications">Cài đặt thông báo của Android</string>
     <string name="settings_system_notifications_line">Âm thanh, rung, Không làm phiền</string>
@@ -61,7 +61,7 @@
     <string name="settings_source_line">Báo lỗi hoặc đề xuất tính năng</string>
     <string name="settings_crash_title">Báo cáo sự cố</string>
     <string name="settings_crash_saved">Bao gồm sự cố gần nhất. Gửi cho nhà phát triển qua email</string>
-    <string name="settings_crash_none">Gửi cho nhà phát triển qua email những gì MyTube ghi lại gần đây, để tìm ra lỗi. Không có thông tin tài khoản</string>
+    <string name="settings_crash_none">Gửi cho nhà phát triển qua email những gì Skipino ghi lại gần đây, để tìm ra lỗi. Không có thông tin tài khoản</string>
     <string name="settings_crash_tile">Đã lưu báo cáo sự cố</string>
     <string name="settings_crash_share">Chia sẻ báo cáo sự cố</string>
     <string name="settings_made_by">Tạo bởi %1$s</string>
@@ -84,11 +84,11 @@
     <string name="settings_auto_pip_line">Về màn hình chính khi video đang phát thì video tiếp tục trong một cửa sổ nhỏ</string>
     <!-- Settings › Playback: playback controls as a live activity (Android's Live Updates) while the app is off screen. -->
     <string name="settings_live_title">Hoạt động trực tiếp</string>
-    <string name="settings_live_line">Rời MyTube khi video đang phát sẽ đưa các nút điều khiển lên thanh trạng thái và màn hình khóa</string>
+    <string name="settings_live_line">Rời Skipino khi video đang phát sẽ đưa các nút điều khiển lên thanh trạng thái và màn hình khóa</string>
     <string name="settings_live_needs">Cần Android 16 QPR1 trở lên</string>
     <string name="settings_live_refused">Điện thoại này chỉ hiện nó như thông báo thường, nên chỉ còn các nút điều khiển phương tiện</string>
     <string name="settings_live_allow_title">Cho phép cập nhật trực tiếp</string>
-    <string name="settings_live_allow_line">Cập nhật trực tiếp đang tắt cho MyTube trong cài đặt Android</string>
+    <string name="settings_live_allow_line">Cập nhật trực tiếp đang tắt cho Skipino trong cài đặt Android</string>
     <!-- Only for Settings' search: other words people use for it. -->
     <string name="settings_live_words">Cập nhật trực tiếp, Now Bar, thanh trạng thái, màn hình khóa</string>
     <string name="settings_swipe_brightness_title">Vuốt để chỉnh độ sáng</string>
@@ -98,15 +98,15 @@
     <!-- Only for Settings' search: other words people use for them. -->
     <string name="settings_swipe_words">cử chỉ, vuốt, độ sáng, âm lượng, âm thanh</string>
     <string name="settings_background_play_title">Phát trong nền</string>
-    <string name="settings_background_play_on">Vẫn phát khi bạn rời MyTube hoặc màn hình tắt</string>
-    <string name="settings_background_play_off">Tạm dừng khi bạn rời MyTube hoặc màn hình tắt (chế độ chỉ âm thanh vẫn phát)</string>
+    <string name="settings_background_play_on">Vẫn phát khi bạn rời Skipino hoặc màn hình tắt</string>
+    <string name="settings_background_play_off">Tạm dừng khi bạn rời Skipino hoặc màn hình tắt (chế độ chỉ âm thanh vẫn phát)</string>
     <string name="settings_open_links_title">Mở liên kết YouTube</string>
-    <string name="settings_open_links_line">Cho MyTube mở liên kết youtube.com và youtu.be từ ứng dụng khác: Mở theo mặc định › Thêm đường liên kết</string>
-    <string name="settings_open_links_done">Liên kết YouTube mở trong MyTube</string>
+    <string name="settings_open_links_line">Cho Skipino mở liên kết youtube.com và youtu.be từ ứng dụng khác: Mở theo mặc định › Thêm đường liên kết</string>
+    <string name="settings_open_links_done">Liên kết YouTube mở trong Skipino</string>
     <string name="settings_open_links_other">Hiện đang mở trong %1$s: hai bước bên dưới</string>
     <string name="settings_open_links_step1_title">1. Không cho %1$s mở chúng</string>
     <string name="settings_open_links_step1_line">Mở theo mặc định › Trong trình duyệt, hoặc tắt Mở các đường liên kết được hỗ trợ</string>
-    <string name="settings_open_links_step2_title">2. Cho MyTube mở chúng</string>
+    <string name="settings_open_links_step2_title">2. Cho Skipino mở chúng</string>
     <string name="settings_open_links_step2_line">Mở theo mặc định › Thêm đường liên kết › chọn tất cả</string>
     <!-- The problem report (GitHub #102): the player's button and the note under a video that won't start. -->
     <string name="report_send">Gửi báo cáo</string>
@@ -128,4 +128,6 @@
     <string name="settings_focus_summary_hours">%1$s đến %2$s mỗi ngày</string>
     <string name="settings_auto_update">Tự cài bản cập nhật</string>
     <string name="settings_auto_update_line">Khi bạn rời ứng dụng, bản cập nhật đã tải sẽ tự cài — không khi đang phát hay dùng dữ liệu di động. Tắt: nút Update chờ bạn nhấn.</string>
+    <string name="settings_contact_title">Liên hệ người làm app</string>
+    <string name="settings_contact_line">Lỗi, ý tưởng hay chỉ một lời chào: nhắn cho tôi, tôi trả lời.</string>
 </resources>

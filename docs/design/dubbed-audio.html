@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Skipii — Dubbed Audio Mockup</title>
+<title>Skipino — Dubbed Audio Mockup</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{
@@ -62,8 +62,8 @@ svg{display:block;flex:none}
 .col-note{font-size:12px;color:var(--muted-foreground);line-height:1.45}
 .col-note b{color:var(--foreground);font-weight:650}
 
-/* Skipii M3 Expressive tokens (dark default, light toggleable) */
-.skipii{
+/* Skipino M3 Expressive tokens (dark default, light toggleable) */
+.skipino{
   --sk-primary:#CDBDFF;--sk-on-primary:#2A1F55;
   --sk-pc:#4A3C86;--sk-on-pc:#E8DEFF;
   --sk-surface:#141218;--sk-on:#E9E0EF;--sk-on-var:#B3A7C0;
@@ -72,7 +72,7 @@ svg{display:block;flex:none}
   --sk-track:#544A6E;
   --sk-shadow:0 8px 22px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.35);
 }
-.skipii.light{
+.skipino.light{
   --sk-primary:#6A4FD0;--sk-on-primary:#FFFFFF;
   --sk-pc:#E6DEFF;--sk-on-pc:#22105E;
   --sk-surface:#F7F1FB;--sk-on:#2A2140;--sk-on-var:#76689A;
@@ -415,7 +415,7 @@ svg{display:block;flex:none}
 </style>
 </head>
 <body>
-<div class="root skipii" id="app">
+<div class="root skipino" id="app">
 
   <!-- Interactive controls strip -->
   <div class="topbar">
@@ -424,8 +424,8 @@ svg{display:block;flex:none}
       <span>Interactive mockup — click tracks, <b>⋮</b>, or Fullscreen Audio</span>
     </div>
     <div class="mode-pills">
-      <button class="mpill on" id="themeDark" type="button">Skipii Dark</button>
-      <button class="mpill" id="themeLight" type="button">Skipii Light</button>
+      <button class="mpill on" id="themeDark" type="button">Skipino Dark</button>
+      <button class="mpill" id="themeLight" type="button">Skipino Light</button>
     </div>
   </div>
 
@@ -776,7 +776,7 @@ document.getElementById('fsAudioBtn').addEventListener('click', () => {
   document.getElementById('fsAudioBtn').classList.toggle('ring', fsOpen);
 });
 
-// Skipii Dark / Light theme toggle
+// Skipino Dark / Light theme toggle
 document.getElementById('themeDark').addEventListener('click', () => {
   document.getElementById('app').classList.remove('light');
   document.getElementById('themeDark').classList.add('on');
@@ -791,7 +791,7 @@ document.getElementById('themeLight').addEventListener('click', () => {
 // Settings chips + auto-dub switch
 const PREF_DESCS = {
   original: 'Always start videos in their original spoken language.',
-  app:      'Start in your Skipii language when a dub exists; otherwise Original.',
+  app:      'Start in your Skipino language when a dub exists; otherwise Original.',
   last:     'Remember the last dubbed language you picked when available.'
 };
 function renderSettings(){

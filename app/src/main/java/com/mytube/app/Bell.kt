@@ -54,12 +54,12 @@ import org.json.JSONArray
 import org.json.JSONObject
 import kotlin.math.roundToInt
 
-/** A channel with the bell on. [since]: when Skipii learned it (no notifications for videos before). */
+/** A channel with the bell on. [since]: when Skipino learned it (no notifications for videos before). */
 data class BellChannel(val id: String, val name: String?, val avatar: String?, val since: Long = System.currentTimeMillis())
 
 /**
- * The bell (Derek, 2026-11-01; mockup A in docs/design/bell.html): on = the account's "All" for that
- * channel, and Skipii posts a notification for each of its new videos (NewVideos). It's YouTube's own
+ * The bell (the author, 2026-11-01; mockup A in docs/design/bell.html): on = the account's "All" for that
+ * channel, and Skipino posts a notification for each of its new videos (NewVideos). It's YouTube's own
  * setting: read wherever a page shows the channel's Subscribe button ([learn]) and from the whole
  * subscriptions list once a day ([syncIfDue]); written with notification/modify_channel_preference.
  * Off writes "Personalized", YouTube's default, so the YouTube app goes back to how it was.

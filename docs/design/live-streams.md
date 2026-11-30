@@ -1,4 +1,4 @@
-# Live streams in Skipii — findings and plan
+# Live streams in Skipino — findings and plan
 
 > **Built in 0.6.8 (2026-11-27), all four steps.** One finding changed the plan while building: signed out, the DASH
 > manifest's segment links are refused (HTTP 403) about 45 s after extraction, so playback drained and stalled. The HLS
@@ -11,13 +11,13 @@ Mockups: `docs/design/live-streams.html`.
 
 ## In plain words
 
-- **Live streams can play in Skipii.** YouTube hands Skipii the same kind of live video it gives its own app, with
+- **Live streams can play in Skipino.** YouTube hands Skipino the same kind of live video it gives its own app, with
   up to **4 hours of rewind**. I loaded pieces from the start, the middle and the newest end of a live news stream,
-  all without signing in. The player inside Skipii already knows how to play this kind of stream; Skipii just never
+  all without signing in. The player inside Skipino already knows how to play this kind of stream; Skipino just never
   asks it to, because it hides every live stream today.
 - **Live chat works without signing in**: names, profile pictures and messages, about every 10 seconds. Past
   streams can replay their chat in time with the video. Some channels (ABC News, FOX) switch chat off.
-- **Scheduled streams** ("Starts tomorrow at 9:00 · 11 waiting") come with their start time, so Skipii can show a
+- **Scheduled streams** ("Starts tomorrow at 9:00 · 11 waiting") come with their start time, so Skipino can show a
   countdown and remind you when one starts. They can't be played before they start.
 - **Cheapest first step (about 1–2 days):** live streams show up in feeds with a red LIVE badge and play. You can
   rewind, pause and jump back to live, and a setting can keep hiding them. Chat, scheduled streams and reminders
@@ -27,7 +27,7 @@ Mockups: `docs/design/live-streams.html`.
 
 ## What I probed (2026-11-26, from this Mac, signed out)
 
-Throwaway probe: `app/src/test/java/com/decio/skipii/LiveProbeClaudeTest.kt` (NewPipeExtractor 0.26.5) + curl.
+Throwaway probe: `app/src/test/java/com/decio/skipino/LiveProbeClaudeTest.kt` (NewPipeExtractor 0.26.5) + curl.
 
 | What | Result |
 |---|---|
@@ -44,7 +44,7 @@ Throwaway probe: `app/src/test/java/com/decio/skipii/LiveProbeClaudeTest.kt` (Ne
 | `StreamInfo` for an upcoming stream (GYOTAkowUV4) | `ContentNotAvailableException: LIVE_STREAM_OFFLINE "This live event will begin in 14 hours."` |
 
 **Assumed, not tried:** that Media3 1.10.1's `DashMediaSource` plays YouTube's dynamic manifest with rewind
-(NewPipe's own app plays live this way: `dashMpdUrl` first, else HLS; Skipii already ships `media3-exoplayer-dash`
+(NewPipe's own app plays live this way: `dashMpdUrl` first, else HLS; Skipino already ships `media3-exoplayer-dash`
 and `-hls`, `app/build.gradle.kts:76-77`). Also not tried: low-latency streams (gaming), 1080p live, playback under
 the bot check, anything signed in, a live stream in the app on an emulator.
 
@@ -72,7 +72,7 @@ What needs a live rule once it plays:
 - **Speed** (`SpeedKeeper` :563): a remembered 1.5× on live runs into the edge and stalls. Rule: live starts at
   1×; speeds above 1× only while behind, dropping to 1× on reaching the edge.
 - **SponsorBlock** (:587): no segments exist for live. Skip the lookup. The broadcasters' own ad breaks (the
-  cue points) are part of the picture; Skipii can't remove them. The VOD that a stream becomes later gets segments
+  cue points) are part of the picture; Skipino can't remove them. The VOD that a stream becomes later gets segments
   as usual.
 - **WatchTimeReporter** (:393): the web player's live pings use different fields (assumed). Phase 1 sends the
   history start ping only, as Shorts do.
@@ -104,13 +104,13 @@ What needs a live rule once it plays:
    newest" when scrolled up. Signed in: a composer pinned at the bottom (phase 4). Chat off: the card says so.
 4. **Fullscreen**: the bottom row's "pos / dur" becomes a `● LIVE` chip (tap = go live); the scrubber spans the
    window; "−2:14" while behind. Chat in fullscreen: a translucent side column in landscape, toggled from the
-   overlay (phase 2b; Derek's call).
+   overlay (phase 2b; the author's call).
 5. **Upcoming**: tapping one opens the player page with the thumbnail, a countdown ("Starts in 14:02:11"), "11
    waiting", and **Notify me** (bell style). Phase 3 = a local reminder: a notification at start time, made the
    same way as the bell's new-video notifications, no account needed. When the time comes the page switches to
    playing.
 6. **Settings › Playback › "Live streams"**: Show / Hide (Hide = today's behaviour everywhere, Home's Live chip
-   included). Default: Show, once phase 1 is verified (Derek's call).
+   included). Default: Show, once phase 1 is verified (the author's call).
 7. **Past streams with chat replay**: the same chat card, replaying in time with the video (phase 2).
 
 ## Plan
@@ -120,15 +120,15 @@ What needs a live rule once it plays:
 | 1 | Play live: stop filtering (setting), LIVE badge + "watching", live source on `dashMpdUrl` with `LiveConfiguration`, live edge / behind state, Go live, +10 dimmed at edge, no resume / SponsorBlock / remembered speed / downloads, live activity "LIVE", recoverer at the edge | 1–2 days | emulator + release check on a 24/7 news stream |
 | 2 | Live chat read-only (card + panel, Top/Live toggle, emoji as text first, ~200 messages kept), viewer count refresh, chat replay on past streams | 2–3 days | anonymous; tested by a parser test on a capture |
 | 3 | Upcoming cards (were dropped), countdown page, Notify me = local reminder at `startTime`, Home's Live chip back | 1–2 days | — |
-| 4 | Signed in: send chat messages, YouTube's own reminders (`isReminderSet`), live captions (HLS vtt), low-latency tuning, fullscreen chat column | open | Derek's account, PO tokens maybe |
+| 4 | Signed in: send chat messages, YouTube's own reminders (`isReminderSet`), live captions (HLS vtt), low-latency tuning, fullscreen chat column | open | the author's account, PO tokens maybe |
 
 ## Risks / open questions
 
 - **Bot check**: same as every video; live adds nothing new but nothing better either.
 - **Not verified here**: Media3 actually playing it with rewind (phase 1's first check), low-latency streams,
   1080p+ lives, Super Chats / memberships in chat (none in the capture), chat posting, YouTube's reminders, the feel
-  on Derek's Pixel on 5G.
+  on the author's Pixel on 5G.
 - **24/7 streams in the background**: battery and data. Audio only helps; the live activity shows it's running.
 - **Chat flood** on huge streams: cap the list; Top chat by default.
-- For Derek: Show live by default once it works? Chat as the panel under the video (like comments), or also in
+- For the author: Show live by default once it works? Chat as the panel under the video (like comments), or also in
   fullscreen? Reminders local (works signed out) or through the account?

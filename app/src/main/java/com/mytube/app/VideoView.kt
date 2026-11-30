@@ -257,7 +257,7 @@ fun VideoContent(
         burstTaps++
     }
     // Zoom to fill, fullscreen only (FullscreenZoom): 0 = the whole picture, 1 = filling the screen.
-    // The picture's own motion is the feedback (Derek picked "Rubber band", 2026-11-02): a pinch drives it 1:1
+    // The picture's own motion is the feedback (the author picked "Rubber band", 2026-11-02): a pinch drives it 1:1
     // under the fingers, past either end it stretches on with resistance ([stretched]), and let go it springs
     // to the side the pinch went with one bounce past it (below 0 = a moment smaller than the whole picture).
     val zoomTarget = if (fullscreen && state.zoomedToFill) 1f else 0f
@@ -447,7 +447,7 @@ fun VideoContent(
                 )
                 CaptionLayer(state, bottom = captionLift, alpha = controlsAlpha)
             }
-            // Fullscreen live chat (Derek: yes): a see-through column over the picture's right edge; touches pass through.
+            // Fullscreen live chat (the author: yes): a see-through column over the picture's right edge; touches pass through.
             if (fullscreen && state.fullscreenChat && state.liveChat.entry?.off == false) {
                 LiveChatColumn(state.liveChat, Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(0.34f))
             }
@@ -594,7 +594,7 @@ fun VideoContent(
                         }
                     }
                     if (fullscreen) {
-                        // 0.6.0 (Derek approved section 5 of docs/design/skipii-2.html): fullscreen's speed, quality,
+                        // 0.6.0 (the author approved section 5 of docs/design/skipino-2.html): fullscreen's speed, quality,
                         // captions and audio live behind one gear; a dot says one of them isn't at its default.
                         if (pip?.supported == true) {
                             OverlayTile(stringResource(R.string.video_pip), enabled, tool, onClick = {
@@ -820,9 +820,9 @@ private const val LockHintMs = 2_500L
 private const val UnlockHoldMs = 900
 
 /**
- * The stage in audio only (Derek, 2026-10-13): no picture, just the playback controls, always
+ * The stage in audio only (the author, 2026-10-13): no picture, just the playback controls, always
  * shown, on a tonal container the video's own shape. Every control sits exactly where the
- * video's overlay puts it (Derek, 2026-10-14): skips and play centred at the same sizes, the
+ * video's overlay puts it (the author, 2026-10-14): skips and play centred at the same sizes, the
  * times row and scrubber along the bottom, the skipped note at the top; only the look changes
  * (tonal buttons, primary play, thicker scrubber). The thumbnail sits underneath at the
  * stage's centred 16:9 window and shows through as it shrinks, so it lands as the mini-player,
@@ -1082,7 +1082,7 @@ private fun OverlaySeek(side: Int, enabled: Boolean, size: Dp, tile: Color = Mat
     }
 }
 
-/** Play / pause on the video: a full-primary circle [size] across (Derek, 2026-10-31); a spinner while loading. */
+/** Play / pause on the video: a full-primary circle [size] across (the author, 2026-10-31); a spinner while loading. */
 @Composable
 private fun OverlayPlay(playing: Boolean, buffering: Boolean, size: Dp, enabled: Boolean, onClick: () -> Unit) {
     val c = MaterialTheme.colorScheme
@@ -1145,7 +1145,7 @@ class EdgeScrub {
 }
 
 /**
- * The portrait video's bottom edge as its playback head (Derek, 2026-10-31; on-video controls): a line
+ * The portrait video's bottom edge as its playback head (the author, 2026-10-31; on-video controls): a line
  * flush with the edge — played in primary, buffered paler, SponsorBlock marks in their colours, a gap at
  * each chapter — and a primary knob centred on it, which overhangs the edge (this sits outside the
  * stage's clip). Grabbed from the strip along the edge: sideways anywhere, any way on the knob; the knob
@@ -2066,7 +2066,7 @@ internal fun BoxScope.ErrorPanel(message: String, state: PlayerState, onCollapse
                     Modifier.pressable(onClick = { state.openInYouTube(context) }).clip(CircleShape).background(Color.White.copy(alpha = 0.2f)).padding(horizontal = 18.dp, vertical = 9.dp),
                 ) { Text(stringResource(R.string.video_open_in_youtube), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1) }
             }
-            // GitHub #102: what Skipii noted on the way here, for an issue or an e-mail (Diagnostics.kt).
+            // GitHub #102: what Skipino noted on the way here, for an issue or an e-mail (Diagnostics.kt).
             val sendReport = rememberProblemReportSender(state)
             Box(
                 Modifier.pressable(onClick = sendReport).clip(CircleShape).background(Color.White.copy(alpha = 0.2f)).padding(horizontal = 18.dp, vertical = 9.dp),

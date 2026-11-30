@@ -31,7 +31,7 @@
     <!-- Notification channel name (Android Settings › Notifications). -->
     <string name="app_update_channel">Aktualizacje aplikacji</string>
     <!-- Notification after the app updated itself, %1$s is the version ("0.5.79"). -->
-    <string name="app_updated_title">MyTube zaktualizowano do wersji %1$s</string>
+    <string name="app_updated_title">Skipino zaktualizowano do wersji %1$s</string>
     <string name="app_updated_text">Kliknij, aby otworzyć</string>
 
     <!-- The Subscribe button (player and channel page). Short: shares a row with the bell key. -->
@@ -48,9 +48,9 @@
     <string name="app_bell_off_message_unnamed">Powiadomienia z tego kanału wyłączone</string>
     <string name="app_bell_failed">Nie udało się zmienić ustawienia dzwonka.</string>
     <!-- Notifications were refused when asked (Android 13+). -->
-    <string name="app_bell_allow_notifications">Zezwól MyTube na powiadomienia, aby korzystać z dzwonka.</string>
+    <string name="app_bell_allow_notifications">Zezwól Skipino na powiadomienia, aby korzystać z dzwonka.</string>
     <!-- Notifications are off in Android's settings; the settings page opens next. -->
-    <string name="app_bell_turn_on_notifications">Włącz powiadomienia MyTube, aby korzystać z dzwonka.</string>
+    <string name="app_bell_turn_on_notifications">Włącz powiadomienia Skipino, aby korzystać z dzwonka.</string>
 
     <!-- Notification channel for new videos from channels with the bell on (Android Settings › Notifications). -->
     <string name="app_new_videos_channel">Nowe filmy</string>
@@ -65,10 +65,10 @@
     <string name="app_error_youtube_returned">YouTube zwrócił błąd %1$s</string>
     <!-- The live activity's notification channel, and its skip buttons. %1$s = seconds ("10"). -->
     <string name="app_live_channel">Odtwarzanie w tle</string>
-    <string name="app_live_channel_description">Sterowanie odtwarzaniem, gdy MyTube nie jest na ekranie</string>
+    <string name="app_live_channel_description">Sterowanie odtwarzaniem, gdy Skipino nie jest na ekranie</string>
     <string name="app_live_back">−%1$s s</string>
     <string name="app_live_forward">+%1$s s</string>
     <string name="app_tab_subscriptions_short">Subskr.</string>
     <string name="app_link_playlist">Playlista</string>
-    <string name="app_link_unsupported">MyTube nie może otworzyć tego linku</string>
+    <string name="app_link_unsupported">Skipino nie może otworzyć tego linku</string>
 </resources>

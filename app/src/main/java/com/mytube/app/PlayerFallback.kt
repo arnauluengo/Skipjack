@@ -10,7 +10,7 @@ import org.json.JSONObject
  * "Sign in to confirm you're not a bot": on some networks (mobile carriers share addresses)
  * YouTube refuses the extractor's anonymous ANDROID player request, and the extractor gives
  * up. The check is per client as well as per address, and that ANDROID answer only ever
- * supplies the video's details: its formats are SABR-only (no URLs), so every stream Skipii
+ * supplies the video's details: its formats are SABR-only (no URLs), so every stream Skipino
  * plays comes from the extractor's second request, as VISIONOS.
  *
  * So when ANDROID is refused, VISIONOS is asked for the same details and its answer stands

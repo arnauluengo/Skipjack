@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Skipii — Round 2 Material &amp; Glow Themes (Washi, Phosphor, Alloy)</title>
+<title>Skipino — Round 2 Material &amp; Glow Themes (Washi, Phosphor, Alloy)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Nunito:wght@700;800;900&family=Roboto+Flex:opsz,wght@8..144,400..800&display=swap" rel="stylesheet" />
@@ -1401,7 +1401,7 @@
     background: var(--on-primary);
   }
 
-  /* Theme picker swatches (Skipii's CookieShape when selected, CircleShape unselected) */
+  /* Theme picker swatches (Skipino's CookieShape when selected, CircleShape unselected) */
   .swatch-rail {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -2324,7 +2324,7 @@
         </svg>
       </div>
       <div>
-        <div class="studio-title">Skipii · Round 2 Themes</div>
+        <div class="studio-title">Skipino · Round 2 Themes</div>
         <div class="studio-sub">Material textures, subtle glow &amp; AMOLED-safe surfaces</div>
       </div>
     </div>
@@ -2550,7 +2550,7 @@
             ['Opacity', '17% light / 22% dark / 19% AMOLED'],
             ['Update rate', 'Cross-fades over 900 ms on dominant hue change']
           ],
-          compose: '<strong>Compose build &amp; cost:</strong> Reuse Skipii’s tiny 16×9 sampled video frame (once every 1.5 s while playing, bottom 20% average RGB — never every frame) to drive a single <code>Brush.radialGradient</code> in <code>drawBehind</code> behind the details list. Reduced motion locks it to the video thumbnail’s dominant warm tint with no live updates; GPU cost is one gradient fill (~0.05 ms).'
+          compose: '<strong>Compose build &amp; cost:</strong> Reuse Skipino’s tiny 16×9 sampled video frame (once every 1.5 s while playing, bottom 20% average RGB — never every frame) to drive a single <code>Brush.radialGradient</code> in <code>drawBehind</code> behind the details list. Reduced motion locks it to the video thumbnail’s dominant warm tint with no live updates; GPU cost is one gradient fill (~0.05 ms).'
         },
         {
           title: 'Vermilion Stamp Ember Glow & Candlelit Breath',
@@ -2670,7 +2670,7 @@
             ['Tint', 'surfaceVariant @ 78% + top radial lens sheen'],
             ['Fallback (< API 31)', 'Opaque surfaceVariant @ 94% + top sheen']
           ],
-          compose: '<strong>Compose build &amp; cost:</strong> On Android 12+ (API 31+, Derek’s Pixel), render the bar’s backdrop node through <code>RenderEffect.createBlurEffect(22.dp, 22.dp, TileMode.Clamp)</code> clipped to the 28/34 dp pill, then overlay <code>surfaceVariant.copy(0.78f)</code> and a soft top radial reflection (zero 1 dp border). Bounded to the single 54–70 dp bar rect (~0.25 ms on Pixel GPU); falls back cleanly to a high-opacity tint on older devices.'
+          compose: '<strong>Compose build &amp; cost:</strong> On Android 12+ (API 31+, the author’s Pixel), render the bar’s backdrop node through <code>RenderEffect.createBlurEffect(22.dp, 22.dp, TileMode.Clamp)</code> clipped to the 28/34 dp pill, then overlay <code>surfaceVariant.copy(0.78f)</code> and a soft top radial reflection (zero 1 dp border). Bounded to the single 54–70 dp bar rect (~0.25 ms on Pixel GPU); falls back cleanly to a high-opacity tint on older devices.'
         },
         {
           title: 'Two-Stage Cathode Bloom & Lit Filament Progress',
@@ -2856,7 +2856,7 @@
               <div class="app-header">
                 <div class="brand-row">
                   <div class="brand-mark">${ICONS.brand}</div>
-                  <div class="brand-name">Skipii</div>
+                  <div class="brand-name">Skipino</div>
                 </div>
                 <div class="header-actions">
                   <div class="header-icon-btn pressable" aria-label="Your feed">${ICONS.filter}</div>
@@ -3008,7 +3008,7 @@
                 <div class="acct-card pressable">
                   <div class="acct-ava">D</div>
                   <div style="flex:1;min-width:0">
-                    <div class="acct-name">Derek</div>
+                    <div class="acct-name">the author</div>
                     <div class="acct-sub">Full sync on · Home, likes &amp; history</div>
                   </div>
                   <span>${ICONS.chev}</span>

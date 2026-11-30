@@ -66,7 +66,7 @@ import kotlin.math.roundToInt
 val LocalQueueAdd = androidx.compose.runtime.staticCompositionLocalOf<((VideoItem) -> Unit)?> { null }
 
 /**
- * A video that can be swiped (Derek, 2026-11-19): RIGHT queues it, LEFT takes it out of a list it can leave
+ * A video that can be swiped (the author, 2026-11-19): RIGHT queues it, LEFT takes it out of a list it can leave
  * (the account's own playlists #85, the queue). Every list of videos wraps its cards in this.
  *
  * Queuing needs a real swipe ("too easy to add to queue by accident"): the card has to travel [QueueSwipeShare]
@@ -311,7 +311,7 @@ internal fun swipeOffset(current: Float, delta: Float, width: Float, right: Bool
 internal fun swipeQueues(offset: Float, width: Float): Boolean = width > 0f && offset >= width * QueueSwipeShare
 
 /**
- * How far right a card must be pulled to queue it: a third of the way across (Derek on 0.5.119, screenshots:
+ * How far right a card must be pulled to queue it: a third of the way across (the author on 0.5.119, screenshots:
  * "activate around here", not at 60%), never a short tug or a flick.
  */
 internal const val QueueSwipeShare = 0.33f

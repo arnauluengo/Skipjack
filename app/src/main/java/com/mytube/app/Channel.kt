@@ -85,7 +85,7 @@ private fun channelIdIn(url: String): String? =
     url.substringAfter("/channel/", "").takeWhile { it != '/' && it != '?' }.takeIf { it.startsWith("UC") && it.length == 24 }
 
 /**
- * A channel page (GitHub #53, Derek picked A "Underline tabs" in docs/design/channel-page.html):
+ * A channel page (GitHub #53, the author picked A "Underline tabs" in docs/design/channel-page.html):
  * the profile, then YouTube's tabs — Home (the creator's shelves), Videos (Latest / Popular /
  * Oldest), Shorts (played in the Shorts pager) and Playlists — each loaded the first time it's shown.
  */
@@ -102,7 +102,7 @@ class ChannelState(val url: String, private val scope: CoroutineScope) {
         private set
     var subscribed by mutableStateOf<Boolean?>(null)
         private set
-    /** The tab picked; [current] is the one shown (Home first, as on YouTube — Derek). */
+    /** The tab picked; [current] is the one shown (Home first, as on YouTube — the author). */
     private var tab by mutableStateOf(ChannelTab.Home)
     /** The page's scroll, kept here so that back from one of its shorts the page is where it was. */
     val list = LazyListState()

@@ -1,11 +1,11 @@
-# What MyTube changes from Skipii
+# How Skipino is put together
 
-Skipii is the app this fork is built on; everything it could do, MyTube still does. This page is
-for whoever works on the code next: what this fork adds, and where each piece lives.
+Skipino is a native YouTube player for Android. This page is for whoever works on the code next:
+what each feature is, and where it lives.
 
-MyTube is Skipii 0.6.9 with the package renamed to `com.mytube.app` (so both apps can be installed
-side by side) and the app id, launcher icon, TV banner and strings rebranded. Upstream's own
-updater (which points at Skipii's releases) is replaced by one for this fork's releases.
+The app id is `com.mytube.app` (kept from an earlier name so installed copies update in place) and
+the display name, launcher icon, TV banner and strings are Skipino's. Releases come from this
+repository's GitHub releases, and the app updates itself from them.
 
 ## Player
 
@@ -16,11 +16,12 @@ updater (which points at Skipii's releases) is replaced by one for this fork's r
 - **Sleep timer** (`SleepTimer`, `PlaybackService.kt`): lives in the service so background audio
   stops too; 15/30/45/60 minutes or the end of the video, and the last four seconds fade the volume
   down. Rows in the settings card (`SleepRows`) and a panel on TV (`TvPanel.Sleep`).
-- **Ambient light** (`Ambient.kt`, on by default): the page is washed with the video itself. One
-  32-px frame is read from `SharedVideoTexture.shown` every 0.9 s; its **lower 40%** is kept, and
-  `PlayerScreen`'s `drawBehind` stretches it across the top 62% of the page (bilinear, so it reads
-  as a blur) and fades it into the page colour before the title. Dark pages take less of it so
-  white text stays readable. Switch in Settings › Appearance.
+- **Ambient light** (`Ambient.kt`, on by default), the "Ambient Light for YouTube" extension's way:
+  every frame the TextureView draws (`onFrame`, throttled to 33 ms and slower if a read costs too
+  much) is copied into a 32×18 bitmap; `PlayerScreen`'s `drawBehind` draws the latest and the one
+  before it (smooth motion) across the top 62% of the page, scaled to cover (bilinear = the blur),
+  through a 1.7× saturation ColorMatrix, with a wash of the page colour so the title stays readable.
+  A poll every 2 s is the fallback for a still picture. Switch in Settings › Appearance.
 - **Comments beside the video** (fullscreen): `PlayerState.fullscreenComments` + `CommentsColumn`
   (`Comments.kt`) draw a Twitch-like pane over the picture's right edge; the overlay's Comments
   tile opens it (and the chat tile closes it, so the two never overlap). The portrait overlay has
@@ -66,14 +67,14 @@ updater (which points at Skipii's releases) is replaced by one for this fork's r
   opened by double-tapping the avatar or from Settings › Account.
 - **Own releases and in-app updates**: `AppUpdate.RELEASES_URL` points at
   `api.github.com/repos/arnauluengo/MyTube/releases`; releases are published by
-  `scripts/publish-apk.sh` (tag `v<versionName>`, asset `MyTube.apk`) with notes from
+  `scripts/publish-apk.sh` (tag `v<versionName>`, asset `Skipino.apk` and a legacy `MyTube.apk`) with notes from
   `CHANGELOG.md`. **Every release must be signed with the same key** or Android refuses to install
   it over the app.
 - **Launcher shortcuts** (`res/xml/shortcuts.xml`, the `shortcut` intent extra): Search,
   Downloads, Shorts.
 - **Focus mode** (`FocusMode.kt`): by hand or between two hours every day (start after end =
   overnight), Home (`FocusHome` in `Screens.kt`) shows one card and a search button instead of the
-  feed. The clock ticks from `MyTubeApp` every 30 s; "Turn off for now" skips the rest of a
+  feed. The clock ticks from `SkipinoApp` every 30 s; "Turn off for now" skips the rest of a
   scheduled stretch (`skippedUntil`). Settings › Focus mode has the switches and two
   `TimePickerDialog`s. It only changes Home: search, Subscriptions, Library and the player are as
   usual.

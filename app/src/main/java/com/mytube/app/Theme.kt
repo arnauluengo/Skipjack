@@ -420,7 +420,7 @@ fun seedScheme(seedHex: String, dark: Boolean): ColorScheme {
 /**
  * Ledgii's palettes leave some Material roles unset (Cream Rose, Erica and Lilac Air skip
  * surfaceVariant; none set tertiaryContainer), which would fall back to Material's stock
- * purple. Skipii uses those roles for the nav bar, avatars and tiles, so they're filled
+ * purple. Skipino uses those roles for the nav bar, avatars and tiles, so they're filled
  * from each theme's own colors.
  */
 private fun completeLedgiiScheme(seedHex: String, cs: ColorScheme): ColorScheme {
@@ -450,7 +450,7 @@ object ThemeSettings {
     var mode by mutableStateOf("system")
         private set
     /**
-     * Dark on pure black (Derek 2026-10-14), whenever the app is dark: Dark, or System at night.
+     * Dark on pure black (the author 2026-10-14), whenever the app is dark: Dark, or System at night.
      * A switch since 2026-11-06; before that "amoled" was a fourth mode (read as dark + this).
      */
     var amoled by mutableStateOf(false)
@@ -481,7 +481,7 @@ object ThemeSettings {
     }
 }
 
-/** Skipii's own addition to the Ledgii set: YouTube's red on YouTube's white / near-black. */
+/** Skipino's own addition to the Ledgii set: YouTube's red on YouTube's white / near-black. */
 const val SEED_YOUTUBE = "#FF0033"
 
 private fun youTubeScheme(dark: Boolean): ColorScheme = if (!dark) lightColorScheme(
@@ -513,7 +513,7 @@ private fun youTubeScheme(dark: Boolean): ColorScheme = if (!dark) lightColorSch
 )
 
 /**
- * Lagoon (Derek picked it from the 2026-11-26 theme round, `docs/design/themes-claude.html`): Skipii's own,
+ * Lagoon (the author picked it from the 2026-11-26 theme round, `docs/design/themes-claude.html`): Skipino's own,
  * clear tropical water. Deep teal on a page with a breath of the same hue by day, a bright aqua on near-black
  * blue-green by night. Written out like YouTube's; every text pair is at least 4.5:1 (AMOLED included).
  */
@@ -553,8 +553,8 @@ private fun lagoonScheme(dark: Boolean): ColorScheme = if (!dark) lightColorSche
     errorContainer = Color(0xFF93000A), onErrorContainer = Color(0xFFFFDAD6),
 )
 
-/** Every pickable theme: Skipii's own (YouTube, Lagoon) first, then Ledgii's in Ledgii's order. */
-val SKIPII_THEMES = listOf(ThemeChoice("YouTube", SEED_YOUTUBE), ThemeChoice("Lagoon", SEED_LAGOON, isNew = true)) + THEME_CHOICES
+/** Every pickable theme: Skipino's own (YouTube, Lagoon) first, then Ledgii's in Ledgii's order. */
+val BRAND_THEMES = listOf(ThemeChoice("YouTube", SEED_YOUTUBE), ThemeChoice("Lagoon", SEED_LAGOON, isNew = true)) + THEME_CHOICES
 
 /** The scheme for a choice, also used to paint the theme picker's swatches. */
 fun schemeFor(context: Context, seedHex: String?, dark: Boolean): ColorScheme =
@@ -619,7 +619,7 @@ fun MyTubeTheme(content: @Composable () -> Unit) {
 }
 
 /**
- * The layout is the English one on every phone (supportsRtl="false", Derek, 2026-10-30: nothing
+ * The layout is the English one on every phone (supportsRtl="false", the author, 2026-10-30: nothing
  * moves on an Arabic phone), but each text runs in its own direction (Unicode's first strong
  * letter): an Arabic title right to left, so its punctuation lands where it belongs, still
  * left-aligned like the English. Compose's default gave every text the layout's direction, so an

@@ -48,9 +48,9 @@ import java.text.Normalizer
 import java.util.Locale
 
 /*
- * Search inside Watch later, Liked videos and History (2026-11-20, Derek picked variation A "Field under the title":
+ * Search inside Watch later, Liked videos and History (2026-11-20, the author picked variation A "Field under the title":
  * the field is the list's first item and scrolls away with it). Watch later / Liked are searched on the phone over
- * EVERY video (FeedState.loadAll pages to the end; both lists were paged to their ends on Derek's account). History
+ * EVERY video (FeedState.loadAll pages to the end; both lists were paged to their ends on the author's account). History
  * uses YouTube's own history search, which only covers recent history, and says so.
  */
 

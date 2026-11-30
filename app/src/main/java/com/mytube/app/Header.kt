@@ -129,7 +129,7 @@ fun CollapsingHeaderLayout(
     }
 }
 
-/** Strongest a page vignette gets (Derek: 80% of Ledgii's 95%). */
+/** Strongest a page vignette gets (the author: 80% of Ledgii's 95%). */
 const val VignetteAlpha = 0.76f
 
 /**

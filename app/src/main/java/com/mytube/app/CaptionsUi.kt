@@ -185,7 +185,7 @@ private class CaptionLook(
 private fun rememberCaptionLook(): CaptionLook {
     val context = LocalContext.current
     return when (CaptionSettings.look) {
-        CaptionSettings.Look.Skipii -> CaptionLook(Color.White, Color(0xFF120F1A).copy(alpha = 0.74f), 0.42f, 0.42f, FontWeight.Bold, null)
+        CaptionSettings.Look.Skipino -> CaptionLook(Color.White, Color(0xFF120F1A).copy(alpha = 0.74f), 0.42f, 0.42f, FontWeight.Bold, null)
         CaptionSettings.Look.Classic -> CaptionLook(Color.White, Color(0xFF080808).copy(alpha = 0.75f), 0f, 0.25f, FontWeight.Medium, FontFamily.SansSerif)
         CaptionSettings.Look.Outline -> CaptionLook(Color.White, Color.Transparent, 0f, 0.1f, FontWeight.ExtraBold, null, outline = Color.Black)
         // Android's Settings › Accessibility › Caption preferences.
@@ -213,7 +213,7 @@ private fun rememberCaptionLook(): CaptionLook {
 }
 
 /**
- * The lines on screen as ONE block (Derek: the two lines connect, no gap between them): one text, a box behind
+ * The lines on screen as ONE block (the author: the two lines connect, no gap between them): one text, a box behind
  * each visual line, the boxes touching. Corners are rounded only where a line sticks out past its neighbour, so
  * the boxes join into one shape (no notch at the seam), and they're one path, filled once (no darker seam).
  */

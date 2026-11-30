@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Skipii — captions, as good as YouTube's</title>
+<title>Skipino — captions, as good as YouTube's</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..900&family=Roboto+Flex:wght@400..900&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -105,7 +105,7 @@ html.dark .note h3{color:var(--primary)}
   font-size:calc(var(--ccs,15px) * var(--k,1));line-height:1.28;text-align:center;transition:bottom .38s var(--emph);z-index:6}
 .cc .row{max-width:92%}
 .cc .ln{box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.look-skipii .ln{background:rgba(18,15,26,.74);color:#fff;font-weight:720;border-radius:.5em;padding:.08em .5em}
+.look-skipino .ln{background:rgba(18,15,26,.74);color:#fff;font-weight:720;border-radius:.5em;padding:.08em .5em}
 .look-classic .ln{background:rgba(8,8,8,.75);color:#fff;font-family:'Roboto Flex',Roboto,sans-serif;font-weight:500;padding:.02em .3em}
 .look-outline .ln{color:#fff;font-weight:800;text-shadow:0 0 2px #000,0 0 2px #000,0 0 3px #000,1px 1px 2px #000}
 .look-android .ln{background:#000;color:#FFE44D;font-family:'Roboto Mono',monospace;font-weight:500;padding:.02em .3em;font-size:.92em}
@@ -334,7 +334,7 @@ html.dark .note h3{color:var(--primary)}
   <div class="intro">
     <div>
       <h1>Captions, as good as YouTube's</h1>
-      <p>Everything YouTube's captions do, in Skipii's look: <b>every track the video has</b> (the creator's, auto-generated, other languages), <b>auto-generated captions that appear word by word</b> like YouTube's, <b>translation</b>, <b>your own caption look and size</b>, captions that <b>step up out of the controls' way</b>, and a <b>tappable transcript</b>. The clip below plays live: pick a track in phone 2, a look in phone 4, and every phone follows.</p>
+      <p>Everything YouTube's captions do, in Skipino's look: <b>every track the video has</b> (the creator's, auto-generated, other languages), <b>auto-generated captions that appear word by word</b> like YouTube's, <b>translation</b>, <b>your own caption look and size</b>, captions that <b>step up out of the controls' way</b>, and a <b>tappable transcript</b>. The clip below plays live: pick a track in phone 2, a look in phone 4, and every phone follows.</p>
     </div>
     <div class="tools">
       <button class="chip on" id="playT">Playing</button>
@@ -473,7 +473,7 @@ html.dark .note h3{color:var(--primary)}
       </div></div></div>
       <div class="cap">
         <div class="t"><i>4</i><b>Captions card in the account sheet</b></div>
-        <p>Next to Player controls and SponsorBlock. <b>Show captions</b>: Never / Always / When it isn't in your language (the default: an English video plays clean, a Spanish one turns English captions on). <b>Look</b>: Skipii (tonal rounded boxes), Classic (YouTube's black box), Outline (no box), or <b>Android's own caption settings</b>. Four sizes. The preview plays live.</p>
+        <p>Next to Player controls and SponsorBlock. <b>Show captions</b>: Never / Always / When it isn't in your language (the default: an English video plays clean, a Spanish one turns English captions on). <b>Look</b>: Skipino (tonal rounded boxes), Classic (YouTube's black box), Outline (no box), or <b>Android's own caption settings</b>. Four sizes. The preview plays live.</p>
         <ul><li>Every chip row scrolls (0.5.65's rule).</li></ul>
       </div>
     </div>
@@ -514,28 +514,28 @@ html.dark .note h3{color:var(--primary)}
   <h2 class="sec">Is it fully possible?</h2>
   <div class="notes">
     <div class="note"><h3>Works today <em class="ok">probed 2026-11-01</em></h3><ul>
-      <li><b>The track list comes free with the player answer</b> Skipii already gets: a test video listed 6 tracks — English, <b>English (auto-generated)</b>, German, Japanese, Portuguese (Brazil), Spanish (Latin America).</li>
+      <li><b>The track list comes free with the player answer</b> Skipino already gets: a test video listed 6 tracks — English, <b>English (auto-generated)</b>, German, Japanese, Portuguese (Brazil), Spanish (Latin America).</li>
       <li><b>The caption files download with no sign-in and no PO token</b> (HTTP 200, unlike streams). Formats: YouTube's own srv3 XML and WebVTT. Links are signed and last ~1 day, so they're fetched with the video and cached.</li>
       <li><b>Auto-generated tracks carry per-word timing</b> (<code>&lt;s t="559"&gt; strangers&lt;/s&gt;</code>), which is exactly what YouTube's word-by-word roll-up uses.</li>
     </ul></div>
     <div class="note"><h3>Ours to build <em class="mid">no blockers</em></h3><ul>
       <li>A small srv3 parser (cues, words, sound tags, the creator's positions) and a Compose caption layer over the one video surface, on the same AV-synced clock.</li>
-      <li>Media3's own subtitle renderer isn't used: it can't roll up per word, lift out of the controls' way or draw Skipii's look. It is used for Android's caption settings (<code>CaptioningManager</code>).</li>
+      <li>Media3's own subtitle renderer isn't used: it can't roll up per word, lift out of the controls' way or draw Skipino's look. It is used for Android's caption settings (<code>CaptioningManager</code>).</li>
       <li>Transcript panel, account card, bar tool, fullscreen card, PiP. Captions in Shorts can come later from the same data.</li>
     </ul></div>
     <div class="note"><h3>Not like YouTube <em class="no">one gap</em></h3><ul>
       <li><b>YouTube's own auto-translate is refused.</b> Asking for a translated track (<code>tlang=fr</code>, <code>tlang=de</code>) got HTTP 429 "Sorry…" both times, while the untranslated track loaded fine right after. It's the same wall as PO tokens / the player JS (0.5.49).</li>
       <li><b>Instead: translated on the phone</b> (Google's ML Kit, ~30 MB per language, downloaded once, offline after, 50+ languages). Good, a step below YouTube's (it translates line by line, YouTube translates the whole text).</li>
-      <li>To check on Derek's 5G: when the bot check refuses the player answer, the track list has to come from the VISIONOS fallback.</li>
+      <li>To check on the author's 5G: when the bot check refuses the player answer, the track list has to come from the VISIONOS fallback.</li>
     </ul></div>
   </div>
   <div class="table"><table>
-    <tr><th>YouTube does</th><th>Skipii</th><th>How</th></tr>
+    <tr><th>YouTube does</th><th>Skipino</th><th>How</th></tr>
     <tr><td>Creator's captions, any language</td><td><span class="ok">Yes</span></td><td>From the player answer's track list; srv3 file per track.</td></tr>
     <tr><td>Auto-generated captions</td><td><span class="ok">Yes</span></td><td>Same list, kind "asr".</td></tr>
     <tr><td>Word-by-word roll-up</td><td><span class="ok">Yes</span></td><td>Per-word offsets in the asr srv3 file.</td></tr>
     <tr><td>Auto-translate</td><td><span class="mid">Different</span></td><td>YouTube refuses it (429); translated on the phone instead.</td></tr>
-    <tr><td>Caption style (font, colour, size, box)</td><td><span class="ok">Yes</span></td><td>Skipii's looks + Android's caption settings.</td></tr>
+    <tr><td>Caption style (font, colour, size, box)</td><td><span class="ok">Yes</span></td><td>Skipino's looks + Android's caption settings.</td></tr>
     <tr><td>Turns on for foreign-language videos</td><td><span class="ok">Yes</span></td><td>Video language from the track list / details.</td></tr>
     <tr><td>Captions move above the controls</td><td><span class="ok">Yes</span></td><td>Our own layer knows when controls show.</td></tr>
     <tr><td>Show transcript, tap to seek</td><td><span class="ok">Yes</span></td><td>Same file; no extra request.</td></tr>
@@ -576,7 +576,7 @@ const TRANSLATED = [
   { id: 'fr', name: 'Français', sub: 'Download 29 MB to use', dl: true },
   { id: 'ja', name: '日本語', sub: 'Download 33 MB to use', dl: true },
 ]
-const S = { t: 9.2, playing: true, track: 'asr', on: true, look: 'skipii', k: 1, ctrls: true }
+const S = { t: 9.2, playing: true, track: 'asr', on: true, look: 'skipino', k: 1, ctrls: true }
 const label = () => !S.on ? 'Off' : ({ en: 'English', asr: 'English', es: 'Español', de: 'Deutsch' })[S.track]
 
 const fmt = s => { s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') }
@@ -620,7 +620,7 @@ function paint(el, t, maxChars, track) {
   if (el.dataset.key === c.key) return
   el.dataset.key = c.key; el.innerHTML = c.html
 }
-const lookClass = el => { el.classList.remove('look-skipii', 'look-classic', 'look-outline', 'look-android'); el.classList.add('look-' + S.look) }
+const lookClass = el => { el.classList.remove('look-skipino', 'look-classic', 'look-outline', 'look-android'); el.classList.add('look-' + S.look) }
 
 // --- phone 2: the list in the bar ---
 const obar = $('#obar')
@@ -714,7 +714,7 @@ tlist.addEventListener('click', e => {
 $$('.tbtn').forEach(b => b.onclick = () => $('#p3').closest('.shot').scrollIntoView({ behavior: 'smooth', block: 'center' }))
 
 // --- phone 4: looks and sizes ---
-const LOOKS = [['skipii', 'Skipii'], ['classic', 'Classic'], ['outline', 'Outline'], ['android', "Android's"]]
+const LOOKS = [['skipino', 'Skipino'], ['classic', 'Classic'], ['outline', 'Outline'], ['android', "Android's"]]
 $('#looks').innerHTML = LOOKS.map(([id, nm]) => `<button class="lk${S.look === id ? ' on' : ''}" data-id="${id}"><div class="sw2"><div class="scene"></div><div class="cc look-${id}"><div class="row"><span class="ln">Hello!</span></div></div></div><div class="nm">${nm}</div></button>`).join('')
 $('#looks').addEventListener('click', e => {
   const b = e.target.closest('.lk'); if (!b) return

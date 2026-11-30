@@ -126,14 +126,14 @@ import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 
-// The open player's bar holds the playback controls (Derek, 2026-10-25: mockup A "Key" in
+// The open player's bar holds the playback controls (the author, 2026-10-25: mockup A "Key" in
 // docs/design/player-bar-bloom.html). At rest: audio only · −10 · play · +10 · ⋮, play dead centre.
 // The ⋮ key, a hold or a swipe up opens a card of tools in a row (speed, quality, picture-in-picture,
 // fullscreen, and next when the queue has one); speed and quality turn the bar into their panel; a
 // sideways drag on play turns it into a chapter track. Swiping down on the card or a panel closes it.
 // Everything follows three 0…1 values that fingers move directly and releases settle with a spring.
 internal val SideSlotWidth = 41.dp
-// 0.5.39 (Derek picked A "Card" in docs/design/player-bar-row.html): the dome's arc became one straight
+// 0.5.39 (the author picked A "Card" in docs/design/player-bar-row.html): the dome's arc became one straight
 // row of tools over the transport row, so the open bar is a short rounded card. It reaches CardHeight
 // above the resting bar's bottom and CardBelow under it, where the chapter and time sit under the line.
 private val CardWidth = 380.dp
@@ -161,7 +161,7 @@ private val PetalSize = 58.dp
 /** The tools' row: spread evenly across this width, centred this far above the resting bar's bottom. */
 private val ToolRowWidth = 348.dp
 private val ToolRowCenter = 113.dp
-/** While scrubbing the whole bar rises this far (Derek: the thumb hid the track and the knob under it); the
+/** While scrubbing the whole bar rises this far (the author: the thumb hid the track and the knob under it); the
  *  finger keeps scrubbing in the space it left, and the shadow deepens to match the lift. */
 private val ScrubLift = 56.dp
 private val ScrubElevation = 20.dp
@@ -946,7 +946,7 @@ internal fun BarCard(bar: PlayerBarState, player: PlayerState, gate: () -> Float
 }
 
 /**
- * The progress bar (0.5.37, Derek picked mockup A "Inside"): a hairline inside the bar under the
+ * The progress bar (0.5.37, the author picked mockup A "Inside"): a hairline inside the bar under the
  * transport row — chapters as segments, SponsorBlock marks in their colours, filling as the video
  * plays. Scrubbing swells that same line into the big chapter track (SponsorBlock marks along its
  * bottom, a knob under the finger) with the chapter and time across the top, and back.
@@ -1038,7 +1038,7 @@ internal fun BarProgress(bar: PlayerBarState, player: PlayerState, played: Anima
                 },
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // The time on the left, the chapter on the right (Derek: a right thumb scrubbing hid the time).
+            // The time on the left, the chapter on the right (the author: a right thumb scrubbing hid the time).
             if (player.isLive) {
                 // Live: how far behind the edge it would land ("−12:30", or LIVE), and when that went out.
                 val behind = (player.liveEdgeMs - shownMs).coerceAtLeast(0L)
@@ -1272,7 +1272,7 @@ private fun BarChaptersList(bar: PlayerBarState, player: PlayerState, gate: () -
 }
 
 /**
- * The captions in the bar (Derek, docs/design/captions.html): the switch beside the title, every track the
+ * The captions in the bar (the author, docs/design/captions.html): the switch beside the title, every track the
  * video has, then "Translated on your phone", then Transcript. A pick lands its check and the bar folds.
  */
 @Composable
@@ -1494,7 +1494,7 @@ internal fun pickTool(tool: BarTool, bar: PlayerBarState, player: PlayerState, p
         BarTool.Speed -> bar.openPanel(BarPanel.Speed)
         BarTool.Quality -> bar.openPanel(BarPanel.Quality)
         BarTool.Audio -> bar.openPanel(BarPanel.Audio)
-        // Turns captions on at once (Derek: no second press), and opens the list to pick another language.
+        // Turns captions on at once (the author: no second press), and opens the list to pick another language.
         BarTool.Captions -> { player.captions.turn(true); bar.openPanel(BarPanel.Captions) }
         BarTool.Pip -> {
             bar.closeAll()
@@ -1624,7 +1624,7 @@ internal fun ScrubOverlay(bar: PlayerBarState, player: PlayerState, sheets: Stor
     }
 
     // Each piece is ONE layer holding its own shape, clip, shadow and fade: a fade on an outer layer
-    // around a separate shadow layer crops that shadow to a hard-edged box (Derek's 6434.png).
+    // around a separate shadow layer crops that shadow to a hard-edged box (the author's 6434.png).
     if (size != null) {
         val shape = RoundedCornerShape(PreviewCorner)
         Box(

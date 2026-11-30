@@ -7,7 +7,7 @@ exec python3 - <<'PY'
 import glob, os, re, sys
 
 # Brands and proper names stay as they are in every language.
-BRANDS = {"app_name", "settings_sponsorblock", "captions_look_skipii"}
+BRANDS = {"app_name", "settings_sponsorblock", "captions_look_skipino"}
 PLACEHOLDER = re.compile(r"%(?:\d+\$)?[a-zA-Z]")
 
 def read(path):

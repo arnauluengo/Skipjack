@@ -101,6 +101,7 @@ import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.NotificationsNone
 import androidx.compose.material.icons.rounded.FilterCenterFocus
 import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Palette
@@ -191,7 +192,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 
 /**
- * Settings (Derek, 2026-11-02: example 4 "Big title that folds" in docs/design/settings-merged.html, Ledgii's
+ * Settings (the author, 2026-11-02: example 4 "Big title that folds" in docs/design/settings-merged.html, Ledgii's
  * settings page merged with Android's own). A page of its own over the app, opened from the header avatar.
  * The large title and the search field fold into a small bar as the page scrolls (search becomes an icon
  * there). Up front: the account card and four quick toggles; then every category as a tile with a summary
@@ -619,6 +620,46 @@ private fun FrontPage(player: PlayerState, entered: Boolean, selected: SettingsP
     Column(Modifier.padding(top = 24.dp).riseIn(entered, 6)) {
         CategoryTiles(listOf(SettingsPage.Notifications, SettingsPage.About), selected, onOpen)
     }
+    Box(Modifier.padding(top = 26.dp, bottom = 8.dp).riseIn(entered, 7)) { ContactCard(player) }
+}
+
+/** The way to reach the person behind the app, at the bottom of Settings; no address on screen. */
+@Composable
+private fun ContactCard(player: PlayerState) {
+    val c = MaterialTheme.colorScheme
+    val context = LocalContext.current
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .pressable(pressedScale = 0.985f) {
+                context.openOrSay(
+                    Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$DeveloperEmail")).putExtra(Intent.EXTRA_SUBJECT, "Skipino"),
+                ) { player.actionMessage = it }
+            }
+            .clip(RoundedCornerShape(OuterCorner))
+            .background(c.tertiaryContainer)
+            .padding(horizontal = 16.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(44.dp).clip(CookieShape).background(c.tertiary), contentAlignment = Alignment.Center) {
+            Icon(Icons.Rounded.Email, null, tint = c.onTertiary, modifier = Modifier.size(22.dp))
+        }
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                stringResource(R.string.settings_contact_title),
+                color = c.onTertiaryContainer, fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp,
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                stringResource(R.string.settings_contact_line),
+                color = c.onTertiaryContainer.copy(alpha = 0.78f), fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold,
+            )
+        }
+        Spacer(Modifier.width(8.dp))
+        Icon(Icons.AutoMirrored.Rounded.Send, null, tint = c.onTertiaryContainer.copy(alpha = 0.7f), modifier = Modifier.size(20.dp))
+    }
 }
 
 /** Ledgii's account card: primary container, the avatar, who's signed in, a chevron into Account. */
@@ -911,7 +952,7 @@ private fun captionShowLabel(show: CaptionSettings.Show): String = when (show) {
 @Composable
 private fun themeName(): String {
     val seed = ThemeSettings.seed ?: return stringResource(R.string.ui_theme_wallpaper)
-    return SKIPII_THEMES.firstOrNull { it.hex.equals(seed, ignoreCase = true) }?.name ?: seed
+    return BRAND_THEMES.firstOrNull { it.hex.equals(seed, ignoreCase = true) }?.name ?: seed
 }
 
 @Composable
@@ -987,10 +1028,9 @@ private fun entries(): List<Entry> = buildList {
     add(Entry(ap, "mode", str(R.string.settings_mode), listOf(str(R.string.ui_mode_system), str(R.string.ui_mode_light), str(R.string.ui_mode_dark))))
     add(Entry(ap, "amoled", str(R.string.settings_amoled_title), listOf(str(R.string.settings_amoled_line), "AMOLED", "OLED")))
     add(Entry(ap, "ambient", str(R.string.settings_ambient_title), listOf(str(R.string.settings_ambient_line))))
-    add(Entry(ap, "theme", str(R.string.settings_theme), listOf(str(R.string.ui_theme_wallpaper)) + SKIPII_THEMES.map { it.name }))
+    add(Entry(ap, "theme", str(R.string.settings_theme), listOf(str(R.string.ui_theme_wallpaper)) + BRAND_THEMES.map { it.name }))
     add(Entry(SettingsPage.Language, "lang", str(R.string.language_title), AppLanguage.choices.map { it.name } + str(R.string.language_phone)))
     add(Entry(SettingsPage.About, "auto_update", str(R.string.settings_auto_update), listOf(str(R.string.settings_auto_update_line))))
-    add(Entry(SettingsPage.About, "contact", str(R.string.settings_email_developer), listOf(DeveloperEmail)))
     val nt = SettingsPage.Notifications
     add(Entry(nt, "system", str(R.string.settings_system_notifications), listOf(str(R.string.settings_system_notifications_line))))
     Bells.on.values.forEach { ch -> ch.name?.let { add(Entry(nt, "bell_${ch.id}", it, listOf(str(R.string.settings_bell_line)))) } }
@@ -1205,7 +1245,7 @@ private fun <T> Chips(options: List<Pair<T, String>>, selected: T, enabled: Bool
                     .pressable(enabled = enabled) { onPick(value) }
                     .clip(RoundedCornerShape(if (on) 18.dp else 10.dp))
                     // Full primary when picked, as the quick toggles: secondaryContainer was too close to the
-                    // others' tone in some themes to tell which was on (Derek).
+                    // others' tone in some themes to tell which was on (the author).
                     .background(if (on) c.primary else c.surfaceContainerHighest)
                     .padding(horizontal = 16.dp, vertical = 9.dp),
             ) {
@@ -1392,7 +1432,7 @@ private fun PlaybackPage(player: PlayerState) {
 }
 
 /**
- * Settings › Downloads (0.6.0; Derek: built like the rest of Settings). The space used and Manage downloads; what
+ * Settings › Downloads (0.6.0; the author: built like the rest of Settings). The space used and Manage downloads; what
  * downloads by itself; the limits automatic downloads keep to.
  */
 @Composable
@@ -1610,7 +1650,7 @@ private fun DubLanguageSheet(selectedTag: String?, onPick: (String) -> Unit, onD
 
 /**
  * Playback controls in a live activity once the app is off screen (LiveActivity.kt). Turning it on asks for
- * notifications (Android 13+); with Live Updates off for Skipii in Android's settings, a row under it opens that page.
+ * notifications (Android 13+); with Live Updates off for Skipino in Android's settings, a row under it opens that page.
  */
 @Composable
 private fun LiveActivitySetting(player: PlayerState) {
@@ -1917,7 +1957,7 @@ private fun AppearancePage() {
                 val wallpaper = stringResource(R.string.ui_theme_wallpaper)
                 val choices = buildList {
                     if (ThemeSettings.wallpaperAvailable) add(null to wallpaper)
-                    SKIPII_THEMES.forEach { add(it.hex to it.name) }
+                    BRAND_THEMES.forEach { add(it.hex to it.name) }
                 }
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     choices.forEach { (hex, name) ->
@@ -2098,26 +2138,19 @@ private fun AboutPage(player: PlayerState) {
     var whatsNew by remember { mutableStateOf(false) }
     Spacer(Modifier.height(14.dp))
     val sendReport = rememberProblemReportSender(player)
-    Joined(4) { i, shape ->
+    Joined(3) { i, shape ->
         if (i == 0) {
             LinkSetting("version", shape, Icons.Rounded.SystemUpdateAlt, stringResource(R.string.settings_version, BuildConfig.VERSION_NAME), updateStatus()) {
                 if (AppUpdate.available != null) whatsNew = true else AppUpdate.checkNow()
             }
         } else if (i == 1) {
-            // GitHub #55 / #102: what Skipii noted lately, what crashed and how Android closed it (Diagnostics.kt),
+            // GitHub #55 / #102: what Skipino noted lately, what crashed and how Android closed it (Diagnostics.kt),
             // to paste into an issue or an e-mail.
             val line = stringResource(if (CrashLog.unshared) R.string.settings_crash_saved else R.string.settings_crash_none)
             LinkSetting("crash", shape, Icons.Rounded.BugReport, stringResource(R.string.settings_crash_title), line, onClick = sendReport)
-        } else if (i == 2) {
+        } else {
             LinkSetting("source", shape, Icons.Rounded.Code, stringResource(R.string.settings_source), stringResource(R.string.settings_source_line)) {
                 context.openOrSay(Intent(Intent.ACTION_VIEW, Uri.parse(SourceUrl))) { player.actionMessage = it }
-            }
-        } else {
-            // Straight to the fork's own address (the problem report goes there too).
-            LinkSetting("contact", shape, Icons.Rounded.Email, stringResource(R.string.settings_email_developer), DeveloperEmail) {
-                context.openOrSay(
-                    Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$DeveloperEmail")).putExtra(Intent.EXTRA_SUBJECT, "MyTube"),
-                ) { player.actionMessage = it }
             }
         }
     }
@@ -2129,7 +2162,7 @@ private fun AboutPage(player: PlayerState) {
             AppUpdate.auto, icon = Icons.Rounded.SystemUpdateAlt,
         ) { AppUpdate.chooseAuto(it) }
     }
-    // GitHub #59: Skipii takes youtube.com / youtu.be links, but Android 12+ only hands them over once allowed
+    // GitHub #59: Skipino takes youtube.com / youtu.be links, but Android 12+ only hands them over once allowed
     // under the app's "Open by default" (an app can't verify a domain that isn't its own), and never while the
     // YouTube app still has its own links on (YouTubeLinks). Not on a TV (no links there).
     if (!LocalWindowLayout.current.tv) {
@@ -2141,8 +2174,8 @@ private fun AboutPage(player: PlayerState) {
 
 /**
  * Who opens YouTube links now, read again whenever the page comes back from Android's settings. While another
- * app (the YouTube app) has them, two step rows: turn its links off, then add Skipii's — in that order, since
- * Android keeps the YouTube app's verified links over Skipii's.
+ * app (the YouTube app) has them, two step rows: turn its links off, then add Skipino's — in that order, since
+ * Android keeps the YouTube app's verified links over Skipino's.
  */
 @Composable
 private fun OpenLinksSetting(player: PlayerState) {
@@ -2158,10 +2191,10 @@ private fun OpenLinksSetting(player: PlayerState) {
         when (i) {
             0 -> LinkSetting(
                 "links", shape,
-                if (status == YouTubeLinks.Status.Skipii) Icons.Rounded.CheckCircle else Icons.Rounded.Link,
+                if (status == YouTubeLinks.Status.Mine) Icons.Rounded.CheckCircle else Icons.Rounded.Link,
                 stringResource(R.string.settings_open_links_title),
                 when {
-                    status == YouTubeLinks.Status.Skipii -> stringResource(R.string.settings_open_links_done)
+                    status == YouTubeLinks.Status.Mine -> stringResource(R.string.settings_open_links_done)
                     other != null -> stringResource(R.string.settings_open_links_other, other.label)
                     else -> stringResource(R.string.settings_open_links_line)
                 },
@@ -2172,7 +2205,7 @@ private fun OpenLinksSetting(player: PlayerState) {
                 stringResource(R.string.settings_open_links_step1_line, other.label),
             ) { open(other.packageName) }
             else -> LinkSetting(
-                "links_skipii", shape, Icons.Rounded.AddLink,
+                "links_skipino", shape, Icons.Rounded.AddLink,
                 stringResource(R.string.settings_open_links_step2_title),
                 stringResource(R.string.settings_open_links_step2_line),
             ) { open(context.packageName) }

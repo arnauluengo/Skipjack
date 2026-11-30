@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Skipii — Three Android-Native Themes</title>
+<title>Skipino — Three Android-Native Themes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -1060,7 +1060,7 @@ table.spec td.col-on{
 <body>
 <div class="wrap">
   <header class="top-bar">
-    <h1>Android-native themes for Skipii</h1>
+    <h1>Android-native themes for Skipino</h1>
     <div class="page-switch" role="group" aria-label="Page appearance">
       <button type="button" data-page-btn="light" aria-pressed="true">Light page</button>
       <button type="button" data-page-btn="dark" aria-pressed="false">Dark page</button>
@@ -1068,7 +1068,7 @@ table.spec td.col-on{
   </header>
 
   <section class="intro" aria-label="Introduction">
-    <p><strong>&ldquo;Android-native&rdquo;</strong> means Skipii looks and feels like a built-in Pixel app: solid, calm Material 3 Expressive tones, Pixel&rsquo;s own rounded lettering, and zero glass, blur, grain, or glow. Cards and bars stand apart by gentle steps in lightness alone.</p>
+    <p><strong>&ldquo;Android-native&rdquo;</strong> means Skipino looks and feels like a built-in Pixel app: solid, calm Material 3 Expressive tones, Pixel&rsquo;s own rounded lettering, and zero glass, blur, grain, or glow. Cards and bars stand apart by gentle steps in lightness alone.</p>
     <p>Each theme below changes four things: the seed colour it starts from, the Material colour style that decides how colourful the background and cards get, the highlight colours on buttons and tabs, and one optional Material shape for letter avatars and Settings icons. Try Light, Dark, and pure-black AMOLED on each one to see how it holds up.</p>
   </section>
 
@@ -1092,7 +1092,7 @@ const SHAPES = {
 };
 
 // Generated verbatim with @material/material-color-utilities v0.3.0
-// AMOLED uses Skipii's exact Theme.kt formula:
+// AMOLED uses Skipino's exact Theme.kt formula:
 // surface=#000000; surfaceContainerLow/Container/High/Highest lerped toward black by 0.55/0.45/0.35/0.25; surfaceVariant by 0.25
 const THEMES = [
   {
@@ -1102,7 +1102,7 @@ const THEMES = [
     style: "Expressive",
     shape: "Sunny",
     pitch: "Pixel\u2019s playful multi-colour look: soft morning-tinted cards paired with clear sky-blue buttons and warm peach icon badges. It feels bright and unmistakably Android 16 without ever washing out your videos.",
-    buildNote: "Colour-only work is a small job because Skipii already stores themes as plain light and dark colour lists, and AMOLED derives automatically. Adding the Sunny shape for letter avatars and Settings badges is also small \u2014 Skipii already draws a Cookie shape for picture-less avatars, so Sunny plugs right into the same place.",
+    buildNote: "Colour-only work is a small job because Skipino already stores themes as plain light and dark colour lists, and AMOLED derives automatically. Adding the Sunny shape for letter avatars and Settings badges is also small \u2014 Skipino already draws a Cookie shape for picture-less avatars, so Sunny plugs right into the same place.",
     modes: {
       light: {
         primary: "#146490", onPrimary: "#FFFFFF",
@@ -1145,8 +1145,8 @@ const THEMES = [
     seed: "#8F6A47",
     style: "Neutral",
     shape: "Arch",
-    pitch: "A quiet, warm screening-room palette: cream linen in daylight, dark roasted charcoal at night, and soft oat badges throughout. Every video thumbnail carries the colour while Skipii\u2019s controls stay calm and easy on your eyes.",
-    buildNote: "Adding Linen\u2019s light and dark colour tables is a small job, and AMOLED is calculated for free from the dark tones. The rounded Arch badge for picture-less avatars and Settings icons is likewise small, reusing the same shape slot Skipii already has for its Cookie avatars.",
+    pitch: "A quiet, warm screening-room palette: cream linen in daylight, dark roasted charcoal at night, and soft oat badges throughout. Every video thumbnail carries the colour while Skipino\u2019s controls stay calm and easy on your eyes.",
+    buildNote: "Adding Linen\u2019s light and dark colour tables is a small job, and AMOLED is calculated for free from the dark tones. The rounded Arch badge for picture-less avatars and Settings icons is likewise small, reusing the same shape slot Skipino already has for its Cookie avatars.",
     modes: {
       light: {
         primary: "#6E5B4A", onPrimary: "#FFFFFF",
@@ -1190,7 +1190,7 @@ const THEMES = [
     style: "Rainbow",
     shape: "Clover",
     pitch: "Crisp, completely untinted neutral backgrounds paired with a lively Pixel chartreuse highlight on the active tab, Play pill, and toggles. You get true-to-life thumbnail colours on a clean backdrop with a sharp burst of personality.",
-    buildNote: "Because Skipii\u2019s themes are hand-written light and dark colour lists today, adding Lemongrass\u2019s palette is a small job with AMOLED handled automatically. Using the four-leaf Clover shape for picture-less avatars and Settings icons is also small, following the Cookie avatar shape Skipii already draws.",
+    buildNote: "Because Skipino\u2019s themes are hand-written light and dark colour lists today, adding Lemongrass\u2019s palette is a small job with AMOLED handled automatically. Using the four-leaf Clover shape for picture-less avatars and Settings icons is also small, following the Cookie avatar shape Skipino already draws.",
     modes: {
       light: {
         primary: "#5D6300", onPrimary: "#FFFFFF",
@@ -1327,8 +1327,8 @@ function buildHomePhone(theme) {
           ${statusBarHtml(false)}
           <div class="home-head">
             <div class="brand-mark">${ICONS.play}</div>
-            <span class="home-wordmark">Skipii</span>
-            <div class="profile-av" aria-label="Derek">D</div>
+            <span class="home-wordmark">Skipino</span>
+            <div class="profile-av" aria-label="the author">D</div>
           </div>
           <div class="filter-row" role="tablist" aria-label="Categories">
             <button type="button" class="filter-word active">All</button>
@@ -1463,7 +1463,7 @@ function buildSettingsPhone(theme) {
             <div class="acct-card">
               <div class="acct-av">${shapeSvg(theme.shape)}<span>D</span></div>
               <div>
-                <div class="acct-name">Derek</div>
+                <div class="acct-name">the author</div>
                 <div class="acct-sub">Signed in &middot; Subscriptions synced</div>
               </div>
             </div>

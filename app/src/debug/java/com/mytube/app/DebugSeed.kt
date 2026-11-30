@@ -48,14 +48,14 @@ class DebugSeed : BroadcastReceiver() {
             Log.i("MyTube", "debug seed: $file → $key")
             CacheWriter(source, DataSpec.Builder().setUri(Uri.parse(base + file)).setKey(key).setPosition(0).setLength(bytes).build(), null, null).cache()
         }
-        val aKey = "skipii-dl://TESTSTEEL01/140"
-        val vKey = "skipii-dl://TESTSTEEL01/133"
+        val aKey = "skipino-dl://TESTSTEEL01/140"
+        val vKey = "skipino-dl://TESTSTEEL01/133"
         val aBytes = 12073226L
         val vBytes = 70579096L
         fetch("tears_audio_eng.mp4", aKey, aBytes)
         fetch("tears_h264_baseline_240p_800.mp4", vKey, vBytes)
         // The sound-only one has its own copy (as real downloads: keys are per video), so deleting one never breaks the other.
-        val auKey = "skipii-dl://TESTSTEELAU/140"
+        val auKey = "skipino-dl://TESTSTEELAU/140"
         fetch("tears_audio_eng.mp4", auKey, aBytes)
         // A kept caption file, linked the way YouTube's are (checks the offline caption lookup on Android's JSON).
         val captionUrl = "https://www.youtube.com/api/timedtext?v=TESTSTEEL01&caps=asr&lang=en&fmt=srv3"

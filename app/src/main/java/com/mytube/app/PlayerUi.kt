@@ -112,7 +112,7 @@ import androidx.media3.ui.compose.SURFACE_TYPE_TEXTURE_VIEW
 
 // ── Geometry shared with the morph (MainActivity builds MorphGeometry from these) ──
 
-// The video runs edge to edge as a plain rectangle, right under the status bar (Derek).
+// The video runs edge to edge as a plain rectangle, right under the status bar (the author).
 internal val StageTopGap = 0.dp
 /** A longer title folds to one line with a chevron (#34). */
 private const val TitleMaxLines = 3
@@ -129,7 +129,7 @@ internal val MiniThumbWidth = 92.dp
 internal val MiniThumbHeight = 52.dp
 internal val MiniThumbRadius = 17.dp
 /**
- * The portrait video takes the video's own shape (Derek, 2026-10-10: no black bars), from
+ * The portrait video takes the video's own shape (the author, 2026-10-10: no black bars), from
  * 4:5 for tall videos to 2.4:1 for wide ones; anything beyond fits inside with bars.
  */
 internal const val StageMinAspect = 0.8f
@@ -184,7 +184,7 @@ fun PlayerScreen(
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     var descriptionOpen by remember(item.id) { mutableStateOf(false) }
-    // Audio only (Derek, 2026-10-25): the open player has no video space at all — the stage
+    // Audio only (the author, 2026-10-25): the open player has no video space at all — the stage
     // folds away (the picture fading and lifting as its height closes) and unfolds for video.
     // Only on the fully open player: swiping it down unfolds it again, so the thumbnail still
     // lands in the mini-player. With the controls on the video (PlayerControls) it never folds:
@@ -195,7 +195,7 @@ fun PlayerScreen(
         val target = if (AudioOnly.enabled) 1f else 0f
         if (reduced) fold.snapTo(target) else fold.animateTo(target, spring(dampingRatio = 1f, stiffness = 260f, visibilityThreshold = 0.0005f))
     }
-    // Derek, 2026-10-26: over a video the status bar is pitch black (white icons); audio only
+    // the author, 2026-10-26: over a video the status bar is pitch black (white icons); audio only
     // and the pages keep the page look. It fades from the page's own color once the video's top
     // edge is a quarter of the way up the screen (black before the growing frame reaches the
     // top), and out with the fold.
@@ -330,7 +330,7 @@ fun PlayerScreen(
             item(key = "info") {
                     Column(Modifier.padding(horizontal = 20.dp)) {
                         Spacer(Modifier.height(18.dp))
-                        // GitHub #34 (Derek: only when it runs past three lines): a long title shows one line and a
+                        // GitHub #34 (the author: only when it runs past three lines): a long title shows one line and a
                         // chevron; tapping it (or "…more") opens the whole title with the description.
                         val titleStyle = LocalTextStyle.current.merge(
                             androidx.compose.ui.text.TextStyle(
@@ -514,7 +514,7 @@ fun PlayerScreen(
                 }
             }
             // Open foldable: the video across the top; under it the details and comments on the left
-            // page, More videos on the right (Derek, 2026-11-02, after trying them the other way round).
+            // page, More videos on the right (the author, 2026-11-02, after trying them the other way round).
             is PlayerLayout.Book -> Column(Modifier.fillMaxSize()) {
                 Spacer(Modifier.height(top + StageTopGap))
                 VideoStage(state, morph, fold, onCollapse, onFullscreen, interactive)
@@ -663,7 +663,7 @@ fun panelRestTop(state: PlayerState): Dp {
  * The pinned video in portrait: the morph's container-transform layer around [VideoContent]
  * (with the controls on the video, also its bottom-edge playback head).
  * Swiping it down minimizes (the morph). Swiping it up while open goes fullscreen, as in the
- * YouTube app (Derek, 2026-10-10): the video swells under the finger, and past
+ * YouTube app (the author, 2026-10-10): the video swells under the finger, and past
  * [FullscreenPull] or with a flick it turns to landscape; short of that it eases back.
  */
 @Composable
@@ -755,7 +755,7 @@ private fun VideoStage(state: PlayerState, morph: PlayerMorph, fold: Animatable<
         )
     // Controls appear only once the video has nearly landed, so they never ride the morph.
     val controlsAlpha = { ramp(morph.progress.value, 0.7f) }
-    // Audio only ↔ video in place (Derek, 2026-10-14): [cover] is how much of the audio stage
+    // Audio only ↔ video in place (the author, 2026-10-14): [cover] is how much of the audio stage
     // lies over the video, [gather] its controls coming together.
     val audio = AudioOnly.enabled
     val cover = remember { Animatable(if (audio) 1f else 0f) }
@@ -767,7 +767,7 @@ private fun VideoStage(state: PlayerState, morph: PlayerMorph, fold: Animatable<
             delay(AudioSwitchMs / 3L)
             gather.animateTo(1f, spring(dampingRatio = 0.72f, stiffness = 420f))
         } else {
-            // Straight away (Derek: waiting for the video felt like the tap hadn't registered).
+            // Straight away (the author: waiting for the video felt like the tap hadn't registered).
             // Underneath, the video shows its thumbnail and a spinner until a fresh frame
             // arrives ([PlayerState.videoStale]).
             launch { gather.animateTo(0f, tween(AudioSwitchMs / 2, easing = Motion.Emphasized)) }

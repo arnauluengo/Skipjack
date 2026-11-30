@@ -86,7 +86,7 @@ internal fun VideoItem.channelId(): String? = channelUrl?.substringAfter("/chann
 internal fun foldWords(s: String) = Normalizer.normalize(s, Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").lowercase()
 
 /**
- * "Your feed" (0.6.0; Derek approved section 2 of docs/design/skipii-2.html without DeArrow): rules Skipii applies
+ * "Your feed" (0.6.0; the author approved section 2 of docs/design/skipino-2.html without DeArrow): rules Skipino applies
  * itself to Home and Subscriptions — never to History, playlists, search or channel pages. Kept on the phone
  * (prefs "feed"); the account isn't told.
  */
@@ -186,7 +186,7 @@ object FeedFilters {
 data class SubscriptionGroup(val id: String, val name: String, val channels: Set<String>)
 
 /**
- * Subscription groups and "Unwatched only" (0.6.0; section 7 of docs/design/skipii-2.html). Local only
+ * Subscription groups and "Unwatched only" (0.6.0; section 7 of docs/design/skipino-2.html). Local only
  * (prefs "sub_groups"): nothing changes on the account. [selected] is this run's pick.
  */
 object SubscriptionGroups {
@@ -580,7 +580,7 @@ fun UnwatchedChip() {
     }
 }
 
-/** The header's "Your feed" button: always the round action's plain tone (Derek: never coloured while a rule is on). */
+/** The header's "Your feed" button: always the round action's plain tone (the author: never coloured while a rule is on). */
 @Composable
 fun FeedFilterAction(onClick: () -> Unit) {
     val c = MaterialTheme.colorScheme

@@ -60,8 +60,8 @@ data class FeedChip(val title: String, val token: String?)
 data class PlaylistPage(val playlists: List<PlaylistRef>, val next: String?)
 
 /**
- * The channel page's tabs Skipii shows (GitHub #53), by YouTube's English titles. Posts, Store,
- * Playables, Live and the rest hold nothing Skipii plays.
+ * The channel page's tabs Skipino shows (GitHub #53), by YouTube's English titles. Posts, Store,
+ * Playables, Live and the rest hold nothing Skipino plays.
  */
 enum class ChannelTab(val title: String) { Home("Home"), Videos("Videos"), Shorts("Shorts"), Playlists("Playlists") }
 
@@ -535,7 +535,7 @@ object InnerTube {
 
     /**
      * YouTube's own "Search watch history" (the history page's searchBoxRenderer: FEhistory + `query`), a page at a
-     * time. It searches only the RECENT part of a long history: probed on Derek's account 2026-11-20, a title from
+     * time. It searches only the RECENT part of a long history: probed on the author's account 2026-11-20, a title from
      * page 39 was found, three exact titles from page ~195 (mid-2024) answered with no results. The whole history
      * (200+ pages, 17,000+ videos) is too much to fetch and filter on the phone, so the UI says "recent".
      */
@@ -967,7 +967,7 @@ object InnerTube {
         root.walk { key, obj ->
             when (key) {
                 // Members-only videos can't be played (anonymous extraction) and full movies/TV aren't
-                // wanted (Derek), so neither is ever shown; live and scheduled streams only while
+                // wanted (the author), so neither is ever shown; live and scheduled streams only while
                 // Settings › Playback › Live streams is on (Live.kt).
                 "videoRenderer", "gridVideoRenderer", "compactVideoRenderer", "playlistVideoRenderer" ->
                     if (!isMembersOnly(obj) && keepLive(obj) && !isMovie(obj)) parseVideoRenderer(obj)?.let { videos.putIfAbsent(it.id, it) }
@@ -984,7 +984,7 @@ object InnerTube {
     }
 
     /**
-     * Subscriptions in upload order, newest first (Derek; GitHub #50). YouTube's web feed opens with a
+     * Subscriptions in upload order, newest first (the author; GitHub #50). YouTube's web feed opens with a
      * "Most relevant" shelf of its own picks (out of date order) before the uploads; that shelf is left
      * out. Each page is then kept newest first by its ages ("3 hours ago"; stable, so videos of the same
      * age keep YouTube's order, and one without an age keeps its place after the one before it).
@@ -1044,7 +1044,7 @@ object InnerTube {
     }
 
     /**
-     * Home chips Skipii can't fill: "Your custom feed" is a prompt box with no videos (Derek,
+     * Home chips Skipino can't fill: "Your custom feed" is a prompt box with no videos (the author,
      * 6632.png), and "Live" (all live streams) only while live streams are turned off (6633.png; Live.kt).
      */
     private val SKIPPED_CHIPS get() = if (LiveSetting.show) listOf("Your custom feed") else listOf("Your custom feed", "Live")
@@ -1169,7 +1169,7 @@ object InnerTube {
     }
 
     /**
-     * A live or upcoming stream (Skipii plays neither, as search already drops them). Lockups: a
+     * A live or upcoming stream (Skipino plays neither, as search already drops them). Lockups: a
      * LIVE badge on the THUMBNAIL ("LIVE" / "Now playing"); an avatar's `liveData` only means the
      * channel is live now and its other videos play fine. Older renderers: BADGE_STYLE_TYPE_LIVE_NOW,
      * the time overlay styled LIVE / UPCOMING, or `upcomingEventData` (the markers NewPipe reads).

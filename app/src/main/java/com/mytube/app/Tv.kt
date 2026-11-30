@@ -107,7 +107,7 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /**
- * Android TV (2026-11-07, Derek: "let's build it"; mockup in docs/design/android-tv.html). On a TV the open
+ * Android TV (2026-11-07, the author: "let's build it"; mockup in docs/design/android-tv.html). On a TV the open
  * player is always this: the picture across the screen, driven by the remote. Nothing is touched, so none of the
  * phone's gestures exist here (morph, the playback pill, double tap, slides, PiP).
  *

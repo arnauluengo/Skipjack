@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Skipii Themes IV · Claude</title>
+<title>Skipino Themes IV · Claude</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,400..1000,0..100&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -75,7 +75,7 @@ summary{cursor:pointer;font-weight:700;padding:12px 0}
 .ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;font-feature-settings:'liga';-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0,'wght' 450,'opsz' 24;user-select:none}
 .ms.f{font-variation-settings:'FILL' 1,'wght' 450,'opsz' 24}
 
-/* ---------- the phone: Skipii as it is today; only the colour roles and the signature shape change ---------- */
+/* ---------- the phone: Skipino as it is today; only the colour roles and the signature shape change ---------- */
 .phone{width:320px;height:680px;border-radius:38px;padding:8px;background:#0c0c0c;flex:none}
 .scr{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;background:var(--surface);color:var(--onSurface);font-family:var(--font);font-size:13px;line-height:1.35}
 .sb{height:26px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:12px;font-weight:600}
@@ -164,7 +164,7 @@ summary{cursor:pointer;font-weight:700;padding:12px 0}
 </style>
 <body>
 <div class="wrap">
-  <div class="eyebrow">Skipii · themes, round 4 · Claude</div>
+  <div class="eyebrow">Skipino · themes, round 4 · Claude</div>
   <h1>Three themes that feel like Android</h1>
   <p class="lede">You asked for no glassy textures and to keep it Android. So this round has no glass, no glow, no blur, no textures and no special fonts. Every theme is built the way your Pixel builds its own.</p>
 
@@ -174,9 +174,9 @@ summary{cursor:pointer;font-weight:700;padding:12px 0}
     <div class="dials">
       <div class="dial"><b><span class="ms">colors</span>One starting colour</b><span>Android works out every shade from it: buttons, cards, the tab bar, light and dark. All of them are matched and readable.</span></div>
       <div class="dial"><b><span class="ms">tune</span>A Pixel style</b><span>Your Pixel offers the same styles under Wallpaper &amp; style. <strong>Tonal spot</strong> is calm, with colour mostly on buttons. <strong>Vibrant</strong> is richer, and the colour reaches the cards and page. <strong>Monochrome</strong> has no colour at all.</span></div>
-      <div class="dial"><b><span class="ms">interests</span>One Android shape</b><span>Each theme has a signature shape from Android 16’s own shape set. It appears on small badges: the Settings icons and avatars with no picture. Skipii already uses the cookie shape for these.</span></div>
+      <div class="dial"><b><span class="ms">interests</span>One Android shape</b><span>Each theme has a signature shape from Android 16’s own shape set. It appears on small badges: the Settings icons and avatars with no picture. Skipino already uses the cookie shape for these.</span></div>
     </div>
-    <p class="fixed"><b>The same in every theme:</b> Skipii’s layout, its rounded font, its corners, the video, the black strip over the video, and SponsorBlock’s colours. No outlines and no tap ripples. Only the tab bar and the player bar float, on the plain shadow Android gives anything that floats.</p>
+    <p class="fixed"><b>The same in every theme:</b> Skipino’s layout, its rounded font, its corners, the video, the black strip over the video, and SponsorBlock’s colours. No outlines and no tap ripples. Only the tab bar and the player bar float, on the plain shadow Android gives anything that floats.</p>
   </section>
 
   <div class="allmodes"><span>Show every theme in</span><div class="seg" id="allseg" role="group" aria-label="Mode for all themes"><button aria-pressed="false" data-m="light">Light</button><button aria-pressed="true" data-m="dark">Dark</button><button aria-pressed="false" data-m="amoled">AMOLED</button></div></div>
@@ -196,7 +196,7 @@ const SCENES = {
   ramen: svg('<rect width="160" height="90" fill="#3B2A20"/><circle cx="80" cy="45" r="34" fill="#EFE6D6"/><circle cx="80" cy="45" r="28" fill="#C98A4B"/><path d="M58 40 Q80 30 102 40 M56 48 Q80 38 104 48 M60 56 Q80 46 100 56" stroke="#F3D58A" stroke-width="3" fill="none"/><ellipse cx="94" cy="36" rx="9" ry="7" fill="#FFFFFF"/><circle cx="94" cy="36" r="4" fill="#F4A933"/><rect x="62" y="50" width="16" height="10" rx="2" fill="#3E7D3C"/>')};
 const PIC = {f:'linear-gradient(135deg,#e9a25c,#a5532e)', k:'linear-gradient(135deg,#7bb38b,#2c6b4f)', o:'linear-gradient(135deg,#7f8ce0,#3b2f8f)', w:'linear-gradient(135deg,#5fb6d6,#1e5f86)', c:'linear-gradient(135deg,#8a96c4,#2c3566)'};
 
-/* Signature shapes: Skipii's own LobedShape (UiKit.kt): r = 1 − depth + depth·cos(lobes·t), plus a turn. */
+/* Signature shapes: Skipino's own LobedShape (UiKit.kt): r = 1 − depth + depth·cos(lobes·t), plus a turn. */
 function lobed(lobes, depth, turn = 0){
   let d = '';
   for (let i = 0; i <= 180; i++) { const t = i / 180 * 2 * Math.PI, r = 1 - depth + depth * Math.cos(lobes * (t + turn));
@@ -244,7 +244,7 @@ function vars(t, m){
 const status = v => `<div class="sb${v ? ' vid' : ''}"><span>9:41</span><span>${I('signal_cellular_alt')} ${I('wifi')} ${I('battery_full',1)}</span></div>`;
 const av = (name, pic, sig) => sig ? `<div class="av sig">${name[0]}</div>` : `<div class="av pic" style="background:${PIC[pic]}">${name[0]}</div>`;
 function card([scene,dur,resume,ch,stats,title,pic], i){ return `<div class="card"><div class="th">${SCENES[scene]}<span class="dur">${dur}</span>${resume ? `<div class="resume"><i style="width:${resume}%"></i></div>` : ''}</div><div class="meta">${av(ch,pic,i === 1)}<div><div class="tt">${title}</div><div class="sub">${ch} · ${stats}</div></div>${I('more_vert')}</div></div>`; }
-const home = t => `<div class="scr">${status()}<div class="hdr"><div class="mark">${I('fast_forward',1)}</div><div class="word">Skipii</div><div class="me">D</div></div>
+const home = t => `<div class="scr">${status()}<div class="hdr"><div class="mark">${I('fast_forward',1)}</div><div class="word">Skipino</div><div class="me">D</div></div>
   <div class="words"><b>All</b><span>Music</span><span>Science</span><span>Cooking</span><span>Travel</span></div>${t.feed.map(card).join('')}
   <div class="vig"></div><div class="nav"><div class="tab sel">${I('home',1)}Home</div><div class="tab">${I('subscriptions')}</div><div class="tab">${I('smart_display')}</div><div class="tab">${I('search')}</div><div class="tab">${I('video_library')}</div></div></div>`;
 const player = t => `<div class="scr">${status(true)}<div class="video">${SCENES[t.scene]}<div class="edge"><i></i></div></div>
@@ -255,7 +255,7 @@ const player = t => `<div class="scr">${status(true)}<div class="video">${SCENES
   <div class="desc"><div class="h">Comments<span>1.4K</span></div><div class="cm">${av('Mira',null,true)}<p>${t.comment}</p></div></div></div>
   <div class="bar"><div class="row"><div class="key">${I('headphones')}</div><div class="key">${I('replay_10')}</div><div class="play">${I('pause',1)}</div><div class="key">${I('forward_10')}</div><div class="key">${I('more_vert')}</div></div><div class="hair"><i></i></div></div></div>`;
 const settings = () => `<div class="scr">${status()}<div class="stitle">Settings</div><div class="search">${I('search')}Search settings</div>
-  <div class="acct">${av('Derek',null,true)}<div><b>Derek</b><span>Signed in · full sync</span></div></div>
+  <div class="acct">${av('the author',null,true)}<div><b>the author</b><span>Signed in · full sync</span></div></div>
   <div class="quick"><div class="q">${I('headphones')}Audio only</div><div class="q on">${I('fast_forward',1)}Sponsor­Block</div><div class="q on">${I('smart_display',1)}Shorts</div><div class="q">${I('speed')}Keep speed</div></div>
   <div class="glabel">Watching</div><div class="grp">
   <div class="tile"><div class="ic">${I('play_circle')}</div><div class="n"><b>Playback</b><span>Controls in the pill · 10 s steps</span></div>${I('chevron_right')}</div>
@@ -277,7 +277,7 @@ function band(t){
     <div class="box"><h3>What it takes to build</h3><ul>
       <li><b>Colours:</b> a small job, like Lagoon. They come straight out of Google’s colour tool, so they’re the shades your Pixel itself would make from ${p.seed} in the ${t.style} style.</li>
       <li><b>${sh.name} shape:</b> a small job. It is drawn by the same code that draws today’s cookie, just with different numbers.</li>
-      <li><b>Nothing else:</b> fonts, corners and layout are Skipii’s as they are.</li></ul></div>
+      <li><b>Nothing else:</b> fonts, corners and layout are Skipino’s as they are.</li></ul></div>
     <details><summary>Colours and readability</summary><div class="ctab" data-c></div></details>
   </div></section>`;
 }

@@ -1,6 +1,6 @@
-# MyTube
+# Skipino
 
-![MyTube](docs/screenshots/hero.png)
+![Skipino](docs/screenshots/hero.png)
 
 **A YouTube player for Android, without the ads, the tracking or the clutter.**
 
@@ -8,18 +8,14 @@ Native Kotlin + Jetpack Compose on top of Media3, with the streams read by
 [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor). Sideloaded, no Play Store,
 no ad SDK, no analytics.
 
-> MyTube is a personal fork of **[Skipii](https://github.com/deciocrytek/Skipii)** by
-> [Decio](https://github.com/deciocrytek). All credit for the app belongs to him and Skipii's
-> contributors — this fork renames it, changes a few defaults and adds a sleep timer, multiple
-> accounts, on-video controls, "download all" for playlists, channel blocking, translation and a
-> few other things people asked for. [What MyTube changes](docs/features-mytube.md) lists them
-> with the files involved. Licensed GPL-3.0, like upstream.
+Made by [@arnauluengo](https://github.com/arnauluengo). [How it's put together](docs/features.md)
+lists the pieces and the files behind them. Licensed GPL-3.0.
 
 ## Install
 
-1. Download **MyTube.apk** from [Releases](../../releases/latest).
+1. Download **Skipino.apk** from [Releases](../../releases/latest).
 2. Allow installs from your browser or file manager, then open the file.
-   (Or `adb install -r MyTube.apk`.)
+   (Or `adb install -r Skipino.apk`.)
 
 Android 8.0 or newer. Works signed out; signing in with Google adds the account feeds and sync.
 
@@ -35,8 +31,8 @@ Android 8.0 or newer. Works signed out; signing in with Google adds the account 
 - Captions: creator and auto-generated tracks, transcript search (copyable in one tap), on-phone
   translation (ML Kit).
 - Video quality picked once in Settings, for every video after it.
-- Ambient light: the player's page is washed with the video's own lower edge, stretched from a tiny frame,
-  so it follows the picture as it plays (Appearance, off in one switch).
+- Ambient light, the browser-extension way: the page takes a blurred copy of the whole video (a 32×18
+  frame scaled up, saturated), following it at up to 30 frames a second (Appearance, off in one switch).
 - **Focus mode**: Home becomes one card and a search button — on by hand or between two hours every day
   (Settings › Focus mode), for when the feed is what you came to avoid.
 - Translate a video's description and comments into the app's language, on the phone.
@@ -96,7 +92,7 @@ Google's ML Kit, on the device. There is no analytics and no tracking SDK.
 Hosting or redistributing the media is not covered by that. SponsorBlock's data is CC BY-NC-SA,
 so this app must not be used commercially.
 
-**How do updates work?** Every six hours (and on the first start after a new version) MyTube asks
+**How do updates work?** Every six hours (and on the first start after a new version) Skipino asks
 its own GitHub releases for the latest. A newer one downloads over Wi-Fi and **installs by itself
 when you leave the app** (Settings › About turns that off; it never installs while something is
 playing or on mobile data). The **Update** pill on Home shows what's new and installs on a tap if
@@ -108,25 +104,22 @@ upstream NewPipeExtractor's open issue, same as every other third-party client.
 ## Releases
 
 `scripts/publish-apk.sh` builds the release APK and publishes it as a GitHub Release
-(tag `v<versionName>`, asset `MyTube.apk`); the app's updater reads
-`https://api.github.com/repos/arnauluengo/MyTube/releases`. Publishing from a fork means replacing
-that URL in `AppUpdate.RELEASES_URL`, and **always sign with the same key**: a release signed with
-another one can't install over the app already on the phone.
+(tag `v<versionName>`, asset `Skipino.apk`, plus `MyTube.apk` with the same bytes so installs from
+before the rename still find it); the app's updater reads
+`https://api.github.com/repos/arnauluengo/MyTube/releases`. **Always sign with the same key**: a
+release signed with another one can't install over the app already on the phone.
 
 ## Contact
 
-Bugs and ideas: the **Email the developer** row in Settings › About, or
+Bugs and ideas: the card at the bottom of Settings, or
 [an issue](https://github.com/arnauluengo/MyTube/issues). The in-app problem report
 (Settings › About) comes with the log already attached.
 
-## Credits
+## Thanks
 
-- [Skipii](https://github.com/deciocrytek/Skipii) by Decio ([@y7esdii](https://x.com/y7esdii)) — the app itself.
 - [NewPipe / NewPipeExtractor](https://github.com/TeamNewPipe) — stream extraction.
 - [SponsorBlock](https://sponsor.ajay.app) — segment data (CC BY-NC-SA).
 - [AndroidX Media3](https://developer.android.com/media/media3), Compose, Coil, WorkManager.
-- Contributions to Skipii by [@essopsp](https://github.com/essopsp), [@BaooRaami](https://github.com/BaooRaami),
-  [@nsk-47](https://github.com/nsk-47) and the rest of its issue reporters.
 
 ## Licence
 

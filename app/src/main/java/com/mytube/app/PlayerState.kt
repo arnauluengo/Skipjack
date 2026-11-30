@@ -187,7 +187,7 @@ class PlayerState(private val scope: CoroutineScope) {
 
     /**
      * The portrait player's shape: the video's own, within [StageMinAspect]..[StageMaxAspect].
-     * Audio only keeps it too (Derek, 2026-10-14), so switching never moves the page.
+     * Audio only keeps it too (the author, 2026-10-14), so switching never moves the page.
      */
     val stageAspect: Float get() = videoAspect.coerceIn(StageMinAspect, StageMaxAspect).coerceAtLeast(stageFloor)
     /**
@@ -971,7 +971,7 @@ class PlayerState(private val scope: CoroutineScope) {
 
     /**
      * The video in YouTube's own app (or the browser), from where it stopped: the way out when
-     * YouTube's bot check refuses Skipii's requests ([botCheck]).
+     * YouTube's bot check refuses Skipino's requests ([botCheck]).
      */
     fun openInYouTube(context: android.content.Context) {
         val item = current ?: return
@@ -1040,7 +1040,7 @@ class PlayerState(private val scope: CoroutineScope) {
 
     /**
      * The ruler has landed on [value]. While remembering, it becomes the remembered speed —
-     * unless it is 1× coming from another speed, which ends remembering (Derek: "until the
+     * unless it is 1× coming from another speed, which ends remembering (the author: "until the
      * user resets it back to 1×").
      */
     fun commitSpeed(value: Float) {

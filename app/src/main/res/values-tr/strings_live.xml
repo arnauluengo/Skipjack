@@ -19,8 +19,8 @@
     <string name="live_notify_me">Hatırlat</string>
     <string name="live_notify_me_long">Başlayınca hatırlat</string>
     <string name="live_notify_set">Hatırlatıcı kuruldu</string>
-    <string name="live_notify_note">MyTube saat %1$s olunca bildirim gönderir, oturum açık olsun ya da olmasın.</string>
-    <string name="live_notify_note_unknown">MyTube başladığında bildirim gönderir, oturum açık olsun ya da olmasın.</string>
+    <string name="live_notify_note">Skipino saat %1$s olunca bildirim gönderir, oturum açık olsun ya da olmasın.</string>
+    <string name="live_notify_note_unknown">Skipino başladığında bildirim gönderir, oturum açık olsun ya da olmasın.</string>
     <string name="live_notify_added">Başladığında bildirim alacaksın</string>
     <string name="live_notify_removed">Hatırlatıcı kaldırıldı</string>
     <string name="live_notify_allow">Hatırlatıcılar için bildirimlere izin ver</string>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Skipii — a Settings page, four directions</title>
+<title>Skipino — a Settings page, four directions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..900&family=Roboto+Flex:wght@400..900&display=swap" rel="stylesheet">
 <style>
@@ -152,8 +152,8 @@ svg{display:block;fill:currentColor;flex:none}
   linear-gradient(180deg,#2b2350 0%,#7b3f6e 40%,#e07a5f 64%,#f2b880 72%,#3a2a3f 73%,#1d1a2c 100%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px}
 .cap{display:flex;flex-direction:column;align-items:center}
 .cap span{color:#fff;font-weight:600;padding:1px 7px;line-height:1.35}
-.cap.Skipii span{background:rgba(8,8,10,.72)}
-.cap.Skipii span:first-child{border-radius:7px 7px 0 0}.cap.Skipii span:last-child{border-radius:0 0 7px 7px}
+.cap.Skipino span{background:rgba(8,8,10,.72)}
+.cap.Skipino span:first-child{border-radius:7px 7px 0 0}.cap.Skipino span:last-child{border-radius:0 0 7px 7px}
 .cap.Classic span{background:#000;font-family:'Roboto Mono',monospace;font-weight:500}
 .cap.Outline span{text-shadow:0 0 2px #000,0 0 2px #000,0 0 3px #000,0 0 4px #000}
 .cap.Androids span{background:rgba(0,0,0,.85);color:#ffe86b}
@@ -319,7 +319,7 @@ svg{display:block;fill:currentColor;flex:none}
 <div class="wrap">
   <div class="intro">
     <div>
-      <h1>Skipii — a real Settings page</h1>
+      <h1>Skipino — a real Settings page</h1>
       <p>Today every setting is a card in the account sheet: Language, Appearance, Player controls, Captions, Shorts, SponsorBlock. That works for six. It won't for thirty. Below: what Ledgii's settings page does, the categories I'd use, and <b>four directions</b>. The phones are live: tap categories, flip switches, pick a theme. They all share one set of settings, so a change in one shows in the others.</p>
     </div>
     <div class="tools"><span>Phone</span><button class="chip" data-act="sys:light">Light</button><button class="chip" data-act="sys:dark">Dark</button></div>
@@ -331,7 +331,7 @@ svg{display:block;fill:currentColor;flex:none}
     <div><b>Category tiles</b><p>21 dp corners, a 40 dp icon square, the title and a one-line summary, then a chevron. Tone separates them, no lines.</p></div>
     <div><b>Most used stays up front</b><p>Theme sits right on the front page, folded to one line that shows the current choice. It opens to the mode switch and preview cards.</p></div>
     <div><b>Inside a category</b><p>UPPERCASE <code>primary</code> group labels, one card per item. Sections fade up 35 ms apart. The developer card and version sit at the bottom.</p></div>
-    <div class="now"><b>Skipii now</b><p>Six cards stacked in the account sheet. No grouping and no summaries, so you have to scroll the whole sheet to find a setting.</p></div>
+    <div class="now"><b>Skipino now</b><p>Six cards stacked in the account sheet. No grouping and no summaries, so you have to scroll the whole sheet to find a setting.</p></div>
   </div>
 
   <div class="cats">
@@ -371,7 +371,7 @@ svg{display:block;fill:currentColor;flex:none}
       <div class="shot"><div class="frame"><div class="phone"><div class="screen oB" data-opt="B" data-page=""></div></div></div><div class="lab">Settings</div></div>
       <div class="shot"><div class="frame"><div class="phone"><div class="screen oB" data-opt="B" data-page="playback"></div></div></div><div class="lab">Playback</div></div>
       <div class="notes">
-        <div><b>Good at</b><ul><li>The most playful of the four, closest to Skipii's character.</li><li>The common changes (theme, Shorts on/off) take one tap from the front page.</li></ul></div>
+        <div><b>Good at</b><ul><li>The most playful of the four, closest to Skipino's character.</li><li>The common changes (theme, Shorts on/off) take one tap from the front page.</li></ul></div>
         <div><b>Watch out</b><ul><li>Every new category needs a tile designed for it, so it's the most work to grow.</li><li>Small previews have to stay readable at big font sizes.</li></ul></div>
         <div><b>Motion</b><p>The tile grows into the page (a container transform like the mini-player's morph). Back shrinks it into the tile again.</p></div>
       </div>
@@ -442,7 +442,7 @@ const CH_COL=["#c2410c","#0e7490","#7c3aed","#be185d"];
 
 const S={sysDark:matchMedia("(prefers-color-scheme: dark)").matches,theme:"Lilac Air",mode:"System",lang:"Phone's language",
  controls:"Playback pill",rememberSpeed:false,audioOnly:false,
- capShow:"Foreign",capLook:"Skipii",capSize:"Medium",capKept:["German","Spanish"],
+ capShow:"Foreign",capLook:"Skipino",capSize:"Medium",capKept:["German","Spanish"],
  sb:true,sbCats:{sponsor:"Skip",selfpromo:"Ask",interaction:"Ask",intro:"Show",outro:"Show",preview:"Show",music:"Off",filler:"Off"},
  shorts:true,bells:{"Veritasium":true,"Kurzgesagt – In a Nutshell":true,"Marques Brownlee":true,"Tom Scott":false},aTheme:false};
 let PREV=JSON.parse(JSON.stringify(S));
@@ -461,7 +461,7 @@ const CATS={
   groups:()=>[
    {rows:[{t:"cap"}]},
    {title:"Show captions",rows:[{t:"chips",k:"capShow",opts:[["Never","Never"],["Always","Always"],["Foreign","When it isn't in English"]]}]},
-   {title:"Look",rows:[{t:"chips",k:"capLook",title:"Style",opts:[["Skipii","Skipii"],["Classic","Classic"],["Outline","Outline"],["Androids","Android's"]]},{t:"chips",k:"capSize",title:"Size",opts:[["Small","Small"],["Medium","Medium"],["Large","Large"],["Huge","Huge"]]}]},
+   {title:"Look",rows:[{t:"chips",k:"capLook",title:"Style",opts:[["Skipino","Skipino"],["Classic","Classic"],["Outline","Outline"],["Androids","Android's"]]},{t:"chips",k:"capSize",title:"Size",opts:[["Small","Small"],["Medium","Medium"],["Large","Large"],["Huge","Huge"]]}]},
    {title:"Translated on your phone",rows:[{t:"kept"},{t:"note",text:"Each language is a ~30 MB download, kept for offline use. English is built in."}]},
   ]},
  sponsorblock:{name:"SponsorBlock",icon:"skip",sum:()=>S.sb?`On · skips ${sbCount("Skip")}, asks about ${sbCount("Ask")}`:"Off",
@@ -479,10 +479,10 @@ const CATS={
    {rows:[{t:"note",text:"Titles, descriptions and comments stay in the language they were written in."}]}]},
  notifications:{name:"Notifications",icon:"bell",sum:()=>`${Object.values(S.bells).filter(Boolean).length} channels with the bell on`,
   groups:()=>[{title:"New videos from",list:true,rows:Object.keys(S.bells).map((n,i)=>({t:"bell",name:n,i}))},
-   {rows:[{t:"note",text:"Skipii looks for new videos every 15 minutes. Ring the bell on any Subscribe button to add a channel."},{t:"link",icon:"open",title:"Android notification settings",line:"Sound, vibration, Do Not Disturb"}]}]},
- account:{name:"Account",icon:"person",sum:()=>"Derek · signed in with Google",
+   {rows:[{t:"note",text:"Skipino looks for new videos every 15 minutes. Ring the bell on any Subscribe button to add a channel."},{t:"link",icon:"open",title:"Android notification settings",line:"Sound, vibration, Do Not Disturb"}]}]},
+ account:{name:"Account",icon:"person",sum:()=>"the author · signed in with Google",
   groups:()=>[{rows:[{t:"acct"}]},{title:"Sync",rows:[{t:"warn"}]},{rows:[{t:"btn",label:"Sign out",icon:"logout"}]}]},
- about:{name:"About",icon:"info",sum:()=>"Skipii 0.5.80 · up to date",
+ about:{name:"About",icon:"info",sum:()=>"Skipino 0.5.80 · up to date",
   groups:()=>[{list:true,rows:[{t:"link",icon:"update",title:"Version 0.5.80",line:"Up to date · checked today"},{t:"link",icon:"news",title:"What's new",line:"Languages, captions, the bell"},{t:"link",icon:"open",title:"Source code on GitHub",line:"Report a problem or ask for a feature"}]},
    {title:"Credits",rows:[{t:"note",text:"Streams via NewPipe Extractor (GPLv3). Skip segments from SponsorBlock, CC BY-NC-SA 4.0. Themes shared with Ledgii."}]}]},
 };
@@ -515,7 +515,7 @@ function rowHTML(r){
   case "note": return `<div class="row note">${r.text}</div>`;
   case "cap": return `<div class="row col" style="padding:8px"><div class="capbox"><div class="cap ${S.capLook}" style="font-size:${capSizes[S.capSize]}px"><span>So the whole trick is</span><span>where you put the light</span></div></div></div>`;
   case "kept": return `<div class="row col"><div class="rt"><b>Kept on this phone</b></div><div class="chips">${S.capKept.length?S.capKept.map(l=>`<button class="ch x" data-act="kept:${l}">${l} ${ic("close",16)}</button>`).join(""):`<span class="note">Only English. Pick a language from the player's captions list to add one.</span>`}</div></div>`;
-  case "acct": return `<div class="row acct">${av(72)}<b>Derek</b><span>Signed in with Google</span></div>`;
+  case "acct": return `<div class="row acct">${av(72)}<b>the author</b><span>Signed in with Google</span></div>`;
   case "warn": return `<div class="row rowbtn"><div class="warn">${ic("warn",18)}<div>Full sync is on: likes, subscribes, Watch later and watch history go back to your account. Google treats unofficial apps as against its terms and can suspend accounts that use them.</div></div></div>`;
   case "btn": return `<div class="row rowbtn"><button class="pillbtn tap">${ic(r.icon,19)}${r.label}</button></div>`;
  }
@@ -529,11 +529,11 @@ function rA(p){
   return `${sbar()}<div class="a-head"><button class="ib" data-act="back">${ic("back")}</button><h1>${c.name}</h1></div><div class="scroll">${groupsHTML(c)}</div>`;}
  const tile=id=>{const c=CATS[id];return `<div class="tile tap" data-act="nav:${id}"><span class="ri">${ic(c.icon,22)}</span><div><b>${c.name}</b><span>${c.sum()}</span></div>${ic("chev",20)}</div>`};
  return `${sbar()}<div class="a-head"><button class="ib">${ic("back")}</button><h1>Settings</h1></div><div class="scroll">
-  <div class="a-acct tap" data-act="nav:account">${av(56)}<div><b>Derek</b><span>Signed in with Google · full sync</span></div><em>›</em></div>
+  <div class="a-acct tap" data-act="nav:account">${av(56)}<div><b>the author</b><span>Signed in with Google · full sync</span></div><em>›</em></div>
   <div class="a-card ${S.aTheme?"open":""}"><div class="hd tap" data-act="sw:aTheme"><b>Theme</b><i></i><em>${S.theme} · ${S.mode}</em>${ic("more",18)}</div>
    <div class="bd"><div>${seg("mode",["System","Light","Dark","AMOLED"])}${themeSwatches()}</div></div></div>
   ${["playback","captions","sponsorblock","shorts","notifications","language","about"].map(tile).join("")}
-  <p class="ver">Skipii · v0.5.80</p></div>`;
+  <p class="ver">Skipino · v0.5.80</p></div>`;
 }
 
 /* ── B · Bento ────────────────────────────────────────────────── */
@@ -547,7 +547,7 @@ function rB(p){
  const sbArt=`<div class="mini-sb">${S.sb?`<i style="left:6%;width:14%;background:#00d400"></i><i style="left:38%;width:9%;background:#ffff00"></i><i style="left:58%;width:6%;background:#cc00ff"></i><i style="left:84%;width:12%;background:#0202ed"></i>`:""}</div>`;
  return `${sbar()}<div class="b-top"><button class="ib tonal">${ic("back")}</button></div><div class="scroll">
   <h1 class="b-title">Settings</h1>
-  <div class="b-acct tap" data-act="nav:account">${av(48)}<div><b>Derek</b><span>Signed in with Google · full sync</span></div>${ic("chev",22)}</div>
+  <div class="b-acct tap" data-act="nav:account">${av(48)}<div><b>the author</b><span>Signed in with Google · full sync</span></div>${ic("chev",22)}</div>
   <div class="bento">
    <div class="bt em tap" style="grid-area:pb" data-act="nav:playback"><span class="ri">${ic("play",22)}</span><b>Playback</b><span>${S.controls}${S.rememberSpeed?" · speed kept":""}${S.audioOnly?" · audio only":""}</span><span class="grow"></span>${pbArt}</div>
    <div class="bt tap" style="grid-area:cap" data-act="nav:captions"><b>Captions</b><span>${capShowName(S.capShow)}</span><div class="mini-cap"><span>so the whole</span><span>trick is…</span></div></div>
@@ -565,7 +565,7 @@ function rB(p){
 const C_GROUPS=[["Watching",["playback","captions","sponsorblock","shorts"]],["Look & language",["appearance","language"]],["Alerts",["notifications"]],["",["about"]]];
 function cIndex(p){
  const q=(p.q||"").trim().toLowerCase();
- if(!q) return `<section class="grp"><div class="rows"><div class="row crow acc tap" data-act="nav:account">${av(40)}<div class="rt"><b>Derek</b><span>Signed in with Google · full sync</span></div></div></div></section>`+
+ if(!q) return `<section class="grp"><div class="rows"><div class="row crow acc tap" data-act="nav:account">${av(40)}<div class="rt"><b>the author</b><span>Signed in with Google · full sync</span></div></div></div></section>`+
   C_GROUPS.map(([t,ids])=>`<section class="grp">${t?`<h4>${t}</h4>`:`<h4>&nbsp;</h4>`}<div class="rows">${ids.map((id,i)=>{const c=CATS[id];return `<div class="row crow tap" data-act="nav:${id}"><span class="ri t${(i+(t.length))%3}">${ic(c.icon,21)}</span><div class="rt"><b>${c.name}</b><span>${c.sum()}</span></div></div>`}).join("")}</div></section>`).join("");
  const hits=[];
  const hl=s=>{const i=s.toLowerCase().indexOf(q);return i<0?s:s.slice(0,i)+"<mark>"+s.slice(i,i+q.length)+"</mark>"+s.slice(i+q.length)};
@@ -597,7 +597,7 @@ function rD(p){
  const id=p.page||"playback";
  return `<div class="d-home">${sbar()}<div class="hh"><b>Home</b>${av(36)}</div><div class="card"><i></i><s></s><s></s></div><div class="card"><i></i><s></s><s></s></div></div><div class="d-scrim"></div>
  <div class="d-sheet"><div class="handle"></div>
-  <div class="d-acct">${av(44)}<div><b>Derek</b><span>Signed in with Google</span></div><button class="pillbtn tap">${ic("logout",17)}Sign out</button></div>
+  <div class="d-acct">${av(44)}<div><b>the author</b><span>Signed in with Google</span></div><button class="pillbtn tap">${ic("logout",17)}Sign out</button></div>
   <div class="d-tabs hscroll">${DTABS.map(t=>`<button class="d-tab ${t==id?"on":""}" data-act="tab:${t}">${ic(CATS[t].icon,18)}${CATS[t].name}</button>`).join("")}</div>
   <div class="d-pages"><div class="d-body scroll">${groupsHTML(CATS[id])}</div></div>
  </div>`;

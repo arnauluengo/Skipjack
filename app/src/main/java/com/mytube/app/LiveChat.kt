@@ -774,7 +774,7 @@ private fun ChatComposer(state: LiveChatState) {
 }
 
 /**
- * The chat over the right edge of the fullscreen video (Derek: yes to chat in fullscreen): the newest messages on a
+ * The chat over the right edge of the fullscreen video (the author: yes to chat in fullscreen): the newest messages on a
  * dark fade, white words; touches pass through to the video.
  */
 @Composable

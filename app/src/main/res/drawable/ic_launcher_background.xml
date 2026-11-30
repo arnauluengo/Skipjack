@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MyTube's tile: warm red → orange, corner to corner, with a soft light across the top so it
-     doesn't read flat. The play sits in the foreground layer. -->
+<!-- Skipino's tile: violet → pink, corner to corner, with a soft light across the top. The play and its
+     aura ring sit in the foreground layer. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp"
@@ -11,17 +11,17 @@
                 android:startX="0" android:startY="0"
                 android:endX="108" android:endY="108"
                 android:type="linear"
-                android:startColor="#FFFF2D55"
-                android:endColor="#FFFF6A00" />
+                android:startColor="#FF7C4DFF"
+                android:endColor="#FFFF2D78" />
         </aapt:attr>
     </path>
     <path android:pathData="M0,0h108v108h-108z">
         <aapt:attr name="android:fillColor">
             <gradient
                 android:type="radial"
-                android:centerX="54" android:centerY="-10"
-                android:gradientRadius="74"
-                android:startColor="#33FFFFFF"
+                android:centerX="54" android:centerY="-8"
+                android:gradientRadius="78"
+                android:startColor="#2EFFFFFF"
                 android:endColor="#00FFFFFF" />
         </aapt:attr>
     </path>

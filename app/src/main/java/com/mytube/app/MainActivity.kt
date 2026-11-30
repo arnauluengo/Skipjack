@@ -133,7 +133,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Android 13+ rebuilds the window after a change in Settings › Apps › Skipii › Language too.
+        // Android 13+ rebuilds the window after a change in Settings › Apps › Skipino › Language too.
         AppLanguage.refresh()
         // One window at a time (one player, one video texture): a newer one closes the one before.
         // That's a bubble opened while the app is open, or the app opened from Home while it sits
@@ -507,7 +507,7 @@ fun MyTubeApp() {
                 search.submit(target.query)
                 openHistory = false; openDownloads = false; openPlaylist = null; openChannel = null; tab = Tab.Search
             }
-            // Never handed back to ACTION_VIEW: with Skipii as YouTube's default it would come straight back here.
+            // Never handed back to ACTION_VIEW: with Skipino as YouTube's default it would come straight back here.
             is LinkTarget.Web -> player.actionMessage = str(R.string.app_link_unsupported)
         }
     }
@@ -559,7 +559,7 @@ fun MyTubeApp() {
     val settingsAway by animateFloatAsState(if (settingsOpen) 1f else 0f, if (reduced) snap() else MoodiiSpatial(), label = "settingsAway")
 
     // Shorts (Shorts.kt) play on their own players: the app's video pauses on the way in and
-    // carries on, from the same spot in the mini-player, on the way out (Derek, 2026-10-28).
+    // carries on, from the same spot in the mini-player, on the way out (the author, 2026-10-28).
     // One progress turns the tab bar into the glass bar: 620 ms in, 460 ms out, both moving at once.
     val shortsMorph = remember { androidx.compose.animation.core.Animatable(if (tab == Tab.Shorts) 1f else 0f) }
     var resumeMain by rememberSaveable { mutableStateOf(false) }
@@ -953,7 +953,7 @@ fun MyTubeApp() {
             )
         }
         // A wide window has the rail for its tabs, so there the pill is only ever the open player's bar,
-        // centred on the screen as everywhere (Derek, 2026-11-02). It fades in as the player opens.
+        // centred on the screen as everywhere (the author, 2026-11-02). It fades in as the player opens.
         if (!tabletop && !tv && (!wide || (PlayerControls.inBar && showPlayer && !showFullscreen))) Box(Modifier.fillMaxSize()) {
         NavPill(
             selected = tab,
@@ -1016,7 +1016,7 @@ fun MyTubeApp() {
             with(density) { TabletopPlayer(player, foldTop = fold.start.toDp(), foldBottom = fold.endInclusive.toDp()) }
         }
 
-        // Settings comes forward as Moodii's pages do (Derek, 2026-11-02): a little scale and rise on Moodii's
+        // Settings comes forward as Moodii's pages do (the author, 2026-11-02): a little scale and rise on Moodii's
         // spatial spring while it fades in, so the app behind seems to recede (its tab bar and mini-player sink away).
         AnimatedVisibility(
             visible = settingsOpen,
@@ -1067,7 +1067,7 @@ fun MyTubeApp() {
             } else null
             VideoOptionsSheet(video, player, onDismiss = { optionsFor = null; optionsPlaylist = null }, remove = remove)
         }
-        // No taller than the comments panel opens (Derek): its top rests just under the video.
+        // No taller than the comments panel opens (the author): its top rests just under the video.
         player.playlistTarget?.let { video -> SaveToPlaylistSheet(player, video, maxHeight = maxHeight - panelRestTop(player)) }
         player.downloadTarget?.let { video -> DownloadSheet(video, player, onDismiss = { player.downloadTarget = null }) }
         // Confirmations ("Added to queue") when the full player isn't showing its own.

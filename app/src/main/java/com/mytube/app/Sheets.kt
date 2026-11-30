@@ -727,7 +727,7 @@ private val QueueEdgeZone = 56.dp
 private val QueueEdgeSpeed = 14.dp
 
 /**
- * Moving a row of the queue (Derek, 2026-11-19: "drag to rearrange isn't working"). The gesture is read on the LIST,
+ * Moving a row of the queue (the author, 2026-11-19: "drag to rearrange isn't working"). The gesture is read on the LIST,
  * never inside a row: a row changes slots as it's dragged, and a detector inside it saw its own node jump under the
  * finger. The held row is drawn at [offset] from its slot, which keeps it under the finger whatever slot it's in.
  */

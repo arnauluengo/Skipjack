@@ -63,7 +63,7 @@ import kotlinx.coroutines.launch
 private enum class DrawerTab { Queue, More, Channel }
 
 /**
- * Fullscreen's drawer (0.6.0; Derek approved section 5 of docs/design/skipii-2.html, gestures per Neon's spec): a swipe
+ * Fullscreen's drawer (0.6.0; the author approved section 5 of docs/design/skipino-2.html, gestures per Neon's spec): a swipe
  * up in the middle of the video brings it up without leaving landscape. Tabs: the queue (when there is one), More
  * videos, and the channel's own among them (when some are and some aren't). Dark glass as the overlay's cards; no
  * live blur (0.5.1). A tap plays the video (the queue's, from the queue); a long press queues it. Drag it down, tap

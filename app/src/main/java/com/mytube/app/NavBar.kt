@@ -97,7 +97,7 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 
 // Castii's floating stack: a nav pill capped at 328 dp, the mini-player 8 dp above it.
-// 62 dp (Derek, 2026-10-05): between Castii's 56 and Ledgii's 78. Tabs keep 50 dp targets.
+// 62 dp (the author, 2026-10-05): between Castii's 56 and Ledgii's 78. Tabs keep 50 dp targets.
 internal val NavHeight = 62.dp
 internal val NavWidth = 328.dp
 // 0.5.50: five tabs (Shorts); the active pill keeps about the width it had among four, so
@@ -105,13 +105,13 @@ internal val NavWidth = 328.dp
 private fun selectedTabWeight(tabs: Int) = if (tabs > 4) 3.5f else 2.2f
 /** Room kept on each side of the selected tab's icon + label before it switches to the short label. */
 private val TabLabelMargin = 8.dp
-// The open player's bar is compact (Derek, 2026-10-19: play pill ~60% of its first 161 dp,
+// The open player's bar is compact (the author, 2026-10-19: play pill ~60% of its first 161 dp,
 // the ±10 buttons tight beside it): it narrows from the tab bar's width as the player opens.
-// 0.5.32 (Derek, 2026-10-25: mockup A "Lift" in docs/design/player-bar-reach.html): a size up
+// 0.5.32 (the author, 2026-10-25: mockup A "Lift" in docs/design/player-bar-reach.html): a size up
 // and lifted off the tab bar's spot, so one thumb reaches it — 264×72, play 120×60, ±10 60,
 // its bottom 36 dp above the tab bar's.
 // 0.5.34: audio only on the left and the ⋮ key on the right (PlayerBar.kt), play dead centre.
-// 0.5.36 (Derek): 15% smaller at rest so opening it reads as a bigger change — 316×61, play
+// 0.5.36 (the author): 15% smaller at rest so opening it reads as a bigger change — 316×61, play
 // 102×51, ±10 51, side buttons 41 (the card, panels and scrub track keep their sizes).
 internal val PlaySlotWidth = 102.dp
 internal val SeekSlotWidth = 51.dp
@@ -121,9 +121,9 @@ internal val PlayerBarPadding = 5.dp
 private val BarGap = 4.dp
 internal val PlayerBarGap = 5.dp
 internal val CompactBarWidth = PlayerBarPadding * 2 + SideSlotWidth * 2 + SeekSlotWidth * 2 + PlaySlotWidth + PlayerBarGap * 4
-// 0.5.37 (Derek): 10% taller (row 67) and, under it, the progress hairline's 8 dp (mockup A "Inside" in
+// 0.5.37 (the author): 10% taller (row 67) and, under it, the progress hairline's 8 dp (mockup A "Inside" in
 // docs/design/player-bar-progress.html): 316×75 at rest.
-// 0.5.38 (Derek): as much room above the buttons as below them (their inset + the hairline's
+// 0.5.38 (the author): as much room above the buttons as below them (their inset + the hairline's
 // room): 8 dp on top, 316×83.
 internal val PlayerRowHeight = 67.dp
 internal val PlayerProgressRoom = 8.dp
@@ -155,7 +155,7 @@ private const val LiftOvershoot = 1.1f
 private const val BarBurstWindowMs = 700L
 
 /**
- * Castii's floating nav pill, which is also the open player's own bar (Derek, 2026-10-19:
+ * Castii's floating nav pill, which is also the open player's own bar (the author, 2026-10-19:
  * mockup A in docs/design/player-bar.html, without its next button and time label).
  *
  * Tabs: tonal surfaceVariant with a wide, very soft shadow; the active tab grows (weight
@@ -268,7 +268,7 @@ internal fun NavPill(
                 }
                 // Lifts off the tab bar's spot toward the thumb (a layer move, so touches follow
                 // it); the outline is redrawn every frame, so the shadow and clip follow the shape.
-                // A real, if soft, shadow in every state (Derek: the bar was white on white): full
+                // A real, if soft, shadow in every state (the author: the bar was white on white): full
                 // black here, as Android already scales elevation shadows right down.
                 .graphicsLayer {
                     val p = progress()
@@ -354,7 +354,7 @@ internal fun NavPill(
                         // Fade the pill by alpha of the same color (never toward Color.Transparent).
                         val pillColor by animateColorAsState(
                             // Full primary (not the pale container tone) so the selected tab stands
-                            // out clearly against the bar in light and dark (Derek, 2026-10-05).
+                            // out clearly against the bar in light and dark (the author, 2026-10-05).
                             if (active) c.primary else c.primary.copy(alpha = 0f),
                             if (reduced) snap() else tween(220, easing = Motion.Emphasized), label = "tabPill",
                         )

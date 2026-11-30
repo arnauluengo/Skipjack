@@ -1,6 +1,6 @@
-# Skipii 0.6.0 — merged plan (Claude + Neon)
+# Skipino 0.6.0 — merged plan (Claude + Neon)
 
-Derek approved sections 1, 2 (without DeArrow), 3 (five tabs kept), 5, 7, 8 of `skipii-2.html`, and asked that the
+the author approved sections 1, 2 (without DeArrow), 3 (five tabs kept), 5, 7, 8 of `skipino-2.html`, and asked that the
 Settings › Downloads page match the real Settings design. Neon wrote the UI spec; Claude checked it against the
 code and live YouTube. Where they differ, the decision and the reason are noted (**Changed**).
 
@@ -26,7 +26,7 @@ the stored segments. Audio-only downloads show the thumbnail (no frame ever arri
 
 **Rules.** Manual downloads stay until removed. Automatic ones (queue, first 5 of Watch later) respect the space
 limit (oldest automatic first) and, with "Delete after watching", go once watched (ended or ≥ 90%).
-**Changed:** Neon wanted the network rule to cover Shorts pre-loading too; Claude keeps Shorts as they are (Derek
+**Changed:** Neon wanted the network rule to cover Shorts pre-loading too; Claude keeps Shorts as they are (the author
 didn't ask, and Shorts would get slower on 5G).
 
 **UI** (Neon's numbers):
@@ -60,7 +60,7 @@ didn't ask, and Shorts would get slower on 5G).
 - **Changed:** "Shorts only in Subscriptions" as drawn was a no-op (Home never shows Shorts). It becomes GitHub #96's
   real ask: **"Shorts from subscriptions"** — a row of your subscriptions' Shorts on the Subscriptions page, shown even
   with the Shorts tab off; tap plays them in the Shorts pager (like a channel's Shorts). Default off. Signed-in only,
-  can't be checked without Derek's account.
+  can't be checked without the author's account.
 - **Watched** needs a new local list: `WatchedStore` (ids played to the end or past 90%, 2,000 kept). `ResumeStore`
   forgets finished videos, so it can't answer "watched".
 - `FeedList` stops paging on its own after 3 loads in a row that add nothing visible (Neon's catch), then shows

@@ -33,7 +33,7 @@ import java.time.temporal.ChronoUnit
 import java.util.concurrent.TimeUnit
 
 /*
- * Live streams (0.6.8; Derek approved all four steps of docs/design/live-streams.html, 2026-11-27).
+ * Live streams (0.6.8; the author approved all four steps of docs/design/live-streams.html, 2026-11-27).
  *
  * Watching: a live stream plays from YouTube's own HLS playlist (`StreamInfo.hlsUrl`; the DASH manifest's links are
  * refused ~45 s in without a PO token, probed 2026-11-27) with a live offset of three segments
@@ -182,7 +182,7 @@ private fun latinDigitsLocale(locale: java.util.Locale): android.icu.util.ULocal
 // ── Reminders ───────────────────────────────────────────────────────────────
 
 /**
- * "Notify me" on a scheduled stream (Derek: Skipii's own reminder, signed in or not). Kept in prefs "live_reminders"
+ * "Notify me" on a scheduled stream (the author: Skipino's own reminder, signed in or not). Kept in prefs "live_reminders"
  * (id → JSON) and fired by WorkManager at the start time ([LiveReminderWorker], unique work "live-reminder-<id>",
  * network required). At the time it asks YouTube ([LiveSchedule]): begun = a notification ("… is live"); moved later =
  * wait for the new time; not begun yet = look again every 90 s for up to 30 min, then say it's starting anyway.

@@ -313,7 +313,7 @@ internal fun fromSlider(slider: Float): Float {
 
 /**
  * One swipe over this share of the screen's height runs the whole range. 0.5.58 used the full
- * height: top to bottom took two full swipes (Derek, 2026-10-29). Kept between [RangeMin] and
+ * height: top to bottom took two full swipes (the author, 2026-10-29). Kept between [RangeMin] and
  * [RangeMax] so a short pane isn't twitchy and a tablet doesn't need an arm sweep (#88).
  */
 private const val SwipeRangeShare = 0.4f
@@ -407,7 +407,7 @@ fun Modifier.fullscreenGestures(
 }
 
 /* ---------------------------------------------------------------------------------------------
- * The Morph stack (GitHub #88; Neon's design, approved by Derek 2026-11-24, docs/design/morph-stack-neon.html).
+ * The Morph stack (GitHub #88; Neon's design, approved by the author 2026-11-24, docs/design/morph-stack-neon.html).
  * Ten slots in a column a third of the way in from the side being swiped (34% / 66% of the width), no box.
  * The slot at the level grows from a 7 dp dot into a 28 × 10 capsule in step with the finger; the top
  * one is 36 × 12 with a sheen; the number rides above it; a 44 dp badge sits underneath (volume: a

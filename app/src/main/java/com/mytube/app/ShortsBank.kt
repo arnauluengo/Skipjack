@@ -29,7 +29,7 @@ import org.schabi.newpipe.extractor.stream.StreamInfo
 import java.io.File
 
 /**
- * The Shorts bank (0.5.51, Derek, 2026-10-29: "always keep 10 shorts in memory even when the
+ * The Shorts bank (0.5.51, the author, 2026-10-29: "always keep 10 shorts in memory even when the
  * app is closed … once a short that's saved has been viewed the app forgets it and loads more").
  *
  * RAM doesn't outlive the app (Android drops it whenever the app is closed or killed), so the

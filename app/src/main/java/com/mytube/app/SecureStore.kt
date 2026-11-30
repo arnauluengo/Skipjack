@@ -61,7 +61,7 @@ class SecureStore(context: Context, name: String) {
 
     private companion object {
         const val KEYSTORE = "AndroidKeyStore"
-        const val ALIAS = "skipii_account"
+        const val ALIAS = "skipino_account"
         const val TRANSFORMATION = "AES/GCM/NoPadding"
         const val IV_BYTES = 12
     }

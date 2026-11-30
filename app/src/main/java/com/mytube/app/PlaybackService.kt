@@ -160,7 +160,7 @@ class PlaybackService : MediaSessionService() {
             return
         }
         // Swiping the app away from Recents pauses and ends the session, playing or not
-        // (Derek, 2026-10-10; it used to keep playing). onDestroy saves the resume point.
+        // (the author, 2026-10-10; it used to keep playing). onDestroy saves the resume point.
         AppLog.i("MyTube", "task removed: pausing and stopping")
         pauseAllPlayersAndStopSelf()
     }
@@ -512,7 +512,7 @@ private class DecoderStepDown(
  * video starts, the playback ping (it joins watch history); while it plays, watch-time pings
  * at 10, 20 and 30 s and then every 40 s, plus on pause, seek and moving on, each carrying
  * the stretches played since the last one. YouTube builds its recommendations on watch time;
- * with only the start ping, every video looked abandoned at 0 s (Derek, 2026-10-10: Home's
+ * with only the start ping, every video looked abandoned at 0 s (the author, 2026-10-10: Home's
  * suggestions were worse than the app's). In the service, so background audio counts too.
  */
 @OptIn(UnstableApi::class)

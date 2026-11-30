@@ -46,7 +46,7 @@ class DiagnosticsTest {
     @Test
     fun theOpenedVideoNeverFolds() {
         val lines = listOf(
-            "11-24 20:59:42.278 I SkipiiTime: open wAvbaRzvvsQ",
+            "11-24 20:59:42.278 I SkipinoTime: open wAvbaRzvvsQ",
             "11-24 20:59:48.620 W bot check for 1YxlQHCLxU8; giving up",
             "11-24 20:59:49.000 W bot check for wAvbaRzvvsQ; giving up",
             "11-24 20:59:50.000 W bot check for ay-8BmdLKuk; giving up",

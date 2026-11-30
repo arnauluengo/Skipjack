@@ -38,13 +38,13 @@ import androidx.core.view.WindowInsetsControllerCompat
  * Decides the activity's orientation, YouTube-style:
  *  - Only the open player may rotate; tabs and the mini-player stay portrait.
  *  - With the player open, it follows the phone (and the system rotation lock), but never
- *    upside down: USER, not FULL_USER, which allowed reverse portrait (Derek, 2026-10-10).
+ *    upside down: USER, not FULL_USER, which allowed reverse portrait (the author, 2026-10-10).
  *  - The fullscreen button forces landscape even while the phone is upright, and lets go
  *    once the phone is physically turned, so turning it back later exits naturally. The
  *    exit button does the mirror image.
  *  - Split screen (any multi-window mode) gets a pane, not the phone: locking the orientation
  *    there only letterboxed the app into a grey-barred box when the pane was wider than tall
- *    (Derek, 2026-10-23). It asks for nothing and lays out in the pane's own shape, and
+ *    (the author, 2026-10-23). It asks for nothing and lays out in the pane's own shape, and
  *    fullscreen fills the pane: on by itself in a wide pane (as turning the phone does), and
  *    the button / swipe up / Back toggle it either way.
  *  - A vertical video (taller than wide; GitHub issues #20/#22) goes fullscreen UPRIGHT: the
@@ -63,7 +63,7 @@ import androidx.core.view.WindowInsetsControllerCompat
  *    and from the cover screen to the open one.
  *  - Leaving landscape fullscreen (swipe down, the button, Back) holds the player upright for
  *    [ExitRotationHoldMs] whatever the phone does: the phone is still sideways at that moment, and
- *    it used to turn straight back into fullscreen before it could be turned upright (Derek,
+ *    it used to turn straight back into fullscreen before it could be turned upright (the author,
  *    2026-11-26). Going fullscreen again on purpose (button / swipe up) ends the hold.
  */
 @Stable
@@ -236,7 +236,7 @@ fun SystemBarsHidden(hidden: Boolean) {
 }
 
 /**
- * Picture-in-picture (Derek, 2026-10-10): the button beside the quality pill shrinks the app
+ * Picture-in-picture (the author, 2026-10-10): the button beside the quality pill shrinks the app
  * into a floating window that shows only the video; its play/pause come from the media
  * session. Expanding the window brings the player back; closing it pauses, as YouTube does.
  */

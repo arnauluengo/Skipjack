@@ -86,7 +86,7 @@ import kotlin.math.abs
  * The speed ruler (0.5.34: shown inside the player's bar, PlayerBar.kt, picked from its tools):
  * the speed in large type, a ruler dial to flick through 0.5–3× (every 0.05× is a step; it lands
  * on one), "Remember for every video" and a 1× reset. Approved mockup: docs/design (Drive)
- * "Skipii - Speed and Audio Only, Option B v2". [inBar]: no card of its own, on the bar's tone.
+ * "Skipino - Speed and Audio Only, Option B v2". [inBar]: no card of its own, on the bar's tone.
  */
 @Composable
 internal fun SpeedPanelContent(state: PlayerState, inBar: Boolean = false) {

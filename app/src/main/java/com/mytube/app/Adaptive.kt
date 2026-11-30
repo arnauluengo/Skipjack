@@ -20,7 +20,7 @@ import androidx.window.layout.FoldingFeature
 import androidx.window.layout.WindowInfoTracker
 
 /**
- * Big screens (Derek picked "Rail 3", with the Fold's pages swapped — option B — on 2026-11-02;
+ * Big screens (the author picked "Rail 3", with the Fold's pages swapped — option B — on 2026-11-02;
  * docs/design/large-screens-rail.html and large-screens-rail3-fold.html). A window [wide] enough
  * gets the tab rail on the left, grids, and the two-pane player. On an open book-style foldable
  * the player splits at the fold ([foldX]); half open on a table ([tabletopY]) the video takes the

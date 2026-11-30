@@ -28,7 +28,7 @@ class Release060Test {
     }
 
     @Test fun everyMenuParamIsOneWeCanMake() {
-        // Every option of the Type / Duration / Upload date / Prioritize groups the menu offers that Skipii uses.
+        // Every option of the Type / Duration / Upload date / Prioritize groups the menu offers that Skipino uses.
         val offered = HashMap<String, String>()
         fixture("search.json").walk { key, obj ->
             if (key == "searchFilterRenderer") {

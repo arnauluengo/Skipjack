@@ -158,10 +158,10 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.Animatable
 
-// Shorts (0.5.50, Derek, 2026-10-28; a Shorts tab was first proposed by essopsp in PR #10).
+// Shorts (0.5.50, the author, 2026-10-28; a Shorts tab was first proposed by essopsp in PR #10).
 // A full-bleed vertical feed on its own players: the app's video pauses while it's open and
 // comes back when it's left. Entering it turns the tab bar into a dark frosted-glass bar —
-// ‹ on its own, then Like · Comments · Share · channel (tap to subscribe) — Derek's mockup.
+// ‹ on its own, then Like · Comments · Share · channel (tap to subscribe) — the author's mockup.
 
 /** The glass bar: 50 dp tall, ‹ 50 + 8 + the pill 236, centred; its bottom is the tab bar's. */
 internal val GlassHeight = 50.dp
@@ -250,7 +250,7 @@ object ShortsSetting {
  * this one and the two after, each on its own page's TextureView. The short on screen always
  * comes first: only once it has [LeadMs] loaded ahead do the next two load their first
  * [PreviewMs] (so a swipe lands on a short already showing its first frame and ready to play),
- * and each loads in full once every short before it has (Derek, 2026-10-28: "if the current
+ * and each loads in full once every short before it has (the author, 2026-10-28: "if the current
  * video is fully loaded, start loading the next"). Links for the next [LinksAhead] are fetched
  * ahead of all that. Shorts loop.
  *
@@ -461,7 +461,7 @@ class ShortsState(context: Context, private val scope: CoroutineScope) {
     /**
      * The tab closed: everything stops at once; the feed and the spot stay. The players go after
      * the bar has turned back into tabs, one a frame: releasing an ExoPlayer blocks until its
-     * decoder is shut, and releasing four on the tap froze the ‹ button on the phone (Derek,
+     * decoder is shut, and releasing four on the tap froze the ‹ button on the phone (the author,
      * 2026-10-29; the Back gesture hid it behind the system's own animation). The player of the
      * short it will reopen on stays, paused, so reopening is instant too ([prewarm]).
      */
@@ -1332,7 +1332,7 @@ fun ShortsScreen(
 }
 
 /**
- * Home on a wide window (Rail 3, Derek: Shorts must not take a big shelf): one card the size of a video
+ * Home on a wide window (Rail 3, the author: Shorts must not take a big shelf): one card the size of a video
  * card, the next three shorts side by side in it, and who made them. A tap opens the Shorts tab on the
  * first of them.
  */
@@ -1653,14 +1653,14 @@ private class Confetto(val color: Color, val round: Boolean, val angle: Float, v
 private val ThumbSize = 104.dp
 /**
  * The thumb's centre sits this far above the tap, so the finger that tapped doesn't cover it
- * (Derek, 2026-11-03: at the tap itself it hid under his fingertip). Its glyph's bottom edge
+ * (the author, 2026-11-03: at the tap itself it hid under his fingertip). Its glyph's bottom edge
  * then clears the touch by ~64 dp, past the fingertip's own reach above the contact point.
  */
 private val ThumbAboveFinger = 96.dp
 /** Kept at least this far from the page's top when the tap is near it. */
 private val ThumbTopMargin = 24.dp
 
-// Derek picked "B · Confetti" in docs/design/shorts-double-tap.html (2026-11-03); these are its
+// the author picked "B · Confetti" in docs/design/shorts-double-tap.html (2026-11-03); these are its
 // numbers, in dp (the mockup drew 0.72 px per dp).
 private const val ThumbMs = 1100
 private const val ConfettiCount = 16
@@ -1829,7 +1829,7 @@ private fun ShortsProblem(message: String, onRetry: () -> Unit) {
 // ── The glass bar ───────────────────────────────────────────────────────────
 
 /**
- * The tab bar's Shorts form (Derek's mockup, 2026-10-28): it splits into ‹ and a pill of dark
+ * The tab bar's Shorts form (the author's mockup, 2026-10-28): it splits into ‹ and a pill of dark
  * frosted glass, both shrinking to 50 dp, while the tabs drop out (NavPill) and the buttons pop
  * in. All of it follows one [progress] (0 tabs, 1 glass), read in draw and layer lambdas only.
  *
@@ -1904,7 +1904,7 @@ fun ShortsBar(
                 Icon(ShareGlyph, contentDescription = null, tint = Ink, modifier = Modifier.size(23.dp).optical(Mass.share, 23.dp))
             }
             GlassSlot(g, g.toolCenterX(3), slot, progress, piece = { g.right(it) }, follow = onPill, appear = tool(3), enabled = live, description = stringResource(R.string.shorts_channel), onClick = shorts::toggleChannelMenu) {
-                // The channel as drawn (no optical nudge: Derek, 2026-10-28), its badge + / ✓.
+                // The channel as drawn (no optical nudge: the author, 2026-10-28), its badge + / ✓.
                 Box(Modifier.size(30.dp)) {
                     ChannelAvatar(details?.item?.avatar, details?.item?.channel.orEmpty(), size = 30)
                     if (Account.signedIn && account != null) {
@@ -2093,7 +2093,7 @@ private fun ShortsState.framesUnder(origin: Offset, size: Size) = glassFrames.ma
 private val MenuTint = Color(0xFF252525).copy(alpha = 0.62f)
 
 /**
- * The channel button's card (Derek, 2026-10-29: "two options, one to subscribe, one to go to the
+ * The channel button's card (the author, 2026-10-29: "two options, one to subscribe, one to go to the
  * channel"): the same dark frosted glass as the bar, rising from the button, its right edge on
  * the pill's. The channel's name, then Subscribe / Unsubscribe and Go to channel. A tap anywhere
  * else, Back or the next short closes it. [bottom] is the glass bar's top plus a gap.
@@ -2116,7 +2116,7 @@ fun ShortsChannelMenu(shorts: ShortsState, bottom: Dp, onChannel: (String) -> Un
     BoxWithConstraints(Modifier.fillMaxSize()) {
         // Outside the card: any touch only closes it (the short underneath doesn't see it). A layer
         // BEHIND the card, not around it: around it, it saw the card's own taps first and closed
-        // the card on touch-down, so Subscribe / Go to channel never got their tap (Derek, 2026-10-29).
+        // the card on touch-down, so Subscribe / Go to channel never got their tap (the author, 2026-10-29).
         if (open) {
             Box(
                 Modifier.fillMaxSize().pointerInput(Unit) {
@@ -2268,10 +2268,10 @@ private val CheckGlyph = glyph("ShortsCheck", "M5 12.6l4.6 4.6L19.2 7.4", stroke
 
 /**
  * Where each glyph's weight sits in its 24-unit box (centroid of its filled silhouette, measured
- * at 480 px). Centring that point instead of the box is what makes them look centred (Derek,
+ * at 480 px). Centring that point instead of the box is what makes them look centred (the author,
  * 2026-10-28); the comment bubble goes only halfway (his call). The open ‹ is read as the
  * triangle it outlines, so it uses that triangle's centroid (tip 6.1, ends 16.4 with the round
- * caps); its stroke's own centroid left it looking shifted right (Derek, 2026-10-29).
+ * caps); its stroke's own centroid left it looking shifted right (the author, 2026-10-29).
  */
 private object Mass {
     val back = Offset(12.97f, 11.97f)
