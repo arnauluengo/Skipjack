@@ -11,8 +11,9 @@ no ad SDK, no analytics.
 > MyTube is a personal fork of **[Skipii](https://github.com/deciocrytek/Skipii)** by
 > [Decio](https://github.com/deciocrytek). All credit for the app belongs to him and Skipii's
 > contributors — this fork renames it, changes a few defaults and adds a sleep timer, multiple
-> accounts, on-video controls, "download all" for playlists and a few other things people asked
-> for. Licensed GPL-3.0, like upstream.
+> accounts, on-video controls, "download all" for playlists, channel blocking, translation and a
+> few other things people asked for. [What MyTube changes](docs/features-mytube.md) lists them
+> with the files involved. Licensed GPL-3.0, like upstream.
 
 ## Install
 

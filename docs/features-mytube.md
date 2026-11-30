@@ -1,0 +1,83 @@
+# What MyTube changes from Skipii
+
+Skipii is the app this fork is built on; everything it could do, MyTube still does. This page is
+for whoever works on the code next: what this fork adds, and where each piece lives.
+
+MyTube is Skipii 0.6.9 with the package renamed to `com.mytube.app` (so both apps can be installed
+side by side) and the app id, launcher icon, TV banner and strings rebranded. Upstream's own
+updater (which points at Skipii's releases) is replaced by one for this fork's releases.
+
+## Player
+
+- **Controls on the video by default** (`PlayerControls`, `PlaybackModes.kt`): the portrait player
+  draws the fullscreen-style overlay instead of the morphing bottom bar. The video's settings
+  (quality, speed, captions, audio track, audio only, PiP, sleep timer) are one `SettingsDrop` card
+  behind the ⋮ key, shared with fullscreen's gear.
+- **Sleep timer** (`SleepTimer`, `PlaybackService.kt`): lives in the service so background audio
+  stops too; 15/30/45/60 minutes or the end of the video, and the last four seconds fade the volume
+  down. Rows in the settings card (`SleepRows`) and a panel on TV (`TvPanel.Sleep`).
+- **Ambient light** (`Ambient.kt`, on by default): the open player's background wash takes the
+  video's average colour. One small frame is read from `SharedVideoTexture.shown` every 1.2 s; the
+  brightness/saturation are clamped so it reads on light and dark themes, and it animates
+  (`animateColorAsState`) instead of jumping. Switch in Settings › Appearance.
+- **Comments beside the video** (fullscreen): `PlayerState.fullscreenComments` + `CommentsColumn`
+  (`Comments.kt`) draw a Twitch-like pane over the picture's right edge; the overlay's Comments
+  tile opens it (and the chat tile closes it, so the two never overlap). The portrait overlay has
+  the same tile, opening the usual comments panel.
+- **Dislike counts**: `Dislikes.kt` asks Return YouTube Dislike
+  (`returnyoutubedislikeapi.com/votes?videoId=`), throttled to one request at a time and cached for
+  the run; the count sits on the dislike pill (`displayDislikes`, `PlayerState`).
+- **Video quality setting** (Settings › Playback): `QualityPreference.height`, the same pref the
+  player's quality list writes; changes the open video too (`PlayerState.setQuality`).
+- **Translate a video's title and description**: `PlayerState.translateDescription()` detects the
+  language with ML Kit's `TextLanguage` (`Captions.kt`), downloads the model on first use
+  (`CaptionTranslator`) and translates the title, then the description in pieces (`textPieces`).
+  The Translate pill appears in the action row only when the video is in another language.
+- **Copy the description / whole transcript** (`CopyAction`, `UiKit.kt`).
+- **Open in YouTube** on any card's long-press menu.
+
+## Feeds and lists
+
+- **Block a channel** (`FeedFilters.mutedChannels` + `blockChannel`): reachable from a video's
+  long-press menu, a Short's channel card and a channel page's header. Its videos are left out of
+  Home, Subscriptions, search results (videos and the channel itself), More videos, the
+  subscriptions' Shorts row and the TV/wide lists. The list lives in **Your feed** (the filter
+  button on Home), one tap to unblock. Not filtered: the Shorts feed itself (its items carry no
+  channel until their details load) and your own History / Watch later.
+- **"Not interested" / "Don't recommend channel" that stick** (`Dismissed`, `Feeds.kt`): they apply
+  on the phone first (and are kept in prefs `dismissed`, so a restart doesn't bring the card back),
+  then tell YouTube when the card carried its feedback tokens. The note has an Undo. They are
+  offered on every card, not only on signed-in ones.
+- **Mark as watched / unwatched** (`WatchedStore.unmark`, the long-press menu). "Hide watched",
+  Watch later's filter and Downloads' watched cleanup follow.
+- **Download all** on a playlist page (and on Watch later / Liked): one quality for the list,
+  `Downloads.requestAll` saves and schedules once, and every page is added as it loads.
+- **Remove all downloads**: the broom in Downloads' header, with a confirmation that says how much
+  space it frees (each row's bytes go after the Undo window, as a single removal does).
+- **Home topics** (`curatedChips`, `Screens.kt`): All, Recently updated, the first two topics
+  YouTube sent, New to you.
+
+## Accounts and the app itself
+
+- **Several Google accounts** (`Account.kt`): an encrypted list of sessions (`SecureStore` key
+  `sessions`), `activeId`, `revision`; `switchTo()` rebuilds the feeds, library and player state
+  (MainActivity watches `Account.revision`). The switcher is `AccountSwitcherSheet` (`SignIn.kt`),
+  opened by double-tapping the avatar or from Settings › Account.
+- **Own releases and in-app updates**: `AppUpdate.RELEASES_URL` points at
+  `api.github.com/repos/arnauluengo/MyTube/releases`; releases are published by
+  `scripts/publish-apk.sh` (tag `v<versionName>`, asset `MyTube.apk`) with notes from
+  `CHANGELOG.md`. **Every release must be signed with the same key** or Android refuses to install
+  it over the app.
+- **Launcher shortcuts** (`res/xml/shortcuts.xml`, the `shortcut` intent extra): Search,
+  Downloads, Shorts.
+- **Strings**: `scripts/check-strings.sh` checks every translation has every name and the same
+  placeholders; the CI workflow runs it, the unit tests and `assembleDebug`.
+- No upstream developer card, and problem reports go through the share sheet (`DeveloperEmail` is
+  empty).
+
+## Not here, on purpose
+
+- **No dislike count toggle, no ads, no analytics.** The only third-party calls are SponsorBlock's
+  segments and Return YouTube Dislike's count (the video id and nothing else) and ML Kit, which
+  runs on the phone.
+- **No self-hosted sync / Chromecast.** Both are big; see `docs/backlog-mytube.md`.

@@ -1358,3 +1358,17 @@ motion standard) and the approved mockup `docs/design/mockup.html` (open in a br
    playing (`keepScreenOn` from isPlaying); player wake mode NETWORK.
    Measure with `adb logcat -s SkipiiTime:I` (open → details → first frame → quality changes).
 7. Downloads (audio-only mode ✅ 0.5.20, captions ✅ 0.5.75).
+
+## MyTube fork (this repository)
+
+Skipii 0.6.9 renamed to MyTube (`com.mytube.app`) with the changes in `docs/features-mytube.md`:
+on-video controls by default, sleep timer (fades out), several Google accounts, Home topic chips
+curated, channel blocking that applies to search and More videos too, "not interested" kept on the
+phone (`Dismissed`), dislike counts (Return YouTube Dislike), ambient light, comments beside the
+video in fullscreen, comment/description/title translation (ML Kit), mark watched by hand, copy
+description/transcript, download all on playlists, remove all downloads, TV sleep timer, launcher
+shortcuts and this fork's own in-app updater (`AppUpdate.RELEASES_URL`).
+
+Releases: `scripts/publish-apk.sh` (tag `v<versionName>`, asset `MyTube.apk`, notes from
+`CHANGELOG.md`). Always sign with the same key (this machine's debug keystore). Release builds take
+~16 minutes here (R8 under swap); `./gradlew assembleDebug` ~4 minutes.
