@@ -10,6 +10,11 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.6.1
+
+### Improved
+- **Ambient light, redone the way the "Ambient Light for YouTube" extension does it**: a tiny copy of the **whole** picture (not a strip), scaled up across the page so the scaling is the blur, a little more saturated, with the previous frame blended underneath so colour changes glide. It updates with the video — up to **30 frames a second**, slowing only if reading a frame turns out to cost too much — instead of once a second. And a wash of the page colour over it keeps the title readable.
+
 ## 1.6.0
 
 ### New

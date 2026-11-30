@@ -3,30 +3,48 @@ package com.mytube.app
 import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Bitmap
-import android.graphics.Color
+import android.os.SystemClock
+import android.view.TextureView
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 
 /**
- * Ambient light (Appearance): the open player's page is washed with the video itself — a tiny frame of its
- * lower edge, stretched and blurred by the scaling, so the background takes the picture's colours and follows
- * them as it plays (like YouTube's ambient mode and the browser extensions). One 32 px frame a second; the
- * picture on screen is never touched.
+ * Ambient light (Appearance), the way the "Ambient Light for YouTube" extension does it: a tiny copy of the
+ * WHOLE video, drawn across the page and scaled up so the bilinear filtering becomes the blur — it follows the
+ * picture as it plays (every frame the decoder draws, up to 30 a second; slower if reading a frame is costly).
+ * The picture on screen is never touched; a copy 32×18 pixels big is all that changes.
  */
 object Ambient {
+    private const val TAG = "MyTube"
     private var prefs: SharedPreferences? = null
     var on by mutableStateOf(true)
         private set
-    /** The lower band of the last frame, already tiny: drawn stretched, so it reads as a blur. Null until one is read. */
+
+    /** Read into every time; a fresh copy is kept below (a bitmap the GPU already uploaded may not refresh). */
+    private val scratch = Bitmap.createBitmap(32, 18, Bitmap.Config.ARGB_8888)
+
+    /** The last frame, as the page draws it; null on a new video until its own first frame. */
     var image by mutableStateOf<ImageBitmap?>(null)
         private set
-    /** Its average colour (opaque ARGB), 0 until a frame is read; for the status strip and fallbacks. */
-    var tint by mutableIntStateOf(0)
+    /** The frame before it: drawn under [image] so changes glide (the extension's "smooth motion"). */
+    var previous by mutableStateOf<ImageBitmap?>(null)
         private set
+
+    /** The open player is on screen with its picture: sample only then. */
+    @Volatile var sampling = false
+
+    /** A little more colour than the video has, as the extension does, so the wash is a wash and not mud. */
+    val filter: ColorFilter = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(1.7f) })
+
+    private var lastAt = 0L
+    /** At least this long between reads: 33 ms (30 a second), longer when a read turns out to be costly. */
+    private var gapMs = 33L
 
     fun init(context: Context) {
         val p = context.getSharedPreferences("appearance", Context.MODE_PRIVATE).also { prefs = it }
@@ -39,45 +57,44 @@ object Ambient {
         if (!value) clear()
     }
 
-    /** A new video: the wash starts over instead of the last one's lingering. */
+    /** A new video: no blur until its own first frame. */
     fun clear() {
         image = null
-        tint = 0
+        previous = null
+        lastAt = 0L
     }
 
-    /**
-     * Reads one small frame and keeps its lower band (the colour under the picture's edge, which is what the
-     * eye sees below the video). Main thread; does nothing when there's no picture yet.
-     */
-    fun sample() {
+    private fun keep(bitmap: ImageBitmap) {
+        previous = image
+        image = bitmap
+    }
+
+    /** A frame was drawn by [view] (from the TextureView's own callback): keep the blur up to date. */
+    fun onFrame(view: TextureView) {
+        if (!sampling || !on) return
+        val now = SystemClock.uptimeMillis()
+        if (now - lastAt < gapMs) return
+        lastAt = now
+        val started = SystemClock.uptimeMillis()
+        val ok = runCatching { view.getBitmap(scratch) }.getOrNull() != null && view.isAvailable
+        val cost = SystemClock.uptimeMillis() - started
+        // Reading a frame should cost a fraction of the gap; if it doesn't, slow down rather than drop frames.
+        gapMs = (cost * 3).coerceIn(33L, 150L)
+        if (!ok) return
+        // A new bitmap each time: a reused one is already a GPU texture and wouldn't refresh.
+        keep(scratch.copy(Bitmap.Config.ARGB_8888, false).asImageBitmap())
+    }
+
+    /** Fallback while nothing draws (a still frame, a view that never reported): reads the shown view now. */
+    fun sampleNow() {
         val view = SharedVideoTexture.shown ?: return
-        if (!view.isAvailable || view.width <= 0 || view.height <= 0) return
-        val w = 32
-        val h = (w * view.height / view.width).coerceIn(12, 32)
-        val full: Bitmap = runCatching { view.getBitmap(w, h) }.getOrNull() ?: return
-        val band: Bitmap
-        try {
-            // The lower 40%: the part of the picture that sits just above the page.
-            val top = (full.height * 0.6f).toInt().coerceIn(0, full.height - 1)
-            band = Bitmap.createBitmap(full, 0, top, full.width, full.height - top)
-        } finally {
-            full.recycle()
+        if (!sampling || !on || !view.isAvailable) return
+        lastAt = SystemClock.uptimeMillis()
+        val ok = runCatching { view.getBitmap(scratch) }.getOrNull() != null
+        if (!ok) {
+            AppLog.w(TAG, "ambient: no frame could be read")
+            return
         }
-        var r = 0L
-        var g = 0L
-        var b = 0L
-        var n = 0
-        for (y in 0 until band.height) for (x in 0 until band.width) {
-            val p = band.getPixel(x, y)
-            r += Color.red(p); g += Color.green(p); b += Color.blue(p); n++
-        }
-        if (n == 0) return
-        val hsv = FloatArray(3)
-        Color.colorToHSV(Color.rgb((r / n).toInt(), (g / n).toInt(), (b / n).toInt()), hsv)
-        // A touch more colour and never pitch black: a wash, not a hole.
-        hsv[1] = (hsv[1] * 1.25f).coerceAtMost(1f)
-        hsv[2] = hsv[2].coerceIn(0.16f, 0.7f)
-        tint = Color.HSVToColor(hsv)
-        image = band.asImageBitmap()
+        keep(scratch.copy(Bitmap.Config.ARGB_8888, false).asImageBitmap())
     }
 }

@@ -210,14 +210,20 @@ fun PlayerScreen(
 
     val pageColor = c.surface
     val miniColor = c.surfaceContainerHighest
-    // Ambient light (Appearance): the page is washed with the video itself (a tiny, stretched frame of its lower
-    // edge), sampled once a second while it's open.
+    // Ambient light (Appearance): a tiny copy of the whole video, blurred by the scaling and drawn across the page;
+    // it follows every frame the decoder draws (Ambient.onFrame, up to 30 a second). The loop is only a fallback
+    // for a still picture or a view that never reports.
     LaunchedEffect(item.id) { Ambient.clear() }
     LaunchedEffect(state.expanded, Ambient.on, AudioOnly.enabled) {
-        if (!Ambient.on || !state.expanded || AudioOnly.enabled) return@LaunchedEffect
-        while (true) {
-            Ambient.sample()
-            kotlinx.coroutines.delay(900)
+        Ambient.sampling = Ambient.on && state.expanded && !AudioOnly.enabled
+        if (!Ambient.sampling) return@LaunchedEffect
+        try {
+            while (true) {
+                if (Ambient.image == null) Ambient.sampleNow()
+                kotlinx.coroutines.delay(2_000)
+            }
+        } finally {
+            Ambient.sampling = false
         }
     }
     Box(
@@ -242,28 +248,42 @@ fun PlayerScreen(
                 val p = morph.progress.value
                 // Opaque throughout: at the small end it IS the mini-player card (same color).
                 drawRect(lerpColor(miniColor, pageColor, ramp(p, 0f, 0.6f)))
-                // Ambient light: the video's own lower edge, stretched (so it reads as a blur) and faded into the
-                // page before the title. Dark pages take less of it, so the words stay white.
+                // Ambient light, the extension's way: the whole picture, 32x18, drawn over the area and scaled up
+                // (bilinear = the blur), following the video. A wash of the page colour keeps the words readable.
                 if (Ambient.on) {
                     val image = Ambient.image
                     val lift = ramp(p, 0.55f, 1f)
                     if (image != null && lift > 0f) {
-                        val bandHeight = size.height * 0.62f
-                        val strength = if (pageColor.luminance() < 0.3f) 0.5f else 0.62f
+                        val areaHeight = size.height * 0.62f
+                        val dark = pageColor.luminance() < 0.3f
+                        val strength = if (dark) 0.62f else 0.72f
+                        // Cover the area: the video's own shape, cropped to the page's width.
+                        val scale = maxOf(size.width / 32f, areaHeight / 18f)
+                        val w = 32f * scale
+                        val h = 18f * scale
+                        val at = androidx.compose.ui.unit.IntOffset(((size.width - w) / 2f).toInt(), ((areaHeight - h) / 2f).toInt())
+                        val to = androidx.compose.ui.unit.IntSize(w.toInt(), h.toInt())
+                        // The previous frame underneath and this one over it: colour changes glide (smooth motion).
+                        Ambient.previous?.let {
+                            drawImage(it, dstOffset = at, dstSize = to, alpha = strength * lift, colorFilter = Ambient.filter, filterQuality = androidx.compose.ui.graphics.FilterQuality.Medium)
+                        }
                         drawImage(
                             image,
-                            dstOffset = androidx.compose.ui.unit.IntOffset.Zero,
-                            dstSize = androidx.compose.ui.unit.IntSize(size.width.toInt(), bandHeight.toInt()),
-                            alpha = strength * lift,
+                            dstOffset = at,
+                            dstSize = to,
+                            alpha = (if (Ambient.previous != null) strength * 0.55f else strength) * lift,
+                            colorFilter = Ambient.filter,
                             filterQuality = androidx.compose.ui.graphics.FilterQuality.Medium,
                         )
+                        // A light wash of the page colour over the blur, then the fade into the page before the list.
+                        drawRect(color = pageColor.copy(alpha = (if (dark) 0.16f else 0.3f) * lift), size = Size(size.width, areaHeight))
                         drawRect(
                             brush = Brush.verticalGradient(
                                 0f to pageColor.copy(alpha = 0f),
-                                0.5f to pageColor.copy(alpha = 0.45f * lift),
+                                0.55f to pageColor.copy(alpha = 0.5f * lift),
                                 1f to pageColor.copy(alpha = lift),
                             ),
-                            size = Size(size.width, bandHeight),
+                            size = Size(size.width, areaHeight),
                         )
                     }
                 }
