@@ -583,7 +583,7 @@ fun VideoContent(
                             ) { ink -> Icon(Icons.Rounded.ChatBubble, null, tint = ink, modifier = Modifier.size(tool * 0.46f)) }
                         }
                     } else {
-                        Spacer(Modifier.weight(1f))
+                        // Portrait: audio only and comments sit right next to the ⋮, not adrift in the middle.
                         // Audio only has no fullscreen, so it's offered in portrait only.
                         OverlayTile(stringResource(R.string.video_audio_only), enabled, tool, filled = AudioOnly.enabled, onClick = { touched(); state.setAudioOnly(!AudioOnly.enabled) }) { ink ->
                             Icon(Icons.Outlined.Headphones, null, tint = ink, modifier = Modifier.size(tool * 0.5f))
