@@ -203,4 +203,20 @@
     <string name="focus_body">Không có bảng tin để trôi. Hãy tìm video bạn cần, hoặc tắt bên dưới.</string>
     <string name="focus_search">Tìm một video</string>
     <string name="focus_off">Tắt lúc này</string>
+    <string name="ui_chip_all">Tất cả</string>
+    <string name="ui_chip_recent">Mới tải lên</string>
+    <string name="ui_chip_new">Mới cho bạn</string>
+    <string name="ui_chip_gaming">Trò chơi</string>
+    <string name="ui_chip_music">Âm nhạc</string>
+    <string name="ui_chip_movies">Phim</string>
+    <string name="ui_chip_tv">Chương trình TV</string>
+    <string name="ui_chip_news">Tin tức</string>
+    <string name="ui_chip_sports">Thể thao</string>
+    <string name="ui_chip_comedy">Hài kịch</string>
+    <string name="ui_chip_learning">Học tập</string>
+    <string name="ui_chip_podcasts">Podcast</string>
+    <string name="ui_chip_live">Trực tiếp</string>
+    <string name="ui_chip_fashion">Thời trang & làm đẹp</string>
+    <string name="ui_chip_food">Đồ ăn</string>
+    <string name="ui_chip_travel">Du lịch</string>
 </resources>

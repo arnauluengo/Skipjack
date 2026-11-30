@@ -207,4 +207,20 @@
     <string name="focus_body">Dalacak bir akış yok. Aradığın videoyu ara ya da aşağıdan kapat.</string>
     <string name="focus_search">Video ara</string>
     <string name="focus_off">Şimdilik kapat</string>
+    <string name="ui_chip_all">Tümü</string>
+    <string name="ui_chip_recent">Yeni yüklenenler</string>
+    <string name="ui_chip_new">Sizin için yeni</string>
+    <string name="ui_chip_gaming">Oyun</string>
+    <string name="ui_chip_music">Müzik</string>
+    <string name="ui_chip_movies">Filmler</string>
+    <string name="ui_chip_tv">TV programları</string>
+    <string name="ui_chip_news">Haberler</string>
+    <string name="ui_chip_sports">Spor</string>
+    <string name="ui_chip_comedy">Komedi</string>
+    <string name="ui_chip_learning">Öğrenme</string>
+    <string name="ui_chip_podcasts">Podcast’ler</string>
+    <string name="ui_chip_live">Canlı</string>
+    <string name="ui_chip_fashion">Moda ve güzellik</string>
+    <string name="ui_chip_food">Yemek</string>
+    <string name="ui_chip_travel">Seyahat</string>
 </resources>

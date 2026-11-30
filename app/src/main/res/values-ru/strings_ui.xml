@@ -215,4 +215,20 @@
     <string name="focus_body">Ленты нет. Найдите видео, за которым пришли, или выключите его ниже.</string>
     <string name="focus_search">Найти видео</string>
     <string name="focus_off">Выключить пока</string>
+    <string name="ui_chip_all">Все</string>
+    <string name="ui_chip_recent">Недавно загруженные</string>
+    <string name="ui_chip_new">Новое для вас</string>
+    <string name="ui_chip_gaming">Игры</string>
+    <string name="ui_chip_music">Музыка</string>
+    <string name="ui_chip_movies">Фильмы</string>
+    <string name="ui_chip_tv">ТВ-передачи</string>
+    <string name="ui_chip_news">Новости</string>
+    <string name="ui_chip_sports">Спорт</string>
+    <string name="ui_chip_comedy">Юмор</string>
+    <string name="ui_chip_learning">Обучение</string>
+    <string name="ui_chip_podcasts">Подкасты</string>
+    <string name="ui_chip_live">Прямой эфир</string>
+    <string name="ui_chip_fashion">Мода и красота</string>
+    <string name="ui_chip_food">Еда</string>
+    <string name="ui_chip_travel">Путешествия</string>
 </resources>

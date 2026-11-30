@@ -203,4 +203,20 @@
     <string name="focus_body">Tidak ada feed untuk terjatuh. Cari video yang Anda tuju, atau matikan di bawah.</string>
     <string name="focus_search">Cari video</string>
     <string name="focus_off">Matikan untuk sementara</string>
+    <string name="ui_chip_all">Semua</string>
+    <string name="ui_chip_recent">Baru diunggah</string>
+    <string name="ui_chip_new">Baru untuk Anda</string>
+    <string name="ui_chip_gaming">Game</string>
+    <string name="ui_chip_music">Musik</string>
+    <string name="ui_chip_movies">Film</string>
+    <string name="ui_chip_tv">Acara TV</string>
+    <string name="ui_chip_news">Berita</string>
+    <string name="ui_chip_sports">Olahraga</string>
+    <string name="ui_chip_comedy">Komedi</string>
+    <string name="ui_chip_learning">Pembelajaran</string>
+    <string name="ui_chip_podcasts">Podcast</string>
+    <string name="ui_chip_live">Live</string>
+    <string name="ui_chip_fashion">Mode & kecantikan</string>
+    <string name="ui_chip_food">Makanan</string>
+    <string name="ui_chip_travel">Perjalanan</string>
 </resources>

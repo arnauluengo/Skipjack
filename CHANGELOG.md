@@ -10,6 +10,11 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.8.1
+
+### Fixed
+- **Home's topic chips are in the app's language**: "All", "Recently uploaded", "New to you" and the common topics (Gaming, Music, Movies, News, Sports, Comedy, Learning, Podcasts, Live, Fashion & beauty, Food, Travel) are translated; a creator's or a person's own topic keeps its name.
+
 ## 1.8.0
 
 ### New

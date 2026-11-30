@@ -223,4 +223,20 @@
     <string name="focus_body">لا يوجد موجز تقع فيه. ابحث عن الفيديو الذي جئت من أجله، أو أوقفه أدناه.</string>
     <string name="focus_search">ابحث عن فيديو</string>
     <string name="focus_off">إيقاف مؤقت</string>
+    <string name="ui_chip_all">الكل</string>
+    <string name="ui_chip_recent">المرفوعة حديثًا</string>
+    <string name="ui_chip_new">جديد لك</string>
+    <string name="ui_chip_gaming">الألعاب</string>
+    <string name="ui_chip_music">الموسيقى</string>
+    <string name="ui_chip_movies">الأفلام</string>
+    <string name="ui_chip_tv">برامج تلفزيونية</string>
+    <string name="ui_chip_news">الأخبار</string>
+    <string name="ui_chip_sports">الرياضة</string>
+    <string name="ui_chip_comedy">كوميديا</string>
+    <string name="ui_chip_learning">التعلم</string>
+    <string name="ui_chip_podcasts">بودكاست</string>
+    <string name="ui_chip_live">مباشر</string>
+    <string name="ui_chip_fashion">الموضة والجمال</string>
+    <string name="ui_chip_food">الطعام</string>
+    <string name="ui_chip_travel">السفر</string>
 </resources>

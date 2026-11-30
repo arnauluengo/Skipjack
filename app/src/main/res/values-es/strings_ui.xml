@@ -211,4 +211,20 @@
     <string name="focus_body">Sin feed en el que caer. Busca el vídeo que venías a ver, o desactívalo abajo.</string>
     <string name="focus_search">Buscar un vídeo</string>
     <string name="focus_off">Desactivar por ahora</string>
+    <string name="ui_chip_all">Todo</string>
+    <string name="ui_chip_recent">Subidos recientemente</string>
+    <string name="ui_chip_new">Nuevo para ti</string>
+    <string name="ui_chip_gaming">Videojuegos</string>
+    <string name="ui_chip_music">Música</string>
+    <string name="ui_chip_movies">Películas</string>
+    <string name="ui_chip_tv">Programas de TV</string>
+    <string name="ui_chip_news">Noticias</string>
+    <string name="ui_chip_sports">Deportes</string>
+    <string name="ui_chip_comedy">Comedia</string>
+    <string name="ui_chip_learning">Aprendizaje</string>
+    <string name="ui_chip_podcasts">Pódcasts</string>
+    <string name="ui_chip_live">En directo</string>
+    <string name="ui_chip_fashion">Moda y belleza</string>
+    <string name="ui_chip_food">Comida</string>
+    <string name="ui_chip_travel">Viajes</string>
 </resources>

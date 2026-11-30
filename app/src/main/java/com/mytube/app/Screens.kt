@@ -291,7 +291,29 @@ fun SubscriptionsScreen(
 private fun HomeChips(chips: List<FeedChip>, chosen: FeedChip?, onPick: (FeedChip) -> Unit) {
     val shown = remember(chips, chosen) { curatedChips(chips, chosen) }
     val selected = shown.indexOfFirst { chosen?.let { ch -> ch.title == it.title } ?: (it.token == null) }
-    UnderlineTabs(shown.map { it.title }, selected, { onPick(shown[it]) }, Modifier.padding(top = 2.dp, bottom = 10.dp))
+    UnderlineTabs(shown.map { homeChipLabel(it.title) }, selected, { onPick(shown[it]) }, Modifier.padding(top = 2.dp, bottom = 10.dp))
+}
+
+/** YouTube's chip titles in the app's language; a person's or a creator's own topic stays as written. */
+@Composable
+private fun homeChipLabel(english: String): String = when (english.lowercase()) {
+    "all" -> stringResource(R.string.ui_chip_all)
+    "recently updated", "recently uploaded" -> stringResource(R.string.ui_chip_recent)
+    "new to you" -> stringResource(R.string.ui_chip_new)
+    "gaming" -> stringResource(R.string.ui_chip_gaming)
+    "music" -> stringResource(R.string.ui_chip_music)
+    "movies" -> stringResource(R.string.ui_chip_movies)
+    "tv shows" -> stringResource(R.string.ui_chip_tv)
+    "news" -> stringResource(R.string.ui_chip_news)
+    "sports" -> stringResource(R.string.ui_chip_sports)
+    "comedy" -> stringResource(R.string.ui_chip_comedy)
+    "learning" -> stringResource(R.string.ui_chip_learning)
+    "podcasts" -> stringResource(R.string.ui_chip_podcasts)
+    "live" -> stringResource(R.string.ui_chip_live)
+    "fashion & beauty", "fashion" -> stringResource(R.string.ui_chip_fashion)
+    "food" -> stringResource(R.string.ui_chip_food)
+    "travel" -> stringResource(R.string.ui_chip_travel)
+    else -> english
 }
 
 /**

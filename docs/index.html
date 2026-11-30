@@ -138,11 +138,11 @@ html.still { scroll-behavior: auto; }
 
 /* carousel */
 .carousel { position: relative; margin-top: 44px; }
-.ctrack { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+.ctrack { display: flex; gap: 22px; justify-content: center; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
   scrollbar-width: none; -ms-overflow-style: none; padding: 6px 2px 26px; }
 .ctrack::-webkit-scrollbar { display: none; }
 .ctrack:focus-visible { outline: 2px solid var(--green); outline-offset: 6px; border-radius: 30px; }
-.slide { flex: 0 0 auto; width: min(300px, 74vw); scroll-snap-align: center; border-radius: 36px; background: #020503; padding: 8px;
+.slide { flex: 0 0 auto; width: min(350px, 78vw); scroll-snap-align: center; border-radius: 36px; background: #020503; padding: 8px;
   box-shadow: 0 0 0 1px #ffffff12, 0 40px 90px #000a; margin: 0; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
 .slide img { width: 100%; display: block; border-radius: 29px; }
 .slide:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px #7fff9c33, 0 50px 110px #000c, 0 0 60px #7fff9c12; }
@@ -156,6 +156,7 @@ html.still { scroll-behavior: auto; }
 .dots { display: flex; gap: 8px; justify-content: center; margin-top: 6px; }
 .dots i { width: 7px; height: 7px; border-radius: 50%; background: #2b3a2f; transition: width .25s, background .25s; }
 .dots i.on { width: 22px; border-radius: 4px; background: var(--green); }
+.dots.hide, .cbtn.hide { display: none; }
 @media (max-width: 900px) {
   .cbtn { display: none; }
   .slide { width: min(300px, 78vw); }
@@ -319,10 +320,6 @@ footer .right { margin-left: auto; text-align: right; }
         <figure class="slide"><img src="screenshots/home.jpg" alt="Home: topics, video cards and the five tabs"></figure>
         <figure class="slide"><img src="screenshots/player.jpg" alt="The player: picture, the bar with the three dots, comments and more videos"></figure>
         <figure class="slide"><img src="screenshots/settings.jpg" alt="Settings: account, quick toggles and the categories"></figure>
-        <figure class="slide"><img src="screenshots/library.jpg" alt="Library: continue watching, lists and downloads"></figure>
-        <figure class="slide"><img src="screenshots/search.jpg" alt="Search: an ad-free search page"></figure>
-        <figure class="slide"><img src="screenshots/focus.jpg" alt="Focus mode: a search button instead of the feed"></figure>
-        <figure class="slide"><img src="screenshots/fullscreen.jpg" alt="Fullscreen: the player settings card over the picture"></figure>
       </div>
       <button class="cbtn next" id="shotNext" aria-label="Next screenshot">›</button>
     </div>
@@ -427,8 +424,10 @@ if (c && !reduce) {
   const paint = () => {
     const i = Math.max(0, Math.min(slides.length - 1, at()));
     [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
-    if (prev) prev.disabled = track.scrollLeft < 8;
-    if (next) next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8;
+    const still = track.scrollWidth <= track.clientWidth + 4;
+    if (prev) { prev.disabled = track.scrollLeft < 8; prev.classList.toggle('hide', still); }
+    if (next) { next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8; next.classList.toggle('hide', still); }
+    dots.classList.toggle('hide', still);
   };
   const go = i => track.scrollTo({ left: i * (slides[0].offsetWidth + 22), behavior: 'smooth' });
   prev && prev.addEventListener('click', () => go(at() - 1));

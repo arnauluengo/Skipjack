@@ -211,4 +211,20 @@
     <string name="focus_body">Pas de fil où tomber. Cherchez la vidéo voulue, ou désactivez plus bas.</string>
     <string name="focus_search">Rechercher une vidéo</string>
     <string name="focus_off">Désactiver pour l’instant</string>
+    <string name="ui_chip_all">Tout</string>
+    <string name="ui_chip_recent">Récemment mises en ligne</string>
+    <string name="ui_chip_new">Nouveautés pour vous</string>
+    <string name="ui_chip_gaming">Jeux vidéo</string>
+    <string name="ui_chip_music">Musique</string>
+    <string name="ui_chip_movies">Films</string>
+    <string name="ui_chip_tv">Émissions de télé</string>
+    <string name="ui_chip_news">Actualités</string>
+    <string name="ui_chip_sports">Sports</string>
+    <string name="ui_chip_comedy">Humour</string>
+    <string name="ui_chip_learning">Apprentissage</string>
+    <string name="ui_chip_podcasts">Podcasts</string>
+    <string name="ui_chip_live">En direct</string>
+    <string name="ui_chip_fashion">Mode et beauté</string>
+    <string name="ui_chip_food">Cuisine</string>
+    <string name="ui_chip_travel">Voyages</string>
 </resources>

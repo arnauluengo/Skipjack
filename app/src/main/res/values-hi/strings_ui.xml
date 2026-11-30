@@ -207,4 +207,20 @@
     <string name="focus_body">गिरने के लिए कोई फ़ीड नहीं। जिस वीडियो के लिए आए हैं उसे खोजें, या नीचे से बंद करें।</string>
     <string name="focus_search">वीडियो खोजें</string>
     <string name="focus_off">अभी के लिए बंद करें</string>
+    <string name="ui_chip_all">सभी</string>
+    <string name="ui_chip_recent">हाल में अपलोड किए गए</string>
+    <string name="ui_chip_new">आपके लिए नया</string>
+    <string name="ui_chip_gaming">गेमिंग</string>
+    <string name="ui_chip_music">संगीत</string>
+    <string name="ui_chip_movies">फ़िल्में</string>
+    <string name="ui_chip_tv">टीवी शो</string>
+    <string name="ui_chip_news">समाचार</string>
+    <string name="ui_chip_sports">खेल</string>
+    <string name="ui_chip_comedy">कॉमेडी</string>
+    <string name="ui_chip_learning">सीखना</string>
+    <string name="ui_chip_podcasts">पॉडकास्ट</string>
+    <string name="ui_chip_live">लाइव</string>
+    <string name="ui_chip_fashion">फ़ैशन और ब्यूटी</string>
+    <string name="ui_chip_food">खाना</string>
+    <string name="ui_chip_travel">यात्रा</string>
 </resources>

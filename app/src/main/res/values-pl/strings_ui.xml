@@ -220,4 +220,20 @@
     <string name="focus_body">Bez feedu, w który można wpaść. Wyszukaj film, po który przyszedłeś, albo wyłącz go poniżej.</string>
     <string name="focus_search">Wyszukaj film</string>
     <string name="focus_off">Wyłącz na razie</string>
+    <string name="ui_chip_all">Wszystko</string>
+    <string name="ui_chip_recent">Ostatnio dodane</string>
+    <string name="ui_chip_new">Nowe dla Ciebie</string>
+    <string name="ui_chip_gaming">Gry</string>
+    <string name="ui_chip_music">Muzyka</string>
+    <string name="ui_chip_movies">Filmy</string>
+    <string name="ui_chip_tv">Programy TV</string>
+    <string name="ui_chip_news">Wiadomości</string>
+    <string name="ui_chip_sports">Sport</string>
+    <string name="ui_chip_comedy">Komedia</string>
+    <string name="ui_chip_learning">Nauka</string>
+    <string name="ui_chip_podcasts">Podcasty</string>
+    <string name="ui_chip_live">Na żywo</string>
+    <string name="ui_chip_fashion">Moda i uroda</string>
+    <string name="ui_chip_food">Jedzenie</string>
+    <string name="ui_chip_travel">Podróże</string>
 </resources>
