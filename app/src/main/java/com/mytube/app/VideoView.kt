@@ -94,6 +94,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -193,10 +194,12 @@ fun VideoContent(
     var controlsVisible by remember { mutableStateOf(false) }
     var touchedAt by remember { mutableLongStateOf(0L) }
     fun touched() { touchedAt = System.nanoTime() }
-    // Fullscreen's quality and speed pickers (OverlayDrop, GitHub #25 / #31): the controls stay up while one is open.
+    // Portrait: compact bottom sheet. Fullscreen/landscape: the old anchored settings card.
+    var showSettingsSheet by remember { mutableStateOf(false) }
+    var settingsPage by remember { mutableStateOf<DropKind?>(null) }
     var drop by remember { mutableStateOf<DropKind?>(null) }
-    LaunchedEffect(controlsVisible, state.isPlaying, touchedAt, drop) {
-        if (controlsVisible && state.isPlaying && drop == null) {
+    LaunchedEffect(controlsVisible, state.isPlaying, touchedAt, showSettingsSheet, drop) {
+        if (controlsVisible && state.isPlaying && !showSettingsSheet && drop == null) {
             delay(Motion.ControlsHideMs)
             controlsVisible = false
         }
@@ -231,14 +234,15 @@ fun VideoContent(
     )
 
     LaunchedEffect(interactive) { if (!interactive) { controlsVisible = false; burstActive = false } }
-    LaunchedEffect(controlsVisible, fullscreen) { if (!controlsVisible || !fullscreen) drop = null }
+    LaunchedEffect(controlsVisible) { if (!controlsVisible) { showSettingsSheet = false; drop = null } }
     BackHandler(enabled = drop != null) { drop = null }
     val currentInteractive by androidx.compose.runtime.rememberUpdatedState(interactive)
     val currentLocked by androidx.compose.runtime.rememberUpdatedState(locked)
     // Locked: when the unlock pill was last asked for (a tap anywhere, or the lock itself); it shows for a while.
     var lockHintAt by remember { mutableLongStateOf(0L) }
     LaunchedEffect(locked) {
-        if (locked) { controlsVisible = false; burstActive = false; drop = null; lockHintAt = System.nanoTime() }
+        if (locked) { controlsVisible = false; burstActive = false; showSettingsSheet = false; settingsPage = null; drop = null; lockHintAt = System.nanoTime() }
+        else lockHintAt = 0L
     }
     val currentInactiveTap by androidx.compose.runtime.rememberUpdatedState(onInactiveTap)
     fun toggleControls() { if (overlay) { controlsVisible = !controlsVisible; touched() } }
@@ -517,11 +521,9 @@ fun VideoContent(
             // full-primary circle, a size up, for play.
             val tool = if (fullscreen) 40.dp else 36.dp
             val inset = if (fullscreen) Modifier.windowInsetsPadding(WindowInsets.displayCutout).padding(horizontal = 12.dp, vertical = 8.dp) else Modifier
-            // Fullscreen's quality, speed, captions and audio cards hang from their pills: measured where the tap happens.
             val dropAnchors = remember { arrayOfNulls<LayoutCoordinates>(2) }
             var dropAnchor by remember { mutableStateOf(Rect.Zero) }
             var dropRoom by remember { mutableFloatStateOf(0f) }
-            /** Opens (or closes) [kind]'s card under the pill at [slot]; false if there's no card here (portrait). */
             fun toggleDrop(kind: DropKind, slot: Int): Boolean {
                 val box = dropAnchors[0]
                 val pill = dropAnchors[slot]
@@ -575,16 +577,10 @@ fun VideoContent(
                             ) { ink -> Icon(Icons.Rounded.ChatBubble, null, tint = ink, modifier = Modifier.size(tool * 0.46f)) }
                         }
                     } else {
-                        // Portrait: a spacer on the left, then audio only, comments and the ⋮ as one group at the
-                        // right edge.
+                        // Portrait: audio only + the ⋮ settings key at the right edge.
                         Spacer(Modifier.weight(1f))
-                        // Audio only has no fullscreen, so it's offered in portrait only.
                         OverlayTile(stringResource(R.string.video_audio_only), enabled, tool, filled = AudioOnly.enabled, onClick = { touched(); state.setAudioOnly(!AudioOnly.enabled) }) { ink ->
                             Icon(Icons.Outlined.Headphones, null, tint = ink, modifier = Modifier.size(tool * 0.5f))
-                        }
-                        // The comments, one tap away, without scrolling to their card.
-                        OverlayTile(stringResource(R.string.comments_title), enabled, tool, onClick = { touched(); state.sheet = PlayerSheet.Comments }) { ink ->
-                            Icon(Icons.Rounded.Comment, null, tint = ink, modifier = Modifier.size(tool * 0.5f))
                         }
                     }
                     if (fullscreen) {
@@ -608,16 +604,14 @@ fun VideoContent(
                             )
                         }
                     } else {
-                        // Portrait keeps one key: the video's own settings (quality, speed, captions,
-                        // audio track) plus audio only and PiP, behind a ⋮. Everything else is on the picture.
+                        // Portrait keeps one key: the video's own settings behind a ⋮.
                         val changed = !PlaybackSpeed.isNormal(state.speed) || state.captions.on || state.isDubbedAudio || AudioOnly.enabled
                         Box {
                             OverlayTile(
-                                stringResource(R.string.video_settings), enabled, tool, filled = drop == DropKind.Settings,
-                                modifier = Modifier.onGloballyPositioned { dropAnchors[1] = it },
-                                onClick = { touched(); toggleDrop(DropKind.Settings, 1) },
+                                stringResource(R.string.video_settings), enabled, tool, filled = showSettingsSheet,
+                                onClick = { touched(); showSettingsSheet = true },
                             ) { ink -> Icon(Icons.Rounded.MoreVert, null, tint = ink, modifier = Modifier.size(tool * 0.55f)) }
-                            if (changed && drop != DropKind.Settings) Box(
+                            if (changed && !showSettingsSheet) Box(
                                 Modifier.align(Alignment.TopEnd).padding(5.dp).size(7.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary),
                             )
                         }
@@ -718,16 +712,25 @@ fun VideoContent(
                         }
                     }
                 }
+                if (showSettingsSheet && !fullscreen) {
+                    SettingsSheet(
+                        state = state,
+                        fullscreen = false,
+                        pipSupported = pip?.supported == true,
+                        page = settingsPage,
+                        onPage = { settingsPage = it },
+                        onDismiss = { settingsPage = null; showSettingsSheet = false },
+                        onPip = {
+                            controlsVisible = false
+                            showSettingsSheet = false
+                            settingsPage = null
+                            if (pip?.enter(state.videoAspect) != true) state.actionMessage = str(R.string.video_pip_off)
+                        },
+                    )
+                }
                 SettingsDrop(
-                    state, drop == DropKind.Settings, dropAnchor, dropRoom,
+                    state, fullscreen && drop == DropKind.Settings, dropAnchor, dropRoom,
                     onClose = { drop = null },
-                    // Portrait only: audio only and PiP ride in the same card (no fullscreen to leave).
-                    onAudioOnly = if (fullscreen) null else ({ touched(); state.setAudioOnly(!AudioOnly.enabled); drop = null }),
-                    onPip = if (fullscreen || pip?.supported != true || state.audioOnlyDownload) null else ({
-                        controlsVisible = false
-                        drop = null
-                        if (!pip.enter(state.videoAspect)) state.actionMessage = str(R.string.video_pip_off)
-                    }),
                 )
             }
         }
@@ -1551,8 +1554,227 @@ fun AudioSheet(state: PlayerState, onDismiss: () -> Unit) {
     }
 }
 
-/** Which of fullscreen's overlay cards is open. */
+/** Which of the settings sheet pages is open. */
 private enum class DropKind { Settings, Quality, Speed, Audio, Captions, Sleep }
+
+/** Video settings bottom sheet (opened from the ⋮ / gear on the video). */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SettingsSheet(
+    state: PlayerState,
+    fullscreen: Boolean,
+    pipSupported: Boolean,
+    page: DropKind?,
+    onPage: (DropKind?) -> Unit,
+    onDismiss: () -> Unit,
+    onPip: () -> Unit,
+) {
+    val c = MaterialTheme.colorScheme
+    val onSheet = c.onSurface
+    val onSheetVariant = c.onSurfaceVariant
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = c.surfaceContainerLow,
+        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        dragHandle = {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Box(
+                    Modifier.padding(top = 10.dp, bottom = 6.dp)
+                        .size(width = 32.dp, height = 4.dp)
+                        .clip(RoundedCornerShape(2.dp))
+                        .background(c.onSurfaceVariant.copy(alpha = 0.4f)),
+                )
+            }
+        },
+    ) {
+        AnimatedContent(
+            targetState = page,
+            transitionSpec = {
+                val dir = if (targetState != null) 1 else -1
+                (slideInHorizontally(tween(220, easing = Motion.Emphasized)) { dir * it / 4 } + fadeIn(tween(160))) togetherWith
+                    (slideOutHorizontally(tween(160, easing = Motion.Exit)) { -dir * it / 5 } + fadeOut(tween(120)))
+            },
+            label = "settingsSheet",
+        ) { p ->
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 12.dp)) {
+                val title = when (p) {
+                    DropKind.Quality -> R.string.video_drop_quality
+                    DropKind.Speed -> R.string.video_drop_speed
+                    DropKind.Captions -> R.string.video_drop_captions
+                    DropKind.Audio -> R.string.video_drop_audio
+                    DropKind.Sleep -> R.string.video_sleep_timer
+                    else -> R.string.video_settings
+                }
+                Row(
+                    Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 20.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (p != null) {
+                        Box(Modifier.size(28.dp).clip(CircleShape).pressable { onPage(null) }, contentAlignment = Alignment.Center) {
+                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.ui_back), tint = onSheet, modifier = Modifier.size(20.dp))
+                        }
+                        Spacer(Modifier.width(12.dp))
+                    }
+                    Text(stringResource(title), color = onSheet, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                }
+                when (p) {
+                    null -> {
+                        val quality = (state.decodedHeight?.let { "${it}p" } ?: state.details?.quality).orEmpty()
+                        val qualitySub = when {
+                            state.current?.id?.let { Downloads.isReady(it) } == true -> listOf(stringResource(R.string.dl_offline), quality).filter { it.isNotBlank() }.joinToString(" · ")
+                            QualityPreference.height == null -> listOf(stringResource(R.string.video_quality_auto), quality).filter { it.isNotBlank() }.joinToString(" · ")
+                            else -> quality
+                        }
+                        SheetRow(Icons.Rounded.Tune, stringResource(R.string.video_quality), trailing = qualitySub, onSheet = onSheet, onSheetVariant = onSheetVariant) { onPage(DropKind.Quality) }
+                        SheetRow(
+                            Icons.Rounded.Speed, stringResource(R.string.video_playback_speed),
+                            trailing = if (PlaybackSpeed.isNormal(state.speed)) stringResource(R.string.video_speed_normal) else PlaybackSpeed.label(state.speed) + "×",
+                            onSheet = onSheet, onSheetVariant = onSheetVariant,
+                        ) { onPage(DropKind.Speed) }
+                        if (state.captions.tracks.isNotEmpty()) SheetRow(
+                            Icons.Rounded.ClosedCaption, stringResource(R.string.video_captions),
+                            trailing = if (state.captions.on) state.captions.choice?.label.orEmpty() else stringResource(R.string.video_captions_off),
+                            onSheet = onSheet, onSheetVariant = onSheetVariant,
+                        ) { onPage(DropKind.Captions) }
+                        if (state.audioTracks.size > 1) SheetRow(
+                            Icons.Rounded.RecordVoiceOver, stringResource(R.string.video_audio_track),
+                            trailing = state.activeAudioTrack?.title(state.audioTracks).orEmpty(),
+                            onSheet = onSheet, onSheetVariant = onSheetVariant,
+                        ) { onPage(DropKind.Audio) }
+                        if (!fullscreen) SheetRow(
+                            Icons.Outlined.Headphones, stringResource(R.string.video_audio_only),
+                            trailing = stringResource(if (AudioOnly.enabled) R.string.settings_on else R.string.settings_off),
+                            onSheet = onSheet, onSheetVariant = onSheetVariant,
+                            showChevron = false,
+                        ) { state.setAudioOnly(!AudioOnly.enabled); onDismiss() }
+                        if (!fullscreen && pipSupported && !state.audioOnlyDownload) SheetRow(
+                            Icons.Rounded.PictureInPictureAlt, stringResource(R.string.video_pip),
+                            trailing = "",
+                            onSheet = onSheet, onSheetVariant = onSheetVariant,
+                            showChevron = false,
+                        ) { onPip() }
+                        SheetRow(
+                            Icons.Rounded.Bedtime, stringResource(R.string.video_sleep_timer),
+                            trailing = when {
+                                SleepTimer.atEndOfVideo -> stringResource(R.string.video_sleep_end)
+                                SleepTimer.minutes > 0 -> stringResource(R.string.video_sleep_min, SleepTimer.minutes.toString())
+                                else -> stringResource(R.string.video_sleep_off)
+                            },
+                            onSheet = onSheet, onSheetVariant = onSheetVariant,
+                        ) { onPage(DropKind.Sleep) }
+                    }
+                    DropKind.Quality -> {
+                        val details = state.details
+                        val chosen = QualityPreference.height
+                        val playingNow = (state.decodedHeight?.let { "${it}p" } ?: details?.quality)?.let { " · " + stringResource(R.string.video_quality_auto_playing, it) }.orEmpty()
+                        QualityRow(stringResource(R.string.video_quality_auto), stringResource(R.string.video_quality_auto_best) + playingNow, chosen == null, onSheet = onSheet, onSheetVariant = onSheetVariant) {
+                            state.setQuality(null); onDismiss()
+                        }
+                        details?.qualities.orEmpty().forEach { h ->
+                            QualityRow("${h}p", qualityTag(h), chosen == h, onSheet = onSheet, onSheetVariant = onSheetVariant) { state.setQuality(h); onDismiss() }
+                        }
+                    }
+                    DropKind.Speed -> {
+                        val picked = PlaybackSpeed.snap(state.speed)
+                        val rows = remember(picked) {
+                            val custom = picked.takeIf { s -> SpeedPresets.none { abs(it - s) < PlaybackSpeed.STEP / 2 } }
+                            (SpeedPresets + listOfNotNull(custom)).sorted()
+                        }
+                        fun same(a: Float, b: Float) = abs(a - b) < PlaybackSpeed.STEP / 2
+                        rows.forEach { s ->
+                            QualityRow(
+                                title = PlaybackSpeed.label(s) + "×",
+                                subtitle = when {
+                                    PlaybackSpeed.isNormal(s) -> stringResource(R.string.video_speed_normal)
+                                    SpeedPresets.none { same(it, s) } -> stringResource(R.string.video_speed_custom)
+                                    else -> null
+                                },
+                                selected = same(picked, s),
+                                onSheet = onSheet, onSheetVariant = onSheetVariant,
+                            ) { state.commitSpeed(s); onDismiss() }
+                        }
+                        QualityRow(stringResource(R.string.video_speed_every_video), null, PlaybackSpeed.remember, onSheet = onSheet, onSheetVariant = onSheetVariant) { state.toggleRememberSpeed() }
+                    }
+                    DropKind.Captions -> {
+                        val cap = state.captions
+                        val options = remember(cap.tracks) { captionOptions(cap, all = false).filterIsInstance<CaptionOption.Pick>() }
+                        QualityRow(stringResource(R.string.video_captions_off), null, !cap.on, onSheet = onSheet, onSheetVariant = onSheetVariant) { cap.turn(false); onDismiss() }
+                        options.forEach { option ->
+                            QualityRow(
+                                title = option.title,
+                                subtitle = when {
+                                    option.choice.translateTo == null -> if (option.choice.track.auto) stringResource(R.string.video_captions_tag_auto) else null
+                                    option.busy -> stringResource(R.string.video_captions_tag_downloading)
+                                    option.ready -> stringResource(R.string.video_captions_tag_translated)
+                                    else -> stringResource(R.string.video_captions_tag_download)
+                                },
+                                selected = cap.shows(option),
+                                onSheet = onSheet, onSheetVariant = onSheetVariant,
+                            ) { cap.pick(option.choice); onDismiss() }
+                        }
+                    }
+                    DropKind.Audio -> {
+                        val tracks = state.audioTracks
+                        val active = state.activeAudioTrack
+                        tracks.forEach { track ->
+                            QualityRow(track.title(tracks), track.tagText(), active?.id == track.id, onSheet = onSheet, onSheetVariant = onSheetVariant) {
+                                state.setAudioTrack(track); onDismiss()
+                            }
+                        }
+                    }
+                    DropKind.Sleep -> {
+                        val off = SleepTimer.minutes == 0 && !SleepTimer.atEndOfVideo
+                        QualityRow(stringResource(R.string.video_sleep_off), null, off, onSheet = onSheet, onSheetVariant = onSheetVariant) { SleepTimer.clear(); onDismiss() }
+                        SleepChoices.forEach { minutes ->
+                            QualityRow(stringResource(R.string.video_sleep_min, minutes.toString()), null, SleepTimer.minutes == minutes, onSheet = onSheet, onSheetVariant = onSheetVariant) {
+                                SleepTimer.set(minutes); onDismiss()
+                            }
+                        }
+                        QualityRow(stringResource(R.string.video_sleep_end), null, SleepTimer.atEndOfVideo, onSheet = onSheet, onSheetVariant = onSheetVariant) { SleepTimer.setEndOfVideo(true); onDismiss() }
+                    }
+                    DropKind.Settings -> Unit
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SheetRow(
+    icon: ImageVector,
+    title: String,
+    trailing: String = "",
+    subtitle: String? = null,
+    subtitleColor: Color? = null,
+    onSheet: Color = Color(0xFFF1F1F1),
+    onSheetVariant: Color = Color(0xFFAAAAAA),
+    showChevron: Boolean = true,
+    onClick: () -> Unit,
+) {
+    Row(
+        Modifier.fillMaxWidth().height(56.dp).pressable(pressedScale = 0.98f, onClick = onClick).padding(horizontal = 20.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, null, tint = onSheet, modifier = Modifier.size(22.dp))
+        Spacer(Modifier.width(18.dp))
+        Column(Modifier.weight(1f)) {
+            Text(title, color = onSheet, fontSize = 15.sp, fontWeight = FontWeight.Normal, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (!subtitle.isNullOrBlank()) {
+                Spacer(Modifier.height(2.dp))
+                Text(subtitle, color = subtitleColor ?: onSheetVariant, fontSize = 14.sp, fontWeight = FontWeight.Normal, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+        if (trailing.isNotBlank()) {
+            Spacer(Modifier.width(12.dp))
+            Text(trailing, color = onSheetVariant, fontSize = 14.sp, fontWeight = FontWeight.Normal, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        if (showChevron) {
+            Spacer(Modifier.width(6.dp))
+            Icon(Icons.Rounded.ChevronRight, null, tint = onSheetVariant, modifier = Modifier.size(20.dp))
+        }
+    }
+}
 
 /**
  * Fullscreen's one card (0.6.0; Neon's spec): Quality, Speed, Captions and Audio track with what each is set to; a row
@@ -2015,25 +2237,33 @@ internal fun qualityTag(height: Int): String? = when {
 }
 
 @Composable
-internal fun QualityRow(title: String, subtitle: String?, selected: Boolean, onClick: () -> Unit) {
-    val c = MaterialTheme.colorScheme
+internal fun QualityRow(
+    title: String,
+    subtitle: String?,
+    selected: Boolean,
+    onSheet: Color = Color(0xFFF1F1F1),
+    onSheetVariant: Color = Color(0xFFAAAAAA),
+    onClick: () -> Unit,
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .height(56.dp)
             .pressable(pressedScale = 0.98f, onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 2.dp)
-            .clip(RoundedCornerShape(18.dp))
-            .background(if (selected) c.primaryContainer else c.primaryContainer.copy(alpha = 0f))
-            .padding(horizontal = 12.dp, vertical = 12.dp),
+            .padding(horizontal = 20.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = if (selected) c.onPrimaryContainer else c.onSurface)
+            Text(title, fontWeight = FontWeight.Normal, fontSize = 15.sp, color = onSheet, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (subtitle != null) {
-                Text(subtitle, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = if (selected) c.onPrimaryContainer.copy(alpha = 0.75f) else c.onSurfaceVariant)
+                Spacer(Modifier.height(2.dp))
+                Text(subtitle, fontSize = 14.sp, fontWeight = FontWeight.Normal, color = onSheetVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        if (selected) Icon(Icons.Rounded.Check, stringResource(R.string.video_selected), tint = c.onPrimaryContainer)
+        if (selected) {
+            Spacer(Modifier.width(12.dp))
+            Icon(Icons.Rounded.Check, stringResource(R.string.video_selected), tint = onSheet, modifier = Modifier.size(20.dp))
+        }
     }
 }
 
