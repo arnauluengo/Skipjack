@@ -10,6 +10,8 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.8.5
+
 ### Improved
 - **Smoother playback in Auto quality**: the player waits for 10 s of buffer before raising resolution, so a quick drop in connection no longer starts an upgrade it has to undo.
 - **Faster tab switching**: the page fades straight in instead of sliding and settling.
