@@ -42,10 +42,10 @@ printf '%s\n\n---\n\nInstall Skipjack.apk on Android (allow installs from your b
   "$(sed -e '/./,$!d' <<<"$notes")" >"$body"
 
 if "$GH" release view "$tag" >/dev/null 2>&1; then
-  "$GH" release upload "$tag" "$apk" "$legacy" "$legacy2" --clobber
+  "$GH" release upload "$tag" "$apk" "$legacy" --clobber
   "$GH" release edit "$tag" --latest --notes-file "$body"
 else
-  "$GH" release create "$tag" "$apk" "$legacy" "$legacy2" --title "Skipjack $version" --latest --notes-file "$body"
+  "$GH" release create "$tag" "$apk" "$legacy" --title "Skipjack $version" --latest --notes-file "$body"
 fi
 
 # The published notes become this version's section; a fresh, empty Unreleased goes above it.

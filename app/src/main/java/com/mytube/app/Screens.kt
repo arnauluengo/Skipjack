@@ -31,6 +31,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -125,6 +126,8 @@ fun HomeScreen(
     onSignIn: () -> Unit,
     onAccount: () -> Unit,
     scrollToTop: Int = 0,
+    /** Kept above the tab switcher, so leaving and coming back shows the same place. */
+    state: LazyListState = rememberScrollToTop(scrollToTop),
     /** Wide windows (Rail 3): Shorts as one compact card in the grid, never a shelf. */
     shortsCard: (@Composable (Modifier) -> Unit)? = null,
     /** A subscriptions' Shorts row tile (#96): the row plays in the Shorts pager from it. */
@@ -157,6 +160,7 @@ fun HomeScreen(
         if (signedIn) {
             val home = lib.home
             FeedList(home, contentPadding.withTop(top), onOpen, videos = FeedFilters.apply(home.videos), filtered = FeedFilters.active,
+                state = state,
                 filteredEmpty = { more ->
                     FilteredOut(stringResource(R.string.feed_filtered_out_title), stringResource(R.string.feed_filtered_out_body), stringResource(R.string.feed_edit_filters), { showFilters = true }, more)
                 },
@@ -189,7 +193,7 @@ fun HomeScreen(
             }, scrollToTop = scrollToTop, indicatorTop = top, gridExtra = shortsCard)
             if (showFilters) FeedFiltersSheet(hidden = home.videos.count(FeedFilters::hides), onDismiss = { showFilters = false })
         } else {
-            LazyColumn(contentPadding = contentPadding.withTop(top)) {
+            LazyColumn(state = state, contentPadding = contentPadding.withTop(top)) {
                 item {
                     EmptyState(
                         icon = Icons.Rounded.Subscriptions,
@@ -217,6 +221,8 @@ fun SubscriptionsScreen(
     onSignIn: () -> Unit,
     onAccount: () -> Unit,
     scrollToTop: Int = 0,
+    /** Kept above the tab switcher, so leaving and coming back shows the same place. */
+    state: LazyListState = rememberScrollToTop(scrollToTop),
     /** A Shorts row tile (#96): the row plays in the Shorts pager from it. */
     onOpenShorts: (ShortsList) -> Unit = {},
 ) {
@@ -246,6 +252,7 @@ fun SubscriptionsScreen(
                 videos = SubscriptionGroups.apply(FeedFilters.apply(subs.videos)),
                 filtered = narrowed,
                 scrollKey = SubscriptionGroups.selected to SubscriptionGroups.unwatchedOnly,
+                state = state,
                 filteredEmpty = { more ->
                     if (group != null) FilteredOut(
                         stringResource(R.string.feed_group_empty_title, group.name), stringResource(R.string.feed_group_empty_body),
@@ -278,7 +285,7 @@ fun SubscriptionsScreen(
             if (showFilters) FeedFiltersSheet(hidden = subs.videos.count(FeedFilters::hides), onDismiss = { showFilters = false })
             if (editorOpen) GroupEditorSheet(editingGroup, lib.channels, onDismiss = { editorOpen = false })
         } else {
-            LazyColumn(contentPadding = contentPadding.withTop(top)) {
+            LazyColumn(state = state, contentPadding = contentPadding.withTop(top)) {
                 item {
                     EmptyState(
                         icon = Icons.Rounded.Subscriptions,

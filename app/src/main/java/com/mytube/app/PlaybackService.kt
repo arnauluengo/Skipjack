@@ -75,13 +75,13 @@ class PlaybackService : MediaSessionService() {
         val sources = YouTubeMediaSourceFactory(this)
         val player = ExoPlayer.Builder(this, SyncedRenderersFactory(this))
             .setMediaSourceFactory(sources)
-            // Auto quality climbs after 2 s of buffer instead of the default 10 s, so a
-            // video that starts low reaches HD within a few seconds (YouTube-like).
+            // Auto quality waits for 10 s of buffer before climbing, so a brief bandwidth
+            // dip doesn't start an upgrade it then has to undo (a stall).
             .setTrackSelector(
                 DefaultTrackSelector(
                     this,
                     AdaptiveTrackSelection.Factory(
-                        /* minDurationForQualityIncreaseMs = */ 2_000,
+                        /* minDurationForQualityIncreaseMs = */ 10_000,
                         /* maxDurationForQualityDecreaseMs = */ 25_000,
                         /* minDurationToRetainAfterDiscardMs = */ 25_000,
                         /* bandwidthFraction = */ 0.75f,

@@ -69,6 +69,8 @@ class FeedState(
      * on into the recommendation stream and keeps only videos not yet shown this session.
      */
     private val freshOnRefresh: Boolean = false,
+    /** Called with Home's plain first page when it lands, so the next launch can show it at once. */
+    private val onFirstPage: (List<VideoItem>) -> Unit = {},
     private val loader: suspend (next: String?) -> FeedPage,
 ) {
     var videos by mutableStateOf<List<VideoItem>>(emptyList())
@@ -108,6 +110,13 @@ class FeedState(
     val loadedEmpty get() = loaded && !loading && error == null && videos.isEmpty()
 
     fun ensureLoaded() { if (!loaded && !loading) refresh() }
+
+    /** Shows a saved first page at once; the fresh load that follows replaces it. */
+    fun seed(items: List<VideoItem>) {
+        if (videos.isNotEmpty() || items.isEmpty()) return
+        videos = items
+        loaded = true
+    }
 
     /** Takes video [id] out of the list at once (removed from a playlist); where it was, or -1. */
     fun removeLocally(id: String): Int {
@@ -167,6 +176,7 @@ class FeedState(
                         chips = it.chips
                         shorts = it.shorts
                         if (freshOnRefresh) it.videos.forEach { v -> shown += v.id }
+                        onFirstPage(it.videos)
                     }
                     it.videos.take(prefetchTop).forEach { v -> StreamCache.prefetch(v.id) }
                 }
@@ -272,6 +282,37 @@ class FeedState(
     }
 }
 
+internal fun homeCacheJson(videos: List<VideoItem>): String {
+    val arr = JSONArray()
+    videos.forEach { v ->
+        arr.put(
+            JSONObject()
+                .put("id", v.id).put("title", v.title).put("channel", v.channel)
+                .put("channelUrl", v.channelUrl ?: "").put("thumbnail", v.thumbnail ?: "").put("avatar", v.avatar ?: "")
+                .put("durationSec", v.durationSec).put("views", v.views).put("uploaded", v.uploaded ?: ""),
+        )
+    }
+    return arr.toString()
+}
+
+internal fun homeCacheFromJson(text: String?): List<VideoItem> {
+    if (text.isNullOrBlank()) return emptyList()
+    return runCatching {
+        val arr = JSONArray(text)
+        List(arr.length()) { i ->
+            val o = arr.getJSONObject(i)
+            VideoItem(
+                id = o.getString("id"), title = o.optString("title"), channel = o.optString("channel"),
+                channelUrl = o.optString("channelUrl").ifBlank { null },
+                thumbnail = o.optString("thumbnail").ifBlank { null },
+                avatar = o.optString("avatar").ifBlank { null },
+                durationSec = o.optLong("durationSec"), views = o.optLong("views", -1),
+                uploaded = o.optString("uploaded").ifBlank { null },
+            )
+        }
+    }.getOrDefault(emptyList())
+}
+
 /**
  * Everything the signed-in tabs show, kept above the tab switcher so it survives tab changes.
  * Subscriptions and its channel row are read ahead in the background once Home is in
@@ -280,12 +321,21 @@ class FeedState(
  */
 @Stable
 class LibraryData(scope: CoroutineScope, context: Context) {
-    val home = FeedState(scope, prefetchTop = 2, freshOnRefresh = true) { InnerTube.home(it) }
+    private val prefs = context.getSharedPreferences(CHANNELS_PREFS, Context.MODE_PRIVATE)
+    val home = FeedState(scope, prefetchTop = 2, freshOnRefresh = true, onFirstPage = { prefs.edit().putString(KEY_HOME, homeCacheJson(it)).apply() }) { InnerTube.home(it) }
     val subscriptions = FeedState(scope, prefetchTop = 2) { InnerTube.subscriptionsFeed(it) }
     val history = FeedState(scope) { InnerTube.history(it) }
-    private val prefs = context.getSharedPreferences(CHANNELS_PREFS, Context.MODE_PRIVATE)
     var channels by mutableStateOf(readChannels())
         private set
+
+    init {
+        // Last session's Home shows from the first frame; refresh() fetches the real page over it.
+        val cached = homeCacheFromJson(prefs.getString(KEY_HOME, null))
+        if (cached.isNotEmpty()) {
+            home.seed(cached)
+            home.refresh()
+        }
+    }
     var playlists by mutableStateOf<List<PlaylistRef>>(emptyList())
         private set
     private val scope = scope
@@ -339,7 +389,7 @@ class LibraryData(scope: CoroutineScope, context: Context) {
         home.reset(); subscriptions.reset(); history.reset()
         channelsJob?.cancel(); channelsJob = null; subscriptionsShown = false
         channels = emptyList(); playlists = emptyList()
-        prefs.edit().remove(KEY_CHANNELS).apply()
+        prefs.edit().remove(KEY_CHANNELS).remove(KEY_HOME).apply()
     }
 
     private fun readChannels(): List<ChannelRef> = runCatching {
@@ -359,6 +409,7 @@ class LibraryData(scope: CoroutineScope, context: Context) {
     private companion object {
         const val CHANNELS_PREFS = "library"
         const val KEY_CHANNELS = "channels"
+        const val KEY_HOME = "home"
         const val WARM_UP_WAIT_MS = 6_000L
         /** A Subscriptions page read ahead this long before the tab is first opened is read again. */
         const val STALE_AHEAD_MS = 10 * 60_000L
@@ -371,8 +422,7 @@ class LibraryData(scope: CoroutineScope, context: Context) {
  * tab never scrolls it.
  */
 @Composable
-fun rememberScrollToTop(signal: Int): LazyListState {
-    val state = rememberLazyListState()
+fun rememberScrollToTop(signal: Int, state: LazyListState = rememberLazyListState()): LazyListState {
     val initial = remember { signal }
     LaunchedEffect(signal) { if (signal != initial) state.animateScrollToItem(0) }
     return state
@@ -581,6 +631,8 @@ fun FeedList(
     videos: List<VideoItem> = feed.videos,
     /** A change scrolls back to the top, like a refresh (a new search). */
     scrollKey: Any? = null,
+    /** A list kept above the tab switcher, so a tab change doesn't lose the place. */
+    state: LazyListState? = null,
     /** The trailing spinner while the feed loads / has more. */
     showLoader: Boolean = true,
     /** Items after the videos (a search's "no matches"). */
@@ -594,9 +646,13 @@ fun FeedList(
     filteredEmpty: (@Composable (loadMore: (() -> Unit)?) -> Unit)? = null,
 ) {
     val c = MaterialTheme.colorScheme
-    val list = rememberScrollToTop(scrollToTop)
-    // Fresh content always starts at the top (first load, every refresh, a new search).
-    LaunchedEffect(feed.generation, scrollKey) { list.scrollToItem(0) }
+    val list = rememberScrollToTop(scrollToTop, state ?: rememberLazyListState())
+    // Fresh content always starts at the top (every refresh, a new search), but coming back to a
+    // kept list must not: only a change after this composition started scrolls.
+    val opened = remember(feed) { feed.generation to scrollKey }
+    LaunchedEffect(feed.generation, scrollKey) {
+        if (opened != feed.generation to scrollKey) list.scrollToItem(0)
+    }
     val nearEnd by remember {
         derivedStateOf {
             val last = list.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0

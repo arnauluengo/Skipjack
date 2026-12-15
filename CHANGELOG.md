@@ -10,6 +10,14 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+### Improved
+- **Smoother playback in Auto quality**: the player waits for 10 s of buffer before raising resolution, so a quick drop in connection no longer starts an upgrade it has to undo.
+- **Faster tab switching**: the page fades straight in instead of sliding and settling.
+- **Home opens with last session's cards**: the first page is kept on the phone and shown straight away while the fresh one loads, and the Shorts bank no longer holds up the first frame.
+
+### Fixed
+- **Home keeps your place**: going to Subscriptions and back returns Home to where you were, instead of the top of the feed. Subscriptions does the same.
+
 ## 1.8.4
 
 ### Improved

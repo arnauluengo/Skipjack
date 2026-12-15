@@ -42,6 +42,7 @@ import androidx.compose.foundation.layout.tappableElement
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.foundation.layout.calculateStartPadding
@@ -352,6 +353,9 @@ fun MyTubeApp() {
     }
     // Bumped when the already-selected tab is tapped; that tab's list scrolls to the top.
     val scrollToTop = remember { mutableStateMapOf<Tab, Int>() }
+    // The feeds' places, kept here so a tab change (AnimatedContent drops the page) comes back to them.
+    val homeList = rememberLazyListState()
+    val subsList = rememberLazyListState()
     val reduced = rememberReducedMotion()
     val morph = remember { PlayerMorph(scope) { expanded -> player.expanded = expanded } }
     // Folding or unfolding never sends the open video back to the mini-player: if the window is
@@ -716,13 +720,8 @@ fun MyTubeApp() {
             transitionSpec = {
                 if (reduced) fadeIn(snap()) togetherWith fadeOut(snap())
                 else {
-                    // A short slide in the direction of travel (later tabs come from the right), the page
-                    // itself fading and settling in: the change reads as a move, never as a cut.
-                    val forward = Tab.entries.indexOf(targetState) > Tab.entries.indexOf(initialState)
-                    val dir = if (forward) 1 else -1
-                    (fadeIn(tween(Motion.PageEnterMs, easing = Motion.Emphasized)) +
-                        slideInHorizontally(tween(Motion.PageRiseMs, easing = Motion.Emphasized)) { dir * it / 16 } +
-                        scaleIn(tween(Motion.PageRiseMs, easing = Motion.Emphasized), initialScale = 0.97f)) togetherWith
+                    // Fade only: the slide and settle on every tab change made switching feel slow.
+                    fadeIn(tween(Motion.PageEnterMs, easing = Motion.Emphasized)) togetherWith
                         fadeOut(tween(150, easing = Motion.Emphasized))
                 }
             },
@@ -733,6 +732,7 @@ fun MyTubeApp() {
                     lib, contentPadding, onOpen = player::open, onSearch = { tab = Tab.Search },
                     onSignIn = { signingIn = true }, onAccount = { settingsOpen = true },
                     scrollToTop = scrollToTop[Tab.Home] ?: 0,
+                    state = homeList,
                     shortsCard = if (wide && ShortsSetting.enabled && shorts.items.isNotEmpty()) {
                         { m -> ShortsHomeCard(shorts, onOpen = { selectTab(Tab.Shorts) }, modifier = m) }
                     } else null,
@@ -742,6 +742,7 @@ fun MyTubeApp() {
                     lib, contentPadding, onOpen = player::open,
                     onSignIn = { signingIn = true }, onAccount = { settingsOpen = true },
                     scrollToTop = scrollToTop[Tab.Subscriptions] ?: 0,
+                    state = subsList,
                     onOpenShorts = ::openShorts,
                 )
                 Tab.Shorts -> ShortsScreen(

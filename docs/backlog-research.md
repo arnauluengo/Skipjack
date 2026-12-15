@@ -85,3 +85,223 @@ Open issues ranked by reactions, from the clients people use instead of the YouT
 <!-- 2026-11-30T11:07Z: nothing new -->
 
 <!-- 2026-11-30T14:07Z: nothing new -->
+
+<!-- 2026-11-30T17:07Z: nothing new -->
+
+<!-- 2026-11-30T20:07Z: nothing new -->
+
+<!-- 2026-11-30T23:07Z: nothing new -->
+
+<!-- 2026-12-01T02:07Z: nothing new -->
+
+<!-- 2026-12-01T05:08Z: nothing new -->
+
+<!-- 2026-12-01T08:07Z: nothing new -->
+
+<!-- 2026-12-01T11:07Z: nothing new -->
+
+<!-- 2026-12-01T14:07Z: nothing new -->
+
+<!-- 2026-12-01T17:07Z: nothing new -->
+
+<!-- 2026-12-01T20:07Z: nothing new -->
+
+<!-- 2026-12-03T11:44Z: nothing new -->
+
+<!-- 2026-12-03T14:07Z: nothing new -->
+
+<!-- 2026-12-03T17:07Z: nothing new -->
+
+<!-- 2026-12-03T20:07Z: nothing new -->
+
+<!-- 2026-12-03T23:07Z: nothing new -->
+
+<!-- 2026-12-04T02:07Z: nothing new -->
+
+<!-- 2026-12-04T05:07Z: nothing new -->
+
+<!-- 2026-12-04T08:07Z: nothing new -->
+
+<!-- 2026-12-04T11:07Z: nothing new -->
+
+<!-- 2026-12-04T14:07Z: nothing new -->
+
+<!-- 2026-12-04T17:07Z: nothing new -->
+
+<!-- 2026-12-04T20:07Z: nothing new -->
+
+<!-- 2026-12-04T23:08Z: nothing new -->
+
+<!-- 2026-12-05T02:07Z: nothing new -->
+
+<!-- 2026-12-05T05:08Z: nothing new -->
+
+<!-- 2026-12-05T08:07Z: nothing new -->
+
+<!-- 2026-12-05T11:07Z: nothing new -->
+
+<!-- 2026-12-05T14:07Z: nothing new -->
+
+<!-- 2026-12-05T17:07Z: nothing new -->
+
+<!-- 2026-12-05T20:07Z: nothing new -->
+
+<!-- 2026-12-05T23:07Z: nothing new -->
+
+<!-- 2026-12-06T02:07Z: nothing new -->
+
+<!-- 2026-12-06T05:07Z: nothing new -->
+
+<!-- 2026-12-06T08:07Z: nothing new -->
+
+<!-- 2026-12-06T11:07Z: nothing new -->
+
+<!-- 2026-12-06T14:07Z: nothing new -->
+
+<!-- 2026-12-06T17:08Z: nothing new -->
+
+<!-- 2026-12-06T20:07Z: nothing new -->
+
+<!-- 2026-12-06T23:07Z: nothing new -->
+
+<!-- 2026-12-07T02:07Z: nothing new -->
+
+<!-- 2026-12-07T05:07Z: nothing new -->
+
+<!-- 2026-12-07T08:07Z: nothing new -->
+
+<!-- 2026-12-07T11:07Z: nothing new -->
+
+<!-- 2026-12-07T14:07Z: nothing new -->
+
+<!-- 2026-12-07T17:07Z: nothing new -->
+
+<!-- 2026-12-07T20:07Z: nothing new -->
+
+<!-- 2026-12-07T23:07Z: nothing new -->
+
+<!-- 2026-12-08T02:07Z: nothing new -->
+
+<!-- 2026-12-08T05:07Z: nothing new -->
+
+<!-- 2026-12-08T08:07Z: nothing new -->
+
+<!-- 2026-12-08T11:07Z: nothing new -->
+
+<!-- 2026-12-08T14:07Z: nothing new -->
+
+<!-- 2026-12-08T17:07Z: nothing new -->
+
+<!-- 2026-12-08T20:07Z: nothing new -->
+
+<!-- 2026-12-08T23:07Z: nothing new -->
+
+## 2026-12-09T02:07Z
+
+- [Logo redesign for the new NewPipe to come](https://github.com/TeamNewPipe/NewPipe/issues/10375) — TeamNewPipe/NewPipe, 33 pts
+
+## 2026-12-09T05:07Z
+
+- [[Feature Request]: Ability to blocked AI content](https://github.com/yuliskov/SmartTube/issues/5914) — yuliskov/SmartTube, 8 pts
+
+<!-- 2026-12-09T08:07Z: nothing new -->
+
+<!-- 2026-12-09T11:07Z: nothing new -->
+
+<!-- 2026-12-09T14:07Z: nothing new -->
+
+<!-- 2026-12-09T17:07Z: nothing new -->
+
+<!-- 2026-12-09T20:07Z: nothing new -->
+
+<!-- 2026-12-09T23:07Z: nothing new -->
+
+<!-- 2026-12-10T02:07Z: nothing new -->
+
+<!-- 2026-12-10T05:07Z: nothing new -->
+
+<!-- 2026-12-10T08:07Z: nothing new -->
+
+<!-- 2026-12-10T11:07Z: nothing new -->
+
+<!-- 2026-12-10T14:07Z: nothing new -->
+
+<!-- 2026-12-10T17:07Z: nothing new -->
+
+<!-- 2026-12-10T20:07Z: nothing new -->
+
+<!-- 2026-12-10T23:07Z: nothing new -->
+
+<!-- 2026-12-11T02:07Z: nothing new -->
+
+<!-- 2026-12-11T05:07Z: nothing new -->
+
+<!-- 2026-12-11T08:07Z: nothing new -->
+
+<!-- 2026-12-11T11:07Z: nothing new -->
+
+<!-- 2026-12-11T14:07Z: nothing new -->
+
+<!-- 2026-12-11T17:07Z: nothing new -->
+
+<!-- 2026-12-11T20:07Z: nothing new -->
+
+<!-- 2026-12-11T23:07Z: nothing new -->
+
+<!-- 2026-12-12T02:07Z: nothing new -->
+
+<!-- 2026-12-12T05:07Z: nothing new -->
+
+## 2026-12-12T08:07Z
+
+- [[BUG]: unexpected play error, potoken error: pending](https://github.com/yuliskov/SmartTube/issues/6632) — yuliskov/SmartTube, 8 pts
+
+<!-- 2026-12-12T11:07Z: nothing new -->
+
+<!-- 2026-12-12T14:07Z: nothing new -->
+
+<!-- 2026-12-12T17:07Z: nothing new -->
+
+<!-- 2026-12-12T20:07Z: nothing new -->
+
+<!-- 2026-12-12T23:07Z: nothing new -->
+
+<!-- 2026-12-13T02:07Z: nothing new -->
+
+<!-- 2026-12-13T05:07Z: nothing new -->
+
+<!-- 2026-12-13T08:07Z: nothing new -->
+
+<!-- 2026-12-13T11:07Z: nothing new -->
+
+<!-- 2026-12-13T14:07Z: nothing new -->
+
+<!-- 2026-12-13T17:07Z: nothing new -->
+
+<!-- 2026-12-13T20:07Z: nothing new -->
+
+<!-- 2026-12-13T23:07Z: nothing new -->
+
+<!-- 2026-12-14T02:07Z: nothing new -->
+
+<!-- 2026-12-14T05:07Z: nothing new -->
+
+<!-- 2026-12-14T08:07Z: nothing new -->
+
+<!-- 2026-12-14T11:07Z: nothing new -->
+
+<!-- 2026-12-14T14:07Z: nothing new -->
+
+<!-- 2026-12-14T17:07Z: nothing new -->
+
+<!-- 2026-12-14T20:07Z: nothing new -->
+
+<!-- 2026-12-14T23:07Z: nothing new -->
+
+<!-- 2026-12-15T02:07Z: nothing new -->
+
+<!-- 2026-12-15T05:07Z: nothing new -->
+
+<!-- 2026-12-15T08:07Z: nothing new -->
+
+<!-- 2026-12-15T11:07Z: nothing new -->

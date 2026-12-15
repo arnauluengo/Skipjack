@@ -3,8 +3,10 @@ package com.mytube.app
 import android.app.Application
 import coil.ImageLoader
 import coil.ImageLoaderFactory
+import coil.disk.DiskCache
 import coil.memory.MemoryCache
 import org.schabi.newpipe.extractor.NewPipe
+import kotlin.concurrent.thread
 
 class MyTubeApplication : Application(), ImageLoaderFactory {
 
@@ -58,7 +60,8 @@ class MyTubeApplication : Application(), ImageLoaderFactory {
         NewVideos.schedule(this)
         SponsorBlock.init(this)
         ShortsSetting.init(this)
-        ShortsBank.init(this)
+        // Reads its index and opens the media cache on disk: off the main thread, so the first frame isn't held.
+        thread(name = "shorts-bank-init") { ShortsBank.init(this) }
         AppUpdate.init(this)
         // Compose state kept in an object must be created here, on the main thread, before any
         // composition. An object first touched on a background thread (BotCheck from PlayerFallback's
@@ -99,5 +102,12 @@ class MyTubeApplication : Application(), ImageLoaderFactory {
     override fun newImageLoader(): ImageLoader = ImageLoader.Builder(this)
         .crossfade(180)
         .memoryCache { MemoryCache.Builder(this).maxSizePercent(0.25).build() }
+        // Kept small: thumbnails are cheap to refetch and this lives in the cache dir (cleared by the system).
+        .diskCache {
+            DiskCache.Builder()
+                .directory(cacheDir.resolve("image_cache"))
+                .maxSizePercent(0.02)
+                .build()
+        }
         .build()
 }

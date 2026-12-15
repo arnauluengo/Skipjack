@@ -59,8 +59,8 @@ object ShortsBank {
         val urls get() = listOf(video.url, audio.url)
     }
 
-    private var cache: SimpleCache? = null
-    private var indexFile: File? = null
+    @Volatile private var cache: SimpleCache? = null
+    @Volatile private var indexFile: File? = null
     private val entries = LinkedHashMap<String, Entry>()
     /** The feed's next page after the banked shorts (kept with them, so the feed carries on). */
     var next: String? = null
@@ -208,11 +208,14 @@ object ShortsBank {
             val json = JSONObject(file.readText())
             next = json.optString("next").ifBlank { null }
             val list = json.optJSONArray("entries") ?: JSONArray()
+            val loaded = ArrayList<Entry>()
             for (i in 0 until list.length()) {
                 val e = entryFrom(list.getJSONObject(i)) ?: continue
                 // Only shorts whose bytes are all still there (the system may clear the cache).
-                if (complete(e)) entries[e.item.id] = e
+                if (complete(e)) loaded += e
             }
+            // Runs on its own thread at startup; entries() is read from the UI thread.
+            synchronized(entries) { loaded.forEach { entries[it.item.id] = it } }
         }.onFailure { AppLog.w("MyTube", "shorts bank: unreadable index; starting empty", it) }
     }
 
