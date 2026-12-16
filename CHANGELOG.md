@@ -10,6 +10,13 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+### New
+- **Playlists without an account**: save videos to playlists kept on the phone, open them from Library and remove videos with Undo.
+- **Support Skipjack**: a Donate card at the bottom of Settings opens Ko-fi.
+
+### Improved
+- **Picture-in-picture**: rewind, play/pause and forward controls in the floating window, smoother transition from the video, and closing the window pauses playback.
+
 ## 1.8.6
 
 ### New
