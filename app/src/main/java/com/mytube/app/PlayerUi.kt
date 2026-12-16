@@ -848,7 +848,7 @@ private fun PlayerActions(state: PlayerState) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (state.accountState != null) AccountActions(state)
+        if (state.accountState != null) AccountActions(state) else PlaylistPill(state)
         val context = LocalContext.current
         val item = state.current
         // Downloads (0.6.0): after Playlist, before Share (Neon's spec). Not for a stream on air (it has no end).
@@ -931,6 +931,12 @@ private fun AccountActions(state: PlayerState) {
         ) { state.setLike(LikeStatus.Dislike) }
     }
     // Any of the account's playlists (GitHub issue #12).
+    PlaylistPill(state)
+}
+
+/** Save to playlist, signed in or not (signed out uses the phone's own playlists). */
+@Composable
+private fun PlaylistPill(state: PlayerState) {
     ActionPill(
         icon = Icons.Rounded.LibraryAdd,
         label = stringResource(R.string.player_playlist),

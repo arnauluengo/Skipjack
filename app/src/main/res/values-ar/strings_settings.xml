@@ -150,4 +150,6 @@
     <string name="settings_icon_pill">كبسولة</string>
     <string name="settings_icon_dark">داكن</string>
     <string name="settings_icon_note">يغيّر الأيقونة على الشاشة الرئيسية؛ قد تستغرق بعض المشغّلات لحظة لتحديثها.</string>
+    <string name="settings_donate_title">ادعم Skipjack</string>
+    <string name="settings_donate_line">إذا وجدت التطبيق مفيدًا، يمكنك شراء قهوة لي على Ko-fi.</string>
 </resources>

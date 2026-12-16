@@ -145,4 +145,6 @@
     <string name="settings_icon_pill">Kapsul</string>
     <string name="settings_icon_dark">Gelap</string>
     <string name="settings_icon_note">Mengubah ikon di layar utama; sebagian peluncur perlu waktu sebentar untuk memperbaruinya.</string>
+    <string name="settings_donate_title">Dukung Skipjack</string>
+    <string name="settings_donate_line">Kalau aplikasi ini bermanfaat, traktir saya kopi di Ko-fi.</string>
 </resources>

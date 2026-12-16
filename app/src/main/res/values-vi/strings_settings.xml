@@ -145,4 +145,6 @@
     <string name="settings_icon_pill">Viên nang</string>
     <string name="settings_icon_dark">Tối</string>
     <string name="settings_icon_note">Đổi biểu tượng trên màn hình chính; một số trình khởi chạy cần chút thời gian để làm mới.</string>
+    <string name="settings_donate_title">Ủng hộ Skipjack</string>
+    <string name="settings_donate_line">Nếu ứng dụng hữu ích với bạn, mời tôi một ly cà phê trên Ko-fi.</string>
 </resources>

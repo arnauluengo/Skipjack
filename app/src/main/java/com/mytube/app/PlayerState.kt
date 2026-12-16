@@ -814,9 +814,16 @@ class PlayerState(private val scope: CoroutineScope) {
         playlistChoices = null
         playlistError = null
         choicesJob?.cancel()
+        val local = LocalPlaylists.lists.map { pl ->
+            PlaylistChoice(pl.id, pl.title, pl.videos.any { it.id == video.id }, privacy = null)
+        }
+        if (!Account.signedIn) {
+            playlistChoices = local
+            return
+        }
         choicesJob = scope.launch {
             runCatching { InnerTube.saveChoices(video.id) }
-                .onSuccess { choices -> if (playlistTarget?.id == video.id) playlistChoices = choices }
+                .onSuccess { choices -> if (playlistTarget?.id == video.id) playlistChoices = choices + local }
                 .onFailure {
                     if (it is CancellationException) throw it
                     AppLog.w(TAG, "playlists for ${video.id}", it)
@@ -835,6 +842,12 @@ class PlayerState(private val scope: CoroutineScope) {
         fun mark(value: Boolean?) {
             playlistChoices = playlistChoices?.map { if (it.id == choice.id) it.copy(contains = value) else it }
         }
+        if (LocalPlaylists.isLocal(choice.id)) {
+            if (add) LocalPlaylists.add(choice.id, video) else LocalPlaylists.remove(choice.id, video.id)
+            mark(add)
+            actionMessage = if (add) str(R.string.player_saved_to, choice.title) else str(R.string.player_removed_from, choice.title)
+            return
+        }
         mark(add)
         scope.launch {
             runCatching { InnerTube.setInPlaylist(choice.id, video.id, add) }
@@ -848,6 +861,12 @@ class PlayerState(private val scope: CoroutineScope) {
     }
 
     fun createPlaylist(video: VideoItem, title: String, privacy: String) {
+        if (!Account.signedIn) {
+            val id = LocalPlaylists.create(title, video)
+            playlistChoices = playlistChoices.orEmpty() + PlaylistChoice(id, title, contains = true, privacy = null)
+            actionMessage = str(R.string.player_saved_to, title)
+            return
+        }
         scope.launch {
             runCatching { InnerTube.createPlaylist(title, privacy, video.id) }
                 .onSuccess { id ->

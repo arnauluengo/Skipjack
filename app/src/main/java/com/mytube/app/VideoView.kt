@@ -279,7 +279,6 @@ fun VideoContent(
         modifier.background(Color.Black)
             .then(if (fullscreen) Modifier.clipToBounds() else Modifier)
             .onSizeChanged { stage = it }
-            .onGloballyPositioned { pip?.videoBounds = it.boundsInWindow() }
             .then(if (!fullscreen) Modifier else Modifier.pointerInput(state) {
                 // Initial pass: once two fingers have pinched past touch slop, every change is the pinch's
                 // (the tap handler, the brightness / volume slides and swipe down all see them consumed and back off).
@@ -406,7 +405,8 @@ fun VideoContent(
                 // As large as fits in whatever box we're given. The portrait stage already has
                 // the video's shape, so bars appear only past its limits (and in fullscreen).
                 .fillMaxSize()
-                .aspectFit(state.videoAspect),
+                .aspectFit(state.videoAspect)
+                .onGloballyPositioned { pip?.updateVideoBounds(it.boundsInWindow()) },
         ) {
             // Zoomed, the picture (and its clip) grows past this box to cover the stage; the captions
             // and the burst line below stay on the unzoomed box.

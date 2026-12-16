@@ -441,22 +441,33 @@ fun MyTubeApp() {
     val landscape = remember(windowLandscape, config.screenWidthDp, config.screenHeightDp, config.densityDpi, orientation.multiWindow) {
         if (!orientation.multiWindow && activity.onSquareScreen()) activity.turnedSideways() else windowLandscape
     }
-    // Audio only has no picture to go fullscreen with: the open player stays portrait.
-    orientation.Bind(playerOpen && !AudioOnly.enabled && !player.audioOnlyDownload, landscape)
     val pip = remember(activity) { PipController(activity) }
+    // Audio only has no picture to go fullscreen with: the open player stays portrait. Frozen while in PiP.
+    orientation.Bind(playerOpen && !AudioOnly.enabled && !player.audioOnlyDownload && !pip.isInPictureInPictureMode, landscape)
     // Closing the picture-in-picture window pauses (expanding it just comes back).
-    pip.Bind(onClosed = { player.controller?.pause() })
+    pip.Bind(onClosed = { player.pause() })
+    pip.BindActions(
+        onRewind = { player.seekBy(-10_000L) },
+        onTogglePlay = { player.togglePlay() },
+        onForward = { player.seekBy(10_000L) },
+    )
     // Leaving the app mid-video floats it (Settings › Playback, off unless turned on; #42).
-    pip.AutoEnter(AutoPip.on && player.isPlaying && player.current != null && !AudioOnly.enabled && !player.audioOnlyDownload, player.videoAspect)
+    pip.Sync(
+        wanted = AutoPip.on && player.isPlaying && player.current != null && player.expanded &&
+            !AudioOnly.enabled && !player.audioOnlyDownload && !pip.isInPictureInPictureMode,
+        videoAspect = player.videoAspect,
+        playing = player.isPlaying,
+        actionsEnabled = player.current != null,
+    )
     // The PiP window can be any shape: hold whatever was showing when it opened.
     val fullscreenBeforePip = remember { mutableStateOf(false) }
     // Tabletop (an open foldable stood half open, Tabletop.kt): the open player is the video on the top
     // half and the black deck on the bottom half, in place of the page and of fullscreen.
-    val tabletop = windowLayout.tabletopY != null && playerOpen && !pip.active
-    val showFullscreen = !tabletop && !tv && if (pip.active) fullscreenBeforePip.value else orientation.showsFullscreen(playerOpen && !player.audioOnlyDownload, landscape)
-    SideEffect { if (!pip.active) fullscreenBeforePip.value = showFullscreen }
+    val tabletop = windowLayout.tabletopY != null && playerOpen && !pip.isInPictureInPictureMode
+    val showFullscreen = !tabletop && !tv && if (pip.isInPictureInPictureMode) fullscreenBeforePip.value else orientation.showsFullscreen(playerOpen && !player.audioOnlyDownload, landscape)
+    SideEffect { if (!pip.isInPictureInPictureMode) fullscreenBeforePip.value = showFullscreen }
     LaunchedEffect(showFullscreen) { player.fullscreen = showFullscreen }
-    SystemBarsHidden(showFullscreen || tabletop || (tv && playerOpen))
+    SystemBarsHidden(showFullscreen || tabletop || (tv && playerOpen) || pip.isInPictureInPictureMode)
     // A vertical video's fullscreen stays upright, and every video's on a near-square phone (Fullscreen.kt).
     fun toggleFullscreen() = if (showFullscreen) orientation.exitFullscreen() else orientation.enterFullscreen(vertical = player.videoAspect < 1f)
 
@@ -693,7 +704,7 @@ fun MyTubeApp() {
         }
         CompositionLocalProvider(
             // In picture-in-picture only the PiP view below shows the video.
-            LocalVideoSurface provides if (pip.active) NoVideoSurface else sharedSurface,
+            LocalVideoSurface provides if (pip.isInPictureInPictureMode) NoVideoSurface else sharedSurface,
             LocalPictureInPicture provides pip,
             LocalVideoMenu provides { optionsPlaylist = null; optionsFor = it },
             // Messages from a card (a reminder set or removed, Live.kt).
@@ -804,7 +815,8 @@ fun MyTubeApp() {
             val feed = shown.feed
             if (pl != null && feed != null) Box(Modifier.tvPage(toRail = true)) {
                 // Watch later and the account's own playlists can lose videos (#65 / #85); the account refuses any other.
-                val editable = Account.signedIn && (pl.id == "WL" || lib.playlists.any { it.id == pl.id })
+                val editable = LocalPlaylists.isLocal(pl.id) ||
+                    (Account.signedIn && (pl.id == "WL" || lib.playlists.any { it.id == pl.id }))
                 PlaylistScreen(
                     pl, feed, contentPadding, onBack = { openPlaylist = null }, onOpen = player::open,
                     onPlayAll = { shuffle -> player.playAll(feed.videos.filterNot(Dismissed::hides), shuffle) },
@@ -1083,14 +1095,24 @@ fun MyTubeApp() {
             QueueMessage(player, Modifier.align(Alignment.BottomCenter).padding(bottom = stackBottom + NavHeight + (if (hasMini) MiniHeight + MiniGap else 0.dp) + 12.dp))
         }
         // Picture-in-picture: the window is just the video, over everything (kept composed
-        // underneath, so expanding returns to exactly where things were).
-        if (pip.active) {
-            Box(Modifier.fillMaxSize().background(Color.Black)) {
+        // underneath, so expanding returns to exactly where things were). No app controls or
+        // captions here: the system draws the PiP controls (rewind, play/pause, forward).
+        if (pip.isInPictureInPictureMode) {
+            Box(
+                Modifier.fillMaxSize().background(Color.Black).pointerInput(Unit) {
+                    awaitEachGesture {
+                        awaitFirstDown(requireUnconsumed = false).consume()
+                        do {
+                            val event = awaitPointerEvent()
+                            event.changes.forEach { it.consume() }
+                        } while (event.changes.any { it.pressed })
+                    }
+                },
+            ) {
                 Box(Modifier.fillMaxSize().aspectFit(player.videoAspect)) {
                     // A sound-only download: its thumbnail, never the last video's frozen frame.
                     if (player.audioOnlyDownload) Thumbnail(player.current?.let(Downloads::withLocalThumb)?.thumbnail, Modifier.fillMaxSize(), radius = 0)
                     else sharedSurface(Modifier.fillMaxSize())
-                    CaptionLayer(player, bottom = 4.dp)
                 }
             }
         }

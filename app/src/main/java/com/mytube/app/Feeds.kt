@@ -383,7 +383,9 @@ class LibraryData(scope: CoroutineScope, context: Context) {
         if (subscriptions.olderThan(STALE_AHEAD_MS)) subscriptions.refresh() else subscriptions.ensureLoaded()
     }
 
-    fun playlistFeed(id: String) = FeedState(scope) { InnerTube.playlist(id, it) }
+    fun playlistFeed(id: String) =
+        if (LocalPlaylists.isLocal(id)) FeedState(scope) { FeedPage(LocalPlaylists.videos(id), null) }
+        else FeedState(scope) { InnerTube.playlist(id, it) }
 
     fun reset() {
         home.reset(); subscriptions.reset(); history.reset()
@@ -502,6 +504,16 @@ fun removeFromPlaylist(scope: CoroutineScope, feed: FeedState, playlist: Playlis
     val at = feed.removeLocally(video.id)
     if (at < 0) return
     val name = if (playlist.id == "WL") str(R.string.ui_watch_later) else playlist.title
+    if (LocalPlaylists.isLocal(playlist.id)) {
+        LocalPlaylists.remove(playlist.id, video.id)
+        val message = str(R.string.ui_removed_from, name)
+        player.actionMessage = message
+        player.actionUndo = message to {
+            feed.putBack(at, video)
+            LocalPlaylists.put(playlist.id, at, video)
+        }
+        return
+    }
     val job = scope.launch {
         kotlinx.coroutines.delay(UndoWindowMs)
         runCatching { InnerTube.setInPlaylist(playlist.id, video.id, add = false) }

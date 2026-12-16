@@ -147,4 +147,6 @@
     <string name="settings_icon_pill">Pilule</string>
     <string name="settings_icon_dark">Sombre</string>
     <string name="settings_icon_note">Change l\'icône sur l\'écran d\'accueil ; certains lanceurs mettent un instant à l\'actualiser.</string>
+    <string name="settings_donate_title">Soutenir Skipjack</string>
+    <string name="settings_donate_line">Si l’appli vous est utile, offrez-moi un café sur Ko-fi.</string>
 </resources>

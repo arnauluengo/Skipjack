@@ -148,4 +148,6 @@
     <string name="settings_icon_pill">Таблетка</string>
     <string name="settings_icon_dark">Тёмный</string>
     <string name="settings_icon_note">Меняет значок на главном экране; некоторым лаунчерам нужно время на обновление.</string>
+    <string name="settings_donate_title">Поддержать Skipjack</string>
+    <string name="settings_donate_line">Если приложение полезно, угостите меня кофе на Ko-fi.</string>
 </resources>

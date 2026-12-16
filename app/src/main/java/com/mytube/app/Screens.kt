@@ -520,6 +520,8 @@ fun LibraryScreen(
     scrollToTop: Int = 0,
 ) {
     val signedIn = Account.signedIn
+    val localPlaylists = LocalPlaylists.refs()
+    val allPlaylists = if (signedIn) lib.playlists + localPlaylists else localPlaylists
     LaunchedEffect(signedIn) {
         if (signedIn) {
             lib.history.ensureLoaded()
@@ -546,6 +548,15 @@ fun LibraryScreen(
             if (!signedIn) {
                 // Downloads work signed out too: on the phone, kept above the sign-in pitch.
                 item(key = "downloads") { DownloadsTile(onOpenDownloads, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) }
+                if (localPlaylists.isNotEmpty()) {
+                    item(key = "playlistsTitle") { SectionTitle(stringResource(R.string.ui_playlists)) }
+                    items(localPlaylists.chunked(2), key = { row -> "local-" + row.joinToString { it.id } }) { row ->
+                        Row(Modifier.padding(horizontal = 16.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            row.forEach { pl -> PlaylistTile(pl, Modifier.weight(1f)) { onOpenPlaylist(pl) } }
+                            if (row.size == 1) Spacer(Modifier.weight(1f))
+                        }
+                    }
+                }
                 item {
                     EmptyState(
                         icon = Icons.Rounded.VideoLibrary,
@@ -598,9 +609,9 @@ fun LibraryScreen(
                 }
             }
             item(key = "downloads") { DownloadsTile(onOpenDownloads, Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 4.dp)) }
-            if (lib.playlists.isNotEmpty()) {
+            if (allPlaylists.isNotEmpty()) {
                 item(key = "playlistsTitle") { SectionTitle(stringResource(R.string.ui_playlists)) }
-                items(lib.playlists.chunked(2), key = { row -> row.joinToString { it.id } }) { row ->
+                items(allPlaylists.chunked(2), key = { row -> row.joinToString { it.id } }) { row ->
                     Row(Modifier.padding(horizontal = 16.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         row.forEach { pl -> PlaylistTile(pl, Modifier.weight(1f)) { onOpenPlaylist(pl) } }
                         if (row.size == 1) Spacer(Modifier.weight(1f))

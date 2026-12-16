@@ -164,4 +164,6 @@
     <string name="settings_icon_pill">Kapsułka</string>
     <string name="settings_icon_dark">Ciemna</string>
     <string name="settings_icon_note">Zmienia ikonę na ekranie głównym; niektóre launcherowi potrzebują chwili na odświeżenie.</string>
+    <string name="settings_donate_title">Wesprzyj Skipjack</string>
+    <string name="settings_donate_line">Jeśli aplikacja jest przydatna, postaw mi kawę na Ko-fi.</string>
 </resources>

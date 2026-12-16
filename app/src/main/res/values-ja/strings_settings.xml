@@ -145,4 +145,6 @@
     <string name="settings_icon_pill">ピル</string>
     <string name="settings_icon_dark">ダーク</string>
     <string name="settings_icon_note">ホーム画面のアイコンが変わります。ランチャーによっては更新に少し時間がかかります。</string>
+    <string name="settings_donate_title">Skipjackを応援</string>
+    <string name="settings_donate_line">このアプリが役に立ったら、Ko-fiでコーヒーをごちそうしてください。</string>
 </resources>

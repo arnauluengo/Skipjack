@@ -162,8 +162,8 @@ fun VideoOptionsSheet(
         }
         if (Account.signedIn) {
             OptionRow(Icons.Rounded.WatchLater, stringResource(R.string.ui_save_to_watch_later)) { player.saveToWatchLater(video); onDismiss() }
-            OptionRow(Icons.Rounded.LibraryAdd, stringResource(R.string.ui_save_to_playlist)) { onDismiss(); player.openPlaylists(video) }
         }
+        OptionRow(Icons.Rounded.LibraryAdd, stringResource(R.string.ui_save_to_playlist)) { onDismiss(); player.openPlaylists(video) }
         if (!video.live && !video.upcoming) OptionRow(Icons.Rounded.Download, stringResource(if (Downloads.isReady(video.id)) R.string.dl_action_done else R.string.dl_action)) {
             onDismiss(); player.downloadTarget = video
         }
@@ -406,19 +406,21 @@ private fun NewPlaylistRow(onCreate: (title: String, privacy: String) -> Unit) {
         }
         Spacer(Modifier.height(10.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf("PRIVATE", "UNLISTED", "PUBLIC").forEach { key ->
-                    val on = privacy == key
-                    Box(
-                        Modifier
-                            .pressable { privacy = key }
-                            .clip(RoundedCornerShape(if (on) 18.dp else 10.dp))
-                            .background(if (on) c.secondaryContainer else c.surfaceContainerHighest)
-                            .padding(horizontal = 14.dp, vertical = 8.dp),
-                    ) { Text(stringResource(privacyLabel(key)!!), color = if (on) c.onSecondaryContainer else c.onSurfaceVariant, fontWeight = FontWeight.Bold, fontSize = 13.sp) }
+            if (Account.signedIn) {
+                Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf("PRIVATE", "UNLISTED", "PUBLIC").forEach { key ->
+                        val on = privacy == key
+                        Box(
+                            Modifier
+                                .pressable { privacy = key }
+                                .clip(RoundedCornerShape(if (on) 18.dp else 10.dp))
+                                .background(if (on) c.secondaryContainer else c.surfaceContainerHighest)
+                                .padding(horizontal = 14.dp, vertical = 8.dp),
+                        ) { Text(stringResource(privacyLabel(key)!!), color = if (on) c.onSecondaryContainer else c.onSurfaceVariant, fontWeight = FontWeight.Bold, fontSize = 13.sp) }
+                    }
                 }
-            }
-            Spacer(Modifier.width(8.dp))
+                Spacer(Modifier.width(8.dp))
+            } else Spacer(Modifier.weight(1f))
             val ready = title.isNotBlank()
             Box(
                 Modifier

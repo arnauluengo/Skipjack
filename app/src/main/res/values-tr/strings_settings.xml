@@ -146,4 +146,6 @@
     <string name="settings_icon_pill">Kapsül</string>
     <string name="settings_icon_dark">Koyu</string>
     <string name="settings_icon_note">Ana ekrandaki simgeyi değiştirir; bazı başlatıcıların yenilemesi biraz sürebilir.</string>
+    <string name="settings_donate_title">Skipjack\'i destekle</string>
+    <string name="settings_donate_line">Uygulama işine yarıyorsa Ko-fi\'da bana bir kahve ısmarla.</string>
 </resources>

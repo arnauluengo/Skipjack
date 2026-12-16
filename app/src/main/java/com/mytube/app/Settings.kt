@@ -107,6 +107,7 @@ import androidx.compose.material.icons.rounded.FilterCenterFocus
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.Email
+import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Person
@@ -228,6 +229,7 @@ private val OuterCorner = 21.dp
 private val InnerCorner = 7.dp
 private val JoinGap = 3.dp
 private const val SourceUrl = "https://github.com/arnauluengo/Skipjack"
+private const val DonateUrl = "https://ko-fi.com/arnauluengo"
 
 /**
  * The whole page. [active] is false while it slides away (its Back stops catching). Back goes up one
@@ -628,7 +630,48 @@ private fun FrontPage(player: PlayerState, entered: Boolean, selected: SettingsP
     Column(Modifier.padding(top = 24.dp).riseIn(entered, 6)) {
         CategoryTiles(listOf(SettingsPage.Notifications, SettingsPage.About), selected, onOpen)
     }
-    Box(Modifier.padding(top = 26.dp, bottom = 8.dp).riseIn(entered, 7)) { ContactCard(player) }
+    Column(Modifier.padding(top = 26.dp, bottom = 8.dp).riseIn(entered, 7)) {
+        ContactCard(player)
+        Spacer(Modifier.height(12.dp))
+        DonateCard(player)
+    }
+}
+
+/** Ko-fi donations, right under the contact card. */
+@Composable
+private fun DonateCard(player: PlayerState) {
+    val c = MaterialTheme.colorScheme
+    val context = LocalContext.current
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .pressable(pressedScale = 0.985f) {
+                context.openOrSay(Intent(Intent.ACTION_VIEW, Uri.parse(DonateUrl))) { player.actionMessage = it }
+            }
+            .clip(RoundedCornerShape(OuterCorner))
+            .background(c.primaryContainer)
+            .padding(horizontal = 16.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(44.dp).clip(CookieShape).background(c.primary), contentAlignment = Alignment.Center) {
+            Icon(Icons.Rounded.Favorite, null, tint = c.onPrimary, modifier = Modifier.size(22.dp))
+        }
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                stringResource(R.string.settings_donate_title),
+                color = c.onPrimaryContainer, fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp,
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                stringResource(R.string.settings_donate_line),
+                color = c.onPrimaryContainer.copy(alpha = 0.78f), fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold,
+            )
+        }
+        Spacer(Modifier.width(8.dp))
+        Icon(Icons.Rounded.ChevronRight, null, tint = c.onPrimaryContainer.copy(alpha = 0.7f), modifier = Modifier.size(20.dp))
+    }
 }
 
 /** The way to reach the person behind the app, at the bottom of Settings; no address on screen. */
