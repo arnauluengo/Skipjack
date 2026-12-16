@@ -111,8 +111,7 @@ upstream NewPipeExtractor's open issue, same as every other third-party client.
 ## Releases
 
 `scripts/publish-apk.sh` builds the release APK and publishes it as a GitHub Release
-(tag `v<versionName>`, asset `Skipjack.apk`, plus `MyTube.apk` with the same bytes so installs from
-before the rename still find it); the app's updater reads
+(tag `v<versionName>`, asset `Skipjack.apk`); the app's updater reads
 `https://api.github.com/repos/arnauluengo/Skipjack/releases`. **Always sign with the same key**: a
 release signed with another one can't install over the app already on the phone.
 

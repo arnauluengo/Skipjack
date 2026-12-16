@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the release APK and publishes it as the newest GitHub Release, so the one download link
-#   https://github.com/<owner>/MyTube/releases/latest/download/Skipjack.apk
+#   https://github.com/<owner>/Skipjack/releases/latest/download/Skipjack.apk
 # always serves the latest build. The release is tagged v<versionName>; publishing the same
 # version again replaces that release's APK and notes. Build locally, not in CI: the release is signed
 # with this Mac's debug key, and a different key won't install over the app already on the phone.
@@ -34,18 +34,16 @@ fi
 [[ "${1:-}" == "--no-build" ]] || ./gradlew assembleRelease --console=plain
 
 apk="$(mktemp -d)/Skipjack.apk"
-legacy="$(dirname "$apk")/MyTube.apk"
 cp app/build/outputs/apk/release/app-release.apk "$apk"
-cp "$apk" "$legacy"
 body="$(dirname "$apk")/notes.md"
 printf '%s\n\n---\n\nInstall Skipjack.apk on Android (allow installs from your browser or file manager). Installed copies update from the Update button on Home.\n' \
   "$(sed -e '/./,$!d' <<<"$notes")" >"$body"
 
 if "$GH" release view "$tag" >/dev/null 2>&1; then
-  "$GH" release upload "$tag" "$apk" "$legacy" --clobber
+  "$GH" release upload "$tag" "$apk" --clobber
   "$GH" release edit "$tag" --latest --notes-file "$body"
 else
-  "$GH" release create "$tag" "$apk" "$legacy" --title "Skipjack $version" --latest --notes-file "$body"
+  "$GH" release create "$tag" "$apk" --title "Skipjack $version" --latest --notes-file "$body"
 fi
 
 # The published notes become this version's section; a fresh, empty Unreleased goes above it.

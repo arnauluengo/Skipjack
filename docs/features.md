@@ -78,7 +78,7 @@ repository's GitHub releases, and the app updates itself from them.
   opened by double-tapping the avatar or from Settings › Account.
 - **Own releases and in-app updates**: `AppUpdate.RELEASES_URL` points at
   `api.github.com/repos/arnauluengo/Skipjack/releases`; releases are published by
-  `scripts/publish-apk.sh` (tag `v<versionName>`, asset `Skipjack.apk` and a legacy `MyTube.apk`) with notes from
+  `scripts/publish-apk.sh` (tag `v<versionName>`, asset `Skipjack.apk`) with notes from
   `CHANGELOG.md`. **Every release must be signed with the same key** or Android refuses to install
   it over the app.
 - **Launcher shortcuts** (`res/xml/shortcuts.xml`, the `shortcut` intent extra): Search,

@@ -71,7 +71,7 @@ import java.security.MessageDigest
 import java.util.Locale
 
 /**
- * Self-update from the GitHub releases (issue #13). Once a day the newest release's MyTube.apk is
+ * Self-update from the GitHub releases (issue #13). Once a day the newest release's Skipjack.apk is
  * looked up; when it's newer than this build, Home shows an Update button next to the profile
  * picture. Tapping it downloads the APK (checked against GitHub's size and sha256) and hands it to
  * PackageInstaller. The first update asks the user (and Android may first ask to allow installs from

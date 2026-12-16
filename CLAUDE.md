@@ -60,8 +60,8 @@ export ANDROID_HOME=/path/to/android-sdk
 
 ## Releases
 
-`scripts/publish-apk.sh` builds, tags `v<versionName>` and publishes `Skipjack.apk` (plus a legacy
-`MyTube.apk` with the same bytes) with the notes in `CHANGELOG.md`. The app checks
+`scripts/publish-apk.sh` builds, tags `v<versionName>` and publishes `Skipjack.apk` with the notes
+in `CHANGELOG.md`. The app checks
 `api.github.com/repos/arnauluengo/Skipjack/releases` every six hours and installs a newer release by
 itself when the app is left.
 
