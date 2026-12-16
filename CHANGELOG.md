@@ -10,6 +10,8 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.8.6
+
 ### New
 - **Choose the app icon**: Settings › Appearance offers Skipjack red (the new default), neon tube, pill and dark. The red mark replaces the old green one.
 
