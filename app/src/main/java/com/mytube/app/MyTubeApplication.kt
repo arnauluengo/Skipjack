@@ -26,6 +26,7 @@ class MyTubeApplication : Application(), ImageLoaderFactory {
         // clients' answer already has (Live.kt), so that request is skipped.
         org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.setFetchIosClient(false)
         ThemeSettings.init(this)
+        AppIcon.init(this)
         QualityPreference.init(this)
         AudioTrackPreference.init(this)
         PlaybackSpeed.init(this)

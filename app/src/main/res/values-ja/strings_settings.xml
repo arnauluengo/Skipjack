@@ -139,4 +139,10 @@
     <string name="settings_install_title">Skipjack に更新のインストールを許可</string>
     <string name="settings_install_line">このアプリの Android のページです。一度許可すれば、以後はブラウザを使わずアプリからインストールします。</string>
     <string name="settings_update_note">更新してもアカウントとダウンロードは残ります。消えるのはアンインストールしたときで、Android がそれを求めるのは APK が別の鍵で署名されている場合だけです。ウイルスの警告は Play ストア外のアプリに対する Play Protect のものです。</string>
+    <string name="settings_icon_title">アプリアイコン</string>
+    <string name="settings_icon_red">Skipjack レッド</string>
+    <string name="settings_icon_neon">ネオンチューブ</string>
+    <string name="settings_icon_pill">ピル</string>
+    <string name="settings_icon_dark">ダーク</string>
+    <string name="settings_icon_note">ホーム画面のアイコンが変わります。ランチャーによっては更新に少し時間がかかります。</string>
 </resources>

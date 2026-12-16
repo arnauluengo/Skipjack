@@ -142,4 +142,10 @@
     <string name="settings_install_title">Разрешить Skipjack устанавливать обновления</string>
     <string name="settings_install_line">Страница Android для этого приложения. Разрешается один раз; дальше приложение ставит обновления само, без браузера.</string>
     <string name="settings_update_note">Обновление сохраняет аккаунт и загрузки. Стирает их удаление приложения, и Android просит его только если APK подписан другим ключом. Предупреждение о вирусе — от Play Protect, для любого приложения вне Play Store.</string>
+    <string name="settings_icon_title">Значок приложения</string>
+    <string name="settings_icon_red">Skipjack красный</string>
+    <string name="settings_icon_neon">Неоновая трубка</string>
+    <string name="settings_icon_pill">Таблетка</string>
+    <string name="settings_icon_dark">Тёмный</string>
+    <string name="settings_icon_note">Меняет значок на главном экране; некоторым лаунчерам нужно время на обновление.</string>
 </resources>

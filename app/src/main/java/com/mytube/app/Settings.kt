@@ -24,6 +24,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -88,6 +89,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ClosedCaption
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Contrast
+import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.FastForward
@@ -165,6 +167,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -939,6 +942,7 @@ private fun summaryOf(page: SettingsPage): String = when (page) {
         modeLabel(ThemeSettings.mode),
         if (ThemeSettings.amoled && ThemeSettings.mode != "light") "AMOLED" else null,
         if (Ambient.on) stringResource(R.string.settings_ambient_title) else null,
+        if (AppIcon.selected != AppIcon.Choice.Red) stringResource(AppIcon.selected.labelRes) else null,
     ).joinDots()
     SettingsPage.Language -> AppLanguage.choices.firstOrNull { it.tag == AppLanguage.pickedChoice }?.name ?: phoneLanguageLabel()
     SettingsPage.Notifications -> Bells.on.size.let { n ->
@@ -1043,6 +1047,7 @@ private fun entries(): List<Entry> = buildList {
     add(Entry(ap, "amoled", str(R.string.settings_amoled_title), listOf(str(R.string.settings_amoled_line), "AMOLED", "OLED")))
     add(Entry(ap, "ambient", str(R.string.settings_ambient_title), listOf(str(R.string.settings_ambient_line))))
     add(Entry(ap, "theme", str(R.string.settings_theme), listOf(str(R.string.ui_theme_wallpaper)) + BRAND_THEMES.map { it.name }))
+    add(Entry(ap, "icon", str(R.string.settings_icon_title), AppIcon.Choice.entries.map { str(it.labelRes) } + str(R.string.settings_icon_note)))
     add(Entry(SettingsPage.Language, "lang", str(R.string.language_title), AppLanguage.choices.map { it.name } + str(R.string.language_phone)))
     add(Entry(SettingsPage.About, "auto_update", str(R.string.settings_auto_update), listOf(str(R.string.settings_auto_update_line))))
     val nt = SettingsPage.Notifications
@@ -1987,7 +1992,7 @@ private fun AppearancePage() {
     val context = LocalContext.current
     val dark = isDarkTheme()
     Spacer(Modifier.height(14.dp))
-    Joined(4) { i, shape ->
+    Joined(5) { i, shape ->
         if (i == 0) {
             ChipsSetting(
                 "mode", shape, stringResource(R.string.settings_mode), null,
@@ -2010,7 +2015,7 @@ private fun AppearancePage() {
                 stringResource(R.string.settings_ambient_line),
                 Ambient.on, icon = Icons.Rounded.LightMode,
             ) { Ambient.set(it) }
-        } else {
+        } else if (i == 2) {
             SettingBox("theme", shape) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconSquare(Icons.Rounded.Palette)
@@ -2055,7 +2060,55 @@ private fun AppearancePage() {
                     }
                 }
             }
+        } else {
+            AppIconSetting(shape)
         }
+    }
+}
+
+@Composable
+private fun AppIconSetting(shape: Shape) {
+    val c = MaterialTheme.colorScheme
+    val context = LocalContext.current
+    val selected = AppIcon.selected
+    SettingBox("icon", shape) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconSquare(Icons.Rounded.Apps)
+            Spacer(Modifier.width(14.dp))
+            Text(stringResource(R.string.settings_icon_title), fontWeight = FontWeight.Bold, fontSize = 16.sp, modifier = Modifier.weight(1f))
+        }
+        Spacer(Modifier.height(14.dp))
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            AppIcon.Choice.entries.forEach { choice ->
+                val on = selected == choice
+                Column(Modifier.width(68.dp).pressable { AppIcon.choose(context, choice) }, horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) {
+                        Image(
+                            painter = painterResource(choice.previewRes),
+                            contentDescription = null,
+                            modifier = Modifier.size(52.dp),
+                        )
+                        if (on) {
+                            Box(
+                                Modifier.align(Alignment.BottomEnd).size(20.dp).clip(CircleShape).background(c.primary),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(Icons.Rounded.Check, stringResource(R.string.ui_selected), tint = c.onPrimary, modifier = Modifier.size(14.dp))
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        stringResource(choice.labelRes),
+                        fontSize = 11.5.sp, maxLines = 1, softWrap = false,
+                        fontWeight = if (on) FontWeight.ExtraBold else FontWeight.SemiBold,
+                        color = if (on) c.onSurface else c.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(stringResource(R.string.settings_icon_note), color = c.onSurfaceVariant, fontSize = 12.5.sp, lineHeight = 17.sp)
     }
 }
 

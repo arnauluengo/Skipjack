@@ -140,4 +140,10 @@
     <string name="settings_install_title">Skipjack güncellemeleri yüklesin</string>
     <string name="settings_install_line">Bu uygulama için Android sayfası. Bir kez izin verin; sonrakiler tarayıcı olmadan uygulamadan yüklenir.</string>
     <string name="settings_update_note">Güncellemek hesabınızı ve indirmelerinizi korur. Onları silen şey kaldırmaktır ve Android bunu yalnızca APK başka bir anahtarla imzalandığında ister. Virüs uyarısı Play Store dışındaki her uygulama için Play Protect’ten gelir.</string>
+    <string name="settings_icon_title">Uygulama simgesi</string>
+    <string name="settings_icon_red">Skipjack kırmızı</string>
+    <string name="settings_icon_neon">Neon tüp</string>
+    <string name="settings_icon_pill">Kapsül</string>
+    <string name="settings_icon_dark">Koyu</string>
+    <string name="settings_icon_note">Ana ekrandaki simgeyi değiştirir; bazı başlatıcıların yenilemesi biraz sürebilir.</string>
 </resources>

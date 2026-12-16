@@ -141,4 +141,10 @@
     <string name="settings_install_title">Deja que Skipjack instale actualizaciones</string>
     <string name="settings_install_line">La página de Android para esta app. Se permite una vez; las siguientes se instalan desde la app, sin el navegador.</string>
     <string name="settings_update_note">Actualizar conserva tu cuenta y tus descargas. Lo que las borra es desinstalar, y Android solo lo pide cuando una APK está firmada con otra clave. El aviso de virus es de Play Protect, para cualquier app fuera de Play Store.</string>
+    <string name="settings_icon_title">Icono de la app</string>
+    <string name="settings_icon_red">Skipjack rojo</string>
+    <string name="settings_icon_neon">Tubo neón</string>
+    <string name="settings_icon_pill">Píldora</string>
+    <string name="settings_icon_dark">Oscuro</string>
+    <string name="settings_icon_note">Cambia el icono en la pantalla de inicio; algunos launchers tardan un momento en actualizarlo.</string>
 </resources>

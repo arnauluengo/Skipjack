@@ -83,6 +83,9 @@ repository's GitHub releases, and the app updates itself from them.
   it over the app.
 - **Launcher shortcuts** (`res/xml/shortcuts.xml`, the `shortcut` intent extra): Search,
   Downloads, Shorts.
+- **App icon** (`AppIcon.kt`, `res/mipmap-anydpi-v26/ic_launcher_*.xml`): Skipjack red by default;
+  Settings › Appearance picks Skipjack red, neon tube, pill or dark by enabling the matching
+  `<activity-alias>` in `AndroidManifest.xml` and disabling the rest.
 - **Focus mode** (`FocusMode.kt`): by hand or between two hours every day (start after end =
   overnight), Home (`FocusHome` in `Screens.kt`) shows one card and a search button instead of the
   feed. The clock ticks from `SkipjackApp` every 30 s; "Turn off for now" skips the rest of a
