@@ -20,6 +20,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // CI's debug artifact is installed on phones: skip the emulator's x86/x86_64 native libs.
+            ndk { abiFilters += "arm64-v8a" }
+        }
         release {
             // Judge speed and smoothness on this build type, never on debug.
             isMinifyEnabled = true
