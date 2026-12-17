@@ -19,6 +19,17 @@ class FitAndFiltersTest {
     }
 
     @Test
+    fun homeNeverShowsTheEmptyCustomFeedChip() {
+        val chips = listOf(
+            FeedChip("Custom feed", "token1"), FeedChip("Todo", "token2"),
+            FeedChip("Videojuegos", "token3"), FeedChip("All", null),
+        )
+        val shown = curatedChips(chips, chips[0])
+        assertTrue(shown.none { it.title == "Custom feed" })
+        assertTrue(shown.any { it.title == "Todo" })
+    }
+
+    @Test
     fun snoozedChannelIsBlockedUntilUnsnoozed() {
         val ref = ChannelRef("UC123", "Channel", null)
         FeedFilters.unsnooze(ref)

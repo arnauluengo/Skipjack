@@ -78,4 +78,5 @@
     <string name="timefit_go">追加</string>
     <string name="timefit_queued">%2$s 分に合わせて %1$s 本をキューに追加</string>
     <string name="timefit_none">その時間に収まる未視聴動画がありません</string>
+    <string name="timefit_custom">または任意の時間</string>
 </resources>

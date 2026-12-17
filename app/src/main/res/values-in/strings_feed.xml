@@ -78,4 +78,5 @@
     <string name="timefit_go">Tambah</string>
     <string name="timefit_queued">%1$s video ditambahkan untuk %2$s mnt</string>
     <string name="timefit_none">Tidak ada video belum ditonton yang muat</string>
+    <string name="timefit_custom">Atau pilih waktu sendiri</string>
 </resources>

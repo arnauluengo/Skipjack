@@ -78,4 +78,5 @@
     <string name="timefit_go">Thêm</string>
     <string name="timefit_queued">Đã thêm %1$s video cho %2$s phút</string>
     <string name="timefit_none">Không có video chưa xem nào vừa trong thời gian đó</string>
+    <string name="timefit_custom">Hoặc chọn thời gian của bạn</string>
 </resources>

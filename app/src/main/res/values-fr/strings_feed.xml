@@ -82,4 +82,5 @@
     <string name="timefit_go">Ajouter</string>
     <string name="timefit_queued">%1$s vidéos ajoutées pour %2$s min</string>
     <string name="timefit_none">Aucune vidéo non vue ne tient dans ce temps</string>
+    <string name="timefit_custom">Ou choisissez votre temps</string>
 </resources>

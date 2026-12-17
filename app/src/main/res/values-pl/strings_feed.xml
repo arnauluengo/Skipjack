@@ -90,4 +90,5 @@
     <string name="timefit_go">Dodaj</string>
     <string name="timefit_queued">Dodano %1$s filmów na %2$s min</string>
     <string name="timefit_none">Żaden nieobejrzany film nie mieści się w tym czasie</string>
+    <string name="timefit_custom">Lub wybierz własny czas</string>
 </resources>

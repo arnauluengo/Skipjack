@@ -82,4 +82,5 @@
     <string name="timefit_go">Ekle</string>
     <string name="timefit_queued">%2$s dk için %1$s video eklendi</string>
     <string name="timefit_none">Bu süreye sığan izlenmemiş video yok</string>
+    <string name="timefit_custom">Ya da kendi süreni seç</string>
 </resources>

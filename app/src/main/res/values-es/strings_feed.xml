@@ -82,4 +82,5 @@
     <string name="timefit_go">Añadir</string>
     <string name="timefit_queued">%1$s vídeos en la cola para %2$s min</string>
     <string name="timefit_none">Ningún vídeo sin ver cabe en ese tiempo</string>
+    <string name="timefit_custom">O elige tu tiempo</string>
 </resources>

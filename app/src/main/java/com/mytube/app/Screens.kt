@@ -146,6 +146,11 @@ fun HomeScreen(
     val home = lib.home
     val message = LocalMessage.current
     LaunchedEffect(signedIn) { if (signedIn) lib.home.ensureLoaded() }
+    LaunchedEffect(home.chips) {
+        if (home.chip?.title.equals("Custom feed", ignoreCase = true)) {
+            home.chips.firstOrNull { it.token == null }?.let(home::selectChip)
+        }
+    }
     // "Shorts from subscriptions" on Home: the row comes from the Subscriptions feed (read ahead by warmUp);
     // a Home refresh also refreshes it once it's over 10 min old.
     val subsShorts = FeedFilters.subscriptionShorts
@@ -378,18 +383,21 @@ private fun homeChipLabel(english: String): String = when (english.lowercase()) 
  * "New to you" — the rest of YouTube's chip bar is dropped. A chip picked earlier stays (dropping
  * it would leave the underline nowhere while its feed is the one shown).
  */
-private fun curatedChips(chips: List<FeedChip>, chosen: FeedChip?): List<FeedChip> {
+internal fun curatedChips(chips: List<FeedChip>, chosen: FeedChip?): List<FeedChip> {
     val fixed = listOf("Recently updated", "Recently uploaded", "New to you")
+    // YouTube's "Custom feed" returns an empty feed for this player; never offer it.
+    val excluded = listOf("Custom feed")
     val kept = mutableListOf<FeedChip>()
     var topics = 0
     chips.forEach { chip ->
         when {
             chip.token == null -> kept += chip
+            excluded.any { it.equals(chip.title, ignoreCase = true) } -> Unit
             fixed.any { it.equals(chip.title, ignoreCase = true) } -> kept += chip
             topics < 2 -> { kept += chip; topics++ }
         }
     }
-    if (chosen != null && kept.none { it.title == chosen.title }) kept += chosen
+    if (chosen != null && excluded.none { it.equals(chosen.title, ignoreCase = true) } && kept.none { it.title == chosen.title }) kept += chosen
     return kept
 }
 

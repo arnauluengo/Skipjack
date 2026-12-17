@@ -82,4 +82,5 @@
     <string name="timefit_go">Add</string>
     <string name="timefit_queued">Queued %1$s videos for %2$s min</string>
     <string name="timefit_none">No unwatched videos fit in that time</string>
+    <string name="timefit_custom">Custom time</string>
 </resources>
