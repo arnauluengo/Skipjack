@@ -229,4 +229,16 @@
     <string name="ui_chip_travel">Voyages</string>
     <string name="ui_delete_playlist">Supprimer la playlist</string>
     <string name="ui_delete_playlist_body">Supprimer « %1$s » ? Les vidéos restent sur YouTube.</string>
+    <string name="wrapped_title">Votre activité</string>
+    <string name="wrapped_line">Temps de visionnage, uniquement sur ce téléphone</string>
+    <string name="wrapped_week">7 jours</string>
+    <string name="wrapped_month">30 jours</string>
+    <string name="wrapped_minutes">minutes regardées</string>
+    <string name="wrapped_days">jours actifs</string>
+    <string name="wrapped_top">Chaînes les plus regardées</string>
+    <string name="wrapped_empty">Rien pour le moment. Lancez une vidéo pour commencer.</string>
+    <string name="moment_add">Enregistrer un moment</string>
+    <string name="moment_save">Enregistrer</string>
+    <string name="moment_saved">Moment enregistré à %1$s</string>
+    <string name="moment_remove">Supprimer</string>
 </resources>

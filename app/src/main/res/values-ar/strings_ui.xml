@@ -241,4 +241,16 @@
     <string name="ui_chip_travel">السفر</string>
     <string name="ui_delete_playlist">حذف قائمة التشغيل</string>
     <string name="ui_delete_playlist_body">هل تريد حذف «%1$s»؟ تبقى الفيديوهات على YouTube.</string>
+    <string name="wrapped_title">مشاهداتك</string>
+    <string name="wrapped_line">وقت المشاهدة، محفوظ على هذا الهاتف فقط</string>
+    <string name="wrapped_week">٧ أيام</string>
+    <string name="wrapped_month">٣٠ يوماً</string>
+    <string name="wrapped_minutes">دقيقة مشاهدة</string>
+    <string name="wrapped_days">أيام نشطة</string>
+    <string name="wrapped_top">القنوات الأكثر مشاهدة</string>
+    <string name="wrapped_empty">لا شيء بعد. شغّل فيديو وسيظهر هنا.</string>
+    <string name="moment_add">حفظ لحظة</string>
+    <string name="moment_save">حفظ</string>
+    <string name="moment_saved">تم حفظ اللحظة عند %1$s</string>
+    <string name="moment_remove">إزالة</string>
 </resources>

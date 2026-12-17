@@ -225,4 +225,16 @@
     <string name="ui_chip_travel">यात्रा</string>
     <string name="ui_delete_playlist">प्लेलिस्ट हटाएं</string>
     <string name="ui_delete_playlist_body">“%1$s” हटाएं? वीडियो YouTube पर रहेंगे।</string>
+    <string name="wrapped_title">आपका देखना</string>
+    <string name="wrapped_line">देखा गया समय, केवल इस फ़ोन पर</string>
+    <string name="wrapped_week">7 दिन</string>
+    <string name="wrapped_month">30 दिन</string>
+    <string name="wrapped_minutes">मिनट देखा</string>
+    <string name="wrapped_days">सक्रिय दिन</string>
+    <string name="wrapped_top">सबसे ज़्यादा देखे गए चैनल</string>
+    <string name="wrapped_empty">अभी कुछ नहीं। एक वीडियो चलाएँ और यह यहाँ दिखेगा।</string>
+    <string name="moment_add">क्षण सहेजें</string>
+    <string name="moment_save">सहेजें</string>
+    <string name="moment_saved">%1$s पर क्षण सहेजा गया</string>
+    <string name="moment_remove">हटाएँ</string>
 </resources>

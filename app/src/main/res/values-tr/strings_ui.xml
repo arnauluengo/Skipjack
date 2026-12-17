@@ -225,4 +225,16 @@
     <string name="ui_chip_travel">Seyahat</string>
     <string name="ui_delete_playlist">Oynatma listesini sil</string>
     <string name="ui_delete_playlist_body">“%1$s” silinsin mi? Videolar YouTube\'da kalır.</string>
+    <string name="wrapped_title">İzleme özetiniz</string>
+    <string name="wrapped_line">İzlenen süre, yalnızca bu telefonda</string>
+    <string name="wrapped_week">7 gün</string>
+    <string name="wrapped_month">30 gün</string>
+    <string name="wrapped_minutes">dakika izlendi</string>
+    <string name="wrapped_days">aktif gün</string>
+    <string name="wrapped_top">En çok izlenen kanallar</string>
+    <string name="wrapped_empty">Henüz yok. Bir video oynatın, burada görünsün.</string>
+    <string name="moment_add">Anı kaydet</string>
+    <string name="moment_save">Kaydet</string>
+    <string name="moment_saved">%1$s anı kaydedildi</string>
+    <string name="moment_remove">Kaldır</string>
 </resources>

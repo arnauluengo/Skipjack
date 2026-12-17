@@ -36,6 +36,7 @@ repository's GitHub releases, and the app updates itself from them.
   language with ML Kit's `TextLanguage` (`Captions.kt`), downloads the model on first use
   (`CaptionTranslator`) and translates the title, then the description in pieces (`textPieces`).
   The Translate pill appears in the action row only when the video is in another language.
+- **Moments** (`Moments.kt`): the ⋮ card's Save a moment stores the current position and an optional note per video (prefs `moments`); the `Scrubber` draws a dot for each mark above the line, and a normal tap near it seeks there. Saving again at the same spot edits the note; Remove deletes it.
 - **Copy the description / whole transcript** (`CopyAction`, `UiKit.kt`).
 - **Open in YouTube** on any card's long-press menu.
 
@@ -72,6 +73,7 @@ repository's GitHub releases, and the app updates itself from them.
 
 ## Accounts and the app itself
 
+- **Your watching stats** (`Wrapped.kt`): `RecentVideos.add` logs a played video (id, title, channel, length, day) into prefs `wrapped`, capped at 1,500 entries; Library's tile opens a sheet with 7 or 30 day minutes, active days and the five most watched channels. Nothing leaves the phone and no account is needed.
 - **Several Google accounts** (`Account.kt`): an encrypted list of sessions (`SecureStore` key
   `sessions`), `activeId`, `revision`; `switchTo()` rebuilds the feeds, library and player state
   (MainActivity watches `Account.revision`). The switcher is `AccountSwitcherSheet` (`SignIn.kt`),

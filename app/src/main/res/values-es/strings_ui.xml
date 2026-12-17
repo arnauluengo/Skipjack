@@ -229,4 +229,16 @@
     <string name="ui_chip_travel">Viajes</string>
     <string name="ui_delete_playlist">Eliminar lista</string>
     <string name="ui_delete_playlist_body">¿Eliminar «%1$s»? Los vídeos siguen en YouTube.</string>
+    <string name="wrapped_title">Tu actividad</string>
+    <string name="wrapped_line">Tiempo viendo vídeos, solo en este móvil</string>
+    <string name="wrapped_week">7 días</string>
+    <string name="wrapped_month">30 días</string>
+    <string name="wrapped_minutes">minutos vistos</string>
+    <string name="wrapped_days">días activos</string>
+    <string name="wrapped_top">Canales más vistos</string>
+    <string name="wrapped_empty">Aún nada. Reproduce un vídeo y aparecerá aquí.</string>
+    <string name="moment_add">Guardar momento</string>
+    <string name="moment_save">Guardar</string>
+    <string name="moment_saved">Momento en %1$s guardado</string>
+    <string name="moment_remove">Quitar</string>
 </resources>

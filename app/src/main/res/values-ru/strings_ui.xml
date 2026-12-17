@@ -233,4 +233,16 @@
     <string name="ui_chip_travel">Путешествия</string>
     <string name="ui_delete_playlist">Удалить плейлист</string>
     <string name="ui_delete_playlist_body">Удалить «%1$s»? Видео останутся на YouTube.</string>
+    <string name="wrapped_title">Ваш просмотр</string>
+    <string name="wrapped_line">Время просмотра, только на этом телефоне</string>
+    <string name="wrapped_week">7 дней</string>
+    <string name="wrapped_month">30 дней</string>
+    <string name="wrapped_minutes">минут просмотра</string>
+    <string name="wrapped_days">активных дней</string>
+    <string name="wrapped_top">Самые просматриваемые каналы</string>
+    <string name="wrapped_empty">Пока пусто. Включите видео, и оно появится здесь.</string>
+    <string name="moment_add">Сохранить момент</string>
+    <string name="moment_save">Сохранить</string>
+    <string name="moment_saved">Момент на %1$s сохранён</string>
+    <string name="moment_remove">Удалить</string>
 </resources>

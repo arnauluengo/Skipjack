@@ -221,4 +221,16 @@
     <string name="ui_chip_travel">Du lịch</string>
     <string name="ui_delete_playlist">Xóa danh sách phát</string>
     <string name="ui_delete_playlist_body">Xóa “%1$s”? Video vẫn còn trên YouTube.</string>
+    <string name="wrapped_title">Lượt xem của bạn</string>
+    <string name="wrapped_line">Thời gian xem, chỉ lưu trên điện thoại này</string>
+    <string name="wrapped_week">7 ngày</string>
+    <string name="wrapped_month">30 ngày</string>
+    <string name="wrapped_minutes">phút đã xem</string>
+    <string name="wrapped_days">ngày hoạt động</string>
+    <string name="wrapped_top">Kênh xem nhiều nhất</string>
+    <string name="wrapped_empty">Chưa có gì. Hãy phát một video để xuất hiện tại đây.</string>
+    <string name="moment_add">Lưu khoảnh khắc</string>
+    <string name="moment_save">Lưu</string>
+    <string name="moment_saved">Đã lưu khoảnh khắc tại %1$s</string>
+    <string name="moment_remove">Xóa</string>
 </resources>

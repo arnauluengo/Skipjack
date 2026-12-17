@@ -33,6 +33,8 @@ Chromecast-free TV build, widgets, tablet/fold/TV layouts.
 - Comment translation into the app's language (ML Kit, on the phone), one tap per comment.
 - Blocking from Shorts and from a channel's page (the long-press menu, the short's channel card, the channel header).
 - Search inside a channel (the channel page's Search tab, beside Playlists).
+- Private watching stats (Wrapped) in Library, from videos played on this phone.
+- Moments: save a timestamp with a note from the player's ⋮ card; dots on the seek bar jump to it.
 
 ## Requested, worth doing (ranked)
 

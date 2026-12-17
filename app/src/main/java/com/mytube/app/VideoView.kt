@@ -3,6 +3,7 @@ package com.mytube.app
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Tune
@@ -86,6 +87,8 @@ import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -93,6 +96,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -132,6 +136,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -710,6 +715,7 @@ fun VideoContent(
                             played = MaterialTheme.colorScheme.primary,
                             trackHeight = 3.dp,
                             chapters = state.details?.chapters.orEmpty().map { it.startMs },
+                            moments = Moments.marks(state.current?.id),
                         )
                         // Live: the window's two ends (screen 5): how long ago it reaches back, and now.
                         if (state.isLive && state.durationMs > 0) Row(Modifier.fillMaxWidth().padding(top = 2.dp, end = 6.dp)) {
@@ -721,6 +727,7 @@ fun VideoContent(
                 SettingsDrop(
                     state, drop == DropKind.Settings, dropAnchor, dropRoom,
                     onClose = { drop = null },
+                    onMoment = { ms -> state.actionMessage = str(R.string.moment_saved, formatDuration(ms)) },
                     // Portrait only: audio only and PiP ride in the same card (no fullscreen to leave).
                     onAudioOnly = if (fullscreen) null else ({ touched(); state.setAudioOnly(!AudioOnly.enabled); drop = null }),
                     onPip = if (fullscreen || pip?.supported != true || state.audioOnlyDownload) null else ({
@@ -945,6 +952,8 @@ fun AudioOnlyStage(
                     trackHeight = 6.dp,
                     knob = 8.dp,
                     knobDragging = 10.dp,
+                    moments = Moments.marks(state.current?.id),
+                    momentColor = c.primary,
                 )
             }
         }
@@ -1568,6 +1577,7 @@ private fun BoxScope.SettingsDrop(
     anchor: Rect,
     boxHeight: Float,
     onClose: () -> Unit,
+    onMoment: (Long) -> Unit,
     /** Portrait: audio only and PiP as rows of the card (null where they are their own buttons). */
     onAudioOnly: (() -> Unit)? = null,
     onPip: (() -> Unit)? = null,
@@ -1610,7 +1620,7 @@ private fun BoxScope.SettingsDrop(
         ) { p ->
             Column {
                 when (p) {
-                    null -> HubRows(state, open, onAudioOnly, onPip) { page = it }
+                    null -> HubRows(state, open, onAudioOnly, onPip, onClose, onMoment) { page = it }
                     DropKind.Quality -> QualityRows(state, open) { picked(scope) }
                     DropKind.Speed -> SpeedRows(state, open) { picked(scope) }
                     DropKind.Captions -> CaptionRows(state, open) { picked(scope) }
@@ -1636,8 +1646,12 @@ private fun openRow(state: PlayerState, page: DropKind?): Int = when (page) {
 }
 
 @Composable
-private fun HubRows(state: PlayerState, open: Boolean, onAudioOnly: (() -> Unit)?, onPip: (() -> Unit)?, onOpen: (DropKind) -> Unit) {
+private fun HubRows(
+    state: PlayerState, open: Boolean, onAudioOnly: (() -> Unit)?, onPip: (() -> Unit)?,
+    onClose: () -> Unit, onMoment: (Long) -> Unit, onOpen: (DropKind) -> Unit,
+) {
     val quality = (state.decodedHeight?.let { "${it}p" } ?: state.details?.quality).orEmpty()
+    var savingMoment by remember { mutableStateOf(false) }
     HubRow(
         Icons.Rounded.Tune, stringResource(R.string.video_quality),
         when {
@@ -1668,6 +1682,11 @@ private fun HubRows(state: PlayerState, open: Boolean, onAudioOnly: (() -> Unit)
         chevron = false,
     ) { if (open) onPip() }
     HubRow(
+        Icons.Rounded.Bookmark, stringResource(R.string.moment_add),
+        if (Moments.marks(state.current?.id).isEmpty()) "" else formatDuration(state.positionMs),
+        chevron = false,
+    ) { if (open) savingMoment = true }
+    HubRow(
         Icons.Rounded.Bedtime, stringResource(R.string.video_sleep_timer),
         when {
             SleepTimer.atEndOfVideo -> stringResource(R.string.video_sleep_end)
@@ -1675,6 +1694,58 @@ private fun HubRows(state: PlayerState, open: Boolean, onAudioOnly: (() -> Unit)
             else -> stringResource(R.string.video_sleep_off)
         },
     ) { onOpen(DropKind.Sleep) }
+    if (savingMoment) {
+        val id = state.current?.id
+        val at = state.positionMs
+        val existing = Moments.byVideo[id].orEmpty().firstOrNull { kotlin.math.abs(it.ms - at) <= 1_000L }
+        MomentDialog(
+            at = at,
+            existing = existing,
+            onDismiss = { savingMoment = false },
+            onSave = { note ->
+                Moments.add(id, at, note)
+                onMoment(at)
+                savingMoment = false
+                onClose()
+            },
+            onRemove = {
+                Moments.remove(id, existing?.ms ?: at)
+                savingMoment = false
+                onClose()
+            },
+        )
+    }
+}
+
+@Composable
+private fun MomentDialog(at: Long, existing: Moment?, onDismiss: () -> Unit, onSave: (String) -> Unit, onRemove: () -> Unit) {
+    var note by remember { mutableStateOf(existing?.note.orEmpty()) }
+    val c = MaterialTheme.colorScheme
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.moment_add), fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp) },
+        text = {
+            Column {
+                Text(formatDuration(at), color = c.onSurfaceVariant, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(10.dp))
+                BasicTextField(
+                    value = note,
+                    onValueChange = { note = it },
+                    singleLine = true,
+                    textStyle = LocalTextStyle.current.merge(TextStyle(color = c.onSurface, fontSize = 15.sp)),
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(c.surfaceContainerHighest).padding(12.dp),
+                )
+            }
+        },
+        confirmButton = { TextButton(onClick = { onSave(note) }) { Text(stringResource(R.string.moment_save)) } },
+        dismissButton = {
+            Row {
+                if (existing != null) TextButton(onClick = onRemove) { Text(stringResource(R.string.moment_remove), color = c.error) }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.ui_cancel)) }
+            }
+        },
+        containerColor = c.surfaceContainerHigh,
+    )
 }
 
 /** Off, then the minute counts, then "End of video" (pauses once instead of counting down). */
@@ -2304,6 +2375,8 @@ private fun Scrubber(
     knob: Dp = 7.dp,
     knobDragging: Dp = 9.dp,
     chapters: List<Long> = emptyList(),
+    moments: List<Long> = emptyList(),
+    momentColor: Color = Color.White,
 ) {
     var dragFraction by remember { mutableStateOf<Float?>(null) }
     val duration = durationMs.coerceAtLeast(1L)
@@ -2350,6 +2423,11 @@ private fun Scrubber(
             val x0 = size.width * (seg.startMs.toFloat() / duration).coerceIn(0f, 1f)
             val x1 = size.width * (seg.endMs.toFloat() / duration).coerceIn(0f, 1f)
             if (x1 > x0) drawRect(seg.category.color, Offset(x0, y), Size(x1 - x0, trackH))
+        }
+        // Saved moments sit just above the line; a tap near one lands on it through the normal seek.
+        moments.forEach { ms ->
+            val x = size.width * (ms.toFloat() / duration)
+            if (x in 0f..size.width) drawCircle(momentColor, radius = 3.dp.toPx(), center = Offset(x, y - 5.dp.toPx()))
         }
         val gap = EdgeChapterGap.toPx()
         chapters.forEach { start ->

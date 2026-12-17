@@ -221,4 +221,16 @@
     <string name="ui_chip_travel">Perjalanan</string>
     <string name="ui_delete_playlist">Hapus playlist</string>
     <string name="ui_delete_playlist_body">Hapus “%1$s”? Videonya tetap ada di YouTube.</string>
+    <string name="wrapped_title">Tontonan Anda</string>
+    <string name="wrapped_line">Waktu menonton, hanya di ponsel ini</string>
+    <string name="wrapped_week">7 hari</string>
+    <string name="wrapped_month">30 hari</string>
+    <string name="wrapped_minutes">menit ditonton</string>
+    <string name="wrapped_days">hari aktif</string>
+    <string name="wrapped_top">Channel paling sering ditonton</string>
+    <string name="wrapped_empty">Belum ada. Putar video agar muncul di sini.</string>
+    <string name="moment_add">Simpan momen</string>
+    <string name="moment_save">Simpan</string>
+    <string name="moment_saved">Momen pada %1$s tersimpan</string>
+    <string name="moment_remove">Hapus</string>
 </resources>

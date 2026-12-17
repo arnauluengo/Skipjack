@@ -230,4 +230,16 @@
     <string name="ui_chip_travel">Travel</string>
     <string name="ui_delete_playlist">Delete playlist</string>
     <string name="ui_delete_playlist_body">Delete “%1$s”? The videos stay on YouTube.</string>
+    <string name="wrapped_title">Your watching</string>
+    <string name="wrapped_line">Time spent watching, kept only on this phone</string>
+    <string name="wrapped_week">7 days</string>
+    <string name="wrapped_month">30 days</string>
+    <string name="wrapped_minutes">minutes watched</string>
+    <string name="wrapped_days">active days</string>
+    <string name="wrapped_top">Most watched channels</string>
+    <string name="wrapped_empty">Nothing yet. Play a video and it will appear here.</string>
+    <string name="moment_add">Save a moment</string>
+    <string name="moment_save">Save</string>
+    <string name="moment_saved">Moment at %1$s saved</string>
+    <string name="moment_remove">Remove</string>
 </resources>

@@ -294,6 +294,7 @@ object RecentVideos {
         )
         items.removeAll { it.id == id }
         items.add(0, item)
+        Wrapped.add(item)
         while (items.size > MAX) items.removeAt(items.lastIndex)
         val arr = JSONArray()
         items.forEach { arr.put(JSONObject().put("id", it.id).put("title", it.title).put("channel", it.channel).put("thumbnail", it.thumbnail).put("durationSec", it.durationSec)) }

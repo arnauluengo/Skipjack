@@ -521,6 +521,7 @@ fun LibraryScreen(
     scrollToTop: Int = 0,
 ) {
     val signedIn = Account.signedIn
+    var showWrapped by remember { mutableStateOf(false) }
     val localPlaylists = LocalPlaylists.refs()
     val allPlaylists = if (signedIn) lib.playlists + localPlaylists else localPlaylists
     LaunchedEffect(signedIn) {
@@ -546,6 +547,7 @@ fun LibraryScreen(
         val unfinished = history.filter { ResumeStore.progress(it.id) != null }
         val showContinue = unfinished.isNotEmpty()
         LazyColumn(state = rememberScrollToTop(scrollToTop), contentPadding = contentPadding.withTop(top)) {
+            item(key = "wrapped") { WrappedTile({ showWrapped = true }, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) }
             if (!signedIn) {
                 // Downloads work signed out too: on the phone, kept above the sign-in pitch.
                 item(key = "downloads") { DownloadsTile(onOpenDownloads, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) }
@@ -622,6 +624,7 @@ fun LibraryScreen(
         }
         }
     }
+    if (showWrapped) WrappedSheet { showWrapped = false }
 }
 
 @Composable

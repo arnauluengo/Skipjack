@@ -238,4 +238,16 @@
     <string name="ui_chip_travel">Podróże</string>
     <string name="ui_delete_playlist">Usuń playlistę</string>
     <string name="ui_delete_playlist_body">Usunąć „%1$s”? Wideo zostaną na YouTube.</string>
+    <string name="wrapped_title">Twoje oglądanie</string>
+    <string name="wrapped_line">Czas oglądania, tylko na tym telefonie</string>
+    <string name="wrapped_week">7 dni</string>
+    <string name="wrapped_month">30 dni</string>
+    <string name="wrapped_minutes">minut oglądania</string>
+    <string name="wrapped_days">aktywne dni</string>
+    <string name="wrapped_top">Najczęściej oglądane kanały</string>
+    <string name="wrapped_empty">Jeszcze pusto. Odtwórz film, a pojawi się tutaj.</string>
+    <string name="moment_add">Zapisz moment</string>
+    <string name="moment_save">Zapisz</string>
+    <string name="moment_saved">Moment w %1$s zapisany</string>
+    <string name="moment_remove">Usuń</string>
 </resources>

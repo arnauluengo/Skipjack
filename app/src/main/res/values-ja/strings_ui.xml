@@ -221,4 +221,16 @@
     <string name="ui_chip_travel">旅行</string>
     <string name="ui_delete_playlist">プレイリストを削除</string>
     <string name="ui_delete_playlist_body">「%1$s」を削除しますか？動画はYouTubeに残ります。</string>
+    <string name="wrapped_title">視聴の記録</string>
+    <string name="wrapped_line">視聴した時間。この端末だけに保存されます</string>
+    <string name="wrapped_week">7日間</string>
+    <string name="wrapped_month">30日間</string>
+    <string name="wrapped_minutes">分視聴</string>
+    <string name="wrapped_days">アクティブな日</string>
+    <string name="wrapped_top">よく見たチャンネル</string>
+    <string name="wrapped_empty">まだありません。動画を再生するとここに表示されます。</string>
+    <string name="moment_add">瞬間を保存</string>
+    <string name="moment_save">保存</string>
+    <string name="moment_saved">%1$s の瞬間を保存しました</string>
+    <string name="moment_remove">削除</string>
 </resources>

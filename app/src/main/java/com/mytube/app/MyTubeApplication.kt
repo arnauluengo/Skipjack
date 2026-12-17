@@ -47,6 +47,8 @@ class MyTubeApplication : Application(), ImageLoaderFactory {
         ResumeStore.init(this)
         WatchedStore.init(this)
         RecentVideos.init(this)
+        Wrapped.init(this)
+        Moments.init(this)
         Dismissed.init(this)
         Ambient.init(this)
         FocusMode.init(this)
@@ -69,7 +71,7 @@ class MyTubeApplication : Application(), ImageLoaderFactory {
         // composition. An object first touched on a background thread (BotCheck from PlayerFallback's
         // request) made its state after the player's composition snapshot was taken, and reading it
         // there crashed: "Reading a state that was created after the snapshot was taken" (2026-11-21).
-        listOf<Any>(BotCheck, StreamRecovery, ChannelNames, Dismissed, IncomingLinks, StatusBarOverVideo, SharedVideoTexture, LiveSetting, LiveReminders, Downloads, LocalPlaylists, WatchedStore, RecentVideos, FeedFilters, SubscriptionGroups, OpenDownloads, AccountSwitcher, SleepTimer, Ambient, Dislikes, FocusMode)
+        listOf<Any>(BotCheck, StreamRecovery, ChannelNames, Dismissed, IncomingLinks, StatusBarOverVideo, SharedVideoTexture, LiveSetting, LiveReminders, Downloads, LocalPlaylists, WatchedStore, RecentVideos, Wrapped, Moments, FeedFilters, SubscriptionGroups, OpenDownloads, AccountSwitcher, SleepTimer, Ambient, Dislikes, FocusMode)
             .forEach { it.hashCode() }
         // Stream URLs are bound to the network they were fetched on: forget them on a switch.
         getSystemService(android.net.ConnectivityManager::class.java)?.registerDefaultNetworkCallback(
