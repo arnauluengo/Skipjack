@@ -130,3 +130,8 @@ Bugs and ideas: the card at the bottom of Settings, or
 ## Licence
 
 [GPL-3.0](LICENSE).
+
+## Support
+
+Skipjack is free and has no ads or tracking. If it's useful to you, you can
+[buy me a coffee on Ko-fi](https://ko-fi.com/arnauluengo).
