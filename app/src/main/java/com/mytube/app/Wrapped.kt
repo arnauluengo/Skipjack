@@ -198,7 +198,10 @@ object Wrapped {
     fun recapYear(now: LocalDate = LocalDate.now()): Int? = if (recapAvailable(now)) now.year else null
 
     fun recap(year: Int = LocalDate.now().year, history: List<Played> = emptyList()) =
-        recap(plays, year, history)
+        recap(plays, year, history) { p ->
+            if (WatchedStore.watched(p.id)) p.seconds
+            else (ResumeStore.positions[p.id]?.first ?: 0L).let { ms -> (ms / 1000).coerceIn(0L, p.seconds.coerceAtLeast(0L)) }
+        }
 
     /** Last YouTube history kept for [accountId], so the next open is instant while it refreshes behind. */
     fun cachedHistory(accountId: String?): List<Played> {
@@ -228,45 +231,43 @@ object Wrapped {
         prefs?.edit()?.putString("history_$accountId", JSONObject().put("at", System.currentTimeMillis()).put("items", a).toString())?.apply()
     }
 
-    internal fun recap(local: List<Played>, year: Int, history: List<Played> = emptyList()): WrappedSummary {
-        val localYear = local.filter { it.day >= 0 && LocalDate.ofEpochDay(it.day).year == year }
-        val seen = localYear.mapTo(HashSet()) { it.id }
-        val extra = history.filter { it.id.isNotBlank() && seen.add(it.id) }
-        val all = localYear + extra
-        val minutes = all.sumOf { it.seconds } / 60
-        val top = all.filter { it.channel.isNotBlank() && it.seconds > 0 }
+    internal fun recap(
+        local: List<Played>, year: Int, history: List<Played> = emptyList(),
+        localSeconds: (Played) -> Long = { it.seconds },
+    ): WrappedSummary {
+        // Phone plays this year, one entry per video; a later open of the same video updates its day/hour.
+        val localById = LinkedHashMap<String, Played>()
+        local.filter { it.day >= 0 && LocalDate.ofEpochDay(it.day).year == year }.forEach { play ->
+            val old = localById[play.id]
+            localById[play.id] = if (old == null) play else play.copy(seconds = maxOf(old.seconds, play.seconds))
+        }
+        val historyById = LinkedHashMap<String, Played>()
+        history.filter { it.id.isNotBlank() }.forEach { h ->
+            val old = historyById[h.id]
+            historyById[h.id] = if (old == null) h else h.copy(seconds = maxOf(old.seconds, h.seconds))
+        }
+        val entries = ArrayList<Played>()
+        localById.forEach { (id, p) ->
+            // YouTube's percentage-watched beats a local estimate when the same video is in history.
+            entries += historyById[id]?.let { p.copy(seconds = it.seconds, avatar = it.avatar ?: p.avatar) }
+                ?: p.copy(seconds = localSeconds(p))
+        }
+        historyById.forEach { (id, h) -> if (id !in localById) entries += h }
+        val minutes = entries.sumOf { it.seconds } / 60
+        val top = entries.filter { it.channel.isNotBlank() && it.seconds > 0 }
             .groupBy { it.channel }
             .map { (channel, plays) ->
                 TopChannel(channel, plays.sumOf { it.seconds }, plays.firstNotNullOfOrNull { it.avatar } ?: channelAvatars[channel])
             }
             .sortedByDescending { it.seconds }
             .take(5)
-        val hours = LongArray(24)
-        localYear.forEach { if (it.hour in 0..23) hours[it.hour] += it.seconds }
-        val days = localYear.map { it.day }.distinct().sorted()
-        var streak = 0
-        var run = 0
-        days.forEachIndexed { i, day ->
-            run = if (i > 0 && day == days[i - 1] + 1) run + 1 else 1
-            if (run > streak) streak = run
-        }
-        val dayStats = localYear.groupBy { it.day }
-            .map { (day, plays) -> DayStat(day, plays.sumOf { it.seconds }) }
-            .maxByOrNull { it.seconds }
-        val monthStats = localYear.groupBy { LocalDate.ofEpochDay(it.day).monthValue }
-            .map { (month, plays) -> MonthStat(month, plays.sumOf { it.seconds }) }
-            .maxByOrNull { it.seconds }
         return WrappedSummary(
-            plays = all.size,
+            plays = entries.size,
             minutes = minutes,
-            days = days.size,
+            days = 0,
             top = top,
-            hours = hours.toList(),
-            streak = streak,
-            topDay = dayStats,
-            topMonth = monthStats,
-            localPlays = localYear.size,
-            youtubePlays = extra.size,
+            localPlays = localById.size,
+            youtubePlays = entries.size - localById.size,
         )
     }
 
@@ -293,7 +294,7 @@ private val RecapDarkRed = Color(0xFFB80000)
 private val RecapWhite = Color(0xFFFFFFFF)
 private val RecapMuted = Color(0xFFAAAAAA)
 
-private enum class RecapSlide { Cover, Minutes, Videos, Days, Streak, Hours, Channels, ActiveTimes, Outro, Empty }
+private enum class RecapSlide { Cover, Minutes, Videos, Channels, Outro, Empty }
 
 private const val BarDurationMs = 6_000
 
@@ -453,8 +454,7 @@ private fun WrappedStory(year: Int, s: WrappedSummary, onDismiss: () -> Unit) {
     val slides = remember(empty) {
         if (empty) listOf(RecapSlide.Cover, RecapSlide.Empty)
         else listOf(
-            RecapSlide.Cover, RecapSlide.Minutes, RecapSlide.Videos, RecapSlide.Days,
-            RecapSlide.Streak, RecapSlide.Hours, RecapSlide.Channels, RecapSlide.ActiveTimes, RecapSlide.Outro,
+            RecapSlide.Cover, RecapSlide.Minutes, RecapSlide.Videos, RecapSlide.Channels, RecapSlide.Outro,
         )
     }
     val pager = rememberPagerState(pageCount = { slides.size })
@@ -487,11 +487,7 @@ private fun WrappedStory(year: Int, s: WrappedSummary, onDismiss: () -> Unit) {
                     RecapSlide.Cover -> CoverSlide(year, s)
                     RecapSlide.Minutes -> MinutesSlide(s)
                     RecapSlide.Videos -> CountSlide(s.plays.toLong(), pluralStringResource(R.plurals.recap_video_count, s.plays), RecapBlack, RecapRed)
-                    RecapSlide.Days -> CountSlide(s.days.toLong(), pluralStringResource(R.plurals.recap_active_days, s.days), RecapRed, RecapWhite)
-                    RecapSlide.Streak -> StreakSlide(s)
-                    RecapSlide.Hours -> HoursSlide(s)
                     RecapSlide.Channels -> ChannelsSlide(s)
-                    RecapSlide.ActiveTimes -> ActiveTimesSlide(s)
                     RecapSlide.Outro -> OutroSlide(year)
                     RecapSlide.Empty -> EmptySlide(year)
                 }
@@ -505,7 +501,7 @@ private fun WrappedStory(year: Int, s: WrappedSummary, onDismiss: () -> Unit) {
             modifier = Modifier.align(Alignment.TopCenter),
         )
         if (slides[pager.currentPage] != RecapSlide.Empty) {
-            Box(Modifier.align(Alignment.BottomStart).navigationBarsPadding().padding(start = 20.dp, bottom = 18.dp)) {
+            Box(Modifier.align(Alignment.BottomStart).navigationBarsPadding().padding(start = 20.dp, bottom = 64.dp)) {
                 SharePill(sharing) {
                     val layer = layers[pager.currentPage] ?: return@SharePill
                     if (sharing) return@SharePill
@@ -520,7 +516,7 @@ private fun WrappedStory(year: Int, s: WrappedSummary, onDismiss: () -> Unit) {
         }
         AnimatedVisibility(
             visible = nextVisible && pager.currentPage < slides.lastIndex && slides[pager.currentPage] != RecapSlide.Empty,
-            modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end = 20.dp, bottom = 18.dp),
+            modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end = 20.dp, bottom = 64.dp),
             enter = fadeIn(tween(if (reduced) 0 else 260)),
             exit = fadeOut(tween(if (reduced) 0 else 160)),
         ) {
@@ -668,12 +664,6 @@ private fun CoverSlide(year: Int, s: WrappedSummary) {
         )
         Spacer(Modifier.height(24.dp))
         Box(Modifier.width(72.dp).height(5.dp).clip(CircleShape).background(RecapRed))
-        if (s.plays > 0) {
-            Spacer(Modifier.height(14.dp))
-            Text(
-                stringResource(R.string.recap_ready), color = RecapMuted, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold,
-            )
-        }
     }
 }
 

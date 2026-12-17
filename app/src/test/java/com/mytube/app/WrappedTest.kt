@@ -36,19 +36,14 @@ class WrappedTest {
         assertEquals(6, year.plays)
         assertEquals(4, year.localPlays)
         assertEquals(2, year.youtubePlays)
-        assertEquals((600 + 900 + 300 + 1200 + 1800 + 60) / 60, year.minutes)
+        // "b" is in history, so YouTube's 999 s is used instead of the phone's 900 s.
+        assertEquals((600 + 999 + 300 + 1200 + 1800 + 60) / 60, year.minutes)
         assertEquals(listOf("Three", "One", "Two"), year.top.map { it.name })
-        assertEquals(listOf(1_860L, 1_500L, 1_500L), year.top.map { it.seconds })
+        assertEquals(listOf(1_860L, 1_599L, 1_500L), year.top.map { it.seconds })
         assertEquals("https://a/one.jpg", year.top[1].avatar)
-        assertEquals(600L, year.hours[9])
-        assertEquals(1_200L, year.hours[10])
-        assertEquals(1_200L, year.hours[21])
-        assertEquals(3, year.streak) // Dec 15, 16, 17
-        assertEquals(4, year.days)
-        assertEquals(today - 8, year.topDay?.day)
-        assertEquals(1_200L, year.topDay?.seconds)
-        assertEquals(12, year.topMonth?.month)
-        assertEquals(3_000L, year.topMonth?.seconds)
+        // Phone-only play uses the provided watch time (e.g. ResumeStore) rather than the video's full length.
+        val watched = Wrapped.recap(local, 2026, history) { p -> if (p.id == "d") 240 else p.seconds }
+        assertEquals((600 + 999 + 300 + 240 + 1800 + 60) / 60, watched.minutes)
         assertEquals(0, Wrapped.recap(local, 2024).plays)
     }
 
