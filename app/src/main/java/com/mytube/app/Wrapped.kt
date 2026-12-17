@@ -52,11 +52,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -427,32 +429,34 @@ fun WrappedScreen(year: Int, onDismiss: () -> Unit) {
         refreshing = true
         var next: String? = null
         var pages = 0
+        val hadCache = history.isNotEmpty()
         var collected = ArrayList<Played>()
-        var first = true
+        var failed = false
         while (pages < 24) {
             val result = runCatching { InnerTube.historyPage(next) }.getOrNull()
             if (result == null) {
+                failed = true
                 if (pages == 0) loading = false
                 break
             }
             val (page, token) = result
-            if (first) {
-                first = false
-                if (page.isNotEmpty()) {
-                    history = emptyList()
-                    collected = ArrayList()
-                }
-            }
             if (page.isNotEmpty()) {
                 val converted = Wrapped.historyPlayed(page)
                 collected += converted
-                history = history + converted
-                Wrapped.cacheHistory(accountId, collected)
+                // Keep the cached full year on screen while refreshing: only a cache-less first fetch fills in pages.
+                if (!hadCache) history = history + converted
             }
             loading = false
             pages++
             next = token
             if (next == null) break
+        }
+        if (collected.isNotEmpty()) {
+            if (!hadCache) history = collected
+            if (!failed) {
+                history = collected
+                Wrapped.cacheHistory(accountId, collected)
+            }
         }
         refreshing = false
     }
@@ -548,6 +552,10 @@ private fun WrappedStory(year: Int, s: WrappedSummary, machine: List<YearSnapsho
                     awaitFirstDown(requireUnconsumed = false)
                     val up = waitForUpOrCancellation() ?: return@awaitEachGesture
                     val forward = up.position.x >= size.width / 2f
+                    if (forward && pager.currentPage == slides.lastIndex) {
+                        onDismiss()
+                        return@awaitEachGesture
+                    }
                     val target = (pager.currentPage + if (forward) 1 else -1).coerceIn(0, slides.lastIndex)
                     if (target != pager.currentPage && slides[pager.currentPage] != RecapSlide.Empty) {
                         scope.launch { pager.animateScrollToPage(target) }
@@ -760,21 +768,23 @@ private fun CoverSlide(year: Int, active: Boolean) {
 @Composable
 private fun MinutesSlide(s: WrappedSummary, active: Boolean) {
     val reduced = rememberReducedMotion()
-    val progress = remember { Animatable(0f) }
+    var progress by remember { mutableFloatStateOf(0f) }
     LaunchedEffect(active) {
-        progress.snapTo(0f)
+        progress = 0f
         if (!active) return@LaunchedEffect
-        if (reduced) { progress.snapTo(1f); return@LaunchedEffect }
-        // Exactly 6 s from 0 to 1: five 1 s rises with four 250 ms mini-stops at 20/40/60/80 %.
-        val stops = listOf(0.2f, 0.4f, 0.6f, 0.8f, 1f)
-        stops.forEachIndexed { i, stop ->
-            progress.animateTo(stop, tween(1_000, easing = FastOutSlowInEasing))
-            if (i < stops.lastIndex) delay(250)
+        if (reduced) { progress = 1f; return@LaunchedEffect }
+        var start = 0L
+        withFrameNanos { start = it }
+        while (true) {
+            val now = withFrameNanos { it }
+            val t = (now - start) / 1_000_000_000f
+            progress = recapProgress(t)
+            if (t >= 6f) break
         }
-        progress.snapTo(1f)
+        progress = 1f
     }
-    val shown = (s.minutes * progress.value).toLong()
-    val fill = progress.value.coerceIn(0f, 1f)
+    val shown = (s.minutes * progress).toLong().coerceAtMost(s.minutes)
+    val fill = progress.coerceIn(0f, 1f)
     SlideFrame(RecapRed, decor = { RedCircles() }) {
         Text(
             stringResource(R.string.wrapped_year_label), color = RecapWhite.copy(alpha = 0.72f),
@@ -1158,6 +1168,18 @@ private fun CountUp(value: Long, fontSize: Int, color: Color, active: Boolean = 
         fontWeight = FontWeight.Black, fontSize = fontSize.sp, letterSpacing = (-3.5).sp,
         lineHeight = (fontSize * 0.92f).sp, maxLines = 1,
     )
+}
+
+/** Minutes-count fraction at [t] seconds into the 6 s slide: five 1 s rises, four 0.25 s mini-stops. */
+internal fun recapProgress(t: Float): Float {
+    if (t <= 0f) return 0f
+    if (t >= 6f) return 1f
+    if (t < 5f) {
+        val cycle = (t / 1.25f).toInt().coerceIn(0, 3)
+        val local = t - cycle * 1.25f
+        return if (local < 1f) (cycle + local) * 0.2f else (cycle + 1) * 0.2f
+    }
+    return 0.8f + (t - 5f) * 0.2f
 }
 
 internal fun watchTimeLabel(seconds: Long): String {

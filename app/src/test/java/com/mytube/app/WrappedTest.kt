@@ -81,6 +81,18 @@ class WrappedTest {
     }
 
     @Test
+    fun recapMinutesTimelineEndsExactlyAtSixSeconds() {
+        assertEquals(0f, recapProgress(0f), 0.0001f)
+        assertEquals(0.2f, recapProgress(1f), 0.001f)
+        assertEquals(0.2f, recapProgress(1.25f), 0.001f) // first mini-stop
+        assertEquals(0.4f, recapProgress(2.25f), 0.001f)
+        assertEquals(0.8f, recapProgress(5f), 0.001f)
+        assertEquals(0.9f, recapProgress(5.5f), 0.001f)
+        assertEquals(1f, recapProgress(6f), 0.0001f)
+        assertEquals(1f, recapProgress(9f), 0.0001f)
+    }
+
+    @Test
     fun historyPageReadsPercentAndNextToken() {
         val renderer = JSONObject(
             """
