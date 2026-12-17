@@ -10,6 +10,12 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+### Improved
+- **Time sheet**: tidier layout, a short field for a custom number of minutes and a visible Add button.
+
+### Fixed
+- **Custom feed**: Home no longer shows YouTube's empty "Custom feed" chip.
+
 ## 1.9
 
 ### New
