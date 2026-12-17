@@ -10,6 +10,8 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.8.8
+
 ### Fixed
 - **Delete a saved playlist**: open one of your local playlists and tap the trash icon at the top right; it asks before deleting.
 
