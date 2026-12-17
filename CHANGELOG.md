@@ -10,6 +10,8 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.8.9
+
 ### New
 - **Your watching, in private**: a Library tile opens a 7 or 30 day summary of minutes watched, active days and your most watched channels. It comes from this phone only; no account and no uploads.
 - **Moments**: save a spot in a video from the ⋮ menu, with an optional note. Dots on the seek bar show where they are, and tapping near one jumps there.
