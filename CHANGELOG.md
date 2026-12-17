@@ -10,6 +10,13 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+### New
+- **Fit the queue to your time**: Home's clock button adds as many unwatched videos as fit in a chosen number of minutes, shortest first.
+- **Search on this phone**: Search's folder looks through history, saved lists, downloads, subscribed channels and saved moments without going online.
+- **Guest mode**: the avatar sheet's switch hides personal pages and saves nothing from this session — no history, stats, moments or watch-time pings.
+- **Snooze a channel**: hide it for a week instead of forever, from its page or any video's menu.
+- **Hide video titles**: Your feed has an anti-spoiler switch with a pick of channels (or all of them); titles and thumbnails stay hidden until you play.
+
 ## 1.8.9
 
 ### New

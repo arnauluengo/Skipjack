@@ -250,4 +250,5 @@
     <string name="moment_save">Zapisz</string>
     <string name="moment_saved">Moment w %1$s zapisany</string>
     <string name="moment_remove">Usuń</string>
+    <string name="ui_done">Gotowe</string>
 </resources>

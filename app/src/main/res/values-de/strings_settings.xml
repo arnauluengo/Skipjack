@@ -148,4 +148,6 @@
     <string name="settings_icon_note">Ändert das Symbol auf dem Startbildschirm; manche Launcher brauchen einen Moment zum Aktualisieren.</string>
     <string name="settings_donate_title">Skipjack unterstützen</string>
     <string name="settings_donate_line">Wenn dir die App hilft, gib mir einen Kaffee auf Ko-fi aus.</string>
+    <string name="guest_title">Gastmodus</string>
+    <string name="guest_line">Verlauf, Abonnements und gespeicherte Momente ausblenden; diese Sitzung wird nicht gespeichert.</string>
 </resources>

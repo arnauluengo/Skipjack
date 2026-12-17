@@ -268,6 +268,7 @@ fun MyTubeApp() {
     var channelState by remember { mutableStateOf(openChannel?.let { ChannelState(it, scope) }) }
     val playlistFeed = remember(openPlaylist?.id) { openPlaylist?.let { lib.playlistFeed(it.id) } }
     var tab by rememberSaveable { mutableStateOf(Tab.Home) }
+    LaunchedEffect(GuestMode.active) { if (GuestMode.active && tab == Tab.Subscriptions) tab = Tab.Home }
     // Shorts: its own feed and players; ‹ (and Back) return to the tab it was opened from.
     // One per process (MyTubeApplication), so its bank keeps filling with no window open.
     val shorts = (LocalContext.current.applicationContext as MyTubeApplication).shorts
@@ -740,7 +741,8 @@ fun MyTubeApp() {
         ) { t ->
             when (t) {
                 Tab.Home -> HomeScreen(
-                    lib, contentPadding, onOpen = player::open, onSearch = { tab = Tab.Search },
+                    lib, contentPadding, onOpen = player::open,
+                    onQueue = { list -> list.forEach(player::addToQueue) }, onSearch = { tab = Tab.Search },
                     onSignIn = { signingIn = true }, onAccount = { settingsOpen = true },
                     scrollToTop = scrollToTop[Tab.Home] ?: 0,
                     state = homeList,
@@ -764,6 +766,8 @@ fun MyTubeApp() {
                     search, contentPadding, onOpen = player::open,
                     onOpenPlaylist = { openHistory = false; playlistOverChannel = false; openPlaylist = it },
                     scrollToTop = scrollToTop[Tab.Search] ?: 0,
+                    channels = lib.channels,
+                    onOpenAt = { v, ms -> player.open(v, startAtMs = ms) },
                 )
                 Tab.Library -> LibraryScreen(
                     lib, contentPadding, onOpen = player::open, onOpenPlaylist = { openHistory = false; openPlaylist = it },
@@ -856,7 +860,7 @@ fun MyTubeApp() {
         if (showRail) {
             NavRail(
                 selected = tab,
-                tabs = Tab.entries.filter { it != Tab.Shorts || ShortsSetting.enabled },
+                tabs = Tab.entries.filter { (it != Tab.Shorts || ShortsSetting.enabled) && (it != Tab.Subscriptions || !GuestMode.active) },
                 onSelect = { t -> if (player.expanded) player.expanded = false; selectTab(t) },
                 modifier = Modifier.graphicsLayer { alpha = 1f - settingsAway },
             )
@@ -1054,6 +1058,7 @@ fun MyTubeApp() {
                 startPage = settingsStart,
                 onOpenDownloads = { showDownloads() },
                 onSignedOut = { lib.reset(); player.refreshAccountState() },
+                channels = lib.channels,
                 // Wide: the categories on the left, the open one on the right (list-detail).
                 wide = wide,
             ) }

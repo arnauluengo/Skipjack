@@ -152,4 +152,6 @@
     <string name="settings_icon_note">يغيّر الأيقونة على الشاشة الرئيسية؛ قد تستغرق بعض المشغّلات لحظة لتحديثها.</string>
     <string name="settings_donate_title">ادعم Skipjack</string>
     <string name="settings_donate_line">إذا وجدت التطبيق مفيدًا، يمكنك شراء قهوة لي على Ko-fi.</string>
+    <string name="guest_title">وضع الضيف</string>
+    <string name="guest_line">يخفي السجل والاشتراكات واللحظات المحفوظة؛ لا تُسجَّل هذه الجلسة.</string>
 </resources>

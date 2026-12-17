@@ -241,4 +241,5 @@
     <string name="moment_save">Salvar</string>
     <string name="moment_saved">Momento em %1$s salvo</string>
     <string name="moment_remove">Remover</string>
+    <string name="ui_done">Concluído</string>
 </resources>

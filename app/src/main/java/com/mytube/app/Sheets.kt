@@ -55,6 +55,7 @@ import androidx.compose.ui.input.pointer.positionChangeIgnoreConsumed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Block
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material.icons.rounded.ClearAll
@@ -160,10 +161,10 @@ fun VideoOptionsSheet(
             OptionRow(Icons.Rounded.PlaylistPlay, stringResource(R.string.ui_play_next)) { player.playNext(video); onDismiss() }
             OptionRow(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.ui_add_to_queue)) { player.addToQueue(video); onDismiss() }
         }
-        if (Account.signedIn) {
+        if (Account.signedIn && !GuestMode.active) {
             OptionRow(Icons.Rounded.WatchLater, stringResource(R.string.ui_save_to_watch_later)) { player.saveToWatchLater(video); onDismiss() }
         }
-        OptionRow(Icons.Rounded.LibraryAdd, stringResource(R.string.ui_save_to_playlist)) { onDismiss(); player.openPlaylists(video) }
+        if (!GuestMode.active) OptionRow(Icons.Rounded.LibraryAdd, stringResource(R.string.ui_save_to_playlist)) { onDismiss(); player.openPlaylists(video) }
         if (!video.live && !video.upcoming) OptionRow(Icons.Rounded.Download, stringResource(if (Downloads.isReady(video.id)) R.string.dl_action_done else R.string.dl_action)) {
             onDismiss(); player.downloadTarget = video
         }
@@ -197,6 +198,17 @@ fun VideoOptionsSheet(
                     val message = str(R.string.feed_muted, ref.name.ifBlank { video.channel })
                     player.actionMessage = message
                     player.actionUndo = message to { FeedFilters.unmute(ref) }
+                }
+            }
+        }
+        val channelId = video.channelId()
+        if (channelId != null && FeedFilters.snoozedChannel(channelId) == null) {
+            OptionRow(Icons.Rounded.Schedule, stringResource(R.string.feed_snooze)) {
+                onDismiss()
+                FeedFilters.snoozeChannel(ChannelRef(channelId, video.channel, video.avatar))?.let { ref ->
+                    val message = str(R.string.feed_snoozed, ref.name.ifBlank { video.channel })
+                    player.actionMessage = message
+                    player.actionUndo = message to { FeedFilters.unsnooze(ref) }
                 }
             }
         }

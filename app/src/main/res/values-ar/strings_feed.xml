@@ -81,4 +81,21 @@
         <item quantity="other">%1$s حتى الآن…</item>
     </plurals>
     <string name="feed_none_match">لا شيء في هذه القائمة يطابق هذه الاختيارات.</string>
+    <string name="feed_snooze">إسكات هذه القناة أسبوعاً</string>
+    <string name="feed_snoozed">تم إسكات %1$s أسبوعاً</string>
+    <string name="feed_unsnooze">إظهار %1$s الآن</string>
+    <string name="spoiler_title">إخفاء عناوين الفيديو</string>
+    <string name="spoiler_line">تظل العناوين والصور مخفية حتى تشغيل الفيديو.</string>
+    <string name="spoiler_card">فيديو مخفي</string>
+    <string name="spoiler_choose">قنوات لإخفائها</string>
+    <string name="spoiler_all">كل القنوات</string>
+    <string name="spoiler_count">%1$s قنوات</string>
+    <string name="timefit_action">ضبط الفيديو على الوقت</string>
+    <string name="timefit_title">ضبط قائمة التشغيل على وقتك</string>
+    <string name="timefit_line">أضف أكبر عدد من الفيديوهات غير المشاهدة التي تتسع، بدءاً بالأقصر.</string>
+    <string name="timefit_minutes">%1$s دقيقة</string>
+    <string name="timefit_minute_unit">دقائق</string>
+    <string name="timefit_go">إضافة</string>
+    <string name="timefit_queued">تمت إضافة %1$s فيديو لـ %2$s دقيقة</string>
+    <string name="timefit_none">لا يوجد فيديو غير مشاهد يتسع في هذا الوقت</string>
 </resources>

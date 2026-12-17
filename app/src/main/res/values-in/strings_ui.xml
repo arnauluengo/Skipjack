@@ -233,4 +233,5 @@
     <string name="moment_save">Simpan</string>
     <string name="moment_saved">Momen pada %1$s tersimpan</string>
     <string name="moment_remove">Hapus</string>
+    <string name="ui_done">Selesai</string>
 </resources>

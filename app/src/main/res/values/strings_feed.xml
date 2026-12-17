@@ -65,4 +65,21 @@
         <item quantity="other">%1$s so far…</item>
     </plurals>
     <string name="feed_none_match">Nothing in this list matches these choices.</string>
+    <string name="feed_snooze">Snooze this channel for a week</string>
+    <string name="feed_snoozed">%1$s snoozed for a week</string>
+    <string name="feed_unsnooze">Bring %1$s back now</string>
+    <string name="spoiler_title">Hide video titles</string>
+    <string name="spoiler_line">Titles and thumbnails stay hidden until you play the video.</string>
+    <string name="spoiler_card">Video hidden</string>
+    <string name="spoiler_choose">Channels to hide</string>
+    <string name="spoiler_all">All channels</string>
+    <string name="spoiler_count">%1$s channels</string>
+    <string name="timefit_action">Fit videos to a time</string>
+    <string name="timefit_title">Fit the queue to your time</string>
+    <string name="timefit_line">Add as many unseen videos as fit, shortest first.</string>
+    <string name="timefit_minutes">%1$s min</string>
+    <string name="timefit_minute_unit">minutes</string>
+    <string name="timefit_go">Add</string>
+    <string name="timefit_queued">Queued %1$s videos for %2$s min</string>
+    <string name="timefit_none">No unwatched videos fit in that time</string>
 </resources>

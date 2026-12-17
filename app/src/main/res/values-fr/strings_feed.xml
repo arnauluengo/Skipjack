@@ -65,4 +65,21 @@
         <item quantity="other">%1$s pour l\'instant…</item>
     </plurals>
     <string name="feed_none_match">Rien dans cette liste ne correspond à ces choix.</string>
+    <string name="feed_snooze">Mettre cette chaîne en pause une semaine</string>
+    <string name="feed_snoozed">%1$s en pause une semaine</string>
+    <string name="feed_unsnooze">Réafficher %1$s</string>
+    <string name="spoiler_title">Masquer les titres des vidéos</string>
+    <string name="spoiler_line">Les titres et miniatures restent masqués jusqu à la lecture.</string>
+    <string name="spoiler_card">Vidéo masquée</string>
+    <string name="spoiler_choose">Chaînes à masquer</string>
+    <string name="spoiler_all">Toutes les chaînes</string>
+    <string name="spoiler_count">%1$s chaînes</string>
+    <string name="timefit_action">Adapter les vidéos au temps</string>
+    <string name="timefit_title">Adapter la file à ton temps</string>
+    <string name="timefit_line">Ajoute le plus de vidéos non vues possible, les plus courtes d abord.</string>
+    <string name="timefit_minutes">%1$s min</string>
+    <string name="timefit_minute_unit">minutes</string>
+    <string name="timefit_go">Ajouter</string>
+    <string name="timefit_queued">%1$s vidéos ajoutées pour %2$s min</string>
+    <string name="timefit_none">Aucune vidéo non vue ne tient dans ce temps</string>
 </resources>

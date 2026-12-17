@@ -48,7 +48,15 @@ repository's GitHub releases, and the app updates itself from them.
   subscriptions' Shorts row and the TV/wide lists. The list lives in **Your feed** (the filter
   button on Home), one tap to unblock. Not filtered: the Shorts feed itself (its items carry no
   channel until their details load) and your own History / Watch later.
-- **Settings › Your feed** (`YourFeedPage`): Hide watched, Hide videos made with AI, and the blocked
+- **Snooze a channel** (`FeedFilters.snoozed`): one week, from a channel page or a video's ⋮ menu;
+  `blocksChannel` checks the expiry so it comes back on its own. Undo from the same places.
+- **Anti-spoiler** (`FeedFilters.antiSpoiler` / `spoilerChannels`): Settings › Your feed's switch plus
+  a channel picker (empty = all); `FeedFilters.apply` leaves the id and duration but swaps the title,
+  channel and thumbnail for a placeholder until the video is played. Home and Subscriptions only.
+- **Fit the queue to a time** (`TimeFit.kt`): Home's clock button opens a sheet with 10/15/30/60 min
+  or a custom number; `fitVideos` takes unseen videos shortest-first without going over the budget and
+  hands them to `addToQueue`.
+- **Settings › Your feed** (`YourFeedPage`): Hide watched, Hide videos made with AI, anti-spoiler, and the blocked
   channels with one-tap unblocking. The same switches also sit in Home's Your feed sheet.
 - **AI-labelled videos**: `InnerTube.isAiLabeled` reads YouTube's own label from a card's badges
   only (never its title), `VideoItem.ai` carries it, and `FeedFilters.hideAi` (off by default)
@@ -74,6 +82,8 @@ repository's GitHub releases, and the app updates itself from them.
 ## Accounts and the app itself
 
 - **Your watching stats** (`Wrapped.kt`): `RecentVideos.add` logs a played video (id, title, channel, length, day) into prefs `wrapped`, capped at 1,500 entries; Library's tile opens a sheet with 7 or 30 day minutes, active days and the five most watched channels. Nothing leaves the phone and no account is needed.
+- **Guest mode** (`GuestMode.kt`): a switch in the avatar sheet, kept in prefs `guest`. While on, Home and Library show the signed-out pages, the Subscriptions tab is gone, and the sinks (`WatchedStore.mark`, `ResumeStore.save`, `RecentVideos.add`, `Wrapped.add`, `Moments`, `LocalPlaylists`, `Account.startWatch` / `pingWatchtime`) write nothing. Existing data is untouched; switching off brings it back.
+- **Search on this phone** (`LocalSearch.kt`): Search's folder opens a sheet over history, local playlists and their videos, downloads, subscribed channels and moments (with a jump to the timestamp). `foldWords` matches; no network request.
 - **Several Google accounts** (`Account.kt`): an encrypted list of sessions (`SecureStore` key
   `sessions`), `activeId`, `revision`; `switchTo()` rebuilds the feeds, library and player state
   (MainActivity watches `Account.revision`). The switcher is `AccountSwitcherSheet` (`SignIn.kt`),

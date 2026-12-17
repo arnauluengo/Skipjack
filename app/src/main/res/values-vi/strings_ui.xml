@@ -233,4 +233,5 @@
     <string name="moment_save">Lưu</string>
     <string name="moment_saved">Đã lưu khoảnh khắc tại %1$s</string>
     <string name="moment_remove">Xóa</string>
+    <string name="ui_done">Xong</string>
 </resources>

@@ -73,4 +73,21 @@
         <item quantity="other">Na razie %1$s…</item>
     </plurals>
     <string name="feed_none_match">Nic na tej liście nie pasuje do tych wyborów.</string>
+    <string name="feed_snooze">Wycisz kanał na tydzień</string>
+    <string name="feed_snoozed">%1$s wyciszony na tydzień</string>
+    <string name="feed_unsnooze">Pokaż %1$s teraz</string>
+    <string name="spoiler_title">Ukryj tytuły filmów</string>
+    <string name="spoiler_line">Tytuły i miniaturki są ukryte do czasu odtworzenia.</string>
+    <string name="spoiler_card">Film ukryty</string>
+    <string name="spoiler_choose">Kanały do ukrycia</string>
+    <string name="spoiler_all">Wszystkie kanały</string>
+    <string name="spoiler_count">%1$s kanałów</string>
+    <string name="timefit_action">Dopasuj filmy do czasu</string>
+    <string name="timefit_title">Dopasuj kolejkę do twojego czasu</string>
+    <string name="timefit_line">Dodaj tyle nieobejrzanych filmów, ile się zmieści, od najkrótszych.</string>
+    <string name="timefit_minutes">%1$s min</string>
+    <string name="timefit_minute_unit">minut</string>
+    <string name="timefit_go">Dodaj</string>
+    <string name="timefit_queued">Dodano %1$s filmów na %2$s min</string>
+    <string name="timefit_none">Żaden nieobejrzany film nie mieści się w tym czasie</string>
 </resources>

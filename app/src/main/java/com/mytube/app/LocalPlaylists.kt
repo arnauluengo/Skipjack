@@ -36,6 +36,7 @@ object LocalPlaylists {
     fun videos(id: String): List<VideoItem> = lists.firstOrNull { it.id == id }?.videos.orEmpty()
 
     fun create(title: String, video: VideoItem?): String {
+        if (GuestMode.active) return ""
         val id = ID_PREFIX + UUID.randomUUID()
         lists = lists + Playlist(id, title, listOfNotNull(video))
         save()
@@ -43,6 +44,7 @@ object LocalPlaylists {
     }
 
     fun add(playlistId: String, video: VideoItem) {
+        if (GuestMode.active) return
         lists = lists.map { pl ->
             if (pl.id != playlistId || pl.videos.any { it.id == video.id }) pl
             else pl.copy(videos = listOf(video) + pl.videos)
@@ -52,6 +54,7 @@ object LocalPlaylists {
 
     /** Puts [video] back at [index] (Undo after a removal). */
     fun put(playlistId: String, index: Int, video: VideoItem) {
+        if (GuestMode.active) return
         lists = lists.map { pl ->
             if (pl.id != playlistId || pl.videos.any { it.id == video.id }) pl
             else pl.copy(videos = pl.videos.toMutableList().also { it.add(index.coerceIn(0, it.size), video) })
@@ -60,6 +63,7 @@ object LocalPlaylists {
     }
 
     fun remove(playlistId: String, videoId: String) {
+        if (GuestMode.active) return
         lists = lists.map { pl ->
             if (pl.id != playlistId) pl else pl.copy(videos = pl.videos.filterNot { it.id == videoId })
         }
@@ -67,6 +71,7 @@ object LocalPlaylists {
     }
 
     fun delete(playlistId: String) {
+        if (GuestMode.active) return
         lists = lists.filterNot { it.id == playlistId }
         save()
     }

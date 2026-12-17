@@ -100,6 +100,16 @@ object FeedFilters {
     /** Videos YouTube labels as made with AI are left out (Home and Subscriptions). */
     var hideAi by mutableStateOf(false)
         private set
+    /** A channel hidden for a week; the expiry is epoch millis. */
+    data class Snoozed(val ref: ChannelRef, val until: Long)
+    var snoozed by mutableStateOf<List<Snoozed>>(emptyList())
+        private set
+    /** Titles and thumbnails stay hidden until played: all channels, or just the picked ones. */
+    var antiSpoiler by mutableStateOf(false)
+        private set
+    /** Empty = every channel. */
+    var spoilerChannels by mutableStateOf<Set<String>>(emptySet())
+        private set
     var mutedWords by mutableStateOf<List<String>>(emptyList())
         private set
     var mutedChannels by mutableStateOf<List<ChannelRef>>(emptyList())
@@ -114,6 +124,19 @@ object FeedFilters {
         hideWatched = p.getBoolean("hide_watched", false)
         hideAi = p.getBoolean("hide_ai", false)
         minSeconds = p.getInt("min_seconds", 0).takeIf { it in minChoices } ?: 0
+        antiSpoiler = p.getBoolean("anti_spoiler", false)
+        spoilerChannels = p.getString("spoiler_channels", null)?.let { s ->
+            runCatching { JSONArray(s).let { a -> List(a.length()) { a.getString(it) }.toSet() } }.getOrNull()
+        }.orEmpty()
+        snoozed = p.getString("snoozed", null)?.let { s ->
+            runCatching {
+                JSONArray(s).let { a -> List(a.length()) { a.getJSONObject(it) }.mapNotNull { o ->
+                    val until = o.getLong("until")
+                    if (until <= System.currentTimeMillis()) null
+                    else Snoozed(ChannelRef(o.getString("id"), o.optString("name"), o.optString("avatar").ifBlank { null }), until)
+                } }
+            }.getOrNull()
+        }.orEmpty()
         mutedWords = p.getString("muted_words", null)?.let { s -> runCatching { JSONArray(s).let { a -> List(a.length()) { a.getString(it) } } }.getOrNull() }.orEmpty()
         mutedChannels = p.getString("muted_channels", null)?.let { s ->
             runCatching { JSONArray(s).let { a -> List(a.length()) { a.getJSONObject(it).let { o -> ChannelRef(o.getString("id"), o.optString("name"), o.optString("avatar").ifBlank { null }) } } } }.getOrNull()
@@ -122,10 +145,15 @@ object FeedFilters {
     }
 
     /** Any rule is on (feeds page on past pages that show nothing new, [FeedList] `filtered`). */
-    val active get() = hideWatched || hideAi || minSeconds > 0 || mutedWords.isNotEmpty() || mutedChannels.isNotEmpty()
+    val active get() = hideWatched || hideAi || antiSpoiler || snoozed.isNotEmpty() || minSeconds > 0 || mutedWords.isNotEmpty() || mutedChannels.isNotEmpty()
 
     fun chooseHideWatched(on: Boolean) { hideWatched = on; prefs?.edit()?.putBoolean("hide_watched", on)?.apply() }
     fun chooseHideAi(on: Boolean) { hideAi = on; prefs?.edit()?.putBoolean("hide_ai", on)?.apply() }
+    fun chooseAntiSpoiler(on: Boolean) { antiSpoiler = on; prefs?.edit()?.putBoolean("anti_spoiler", on)?.apply() }
+    fun chooseSpoilerChannels(ids: Set<String>) {
+        spoilerChannels = ids
+        prefs?.edit()?.putString("spoiler_channels", JSONArray(ids).toString())?.apply()
+    }
     fun chooseMinSeconds(s: Int) { minSeconds = s; prefs?.edit()?.putInt("min_seconds", s)?.apply() }
     fun chooseSubscriptionShorts(on: Boolean) { subscriptionShorts = on; prefs?.edit()?.putBoolean("subscription_shorts", on)?.apply() }
 
@@ -160,6 +188,27 @@ object FeedFilters {
         writeChannels()
     }
 
+    /** Hides a channel for a week, then lets it back in on its own. */
+    fun snoozeChannel(channel: ChannelRef): ChannelRef? {
+        if (channel.id.isBlank()) return null
+        snoozed = listOf(Snoozed(channel, System.currentTimeMillis() + 7 * 86_400_000L)) + snoozed.filterNot { it.ref.id == channel.id }
+        writeSnoozed()
+        return channel
+    }
+
+    fun unsnooze(channel: ChannelRef) {
+        snoozed = snoozed.filterNot { it.ref.id == channel.id }
+        writeSnoozed()
+    }
+
+    private fun writeSnoozed() {
+        val a = JSONArray()
+        snoozed.forEach { a.put(JSONObject().put("id", it.ref.id).put("name", it.ref.name).put("avatar", it.ref.avatar ?: "").put("until", it.until)) }
+        prefs?.edit()?.putString("snoozed", a.toString())?.apply()
+    }
+
+    fun snoozedChannel(id: String?): Snoozed? = snoozed.firstOrNull { it.ref.id == id && it.until > System.currentTimeMillis() }
+
     private fun writeChannels() {
         val a = JSONArray()
         mutedChannels.forEach { a.put(JSONObject().put("id", it.id).put("name", it.name).put("avatar", it.avatar ?: "")) }
@@ -168,7 +217,8 @@ object FeedFilters {
 
     /** The channel is blocked: it stays out of every place that recommends (feeds, search, More videos). */
     fun blocksChannel(id: String?, name: String = ""): Boolean =
-        mutedChannels.isNotEmpty() && mutedChannels.any { (id != null && it.id == id) || (id == null && name.isNotBlank() && it.name == name) }
+        (mutedChannels.isNotEmpty() && mutedChannels.any { (id != null && it.id == id) || (id == null && name.isNotBlank() && it.name == name) }) ||
+            snoozedChannel(id) != null || (id == null && name.isNotBlank() && snoozed.any { it.ref.name == name && it.until > System.currentTimeMillis() })
 
     fun blocksChannel(v: VideoItem): Boolean = blocksChannel(v.channelId(), v.channel)
 
@@ -184,7 +234,13 @@ object FeedFilters {
         return false
     }
 
-    fun apply(videos: List<VideoItem>): List<VideoItem> = if (!active) videos else videos.filterNot(::hides)
+    fun apply(videos: List<VideoItem>): List<VideoItem> = if (!active) videos else videos.filterNot(::hides).map(::spoilerize)
+
+    /** The card keeps its id (so opening it works) but gives away neither its title nor its picture. */
+    private fun spoilerize(v: VideoItem): VideoItem =
+        if (antiSpoiler && (spoilerChannels.isEmpty() || spoilerChannels.contains(v.channelId())))
+            v.copy(title = str(R.string.spoiler_card), channel = "", thumbnail = null)
+        else v
 }
 
 /** A group of subscribed channels, made on the phone (Subscriptions' chips). */

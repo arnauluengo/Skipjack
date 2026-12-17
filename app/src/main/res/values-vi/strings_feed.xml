@@ -61,4 +61,21 @@
         <item quantity="other">%1$s cho đến nay…</item>
     </plurals>
     <string name="feed_none_match">Không có gì trong danh sách này khớp với các lựa chọn này.</string>
+    <string name="feed_snooze">Tắt kênh này một tuần</string>
+    <string name="feed_snoozed">%1$s đã tắt một tuần</string>
+    <string name="feed_unsnooze">Hiện %1$s ngay</string>
+    <string name="spoiler_title">Ẩn tiêu đề video</string>
+    <string name="spoiler_line">Tiêu đề và ảnh thu nhỏ bị ẩn cho đến khi phát video.</string>
+    <string name="spoiler_card">Video bị ẩn</string>
+    <string name="spoiler_choose">Kênh cần ẩn</string>
+    <string name="spoiler_all">Tất cả kênh</string>
+    <string name="spoiler_count">%1$s kênh</string>
+    <string name="timefit_action">Chọn video theo thời gian</string>
+    <string name="timefit_title">Chọn hàng đợi theo thời gian của bạn</string>
+    <string name="timefit_line">Thêm nhiều video chưa xem vừa nhất, bắt đầu từ video ngắn.</string>
+    <string name="timefit_minutes">%1$s phút</string>
+    <string name="timefit_minute_unit">phút</string>
+    <string name="timefit_go">Thêm</string>
+    <string name="timefit_queued">Đã thêm %1$s video cho %2$s phút</string>
+    <string name="timefit_none">Không có video chưa xem nào vừa trong thời gian đó</string>
 </resources>

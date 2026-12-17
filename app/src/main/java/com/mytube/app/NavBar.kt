@@ -247,7 +247,9 @@ internal fun NavPill(
 
     // The tabs on screen (Shorts can be off) and where the tubelight's pill sits among them: a tab
     // switch springs the light across instead of cutting it.
-    val shown = remember(ShortsSetting.enabled) { Tab.entries.filter { it != Tab.Shorts || ShortsSetting.enabled } }
+    val shown = remember(ShortsSetting.enabled, GuestMode.active) {
+        Tab.entries.filter { (it != Tab.Shorts || ShortsSetting.enabled) && (it != Tab.Subscriptions || !GuestMode.active) }
+    }
     val pillAt = remember(ShortsSetting.enabled) { Animatable(shown.indexOf(selected).coerceAtLeast(0).toFloat()) }
     LaunchedEffect(selected, shown) {
         val to = shown.indexOf(selected).coerceAtLeast(0).toFloat()

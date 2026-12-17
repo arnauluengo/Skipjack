@@ -31,4 +31,13 @@
     <string name="search_clear_filters">फ़िल्टर साफ़ करें</string>
     <string name="search_no_match_filtered">इन फ़िल्टर के साथ “%1$s” से कुछ मेल नहीं खाता.</string>
     <string name="search_remove_filter">%1$s हटाएं</string>
+    <string name="localsearch_action">इस फ़ोन में खोजें</string>
+    <string name="localsearch_title">इस फ़ोन में खोजें</string>
+    <string name="localsearch_hint">इतिहास, सूचियों, डाउनलोड, चैनलों और क्षणों में खोजने के लिए टाइप करें।</string>
+    <string name="localsearch_history">इतिहास</string>
+    <string name="localsearch_download">डाउनलोड</string>
+    <string name="localsearch_playlist">प्लेलिस्ट</string>
+    <string name="localsearch_channel">चैनल</string>
+    <string name="localsearch_moment">क्षण</string>
+    <string name="localsearch_empty">इस फ़ोन में कुछ नहीं मिला</string>
 </resources>

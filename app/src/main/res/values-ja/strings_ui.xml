@@ -233,4 +233,5 @@
     <string name="moment_save">保存</string>
     <string name="moment_saved">%1$s の瞬間を保存しました</string>
     <string name="moment_remove">削除</string>
+    <string name="ui_done">完了</string>
 </resources>

@@ -65,4 +65,21 @@
         <item quantity="other">Şimdiye kadar %1$s…</item>
     </plurals>
     <string name="feed_none_match">Bu listede bu seçimlerle eşleşen bir şey yok.</string>
+    <string name="feed_snooze">Bu kanalı bir hafta sessize al</string>
+    <string name="feed_snoozed">%1$s bir hafta sessize alındı</string>
+    <string name="feed_unsnooze">%1$s hemen geri getir</string>
+    <string name="spoiler_title">Video başlıklarını gizle</string>
+    <string name="spoiler_line">Başlıklar ve küçük resimler video oynatılana kadar gizli kalır.</string>
+    <string name="spoiler_card">Video gizli</string>
+    <string name="spoiler_choose">Gizlenecek kanallar</string>
+    <string name="spoiler_all">Tüm kanallar</string>
+    <string name="spoiler_count">%1$s kanal</string>
+    <string name="timefit_action">Videolara süre ayarla</string>
+    <string name="timefit_title">Kuyruğu sürene ayarla</string>
+    <string name="timefit_line">İzlenmemiş videolardan en kısa olanlarla başlayarak sığanları ekle.</string>
+    <string name="timefit_minutes">%1$s dk</string>
+    <string name="timefit_minute_unit">dakika</string>
+    <string name="timefit_go">Ekle</string>
+    <string name="timefit_queued">%2$s dk için %1$s video eklendi</string>
+    <string name="timefit_none">Bu süreye sığan izlenmemiş video yok</string>
 </resources>

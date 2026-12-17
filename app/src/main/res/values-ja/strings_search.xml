@@ -31,4 +31,13 @@
     <string name="search_clear_filters">フィルターをクリア</string>
     <string name="search_no_match_filtered">これらのフィルターでは “%1$s” に一致する結果がありません。</string>
     <string name="search_remove_filter">%1$s を削除</string>
+    <string name="localsearch_action">この端末で検索</string>
+    <string name="localsearch_title">この端末で検索</string>
+    <string name="localsearch_hint">履歴、リスト、ダウンロード、チャンネル、瞬間を検索します。</string>
+    <string name="localsearch_history">履歴</string>
+    <string name="localsearch_download">ダウンロード</string>
+    <string name="localsearch_playlist">プレイリスト</string>
+    <string name="localsearch_channel">チャンネル</string>
+    <string name="localsearch_moment">瞬間</string>
+    <string name="localsearch_empty">この端末に一致するものはありません</string>
 </resources>

@@ -32,16 +32,16 @@ object Moments {
         }.getOrDefault(emptyMap())
     }
 
-    fun marks(id: String?): List<Long> = id?.let { byVideo[it].orEmpty().map { m -> m.ms } }.orEmpty()
+    fun marks(id: String?): List<Long> = if (GuestMode.active) emptyList() else id?.let { byVideo[it].orEmpty().map { m -> m.ms } }.orEmpty()
 
     fun add(id: String?, ms: Long, note: String) {
-        if (id.isNullOrBlank() || ms < 0) return
+        if (GuestMode.active || id.isNullOrBlank() || ms < 0) return
         val list = byVideo[id].orEmpty() + Moment(ms, note.trim())
         write(id to list.sortedBy { it.ms })
     }
 
     fun remove(id: String?, ms: Long) {
-        if (id.isNullOrBlank()) return
+        if (GuestMode.active || id.isNullOrBlank()) return
         write(id to byVideo[id].orEmpty().filterNot { it.ms == ms })
     }
 

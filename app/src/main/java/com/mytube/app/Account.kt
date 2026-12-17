@@ -951,6 +951,7 @@ object InnerTube {
      * Returns the session for [pingWatchtime], or null if YouTube gave no tracking URLs.
      */
     fun startWatch(videoId: String): WatchSession? {
+        if (GuestMode.active) return null
         val tracking = post("player", JSONObject().put("videoId", videoId)).optJSONObject("playbackTracking") ?: return null
         val cpn = (1..16).map { CPN_ALPHABET[Random.nextInt(CPN_ALPHABET.length)] }.joinToString("")
         tracking.optJSONObject("videostatsPlaybackUrl")?.optString("baseUrl")?.ifBlank { null }?.let { base ->
@@ -967,6 +968,7 @@ object InnerTube {
      * recommendations are built on this watch time.
      */
     fun pingWatchtime(session: WatchSession, positionSec: Double, starts: List<Double>, ends: List<Double>, playing: Boolean, elapsedSec: Double, final: Boolean) {
+        if (GuestMode.active) return
         fun f(x: Double) = String.format(java.util.Locale.US, "%.3f", x)
         val rt = f(elapsedSec)
         val query = buildString {

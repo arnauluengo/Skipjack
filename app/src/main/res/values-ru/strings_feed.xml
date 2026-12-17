@@ -73,4 +73,21 @@
         <item quantity="other">Пока %1$s…</item>
     </plurals>
     <string name="feed_none_match">В этом списке ничего не подходит под эти условия.</string>
+    <string name="feed_snooze">Отключить канал на неделю</string>
+    <string name="feed_snoozed">%1$s отключён на неделю</string>
+    <string name="feed_unsnooze">Вернуть %1$s</string>
+    <string name="spoiler_title">Скрывать названия видео</string>
+    <string name="spoiler_line">Названия и миниатюры скрыты до воспроизведения.</string>
+    <string name="spoiler_card">Видео скрыто</string>
+    <string name="spoiler_choose">Каналы для скрытия</string>
+    <string name="spoiler_all">Все каналы</string>
+    <string name="spoiler_count">%1$s каналов</string>
+    <string name="timefit_action">Подобрать видео по времени</string>
+    <string name="timefit_title">Подобрать очередь по вашему времени</string>
+    <string name="timefit_line">Добавьте столько непросмотренных видео, сколько поместится, начиная с коротких.</string>
+    <string name="timefit_minutes">%1$s мин</string>
+    <string name="timefit_minute_unit">минут</string>
+    <string name="timefit_go">Добавить</string>
+    <string name="timefit_queued">%1$s видео в очереди на %2$s мин</string>
+    <string name="timefit_none">Ни одно непросмотренное видео не помещается</string>
 </resources>

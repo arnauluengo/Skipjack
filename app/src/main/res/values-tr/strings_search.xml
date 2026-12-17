@@ -31,4 +31,13 @@
     <string name="search_clear_filters">Filtreleri temizle</string>
     <string name="search_no_match_filtered">Bu filtrelerle “%1$s” için eşleşme yok.</string>
     <string name="search_remove_filter">Kaldır: %1$s</string>
+    <string name="localsearch_action">Bu telefonda ara</string>
+    <string name="localsearch_title">Bu telefonda ara</string>
+    <string name="localsearch_hint">Geçmişte, listelerde, indirmelerde, kanallarda ve anlarda ara.</string>
+    <string name="localsearch_history">Geçmiş</string>
+    <string name="localsearch_download">İndirme</string>
+    <string name="localsearch_playlist">Oynatma listesi</string>
+    <string name="localsearch_channel">Kanal</string>
+    <string name="localsearch_moment">An</string>
+    <string name="localsearch_empty">Bu telefonda eşleşme yok</string>
 </resources>

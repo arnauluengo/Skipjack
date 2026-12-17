@@ -149,4 +149,6 @@
     <string name="settings_icon_note">Muda o ícone na tela inicial; alguns launchers demoram um pouco para atualizá-lo.</string>
     <string name="settings_donate_title">Apoiar o Skipjack</string>
     <string name="settings_donate_line">Se a app te for útil, paga-me um café no Ko-fi.</string>
+    <string name="guest_title">Modo convidado</string>
+    <string name="guest_line">Oculta histórico, subscrições e momentos guardados; esta sessão não é gravada.</string>
 </resources>

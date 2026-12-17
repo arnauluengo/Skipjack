@@ -31,4 +31,13 @@
     <string name="search_clear_filters">Clear filters</string>
     <string name="search_no_match_filtered">Nothing matches “%1$s” with these filters.</string>
     <string name="search_remove_filter">Remove %1$s</string>
+    <string name="localsearch_action">Search on this phone</string>
+    <string name="localsearch_title">Search on this phone</string>
+    <string name="localsearch_hint">Type to search your history, lists, downloads, channels and moments.</string>
+    <string name="localsearch_history">History</string>
+    <string name="localsearch_download">Download</string>
+    <string name="localsearch_playlist">Playlist</string>
+    <string name="localsearch_channel">Channel</string>
+    <string name="localsearch_moment">Moment</string>
+    <string name="localsearch_empty">Nothing on this phone matches that</string>
 </resources>

@@ -163,6 +163,8 @@ fun AccountSwitcherSheet(onDismiss: () -> Unit, onAdd: () -> Unit) {
         ) {
             Text(stringResource(R.string.ui_accounts_title), fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
             Spacer(Modifier.height(8.dp))
+            SheetSwitch(stringResource(R.string.guest_title), stringResource(R.string.guest_line), GuestMode.active) { GuestMode.set(it) }
+            Spacer(Modifier.height(6.dp))
             Account.accounts.forEach { account ->
                 Row(
                     Modifier

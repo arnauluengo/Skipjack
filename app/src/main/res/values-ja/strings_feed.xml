@@ -61,4 +61,21 @@
         <item quantity="other">これまで %1$s 件…</item>
     </plurals>
     <string name="feed_none_match">このリストに条件に一致する動画はありません。</string>
+    <string name="feed_snooze">このチャンネルを1週間ミュート</string>
+    <string name="feed_snoozed">%1$s を1週間ミュートしました</string>
+    <string name="feed_unsnooze">%1$s をすぐ戻す</string>
+    <string name="spoiler_title">動画のタイトルを隠す</string>
+    <string name="spoiler_line">再生するまでタイトルとサムネイルは隠れたままです。</string>
+    <string name="spoiler_card">動画を非表示</string>
+    <string name="spoiler_choose">隠すチャンネル</string>
+    <string name="spoiler_all">すべてのチャンネル</string>
+    <string name="spoiler_count">%1$s チャンネル</string>
+    <string name="timefit_action">時間に合わせる</string>
+    <string name="timefit_title">キューを時間に合わせる</string>
+    <string name="timefit_line">未視聴の動画を短い順に入るだけ追加します。</string>
+    <string name="timefit_minutes">%1$s 分</string>
+    <string name="timefit_minute_unit">分</string>
+    <string name="timefit_go">追加</string>
+    <string name="timefit_queued">%2$s 分に合わせて %1$s 本をキューに追加</string>
+    <string name="timefit_none">その時間に収まる未視聴動画がありません</string>
 </resources>

@@ -43,6 +43,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.NorthWest
+import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material.icons.rounded.TravelExplore
@@ -225,6 +226,8 @@ fun SearchScreen(
     onOpen: (VideoItem) -> Unit,
     onOpenPlaylist: (PlaylistRef) -> Unit,
     scrollToTop: Int = 0,
+    channels: List<ChannelRef> = emptyList(),
+    onOpenAt: (VideoItem, Long) -> Unit = { v, _ -> onOpen(v) },
 ) {
     val c = MaterialTheme.colorScheme
     val keyboard = LocalSoftwareKeyboardController.current
@@ -240,6 +243,7 @@ fun SearchScreen(
     fun submit(text: String = state.query) { dismissKeyboard(); state.submit(text) }
     var focused by remember { mutableStateOf(false) }
     var showFilters by remember { mutableStateOf(false) }
+    var showLocal by remember { mutableStateOf(false) }
     val tv = LocalWindowLayout.current.tv
     val firstResult = remember { FocusRequester() }
     LaunchedEffect(state.generation) { if (tv && state.generation > 0 && state.hits.isNotEmpty()) firstResult.focusWhenReady() }
@@ -253,7 +257,13 @@ fun SearchScreen(
         resetKey = Triple(scrollToTop, state.generation, showSuggestions),
         header = {
             Column {
-                ScreenHeader(title = stringResource(R.string.ui_search_title))
+                ScreenHeader(title = stringResource(R.string.ui_search_title)) {
+                    if (!GuestMode.active) Box(
+                        Modifier.size(44.dp).pressable { showLocal = true }, contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(Icons.Rounded.Folder, stringResource(R.string.localsearch_action), tint = c.onSurface, modifier = Modifier.size(21.dp))
+                    }
+                }
                 SearchField(state, focused, onFocus = { focused = it }, onSubmit = { submit() }, onBack = ::dismissKeyboard, focusSignal = state.focusField)
                 Spacer(Modifier.height(8.dp))
             }
@@ -287,6 +297,14 @@ fun SearchScreen(
         }
     }
     if (showFilters) SearchFiltersSheet(state.filters, onApply = { state.applyFilters(it); showFilters = false }, onDismiss = { showFilters = false })
+    if (showLocal) LocalSearchSheet(
+        channels,
+        onOpen = { showLocal = false; onOpen(it) },
+        onOpenAt = { v, ms -> showLocal = false; onOpenAt(v, ms) },
+        onOpenPlaylist = { showLocal = false; onOpenPlaylist(it) },
+        onChannel = { ch -> showLocal = false; dismissKeyboard(); openChannel("https://www.youtube.com/channel/${ch.id}") },
+        onDismiss = { showLocal = false },
+    )
 }
 
 /** The 60 dp field; while typing over results, its leading icon is a Back arrow that returns to them. */

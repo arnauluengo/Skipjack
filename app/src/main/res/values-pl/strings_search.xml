@@ -31,4 +31,13 @@
     <string name="search_clear_filters">Wyczyść filtry</string>
     <string name="search_no_match_filtered">Brak wyników dla „%1$s” z tymi filtrami.</string>
     <string name="search_remove_filter">Usuń %1$s</string>
+    <string name="localsearch_action">Szukaj na tym telefonie</string>
+    <string name="localsearch_title">Szukaj na tym telefonie</string>
+    <string name="localsearch_hint">Wpisz, aby przeszukać historię, listy, pliki, kanały i momenty.</string>
+    <string name="localsearch_history">Historia</string>
+    <string name="localsearch_download">Pobrane</string>
+    <string name="localsearch_playlist">Playlista</string>
+    <string name="localsearch_channel">Kanał</string>
+    <string name="localsearch_moment">Moment</string>
+    <string name="localsearch_empty">Brak wyników na tym telefonie</string>
 </resources>

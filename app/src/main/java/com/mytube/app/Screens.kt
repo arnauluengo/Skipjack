@@ -38,6 +38,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.ThumbUp
 import androidx.compose.material.icons.rounded.WatchLater
 import androidx.compose.material3.contentColorFor
@@ -123,6 +124,7 @@ fun HomeScreen(
     lib: LibraryData,
     contentPadding: PaddingValues,
     onOpen: (VideoItem) -> Unit,
+    onQueue: (List<VideoItem>) -> Unit = {},
     onSearch: () -> Unit,
     onSignIn: () -> Unit,
     onAccount: () -> Unit,
@@ -139,7 +141,10 @@ fun HomeScreen(
         FocusHome(onSearch = onSearch, onAccount = onAccount)
         return
     }
-    val signedIn = Account.signedIn
+    val signedIn = Account.signedIn && !GuestMode.active
+    val c = MaterialTheme.colorScheme
+    val home = lib.home
+    val message = LocalMessage.current
     LaunchedEffect(signedIn) { if (signedIn) lib.home.ensureLoaded() }
     // "Shorts from subscriptions" on Home: the row comes from the Subscriptions feed (read ahead by warmUp);
     // a Home refresh also refreshes it once it's over 10 min old.
@@ -148,18 +153,21 @@ fun HomeScreen(
         if (signedIn && subsShorts) lib.subscriptionsForHome()
     }
     var showFilters by remember { mutableStateOf(false) }
+    var showFit by remember { mutableStateOf(false) }
     CollapsingHeaderLayout(
         resetKey = scrollToTop to lib.home.generation,
         header = {
             ScreenHeader(title = "Skipjack", brandMark = true) {
                 UpdateAction()
+                if (signedIn) Box(Modifier.size(44.dp).pressable { showFit = true }, contentAlignment = Alignment.Center) {
+                    Icon(Icons.Rounded.Schedule, stringResource(R.string.timefit_action), tint = c.onSurface, modifier = Modifier.size(21.dp))
+                }
                 if (signedIn) FeedFilterAction { showFilters = true }
                 AccountAction(onAccount)
             }
         },
     ) { top ->
         if (signedIn) {
-            val home = lib.home
             FeedList(home, contentPadding.withTop(top), onOpen, videos = FeedFilters.apply(home.videos), filtered = FeedFilters.active,
                 state = state,
                 filteredEmpty = { more ->
@@ -212,6 +220,18 @@ fun HomeScreen(
             }
         }
     }
+    if (showFit) TimeFitSheet(
+        onPick = { n ->
+            showFit = false
+            val picked = fitVideos(FeedFilters.apply(home.videos), n)
+            if (picked.isEmpty()) message(str(R.string.timefit_none))
+            else {
+                onQueue(picked)
+                message(str(R.string.timefit_queued, picked.size.toString(), n.toString()))
+            }
+        },
+        onDismiss = { showFit = false },
+    )
 }
 
 @Composable
@@ -520,9 +540,9 @@ fun LibraryScreen(
     onOpenDownloads: () -> Unit = {},
     scrollToTop: Int = 0,
 ) {
-    val signedIn = Account.signedIn
+    val signedIn = Account.signedIn && !GuestMode.active
     var showWrapped by remember { mutableStateOf(false) }
-    val localPlaylists = LocalPlaylists.refs()
+    val localPlaylists = if (GuestMode.active) emptyList() else LocalPlaylists.refs()
     val allPlaylists = if (signedIn) lib.playlists + localPlaylists else localPlaylists
     LaunchedEffect(signedIn) {
         if (signedIn) {
@@ -547,7 +567,7 @@ fun LibraryScreen(
         val unfinished = history.filter { ResumeStore.progress(it.id) != null }
         val showContinue = unfinished.isNotEmpty()
         LazyColumn(state = rememberScrollToTop(scrollToTop), contentPadding = contentPadding.withTop(top)) {
-            item(key = "wrapped") { WrappedTile({ showWrapped = true }, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) }
+            if (!GuestMode.active) item(key = "wrapped") { WrappedTile({ showWrapped = true }, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) }
             if (!signedIn) {
                 // Downloads work signed out too: on the phone, kept above the sign-in pitch.
                 item(key = "downloads") { DownloadsTile(onOpenDownloads, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) }
@@ -603,7 +623,7 @@ fun LibraryScreen(
                     )
                 }
             }
-            item(key = "pinnedLists") {
+            if (!GuestMode.active) item(key = "pinnedLists") {
                 // Watch later + Liked videos as the pre-0.5.118 tiles (the author, 2026-11-20: back from the joined bar).
                 Row(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     listOf(PlaylistRef("WL", watchLater, null, null), PlaylistRef("LL", likedVideos, null, null)).forEach { pl ->

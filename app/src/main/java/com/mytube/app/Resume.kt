@@ -58,7 +58,7 @@ object ResumeStore {
     }
 
     fun save(id: String, positionMs: Long, durationMs: Long) {
-        if (id.isBlank() || durationMs <= 0 || durationMs == C.TIME_UNSET) return
+        if (GuestMode.active || id.isBlank() || durationMs <= 0 || durationMs == C.TIME_UNSET) return
         if (positionMs < EDGE_MS || positionMs > durationMs - EDGE_MS) {
             // Barely started or essentially finished: nothing to resume.
             if (positions.remove(id) != null) prefs?.edit()?.remove(id)?.apply()
@@ -242,7 +242,7 @@ object WatchedStore {
     fun watched(id: String) = id in ids
 
     fun mark(id: String) {
-        if (id.isBlank() || id in ids) return
+        if (GuestMode.active || id.isBlank() || id in ids) return
         order += id
         ids[id] = Unit
         while (order.size > MAX) ids.remove(order.removeAt(0))
@@ -283,6 +283,7 @@ object RecentVideos {
     }
 
     fun add(media: MediaItem) {
+        if (GuestMode.active) return
         val id = media.mediaId.ifBlank { return }
         val m = media.mediaMetadata
         val title = m.title?.toString().orEmpty()
@@ -302,5 +303,5 @@ object RecentVideos {
     }
 
     /** Started but not finished, newest first: Continue watching. */
-    fun unfinished(): List<VideoItem> = items.filter { ResumeStore.progress(it.id) != null }
+    fun unfinished(): List<VideoItem> = if (GuestMode.active) emptyList() else items.filter { ResumeStore.progress(it.id) != null }
 }

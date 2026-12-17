@@ -31,4 +31,13 @@
     <string name="search_clear_filters">Hapus filter</string>
     <string name="search_no_match_filtered">Tidak ada yang cocok dengan “%1$s” dengan filter ini.</string>
     <string name="search_remove_filter">Hapus %1$s</string>
+    <string name="localsearch_action">Cari di ponsel ini</string>
+    <string name="localsearch_title">Cari di ponsel ini</string>
+    <string name="localsearch_hint">Ketik untuk mencari riwayat, daftar, unduhan, kanal dan momen.</string>
+    <string name="localsearch_history">Riwayat</string>
+    <string name="localsearch_download">Unduhan</string>
+    <string name="localsearch_playlist">Daftar putar</string>
+    <string name="localsearch_channel">Kanal</string>
+    <string name="localsearch_moment">Momen</string>
+    <string name="localsearch_empty">Tidak ada yang cocok di ponsel ini</string>
 </resources>

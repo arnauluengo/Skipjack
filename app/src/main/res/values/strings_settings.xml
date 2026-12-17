@@ -165,4 +165,6 @@
     <string name="settings_icon_note">Changes the icon on your home screen; some launchers take a moment to refresh it.</string>
     <string name="settings_donate_title">Support Skipjack</string>
     <string name="settings_donate_line">If the app is useful to you, buy me a coffee on Ko-fi.</string>
+    <string name="guest_title">Guest mode</string>
+    <string name="guest_line">Hide your history, subscriptions and saved moments; this session is not recorded.</string>
 </resources>

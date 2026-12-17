@@ -253,4 +253,5 @@
     <string name="moment_save">حفظ</string>
     <string name="moment_saved">تم حفظ اللحظة عند %1$s</string>
     <string name="moment_remove">إزالة</string>
+    <string name="ui_done">تم</string>
 </resources>

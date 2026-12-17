@@ -36,6 +36,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Block
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
 import androidx.compose.material.icons.rounded.ChevronRight
@@ -489,6 +490,24 @@ private fun ChannelProfile(state: ChannelState, d: ChannelDetails, onMessage: (S
             Spacer(Modifier.width(6.dp))
             Text(
                 if (blocked) stringResource(R.string.feed_unmute, d.name) else stringResource(R.string.feed_mute_channel),
+                color = c.onSurfaceVariant, fontSize = 13.sp, fontWeight = FontWeight.Bold,
+            )
+        }
+        val snoozed = FeedFilters.snoozedChannel(d.id)
+        Row(
+            Modifier
+                .pressable {
+                    if (snoozed != null) FeedFilters.unsnooze(ChannelRef(d.id, d.name, d.avatar))
+                    else FeedFilters.snoozeChannel(ChannelRef(d.id, d.name, d.avatar))?.let { onMessage(str(R.string.feed_snoozed, it.name.ifBlank { d.name })) }
+                }
+                .clip(CircleShape)
+                .padding(horizontal = 6.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Rounded.Schedule, null, tint = c.onSurfaceVariant, modifier = Modifier.size(16.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(
+                if (snoozed != null) stringResource(R.string.feed_unsnooze, d.name) else stringResource(R.string.feed_snooze),
                 color = c.onSurfaceVariant, fontSize = 13.sp, fontWeight = FontWeight.Bold,
             )
         }

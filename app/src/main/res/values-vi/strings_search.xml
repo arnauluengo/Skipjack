@@ -31,4 +31,13 @@
     <string name="search_clear_filters">Xóa bộ lọc</string>
     <string name="search_no_match_filtered">Không có gì khớp với “%1$s” theo các bộ lọc này.</string>
     <string name="search_remove_filter">Xóa %1$s</string>
+    <string name="localsearch_action">Tìm trên điện thoại này</string>
+    <string name="localsearch_title">Tìm trên điện thoại này</string>
+    <string name="localsearch_hint">Nhập để tìm trong lịch sử, danh sách, tải xuống, kênh và khoảnh khắc.</string>
+    <string name="localsearch_history">Lịch sử</string>
+    <string name="localsearch_download">Tải xuống</string>
+    <string name="localsearch_playlist">Danh sách phát</string>
+    <string name="localsearch_channel">Kênh</string>
+    <string name="localsearch_moment">Khoảnh khắc</string>
+    <string name="localsearch_empty">Không có kết quả trên điện thoại này</string>
 </resources>

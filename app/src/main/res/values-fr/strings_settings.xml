@@ -149,4 +149,6 @@
     <string name="settings_icon_note">Change l\'icône sur l\'écran d\'accueil ; certains lanceurs mettent un instant à l\'actualiser.</string>
     <string name="settings_donate_title">Soutenir Skipjack</string>
     <string name="settings_donate_line">Si l’appli vous est utile, offrez-moi un café sur Ko-fi.</string>
+    <string name="guest_title">Mode invité</string>
+    <string name="guest_line">Masque ton historique, tes abonnements et tes moments enregistrés; cette session n est pas enregistrée.</string>
 </resources>

@@ -245,4 +245,5 @@
     <string name="moment_save">Сохранить</string>
     <string name="moment_saved">Момент на %1$s сохранён</string>
     <string name="moment_remove">Удалить</string>
+    <string name="ui_done">Готово</string>
 </resources>

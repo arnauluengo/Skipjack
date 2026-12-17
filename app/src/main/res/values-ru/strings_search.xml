@@ -31,4 +31,13 @@
     <string name="search_clear_filters">Сбросить фильтры</string>
     <string name="search_no_match_filtered">По запросу “%1$s” с этими фильтрами ничего не найдено.</string>
     <string name="search_remove_filter">Удалить %1$s</string>
+    <string name="localsearch_action">Поиск на этом телефоне</string>
+    <string name="localsearch_title">Поиск на этом телефоне</string>
+    <string name="localsearch_hint">Введите запрос для поиска по истории, спискам, загрузкам, каналам и моментам.</string>
+    <string name="localsearch_history">История</string>
+    <string name="localsearch_download">Загрузка</string>
+    <string name="localsearch_playlist">Плейлист</string>
+    <string name="localsearch_channel">Канал</string>
+    <string name="localsearch_moment">Момент</string>
+    <string name="localsearch_empty">На этом телефоне ничего не найдено</string>
 </resources>

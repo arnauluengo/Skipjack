@@ -147,4 +147,6 @@
     <string name="settings_icon_note">Đổi biểu tượng trên màn hình chính; một số trình khởi chạy cần chút thời gian để làm mới.</string>
     <string name="settings_donate_title">Ủng hộ Skipjack</string>
     <string name="settings_donate_line">Nếu ứng dụng hữu ích với bạn, mời tôi một ly cà phê trên Ko-fi.</string>
+    <string name="guest_title">Chế độ khách</string>
+    <string name="guest_line">Ẩn lịch sử, kênh đăng ký và khoảnh khắc đã lưu; phiên này không được ghi lại.</string>
 </resources>

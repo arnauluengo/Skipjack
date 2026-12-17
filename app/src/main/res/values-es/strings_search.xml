@@ -31,4 +31,13 @@
     <string name="search_clear_filters">Borrar filtros</string>
     <string name="search_no_match_filtered">Nada coincide con “%1$s” con estos filtros.</string>
     <string name="search_remove_filter">Quitar %1$s</string>
+    <string name="localsearch_action">Buscar en este móvil</string>
+    <string name="localsearch_title">Buscar en este móvil</string>
+    <string name="localsearch_hint">Escribe para buscar en historial, listas, descargas, canales y momentos.</string>
+    <string name="localsearch_history">Historial</string>
+    <string name="localsearch_download">Descarga</string>
+    <string name="localsearch_playlist">Playlist</string>
+    <string name="localsearch_channel">Canal</string>
+    <string name="localsearch_moment">Momento</string>
+    <string name="localsearch_empty">Nada en este móvil coincide</string>
 </resources>

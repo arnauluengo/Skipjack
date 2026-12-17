@@ -31,4 +31,13 @@
     <string name="search_clear_filters">Limpar filtros</string>
     <string name="search_no_match_filtered">Nada corresponde a “%1$s” com estes filtros.</string>
     <string name="search_remove_filter">Remover %1$s</string>
+    <string name="localsearch_action">Pesquisar neste telemóvel</string>
+    <string name="localsearch_title">Pesquisar neste telemóvel</string>
+    <string name="localsearch_hint">Escreva para pesquisar histórico, listas, descargas, canais e momentos.</string>
+    <string name="localsearch_history">Histórico</string>
+    <string name="localsearch_download">Descarga</string>
+    <string name="localsearch_playlist">Playlist</string>
+    <string name="localsearch_channel">Canal</string>
+    <string name="localsearch_moment">Momento</string>
+    <string name="localsearch_empty">Nada neste telemóvel corresponde</string>
 </resources>

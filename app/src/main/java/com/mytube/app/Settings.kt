@@ -46,6 +46,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -125,6 +126,7 @@ import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.SystemUpdateAlt
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.rounded.ZoomOutMap
 import androidx.compose.material.icons.rounded.BrightnessMedium
@@ -253,6 +255,8 @@ fun SettingsScreen(
     startPage: SettingsPage? = null,
     /** Settings › Downloads › Manage downloads. */
     onOpenDownloads: () -> Unit = {},
+    /** Subscribed channels, for the anti-spoiler's per-channel pick. */
+    channels: List<ChannelRef> = emptyList(),
 ) {
     val c = MaterialTheme.colorScheme
     val reduced = rememberReducedMotion()
@@ -330,7 +334,7 @@ fun SettingsScreen(
                     SettingsPage.SponsorBlock -> SponsorBlockPage()
                     SettingsPage.Shorts -> ShortsPage()
                     SettingsPage.Focus -> FocusPage()
-                    SettingsPage.YourFeed -> YourFeedPage()
+                    SettingsPage.YourFeed -> YourFeedPage(channels)
                     SettingsPage.Appearance -> AppearancePage()
                     SettingsPage.Language -> LanguagePage()
                     SettingsPage.Notifications -> NotificationsPage(player)
@@ -1948,18 +1952,43 @@ private fun ShortsPage() {
 
 /** This phone's feed rules and the channels it blocks, with one-tap unblocking. */
 @Composable
-private fun YourFeedPage() {
+private fun YourFeedPage(channels: List<ChannelRef> = emptyList()) {
     val c = MaterialTheme.colorScheme
+    var pickSpoilerChannels by remember { mutableStateOf(false) }
     Spacer(Modifier.height(14.dp))
-    Joined(2) { i, shape ->
-        if (i == 0) SwitchSetting(
-            "feed_watched", shape, stringResource(R.string.feed_hide_watched), stringResource(R.string.feed_hide_watched_line),
-            FeedFilters.hideWatched, icon = Icons.Rounded.VisibilityOff,
-        ) { FeedFilters.chooseHideWatched(it) }
-        else SwitchSetting(
-            "feed_ai", shape, stringResource(R.string.settings_ai_title), stringResource(R.string.settings_ai_line),
-            FeedFilters.hideAi, icon = Icons.Rounded.AutoAwesome,
-        ) { FeedFilters.chooseHideAi(it) }
+    Joined(3) { i, shape ->
+        when (i) {
+            0 -> SwitchSetting(
+                "feed_watched", shape, stringResource(R.string.feed_hide_watched), stringResource(R.string.feed_hide_watched_line),
+                FeedFilters.hideWatched, icon = Icons.Rounded.VisibilityOff,
+            ) { FeedFilters.chooseHideWatched(it) }
+            1 -> SwitchSetting(
+                "feed_ai", shape, stringResource(R.string.settings_ai_title), stringResource(R.string.settings_ai_line),
+                FeedFilters.hideAi, icon = Icons.Rounded.AutoAwesome,
+            ) { FeedFilters.chooseHideAi(it) }
+            else -> SwitchSetting(
+                "feed_spoiler", shape, stringResource(R.string.spoiler_title), stringResource(R.string.spoiler_line),
+                FeedFilters.antiSpoiler, icon = Icons.Rounded.PrivacyTip,
+            ) { FeedFilters.chooseAntiSpoiler(it) }
+        }
+    }
+    if (FeedFilters.antiSpoiler) {
+        Spacer(Modifier.height(10.dp))
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 20.dp).clip(RoundedCornerShape(14.dp))
+                .background(c.surfaceContainerLow).pressable { pickSpoilerChannels = true }.padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                stringResource(R.string.spoiler_choose), fontWeight = FontWeight.Bold, fontSize = 14.sp,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                if (FeedFilters.spoilerChannels.isEmpty()) stringResource(R.string.spoiler_all)
+                else stringResource(R.string.spoiler_count, FeedFilters.spoilerChannels.size.toString()),
+                color = c.primary, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp,
+            )
+        }
     }
     Spacer(Modifier.height(20.dp))
     Text(
@@ -1994,6 +2023,62 @@ private fun YourFeedPage() {
         }
     }
     Note(stringResource(R.string.settings_your_feed_note))
+    if (pickSpoilerChannels) SpoilerChannelsSheet(
+        channels, FeedFilters.spoilerChannels,
+        onApply = { FeedFilters.chooseSpoilerChannels(it); pickSpoilerChannels = false },
+        onDismiss = { pickSpoilerChannels = false },
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SpoilerChannelsSheet(
+    channels: List<ChannelRef>, selected: Set<String>, onApply: (Set<String>) -> Unit, onDismiss: () -> Unit,
+) {
+    val c = MaterialTheme.colorScheme
+    var picked by remember { mutableStateOf(selected) }
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = c.surfaceContainerLow) {
+        Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 20.dp)) {
+            Text(stringResource(R.string.spoiler_choose), fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp)
+            Spacer(Modifier.height(6.dp))
+            Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).pressable { picked = emptySet() }.padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(stringResource(R.string.spoiler_all), fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                if (picked.isEmpty()) Icon(Icons.Rounded.Check, null, tint = c.primary, modifier = Modifier.size(20.dp))
+            }
+            Spacer(Modifier.height(6.dp))
+            ChannelRowSection(channels, picked) { id ->
+                picked = if (id in picked) picked - id else picked + id
+            }
+            Spacer(Modifier.height(12.dp))
+            PillButton(stringResource(R.string.ui_done), onClick = { onApply(picked) })
+            Spacer(Modifier.height(20.dp))
+        }
+    }
+}
+
+@Composable
+private fun ChannelRowSection(channels: List<ChannelRef>, picked: Set<String>, onToggle: (String) -> Unit) {
+    val c = MaterialTheme.colorScheme
+    if (channels.isEmpty()) {
+        Text(stringResource(R.string.feed_muted_channels_none), color = c.onSurfaceVariant, fontSize = 13.sp)
+        return
+    }
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+        channels.forEach { ch ->
+            Row(
+                Modifier.fillMaxWidth().pressable { onToggle(ch.id) }.padding(horizontal = 10.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                ChannelAvatar(ch.avatar, ch.name, size = 34)
+                Spacer(Modifier.width(12.dp))
+                Text(ch.name, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                if (ch.id in picked) Icon(Icons.Rounded.Check, null, tint = c.primary, modifier = Modifier.size(20.dp))
+            }
+        }
+    }
 }
 
 /** Focus mode (FocusMode.kt): on now, or between two hours every day. */

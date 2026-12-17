@@ -65,4 +65,21 @@
         <item quantity="other">%1$s finora…</item>
     </plurals>
     <string name="feed_none_match">Nulla in questa lista corrisponde a queste scelte.</string>
+    <string name="feed_snooze">Sospendi questo canale per una settimana</string>
+    <string name="feed_snoozed">%1$s sospeso per una settimana</string>
+    <string name="feed_unsnooze">Rimostra %1$s</string>
+    <string name="spoiler_title">Nascondi i titoli dei video</string>
+    <string name="spoiler_line">Titoli e miniature restano nascosti finché non riproduci il video.</string>
+    <string name="spoiler_card">Video nascosto</string>
+    <string name="spoiler_choose">Canali da nascondere</string>
+    <string name="spoiler_all">Tutti i canali</string>
+    <string name="spoiler_count">%1$s canali</string>
+    <string name="timefit_action">Adatta i video al tempo</string>
+    <string name="timefit_title">Adatta la coda al tuo tempo</string>
+    <string name="timefit_line">Aggiungi più video non visti possibili, partendo dai più brevi.</string>
+    <string name="timefit_minutes">%1$s min</string>
+    <string name="timefit_minute_unit">minuti</string>
+    <string name="timefit_go">Aggiungi</string>
+    <string name="timefit_queued">%1$s video in coda per %2$s min</string>
+    <string name="timefit_none">Nessun video non visto entra in quel tempo</string>
 </resources>

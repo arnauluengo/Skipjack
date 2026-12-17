@@ -31,4 +31,13 @@
     <string name="search_clear_filters">مسح الفلاتر</string>
     <string name="search_no_match_filtered">لا شيء يطابق “%1$s” مع هذه الفلاتر.</string>
     <string name="search_remove_filter">إزالة %1$s</string>
+    <string name="localsearch_action">ابحث في هذا الهاتف</string>
+    <string name="localsearch_title">ابحث في هذا الهاتف</string>
+    <string name="localsearch_hint">اكتب للبحث في السجل والقوائم والتنزيلات والقنوات واللحظات.</string>
+    <string name="localsearch_history">السجل</string>
+    <string name="localsearch_download">تنزيل</string>
+    <string name="localsearch_playlist">قائمة تشغيل</string>
+    <string name="localsearch_channel">قناة</string>
+    <string name="localsearch_moment">لحظة</string>
+    <string name="localsearch_empty">لا نتائج على هذا الهاتف</string>
 </resources>

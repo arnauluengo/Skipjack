@@ -70,6 +70,7 @@ object Wrapped {
     }
 
     fun add(video: VideoItem) {
+        if (GuestMode.active) return
         plays = (plays + Played(video.id, video.title, video.channel, video.durationSec, LocalDate.now().toEpochDay())).takeLast(MAX)
         val a = JSONArray()
         plays.forEach { a.put(JSONObject().put("i", it.id).put("t", it.title).put("c", it.channel).put("s", it.seconds).put("d", it.day)) }

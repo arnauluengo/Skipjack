@@ -238,4 +238,5 @@
     <string name="moment_save">Speichern</string>
     <string name="moment_saved">Moment bei %1$s gespeichert</string>
     <string name="moment_remove">Entfernen</string>
+    <string name="ui_done">Fertig</string>
 </resources>
