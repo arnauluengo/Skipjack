@@ -827,6 +827,7 @@ fun MyTubeApp() {
                     },
                     onRemove = if (editable) { v -> removeFromPlaylist(scope, feed, pl, v, player) } else null,
                     onOptions = if (editable) { v -> optionsPlaylist = pl; optionsFor = v } else null,
+                    onDelete = if (LocalPlaylists.isLocal(pl.id)) { { LocalPlaylists.delete(pl.id); openPlaylist = null } } else null,
                 )
             }
         }

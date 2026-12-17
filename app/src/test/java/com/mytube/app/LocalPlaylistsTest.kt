@@ -35,5 +35,7 @@ class LocalPlaylistsTest {
         LocalPlaylists.remove(id, "a")
         assertEquals(listOf("b"), LocalPlaylists.videos(id).map { it.id })
         assertEquals(video("b").thumbnail, LocalPlaylists.refs().first { it.id == id }.thumbnail)
+        LocalPlaylists.delete(id)
+        assertTrue(LocalPlaylists.refs().none { it.id == id })
     }
 }

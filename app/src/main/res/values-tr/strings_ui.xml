@@ -223,4 +223,6 @@
     <string name="ui_chip_fashion">Moda ve güzellik</string>
     <string name="ui_chip_food">Yemek</string>
     <string name="ui_chip_travel">Seyahat</string>
+    <string name="ui_delete_playlist">Oynatma listesini sil</string>
+    <string name="ui_delete_playlist_body">“%1$s” silinsin mi? Videolar YouTube\'da kalır.</string>
 </resources>

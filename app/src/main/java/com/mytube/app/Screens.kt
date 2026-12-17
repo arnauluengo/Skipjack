@@ -69,6 +69,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.FilterCenterFocus
 import androidx.compose.material.icons.rounded.History
@@ -878,7 +879,10 @@ fun PlaylistScreen(
     onRemove: ((VideoItem) -> Unit)? = null,
     /** The account's own list: a long-press opens the sheet with "Remove from …" (#65). */
     onOptions: ((VideoItem) -> Unit)? = null,
+    /** Local playlist: the header offers Delete. */
+    onDelete: (() -> Unit)? = null,
 ) {
+    var confirmingDelete by remember(playlist.id) { mutableStateOf(false) }
     LaunchedEffect(playlist.id) { feed.ensureLoaded() }
     val searchable = playlist.id == "WL" || playlist.id == "LL"
     var query by rememberSaveable(playlist.id) { mutableStateOf("") }
@@ -890,6 +894,11 @@ fun PlaylistScreen(
         onDownloadAll(feed.videos, bulkHeight)
         if (!feed.hasMore) bulkOn = false
     }
+    if (confirmingDelete && onDelete != null) DeletePlaylistSheet(
+        title = playlist.title,
+        onDismiss = { confirmingDelete = false },
+        onDelete = { confirmingDelete = false; onDelete() },
+    )
     val menu = LocalVideoMenu.current
     CompositionLocalProvider(LocalVideoMenu provides (onOptions ?: menu)) {
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
@@ -904,9 +913,11 @@ fun PlaylistScreen(
             Spacer(Modifier.width(12.dp))
             Text(
                 playlist.title,
+                modifier = Modifier.weight(1f),
                 fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 24.sp, letterSpacing = (-0.8).sp,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
+            if (onDelete != null) CircleAction(Icons.Rounded.Delete, stringResource(R.string.ui_delete_playlist)) { confirmingDelete = true }
         }
         },
     ) { top ->
@@ -1003,6 +1014,44 @@ fun PlaylistScreen(
         }
     }
     }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun DeletePlaylistSheet(title: String, onDismiss: () -> Unit, onDelete: () -> Unit) {
+    val c = MaterialTheme.colorScheme
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = c.surfaceContainerLow,
+    ) {
+        Text(
+            stringResource(R.string.ui_delete_playlist),
+            fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp,
+            modifier = Modifier.padding(horizontal = 20.dp),
+        )
+        Text(
+            stringResource(R.string.ui_delete_playlist_body, title),
+            color = c.onSurfaceVariant, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 10.dp),
+        )
+        Row(
+            Modifier.fillMaxWidth().pressable(onClick = onDelete).padding(horizontal = 24.dp, vertical = 15.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Rounded.Delete, null, tint = c.error)
+            Spacer(Modifier.width(18.dp))
+            Text(stringResource(R.string.feed_group_delete), color = c.error, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+        }
+        Row(
+            Modifier.fillMaxWidth().pressable(onClick = onDismiss).padding(horizontal = 24.dp, vertical = 15.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Spacer(Modifier.width(42.dp))
+            Text(stringResource(R.string.ui_cancel), fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+        }
+        Spacer(Modifier.height(20.dp))
     }
 }
 

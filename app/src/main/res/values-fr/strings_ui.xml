@@ -227,4 +227,6 @@
     <string name="ui_chip_fashion">Mode et beauté</string>
     <string name="ui_chip_food">Cuisine</string>
     <string name="ui_chip_travel">Voyages</string>
+    <string name="ui_delete_playlist">Supprimer la playlist</string>
+    <string name="ui_delete_playlist_body">Supprimer « %1$s » ? Les vidéos restent sur YouTube.</string>
 </resources>

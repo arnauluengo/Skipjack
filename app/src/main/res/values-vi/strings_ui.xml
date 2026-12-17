@@ -219,4 +219,6 @@
     <string name="ui_chip_fashion">Thời trang &amp; làm đẹp</string>
     <string name="ui_chip_food">Đồ ăn</string>
     <string name="ui_chip_travel">Du lịch</string>
+    <string name="ui_delete_playlist">Xóa danh sách phát</string>
+    <string name="ui_delete_playlist_body">Xóa “%1$s”? Video vẫn còn trên YouTube.</string>
 </resources>

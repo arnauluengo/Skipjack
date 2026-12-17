@@ -223,4 +223,6 @@
     <string name="ui_chip_fashion">फ़ैशन और ब्यूटी</string>
     <string name="ui_chip_food">खाना</string>
     <string name="ui_chip_travel">यात्रा</string>
+    <string name="ui_delete_playlist">प्लेलिस्ट हटाएं</string>
+    <string name="ui_delete_playlist_body">“%1$s” हटाएं? वीडियो YouTube पर रहेंगे।</string>
 </resources>

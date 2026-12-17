@@ -236,4 +236,6 @@
     <string name="ui_chip_fashion">Moda i uroda</string>
     <string name="ui_chip_food">Jedzenie</string>
     <string name="ui_chip_travel">Podróże</string>
+    <string name="ui_delete_playlist">Usuń playlistę</string>
+    <string name="ui_delete_playlist_body">Usunąć „%1$s”? Wideo zostaną na YouTube.</string>
 </resources>

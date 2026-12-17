@@ -231,4 +231,6 @@
     <string name="ui_chip_fashion">Мода и красота</string>
     <string name="ui_chip_food">Еда</string>
     <string name="ui_chip_travel">Путешествия</string>
+    <string name="ui_delete_playlist">Удалить плейлист</string>
+    <string name="ui_delete_playlist_body">Удалить «%1$s»? Видео останутся на YouTube.</string>
 </resources>

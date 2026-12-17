@@ -66,6 +66,11 @@ object LocalPlaylists {
         save()
     }
 
+    fun delete(playlistId: String) {
+        lists = lists.filterNot { it.id == playlistId }
+        save()
+    }
+
     fun refs(): List<PlaylistRef> =
         lists.map { PlaylistRef(it.id, it.title, it.videos.firstOrNull()?.thumbnail, null) }
 
