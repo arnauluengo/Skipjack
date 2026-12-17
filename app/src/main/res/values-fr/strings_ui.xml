@@ -229,10 +229,6 @@
     <string name="ui_chip_travel">Voyages</string>
     <string name="ui_delete_playlist">Supprimer la playlist</string>
     <string name="ui_delete_playlist_body">Supprimer « %1$s » ? Les vidéos restent sur YouTube.</string>
-    <string name="wrapped_title">Votre activité</string>
-    <string name="wrapped_line">Temps de visionnage, uniquement sur ce téléphone</string>
-    <string name="wrapped_week">7 jours</string>
-    <string name="wrapped_month">30 jours</string>
     <string name="wrapped_minutes">minutes regardées</string>
     <string name="wrapped_days">jours actifs</string>
     <string name="wrapped_top">Chaînes les plus regardées</string>
@@ -245,8 +241,17 @@
     <string name="wrapped_streak">plus longue série</string>
     <string name="wrapped_hours">Par moment de la journée</string>
     <string name="wrapped_busy_hour">Le plus actif vers %1$s</string>
-    <string name="wrapped_recap_title">Votre récap %1$s</string>
-    <string name="wrapped_recap_line">Toute l\'année, gardée uniquement sur ce téléphone</string>
-    <string name="wrapped_recap_chip">Récap %1$s</string>
     <string name="ui_merge_duplicates">Fusionner les doublons</string>
+    <string name="wrapped_word">Wrapped</string>
+    <string name="wrapped_banner_line">Ce que tu as le plus regardé cette année</string>
+    <string name="wrapped_cover_line">Ton année en vidéos</string>
+    <string name="wrapped_loading">On rassemble ton année…</string>
+    <string name="wrapped_between">Répartis sur %1$s vidéos</string>
+    <string name="wrapped_year_label">CETTE ANNÉE</string>
+    <string name="wrapped_top_video">Ta vidéo la plus vue</string>
+    <string name="wrapped_final_title">Rendez-vous en %1$s</string>
+    <string name="wrapped_final_line">Une autre année de bonnes vidéos.</string>
+    <string name="wrapped_next">Suivant</string>
+    <string name="wrapped_from_youtube">Avec ton historique YouTube</string>
+    <string name="wrapped_local_only">Seulement ce que tu as regardé sur ce téléphone</string>
 </resources>

@@ -1,53 +1,87 @@
 package com.mytube.app
 
 import org.junit.Assert.assertEquals
+import org.json.JSONObject
+import org.junit.Assert.assertNull
 import org.junit.Test
 import java.time.LocalDate
 
 class WrappedTest {
     @Test
-    fun summaryCountsOnlyTheChosenWindowAndSkipsBlankChannels() {
-        val today = 20_000L
-        val plays = listOf(
-            Played("a", "A", "Channel", 600, today),
-            Played("b", "B", "Channel", 1_200, today - 3),
-            Played("c", "C", "Other", 300, today - 5),
-            Played("d", "D", "", 60, today),
-            Played("older", "Older", "Channel", 600, today - 15),
-        )
-        val week = Wrapped.summarize(plays, 7, today)
-        assertEquals(4, week.plays)
-        assertEquals(36L, week.minutes)
-        assertEquals(3, week.days)
-        assertEquals(listOf("Channel" to 1_800L, "Other" to 300L), week.top)
-
-        val month = Wrapped.summarize(plays, 30, today)
-        assertEquals(5, month.plays)
-        assertEquals(46L, month.minutes)
+    fun decemberOnlyOffersTheYearlyWrapped() {
+        assertEquals(2026, Wrapped.recapYear(LocalDate.of(2026, 12, 1)))
+        assertEquals(2026, Wrapped.recapYear(LocalDate.of(2026, 12, 31)))
+        assertNull(Wrapped.recapYear(LocalDate.of(2026, 11, 30)))
+        assertNull(Wrapped.recapYear(LocalDate.of(2027, 1, 1)))
     }
 
     @Test
-    fun hoursStreakAndYearlyRecap() {
+    fun recapMergesLocalYearWithYoutubeHistoryAndSkipsDuplicates() {
         val today = LocalDate.of(2026, 12, 17).toEpochDay()
         val lastYear = LocalDate.of(2025, 12, 31).toEpochDay()
-        val plays = listOf(
+        val local = listOf(
             Played("a", "A", "One", 600, today - 2, 9),
             Played("b", "B", "One", 900, today - 1, 21),
             Played("c", "C", "Two", 300, today, 21),
             Played("d", "D", "Two", 1_200, today - 8, 10),
             Played("old", "Old", "One", 3_600, lastYear, 12),
         )
-        val week = Wrapped.summarize(plays, 7, today)
-        assertEquals(600L, week.hours[9])
-        assertEquals(1_200L, week.hours[21])
-        assertEquals(0L, week.hours[10])
-        assertEquals(3, week.streak)
+        val history = listOf(
+            Played("b", "B", "One", 999, -1, -1), // already watched on this phone: not counted twice
+            Played("h1", "H1", "Three", 1_800, -1, -1),
+            Played("h2", "H2", "Three", 60, -1, -1),
+            Played("h1", "H1", "Three", 1_800, -1, -1), // repeated history entry
+        )
+        val year = Wrapped.recap(local, 2026, history)
+        assertEquals(6, year.plays)
+        assertEquals(4, year.localPlays)
+        assertEquals(2, year.youtubePlays)
+        assertEquals((600 + 900 + 300 + 1200 + 1800 + 60) / 60, year.minutes)
+        assertEquals(listOf("Three" to 1_860L, "One" to 1_500L, "Two" to 1_500L), year.top)
+        assertEquals("h1", year.topVideo?.id)
+        assertEquals(600L, year.hours[9])
+        assertEquals(1_200L, year.hours[21])
+        assertEquals(1_200L, year.hours[10]) // from this phone only; history has no hour
+        assertEquals(3, year.streak) // Dec 9, 15, 16, 17: the run is 15-17 (3)
+        assertEquals(4, year.days)
+        assertEquals(0, Wrapped.recap(local, 2024).plays)
+    }
 
-        val year = Wrapped.recap(plays, 2026)
-        assertEquals(4, year.plays)
-        assertEquals(50L, year.minutes)
-        assertEquals(1_200L, year.hours[10])
-        assertEquals(3, year.streak)
-        assertEquals(0, Wrapped.recap(plays, 2024).plays)
+    @Test
+    fun historyPageReadsRepeatedVideosPercentAndNextToken() {
+        val renderer = JSONObject(
+            """
+            {"videoRenderer": {
+              "videoId": "abcdefghijk",
+              "title": {"runs": [{"text": "A video"}]},
+              "ownerText": {"runs": [{"text": "A channel"}]},
+              "lengthText": {"simpleText": "10:00"},
+              "thumbnailOverlays": [{"thumbnailOverlayResumePlaybackRenderer": {"percentDurationWatched": 40}}]
+            }}
+            """.trimIndent(),
+        )
+        val root = JSONObject().put("contents", renderer).put(
+            "onResponseReceivedActions",
+            JSONObject().put("continuationItemRenderer", JSONObject().put("continuationEndpoint", JSONObject().put("continuationCommand", JSONObject().put("token", "next-token")))),
+        )
+        val (plays, next) = InnerTube.parseHistoryPage(root)
+        assertEquals(1, plays.size)
+        assertEquals("abcdefghijk", plays[0].item.id)
+        assertEquals("A video", plays[0].item.title)
+        assertEquals("A channel", plays[0].item.channel)
+        assertEquals(40, plays[0].percent)
+        assertEquals("next-token", next)
+        // History page parse doesn't dedupe across repeated "watched again" entries within one response.
+        val (twice, _) = InnerTube.parseHistoryPage(JSONObject().put("a", renderer).put("b", renderer))
+        assertEquals(2, twice.size)
+    }
+
+    @Test
+    fun historySecondsUseYoutubePercentWatched() {
+        assertEquals(600L, Wrapped.watchedSeconds(600, null))
+        assertEquals(300L, Wrapped.watchedSeconds(600, 50))
+        assertEquals(600L, Wrapped.watchedSeconds(600, 100))
+        assertEquals(600L, Wrapped.watchedSeconds(600, 0))
+        assertEquals(0L, Wrapped.watchedSeconds(0, 50))
     }
 }

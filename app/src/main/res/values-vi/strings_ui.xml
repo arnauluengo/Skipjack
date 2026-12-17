@@ -221,10 +221,6 @@
     <string name="ui_chip_travel">Du lịch</string>
     <string name="ui_delete_playlist">Xóa danh sách phát</string>
     <string name="ui_delete_playlist_body">Xóa “%1$s”? Video vẫn còn trên YouTube.</string>
-    <string name="wrapped_title">Lượt xem của bạn</string>
-    <string name="wrapped_line">Thời gian xem, chỉ lưu trên điện thoại này</string>
-    <string name="wrapped_week">7 ngày</string>
-    <string name="wrapped_month">30 ngày</string>
     <string name="wrapped_minutes">phút đã xem</string>
     <string name="wrapped_days">ngày hoạt động</string>
     <string name="wrapped_top">Kênh xem nhiều nhất</string>
@@ -237,8 +233,17 @@
     <string name="wrapped_streak">chuỗi dài nhất</string>
     <string name="wrapped_hours">Theo giờ trong ngày</string>
     <string name="wrapped_busy_hour">Năng động nhất lúc %1$s</string>
-    <string name="wrapped_recap_title">Tổng kết %1$s của bạn</string>
-    <string name="wrapped_recap_line">Cả năm, chỉ lưu trên điện thoại này</string>
-    <string name="wrapped_recap_chip">Tổng kết %1$s</string>
     <string name="ui_merge_duplicates">Gộp bản trùng</string>
+    <string name="wrapped_word">Wrapped</string>
+    <string name="wrapped_banner_line">Những gì bạn xem nhiều nhất năm nay</string>
+    <string name="wrapped_cover_line">Một năm của bạn qua video</string>
+    <string name="wrapped_loading">Đang tổng hợp năm của bạn…</string>
+    <string name="wrapped_between">Trải dài qua %1$s video</string>
+    <string name="wrapped_year_label">NĂM NAY</string>
+    <string name="wrapped_top_video">Video bạn xem nhiều nhất</string>
+    <string name="wrapped_final_title">Hẹn gặp lại năm %1$s</string>
+    <string name="wrapped_final_line">Thêm một năm với nhiều video hay.</string>
+    <string name="wrapped_next">Tiếp</string>
+    <string name="wrapped_from_youtube">Bao gồm lịch sử YouTube của bạn</string>
+    <string name="wrapped_local_only">Chỉ những gì bạn xem trên điện thoại này</string>
 </resources>

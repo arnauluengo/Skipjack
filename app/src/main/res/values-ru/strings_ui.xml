@@ -233,10 +233,6 @@
     <string name="ui_chip_travel">Путешествия</string>
     <string name="ui_delete_playlist">Удалить плейлист</string>
     <string name="ui_delete_playlist_body">Удалить «%1$s»? Видео останутся на YouTube.</string>
-    <string name="wrapped_title">Ваш просмотр</string>
-    <string name="wrapped_line">Время просмотра, только на этом телефоне</string>
-    <string name="wrapped_week">7 дней</string>
-    <string name="wrapped_month">30 дней</string>
     <string name="wrapped_minutes">минут просмотра</string>
     <string name="wrapped_days">активных дней</string>
     <string name="wrapped_top">Самые просматриваемые каналы</string>
@@ -249,8 +245,17 @@
     <string name="wrapped_streak">самая длинная серия</string>
     <string name="wrapped_hours">По времени суток</string>
     <string name="wrapped_busy_hour">Больше всего активности в %1$s</string>
-    <string name="wrapped_recap_title">Ваш итог %1$s</string>
-    <string name="wrapped_recap_line">Весь год, только на этом телефоне</string>
-    <string name="wrapped_recap_chip">Итоги %1$s</string>
     <string name="ui_merge_duplicates">Объединить дубликаты</string>
+    <string name="wrapped_word">Wrapped</string>
+    <string name="wrapped_banner_line">Что вы смотрели больше всего в этом году</string>
+    <string name="wrapped_cover_line">Ваш год в видео</string>
+    <string name="wrapped_loading">Собираем ваш год…</string>
+    <string name="wrapped_between">На %1$s видео</string>
+    <string name="wrapped_year_label">ЭТОТ ГОД</string>
+    <string name="wrapped_top_video">Ваше самое просматриваемое видео</string>
+    <string name="wrapped_final_title">До встречи в %1$s</string>
+    <string name="wrapped_final_line">Ещё один год хороших видео.</string>
+    <string name="wrapped_next">Далее</string>
+    <string name="wrapped_from_youtube">С вашей историей YouTube</string>
+    <string name="wrapped_local_only">Только то, что вы смотрели на этом телефоне</string>
 </resources>

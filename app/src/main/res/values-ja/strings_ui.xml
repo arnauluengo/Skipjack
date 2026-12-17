@@ -221,10 +221,6 @@
     <string name="ui_chip_travel">旅行</string>
     <string name="ui_delete_playlist">プレイリストを削除</string>
     <string name="ui_delete_playlist_body">「%1$s」を削除しますか？動画はYouTubeに残ります。</string>
-    <string name="wrapped_title">視聴の記録</string>
-    <string name="wrapped_line">視聴した時間。この端末だけに保存されます</string>
-    <string name="wrapped_week">7日間</string>
-    <string name="wrapped_month">30日間</string>
     <string name="wrapped_minutes">分視聴</string>
     <string name="wrapped_days">アクティブな日</string>
     <string name="wrapped_top">よく見たチャンネル</string>
@@ -237,8 +233,17 @@
     <string name="wrapped_streak">最長連続日数</string>
     <string name="wrapped_hours">時間帯別</string>
     <string name="wrapped_busy_hour">最も活発な時間 %1$s</string>
-    <string name="wrapped_recap_title">%1$s 年のまとめ</string>
-    <string name="wrapped_recap_line">一年分をこのスマートフォンだけに保存</string>
-    <string name="wrapped_recap_chip">%1$s まとめ</string>
     <string name="ui_merge_duplicates">重複をまとめる</string>
+    <string name="wrapped_word">Wrapped</string>
+    <string name="wrapped_banner_line">今年いちばん見たもの</string>
+    <string name="wrapped_cover_line">動画で振り返る一年</string>
+    <string name="wrapped_loading">一年をまとめています…</string>
+    <string name="wrapped_between">%1$s 本の動画にわたって</string>
+    <string name="wrapped_year_label">今年</string>
+    <string name="wrapped_top_video">一番見た動画</string>
+    <string name="wrapped_final_title">%1$s 年もまた</string>
+    <string name="wrapped_final_line">いい動画の一年をまた。</string>
+    <string name="wrapped_next">次へ</string>
+    <string name="wrapped_from_youtube">YouTube の履歴を含む</string>
+    <string name="wrapped_local_only">このスマホで見たものだけ</string>
 </resources>

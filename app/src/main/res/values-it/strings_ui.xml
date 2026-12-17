@@ -229,10 +229,6 @@
     <string name="ui_chip_travel">Viaggi</string>
     <string name="ui_delete_playlist">Elimina playlist</string>
     <string name="ui_delete_playlist_body">Eliminare “%1$s”? I video restano su YouTube.</string>
-    <string name="wrapped_title">La tua attività</string>
-    <string name="wrapped_line">Tempo di visione, solo su questo telefono</string>
-    <string name="wrapped_week">7 giorni</string>
-    <string name="wrapped_month">30 giorni</string>
     <string name="wrapped_minutes">minuti visti</string>
     <string name="wrapped_days">giorni attivi</string>
     <string name="wrapped_top">Canali più visti</string>
@@ -245,8 +241,17 @@
     <string name="wrapped_streak">serie più lunga</string>
     <string name="wrapped_hours">Per momento della giornata</string>
     <string name="wrapped_busy_hour">Più attivo alle %1$s</string>
-    <string name="wrapped_recap_title">Il tuo riepilogo %1$s</string>
-    <string name="wrapped_recap_line">Tutto l\'anno, custodito solo su questo telefono</string>
-    <string name="wrapped_recap_chip">Riepilogo %1$s</string>
     <string name="ui_merge_duplicates">Unisci duplicati</string>
+    <string name="wrapped_word">Wrapped</string>
+    <string name="wrapped_banner_line">Quello che hai guardato di più quest\'anno</string>
+    <string name="wrapped_cover_line">Il tuo anno in video</string>
+    <string name="wrapped_loading">Raccogliamo il tuo anno…</string>
+    <string name="wrapped_between">Distribuiti in %1$s video</string>
+    <string name="wrapped_year_label">QUEST\'ANNO</string>
+    <string name="wrapped_top_video">Il tuo video più visto</string>
+    <string name="wrapped_final_title">Ci vediamo nel %1$s</string>
+    <string name="wrapped_final_line">Un altro anno di bei video.</string>
+    <string name="wrapped_next">Avanti</string>
+    <string name="wrapped_from_youtube">Include la cronologia di YouTube</string>
+    <string name="wrapped_local_only">Solo quello che hai visto su questo telefono</string>
 </resources>

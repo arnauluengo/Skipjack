@@ -241,10 +241,6 @@
     <string name="ui_chip_travel">السفر</string>
     <string name="ui_delete_playlist">حذف قائمة التشغيل</string>
     <string name="ui_delete_playlist_body">هل تريد حذف «%1$s»؟ تبقى الفيديوهات على YouTube.</string>
-    <string name="wrapped_title">مشاهداتك</string>
-    <string name="wrapped_line">وقت المشاهدة، محفوظ على هذا الهاتف فقط</string>
-    <string name="wrapped_week">٧ أيام</string>
-    <string name="wrapped_month">٣٠ يوماً</string>
     <string name="wrapped_minutes">دقيقة مشاهدة</string>
     <string name="wrapped_days">أيام نشطة</string>
     <string name="wrapped_top">القنوات الأكثر مشاهدة</string>
@@ -257,8 +253,17 @@
     <string name="wrapped_streak">أطول سلسلة</string>
     <string name="wrapped_hours">حسب وقت اليوم</string>
     <string name="wrapped_busy_hour">الأكثر نشاطًا عند %1$s</string>
-    <string name="wrapped_recap_title">ملخص %1$s الخاص بك</string>
-    <string name="wrapped_recap_line">السنة كلها، محفوظة على هذا الهاتف فقط</string>
-    <string name="wrapped_recap_chip">ملخص %1$s</string>
     <string name="ui_merge_duplicates">دمج المكرر</string>
+    <string name="wrapped_word">Wrapped</string>
+    <string name="wrapped_banner_line">أكثر ما شاهدته هذا العام</string>
+    <string name="wrapped_cover_line">عامك في الفيديوهات</string>
+    <string name="wrapped_loading">نجمع عامك…</string>
+    <string name="wrapped_between">موزعة على %1$s فيديو</string>
+    <string name="wrapped_year_label">هذا العام</string>
+    <string name="wrapped_top_video">فيديوك الأكثر مشاهدة</string>
+    <string name="wrapped_final_title">نراك في %1$s</string>
+    <string name="wrapped_final_line">عام آخر من الفيديوهات الجيدة.</string>
+    <string name="wrapped_next">التالي</string>
+    <string name="wrapped_from_youtube">يشمل سجل YouTube الخاص بك</string>
+    <string name="wrapped_local_only">فقط ما شاهدته على هذا الهاتف</string>
 </resources>

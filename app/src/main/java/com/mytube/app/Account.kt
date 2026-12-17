@@ -55,6 +55,10 @@ data class FeedPage(
 @Immutable
 data class FeedChip(val title: String, val token: String?)
 
+/** One video in the account's YouTube watch history: [percent] of its length YouTube says was watched, if given. */
+@Immutable
+data class HistoryPlay(val item: VideoItem, val percent: Int?)
+
 /** A page of playlists (a channel's Playlists tab) and the token for the next one. */
 @Immutable
 data class PlaylistPage(val playlists: List<PlaylistRef>, val next: String?)
@@ -576,6 +580,26 @@ object InnerTube {
     suspend fun history(next: String? = null) = browse("FEhistory", next)
 
     /**
+     * The signed-in account's YouTube watch history, newest first, read a page at a time. It keeps every
+     * entry (not only the first of each video) and YouTube's watched percentage, for Wrapped.
+     */
+    // shortcut: the latest 24 pages (about 480 entries); raise if a year's total needs older history.
+    suspend fun historyPlays(maxPages: Int = 24): List<HistoryPlay> = withContext(Dispatchers.IO) {
+        val out = ArrayList<HistoryPlay>()
+        var next: String? = null
+        var pages = 0
+        do {
+            val body = if (next != null) JSONObject().put("continuation", next) else JSONObject().put("browseId", "FEhistory")
+            val root = post("browse", body)
+            val (page, token) = parseHistoryPage(root)
+            out += page
+            next = token
+            pages++
+        } while (next != null && pages < maxPages)
+        out
+    }
+
+    /**
      * YouTube's own "Search watch history" (the history page's searchBoxRenderer: FEhistory + `query`), a page at a
      * time. It searches only the RECENT part of a long history: probed on the author's account 2026-11-20, a title from
      * page 39 was found, three exact titles from page ~195 (mid-2024) answered with no results. The whole history
@@ -1005,6 +1029,35 @@ object InnerTube {
      * Pulls every video out of a browse response, whichever renderer YouTube used:
      * the classic videoRenderer family or the newer lockupViewModel. Shorts are skipped.
      */
+    internal fun parseHistoryPage(root: JSONObject): Pair<List<HistoryPlay>, String?> {
+        val out = ArrayList<HistoryPlay>()
+        var next: String? = null
+        root.walk { key, obj ->
+            when (key) {
+                "videoRenderer", "gridVideoRenderer", "compactVideoRenderer", "playlistVideoRenderer" ->
+                    if (!isMembersOnly(obj) && keepLive(obj) && !isMovie(obj)) {
+                        parseVideoRenderer(obj)?.let { out += HistoryPlay(it, watchedPercent(obj)) }
+                    }
+                "lockupViewModel" -> if (obj.optString("contentType") == "LOCKUP_CONTENT_TYPE_VIDEO" && !isMembersOnly(obj) && keepLive(obj) && !isMovie(obj)) {
+                    parseLockup(obj)?.let { out += HistoryPlay(it, watchedPercent(obj)) }
+                }
+                "continuationItemRenderer", "continuationItemViewModel" ->
+                    obj.collectStrings("token").firstOrNull()?.let { next = it }
+            }
+        }
+        return out to next
+    }
+
+    private fun watchedPercent(o: JSONObject): Int? {
+        var found: Int? = null
+        o.walk { key, obj ->
+            if (key == "thumbnailOverlayResumePlaybackRenderer") {
+                obj.optInt("percentDurationWatched", -1).takeIf { it in 1..100 }?.let { found = it }
+            }
+        }
+        return found
+    }
+
     internal fun parseFeed(root: JSONObject): FeedPage {
         val videos = LinkedHashMap<String, VideoItem>()
         var next: String? = null

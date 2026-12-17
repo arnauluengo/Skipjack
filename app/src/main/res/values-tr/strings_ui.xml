@@ -225,10 +225,6 @@
     <string name="ui_chip_travel">Seyahat</string>
     <string name="ui_delete_playlist">Oynatma listesini sil</string>
     <string name="ui_delete_playlist_body">“%1$s” silinsin mi? Videolar YouTube\'da kalır.</string>
-    <string name="wrapped_title">İzleme özetiniz</string>
-    <string name="wrapped_line">İzlenen süre, yalnızca bu telefonda</string>
-    <string name="wrapped_week">7 gün</string>
-    <string name="wrapped_month">30 gün</string>
     <string name="wrapped_minutes">dakika izlendi</string>
     <string name="wrapped_days">aktif gün</string>
     <string name="wrapped_top">En çok izlenen kanallar</string>
@@ -241,8 +237,17 @@
     <string name="wrapped_streak">en uzun seri</string>
     <string name="wrapped_hours">Günün saatine göre</string>
     <string name="wrapped_busy_hour">En çok %1$s saatinde aktif</string>
-    <string name="wrapped_recap_title">%1$s Özetin</string>
-    <string name="wrapped_recap_line">Tüm yıl, yalnızca bu telefonda</string>
-    <string name="wrapped_recap_chip">%1$s Özeti</string>
     <string name="ui_merge_duplicates">Yinelenenleri birleştir</string>
+    <string name="wrapped_word">Wrapped</string>
+    <string name="wrapped_banner_line">Bu yıl en çok izlediklerin</string>
+    <string name="wrapped_cover_line">Videolarla dolu bir yıl</string>
+    <string name="wrapped_loading">Yılın toplanıyor…</string>
+    <string name="wrapped_between">%1$s videoya yayılmış</string>
+    <string name="wrapped_year_label">BU YIL</string>
+    <string name="wrapped_top_video">En çok izlediğin video</string>
+    <string name="wrapped_final_title">%1$s yılında görüşürüz</string>
+    <string name="wrapped_final_line">Güzel videolarla dolu bir yıl daha.</string>
+    <string name="wrapped_next">İleri</string>
+    <string name="wrapped_from_youtube">YouTube geçmişin dahil</string>
+    <string name="wrapped_local_only">Yalnızca bu telefonda izlediklerin</string>
 </resources>

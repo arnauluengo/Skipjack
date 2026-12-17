@@ -221,10 +221,6 @@
     <string name="ui_chip_travel">Perjalanan</string>
     <string name="ui_delete_playlist">Hapus playlist</string>
     <string name="ui_delete_playlist_body">Hapus “%1$s”? Videonya tetap ada di YouTube.</string>
-    <string name="wrapped_title">Tontonan Anda</string>
-    <string name="wrapped_line">Waktu menonton, hanya di ponsel ini</string>
-    <string name="wrapped_week">7 hari</string>
-    <string name="wrapped_month">30 hari</string>
     <string name="wrapped_minutes">menit ditonton</string>
     <string name="wrapped_days">hari aktif</string>
     <string name="wrapped_top">Channel paling sering ditonton</string>
@@ -237,8 +233,17 @@
     <string name="wrapped_streak">rentetan terlama</string>
     <string name="wrapped_hours">Berdasarkan waktu dalam sehari</string>
     <string name="wrapped_busy_hour">Paling aktif pukul %1$s</string>
-    <string name="wrapped_recap_title">Rekap %1$s Anda</string>
-    <string name="wrapped_recap_line">Sepanjang tahun, hanya disimpan di ponsel ini</string>
-    <string name="wrapped_recap_chip">Rekap %1$s</string>
     <string name="ui_merge_duplicates">Gabungkan duplikat</string>
+    <string name="wrapped_word">Wrapped</string>
+    <string name="wrapped_banner_line">Yang paling banyak Anda tonton tahun ini</string>
+    <string name="wrapped_cover_line">Setahun Anda dalam video</string>
+    <string name="wrapped_loading">Menyiapkan tahun Anda…</string>
+    <string name="wrapped_between">Tersebar di %1$s video</string>
+    <string name="wrapped_year_label">TAHUN INI</string>
+    <string name="wrapped_top_video">Video teratas Anda</string>
+    <string name="wrapped_final_title">Sampai jumpa di %1$s</string>
+    <string name="wrapped_final_line">Satu tahun lagi penuh video bagus.</string>
+    <string name="wrapped_next">Berikutnya</string>
+    <string name="wrapped_from_youtube">Termasuk riwayat YouTube Anda</string>
+    <string name="wrapped_local_only">Hanya yang Anda tonton di ponsel ini</string>
 </resources>

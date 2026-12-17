@@ -238,10 +238,6 @@
     <string name="ui_chip_travel">Podróże</string>
     <string name="ui_delete_playlist">Usuń playlistę</string>
     <string name="ui_delete_playlist_body">Usunąć „%1$s”? Wideo zostaną na YouTube.</string>
-    <string name="wrapped_title">Twoje oglądanie</string>
-    <string name="wrapped_line">Czas oglądania, tylko na tym telefonie</string>
-    <string name="wrapped_week">7 dni</string>
-    <string name="wrapped_month">30 dni</string>
     <string name="wrapped_minutes">minut oglądania</string>
     <string name="wrapped_days">aktywne dni</string>
     <string name="wrapped_top">Najczęściej oglądane kanały</string>
@@ -254,8 +250,17 @@
     <string name="wrapped_streak">najdłuższa seria</string>
     <string name="wrapped_hours">Według pory dnia</string>
     <string name="wrapped_busy_hour">Najaktywniej o %1$s</string>
-    <string name="wrapped_recap_title">Twój przegląd %1$s</string>
-    <string name="wrapped_recap_line">Cały rok, tylko na tym telefonie</string>
-    <string name="wrapped_recap_chip">Przegląd %1$s</string>
     <string name="ui_merge_duplicates">Scal duplikaty</string>
+    <string name="wrapped_word">Wrapped</string>
+    <string name="wrapped_banner_line">Czego najczęściej oglądałeś w tym roku</string>
+    <string name="wrapped_cover_line">Twój rok w filmach</string>
+    <string name="wrapped_loading">Zbieramy Twój rok…</string>
+    <string name="wrapped_between">Rozłożone na %1$s filmy</string>
+    <string name="wrapped_year_label">TEN ROK</string>
+    <string name="wrapped_top_video">Twój najczęściej oglądany film</string>
+    <string name="wrapped_final_title">Do zobaczenia w %1$s</string>
+    <string name="wrapped_final_line">Kolejny rok z dobrymi filmami.</string>
+    <string name="wrapped_next">Dalej</string>
+    <string name="wrapped_from_youtube">Z historią YouTube</string>
+    <string name="wrapped_local_only">Tylko to, co obejrzałeś na tym telefonie</string>
 </resources>

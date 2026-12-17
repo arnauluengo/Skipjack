@@ -225,10 +225,6 @@
     <string name="ui_chip_travel">यात्रा</string>
     <string name="ui_delete_playlist">प्लेलिस्ट हटाएं</string>
     <string name="ui_delete_playlist_body">“%1$s” हटाएं? वीडियो YouTube पर रहेंगे।</string>
-    <string name="wrapped_title">आपका देखना</string>
-    <string name="wrapped_line">देखा गया समय, केवल इस फ़ोन पर</string>
-    <string name="wrapped_week">7 दिन</string>
-    <string name="wrapped_month">30 दिन</string>
     <string name="wrapped_minutes">मिनट देखा</string>
     <string name="wrapped_days">सक्रिय दिन</string>
     <string name="wrapped_top">सबसे ज़्यादा देखे गए चैनल</string>
@@ -241,8 +237,17 @@
     <string name="wrapped_streak">लगातार सबसे लंबे दिन</string>
     <string name="wrapped_hours">दिन के समय के हिसाब से</string>
     <string name="wrapped_busy_hour">सबसे सक्रिय %1$s पर</string>
-    <string name="wrapped_recap_title">आपका %1$s रीकैप</string>
-    <string name="wrapped_recap_line">पूरा साल, सिर्फ़ इस फ़ोन पर रखा गया</string>
-    <string name="wrapped_recap_chip">रीकैप %1$s</string>
     <string name="ui_merge_duplicates">डुप्लिकेट मिलाएँ</string>
+    <string name="wrapped_word">Wrapped</string>
+    <string name="wrapped_banner_line">इस साल आपने सबसे ज़्यादा क्या देखा</string>
+    <string name="wrapped_cover_line">वीडियो में आपका साल</string>
+    <string name="wrapped_loading">आपका साल जमा किया जा रहा है…</string>
+    <string name="wrapped_between">%1$s वीडियो में फैले</string>
+    <string name="wrapped_year_label">इस साल</string>
+    <string name="wrapped_top_video">आपका सबसे ज़्यादा देखा वीडियो</string>
+    <string name="wrapped_final_title">%1$s में मिलते हैं</string>
+    <string name="wrapped_final_line">अच्छे वीडियो का एक और साल।</string>
+    <string name="wrapped_next">आगे</string>
+    <string name="wrapped_from_youtube">आपके YouTube इतिहास के साथ</string>
+    <string name="wrapped_local_only">सिर्फ़ वही जो आपने इस फ़ोन पर देखा</string>
 </resources>

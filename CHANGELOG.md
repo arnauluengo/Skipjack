@@ -10,6 +10,9 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+### Improved
+- **Wrapped is a December story**: Library shows Wrapped only from December 1 to 31, as a full-screen swipeable story (minutes, stats, hours, top channels, top video and outro) with a bolder red design. When signed in it also reads the account's YouTube watch history, merged with local plays without storing it.
+
 ## 1.9.2
 
 ### New

@@ -550,7 +550,7 @@ fun LibraryScreen(
 ) {
     val signedIn = Account.signedIn && !GuestMode.active
     var showWrapped by remember { mutableStateOf(false) }
-    var showRecap by remember { mutableStateOf(false) }
+    val wrappedYear = Wrapped.recapYear()
     val localPlaylists = if (GuestMode.active) emptyList() else LocalPlaylists.refs()
     val localDupes = if (GuestMode.active) 0 else LocalPlaylists.duplicates()
     val allPlaylists = if (signedIn) lib.playlists + localPlaylists else localPlaylists
@@ -577,11 +577,8 @@ fun LibraryScreen(
         val unfinished = history.filter { ResumeStore.progress(it.id) != null }
         val showContinue = unfinished.isNotEmpty()
         LazyColumn(state = rememberScrollToTop(scrollToTop), contentPadding = contentPadding.withTop(top)) {
-            if (!GuestMode.active) {
-                Wrapped.recapYear()?.let { year ->
-                    item(key = "recap") { RecapTile(year, { showRecap = true }, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) }
-                }
-                item(key = "wrapped") { WrappedTile({ showWrapped = true }, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) }
+            if (!GuestMode.active && wrappedYear != null) {
+                item(key = "wrapped") { WrappedBanner(wrappedYear, { showWrapped = true }, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) }
             }
             if (!signedIn) {
                 // Downloads work signed out too: on the phone, kept above the sign-in pitch.
@@ -661,8 +658,7 @@ fun LibraryScreen(
         }
         }
     }
-    if (showWrapped) WrappedSheet { showWrapped = false }
-    if (showRecap) WrappedSheet(startRecap = true) { showRecap = false }
+    if (showWrapped && wrappedYear != null) WrappedScreen(wrappedYear) { showWrapped = false }
 }
 
 @Composable
