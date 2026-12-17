@@ -111,10 +111,6 @@ fun WrappedTile(onClick: () -> Unit, modifier: Modifier = Modifier) {
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(stringResource(R.string.wrapped_title), color = c.onTertiaryContainer, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
-            Text(
-                stringResource(R.string.wrapped_line), color = c.onTertiaryContainer.copy(alpha = 0.78f),
-                fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
-            )
         }
         Icon(Icons.Rounded.ChevronRight, null, tint = c.onTertiaryContainer.copy(alpha = 0.7f), modifier = Modifier.size(20.dp))
     }
@@ -133,8 +129,7 @@ fun WrappedSheet(onDismiss: () -> Unit) {
     ) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 32.dp)) {
             Text(stringResource(R.string.wrapped_title), fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 24.sp)
-            Text(stringResource(R.string.wrapped_line), color = c.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.padding(top = 3.dp, bottom = 14.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(7, 30).forEach { n ->
                     Text(
                         stringResource(if (n == 7) R.string.wrapped_week else R.string.wrapped_month),
