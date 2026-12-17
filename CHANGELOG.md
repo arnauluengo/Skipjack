@@ -10,6 +10,8 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.9.2
+
 ### New
 - **December Recap**: from December 1 to 31, Library has a Recap tile (and a chip in Your watching) with the whole year's minutes, active days, longest streak, hours and top channels — like YouTube's recap, but private to this phone.
 - **Merge duplicate lists**: Library offers a tap to merge same-named local playlists and drop repeated videos.
