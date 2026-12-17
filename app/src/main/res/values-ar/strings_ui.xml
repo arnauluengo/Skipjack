@@ -293,4 +293,10 @@
         <item quantity="one">يوم متتالي</item>
         <item quantity="other">أيام متتالية</item>
     </plurals>
+    <string name="recap_topics">المواضيع الأكثر مشاهدة</string>
+    <string name="recap_time_machine">آلة الزمن</string>
+    <string name="recap_time_machine_line">ما شاهدته في السنوات السابقة على هذا الهاتف</string>
+    <string name="recap_time_machine_empty">لا توجد سنوات سابقة على هذا الهاتف بعد.</string>
+    <string name="recap_time_machine_channel">القناة الأكثر مشاهدة</string>
+    <string name="recap_time_machine_topic">الموضوع الأكثر مشاهدة</string>
 </resources>

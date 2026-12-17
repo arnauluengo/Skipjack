@@ -6,6 +6,7 @@ import android.content.SharedPreferences
 import android.graphics.Bitmap
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
@@ -14,6 +15,9 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -64,12 +68,15 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -81,6 +88,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -95,6 +103,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.time.format.TextStyle
 import java.util.Date
+import java.util.Locale
 
 /** A video played on this phone, logged when it opens (not when it finishes). */
 data class Played(
@@ -110,6 +119,14 @@ data class DayStat(val day: Long, val seconds: Long)
 
 data class MonthStat(val month: Int, val seconds: Long)
 
+data class TopicStat(val name: String, val seconds: Long)
+
+data class YearSnapshot(
+    val year: Int, val minutes: Long,
+    val topChannel: String?, val channelSeconds: Long,
+    val topTopic: String?, val topicSeconds: Long,
+)
+
 data class WrappedSummary(
     val plays: Int, val minutes: Long, val days: Int, val top: List<TopChannel>,
     /** Seconds watched in each hour of the day, 0–23 (from plays on this phone). */
@@ -118,6 +135,7 @@ data class WrappedSummary(
     val streak: Int = 0,
     val topDay: DayStat? = null,
     val topMonth: MonthStat? = null,
+    val topics: List<TopicStat> = emptyList(),
     val localPlays: Int = 0,
     val youtubePlays: Int = 0,
 )
@@ -198,9 +216,31 @@ object Wrapped {
     fun recapYear(now: LocalDate = LocalDate.now()): Int? = if (recapAvailable(now)) now.year else null
 
     fun recap(year: Int = LocalDate.now().year, history: List<Played> = emptyList()) =
-        recap(plays, year, history) { p ->
-            if (WatchedStore.watched(p.id)) p.seconds
-            else (ResumeStore.positions[p.id]?.first ?: 0L).let { ms -> (ms / 1000).coerceIn(0L, p.seconds.coerceAtLeast(0L)) }
+        recap(plays, year, history) { localWatchSeconds(it) }
+
+    private fun localWatchSeconds(p: Played): Long =
+        if (WatchedStore.watched(p.id)) p.seconds.coerceAtLeast(0L)
+        else (ResumeStore.positions[p.id]?.first ?: 0L).let { ms -> (ms / 1000).coerceIn(0L, p.seconds.coerceAtLeast(0L)) }
+
+    /** Earlier years kept on this phone (YouTube history has no dates), newest first. */
+    fun timeMachine(year: Int = LocalDate.now().year): List<YearSnapshot> =
+        timeMachine(plays, year) { localWatchSeconds(it) }
+
+    internal fun timeMachine(
+        local: List<Played>, year: Int, localSeconds: (Played) -> Long = { it.seconds },
+    ): List<YearSnapshot> = local.filter { it.day >= 0 }
+        .map { LocalDate.ofEpochDay(it.day).year }
+        .distinct()
+        .filter { it < year }
+        .sortedDescending()
+        .take(5)
+        .map { y ->
+            val s = recap(local, y, emptyList(), localSeconds)
+            YearSnapshot(
+                year = y, minutes = s.minutes,
+                topChannel = s.top.firstOrNull()?.name, channelSeconds = s.top.firstOrNull()?.seconds ?: 0L,
+                topTopic = s.topics.firstOrNull()?.name, topicSeconds = s.topics.firstOrNull()?.seconds ?: 0L,
+            )
         }
 
     /** Last YouTube history kept for [accountId], so the next open is instant while it refreshes behind. */
@@ -266,6 +306,7 @@ object Wrapped {
             minutes = minutes,
             days = 0,
             top = top,
+            topics = topicsOf(entries),
             localPlays = localById.size,
             youtubePlays = entries.size - localById.size,
         )
@@ -278,6 +319,34 @@ object Wrapped {
             v.id, v.title, v.channel, watchedSeconds(v.durationSec, hp.percent), -1, -1,
             v.avatar ?: channelAvatars[v.channel],
         )
+    }
+
+    private val topicWords = Regex("[\\p{L}\\p{N}]{4,}")
+    private val topicStop = setOf(
+        "this","that","with","from","your","have","been","were","will","just","like","more","what","when","where",
+        "which","their","there","they","them","then","than","into","about","after","before","because","would","could",
+        "should","does","did","doing","done","make","made","only","also","very","much","many","some","every","most",
+        "best","top","new","full","part","video","videos","shorts","short","official","music","live","episode","ep",
+        "season","trailer","clip","highlights","review","explained","reaction","podcast","interview","documentary",
+        "para","pero","como","este","esta","estos","estas","esto","desde","hasta","entre","sobre","cuando","donde",
+        "porque","tiene","tienen","puede","pueden","hace","hacen","hacer","todo","todos","toda","todas","otro","otra",
+        "otros","otras","mas","muy","sin","solo","sólo","aqui","aquí","alli","allí","asi","así","porque","visto",
+        "parte","siguiente","nuevo","nueva","mejor","mejores","oficial","capitulo","capítulo","episodio","temporada",
+    )
+
+    /** Topic-like words repeated across watched titles, weighted by watch time. */
+    private fun topicsOf(entries: List<Played>): List<TopicStat> {
+        val totals = HashMap<String, Long>()
+        entries.filter { it.seconds > 0 && it.title.isNotBlank() }.forEach { p ->
+            topicWords.findAll(p.title.lowercase(Locale.ROOT)).map { it.value }
+                .filter { word -> word !in topicStop && word.any { it.isLetter() } }
+                .toSet()
+                .forEach { word -> totals[word] = (totals[word] ?: 0L) + p.seconds }
+        }
+        return totals.entries
+            .sortedByDescending { it.value }
+            .take(5)
+            .map { TopicStat(it.key.replaceFirstChar { c -> c.titlecase(Locale.ROOT) }, it.value) }
     }
 
     internal fun watchedSeconds(duration: Long, percent: Int?): Long =
@@ -294,7 +363,7 @@ private val RecapDarkRed = Color(0xFFB80000)
 private val RecapWhite = Color(0xFFFFFFFF)
 private val RecapMuted = Color(0xFFAAAAAA)
 
-private enum class RecapSlide { Cover, Minutes, Videos, Channels, Outro, Empty }
+private enum class RecapSlide { Cover, Minutes, Videos, Channels, Topics, TimeMachine, Outro, Empty }
 
 private const val BarDurationMs = 6_000
 
@@ -392,13 +461,14 @@ fun WrappedScreen(year: Int, onDismiss: () -> Unit) {
     }
     val local = Wrapped.plays
     val summary = remember(local, history) { Wrapped.recap(year, history) }
+    val machine = remember(local, year) { Wrapped.timeMachine(year) }
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     ) {
         Box(Modifier.fillMaxSize().background(RecapBlack)) {
             if (loading && summary.plays == 0) WrappedLoading(year)
-            else WrappedStory(year, summary, onDismiss)
+            else WrappedStory(year, summary, machine, onDismiss)
         }
     }
 }
@@ -449,12 +519,13 @@ private fun WrappedLoading(year: Int) {
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-private fun WrappedStory(year: Int, s: WrappedSummary, onDismiss: () -> Unit) {
+private fun WrappedStory(year: Int, s: WrappedSummary, machine: List<YearSnapshot>, onDismiss: () -> Unit) {
     val empty = s.plays == 0
     val slides = remember(empty) {
         if (empty) listOf(RecapSlide.Cover, RecapSlide.Empty)
         else listOf(
-            RecapSlide.Cover, RecapSlide.Minutes, RecapSlide.Videos, RecapSlide.Channels, RecapSlide.Outro,
+            RecapSlide.Cover, RecapSlide.Minutes, RecapSlide.Videos, RecapSlide.Channels,
+            RecapSlide.Topics, RecapSlide.TimeMachine, RecapSlide.Outro,
         )
     }
     val pager = rememberPagerState(pageCount = { slides.size })
@@ -471,7 +542,20 @@ private fun WrappedStory(year: Int, s: WrappedSummary, onDismiss: () -> Unit) {
     }
     val nextVisible by remember { derivedStateOf { progress.value >= 1f } }
     Box(Modifier.fillMaxSize().background(RecapBlack)) {
-        HorizontalPager(state = pager, modifier = Modifier.fillMaxSize()) { page ->
+        HorizontalPager(
+            state = pager,
+            modifier = Modifier.fillMaxSize().pointerInput(pager.currentPage, slides.size) {
+                awaitEachGesture {
+                    awaitFirstDown(requireUnconsumed = false)
+                    val up = waitForUpOrCancellation() ?: return@awaitEachGesture
+                    val forward = up.position.x >= size.width / 2f
+                    val target = (pager.currentPage + if (forward) 1 else -1).coerceIn(0, slides.lastIndex)
+                    if (target != pager.currentPage && slides[pager.currentPage] != RecapSlide.Empty) {
+                        scope.launch { pager.animateScrollToPage(target) }
+                    }
+                }
+            },
+        ) { page ->
             val layer = rememberGraphicsLayer()
             SideEffect { layers[page] = layer }
             val active = pager.currentPage == page
@@ -484,10 +568,15 @@ private fun WrappedStory(year: Int, s: WrappedSummary, onDismiss: () -> Unit) {
                     },
             ) {
                 when (slides[page]) {
-                    RecapSlide.Cover -> CoverSlide(year, s)
-                    RecapSlide.Minutes -> MinutesSlide(s)
-                    RecapSlide.Videos -> CountSlide(s.plays.toLong(), pluralStringResource(R.plurals.recap_video_count, s.plays), RecapBlack, RecapRed)
-                    RecapSlide.Channels -> ChannelsSlide(s)
+                    RecapSlide.Cover -> CoverSlide(year, active)
+                    RecapSlide.Minutes -> MinutesSlide(s, active)
+                    RecapSlide.Videos -> CountSlide(
+                        s.plays.toLong(), pluralStringResource(R.plurals.recap_video_count, s.plays),
+                        RecapBlack, RecapRed, active,
+                    )
+                    RecapSlide.Channels -> ChannelsSlide(s, active)
+                    RecapSlide.Topics -> TopicsSlide(s, active)
+                    RecapSlide.TimeMachine -> TimeMachineSlide(machine, active)
                     RecapSlide.Outro -> OutroSlide(year)
                     RecapSlide.Empty -> EmptySlide(year)
                 }
@@ -607,7 +696,7 @@ private fun SlideFrame(
     Box(Modifier.fillMaxSize().background(background)) {
         decor()
         Box(
-            Modifier.fillMaxSize().systemBarsPadding().padding(start = 24.dp, end = 24.dp, top = 78.dp, bottom = 76.dp),
+            Modifier.fillMaxSize().systemBarsPadding().padding(start = 24.dp, end = 24.dp, top = 78.dp, bottom = 128.dp),
             contentAlignment = Alignment.Center,
         ) {
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) { content() }
@@ -643,8 +732,9 @@ private fun PlayMark(size: Int = 82, color: Color = RecapRed) {
 }
 
 @Composable
-private fun CoverSlide(year: Int, s: WrappedSummary) {
+private fun CoverSlide(year: Int, active: Boolean) {
     SlideFrame(RecapBlack, decor = { BlackCircles() }) {
+        Column(Modifier.fillMaxWidth().then(riseIn(active, 0))) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             PlayMark(54)
             Spacer(Modifier.width(12.dp))
@@ -664,18 +754,37 @@ private fun CoverSlide(year: Int, s: WrappedSummary) {
         )
         Spacer(Modifier.height(24.dp))
         Box(Modifier.width(72.dp).height(5.dp).clip(CircleShape).background(RecapRed))
+        }
     }
 }
 
 @Composable
-private fun MinutesSlide(s: WrappedSummary) {
+private fun MinutesSlide(s: WrappedSummary, active: Boolean) {
+    val reduced = rememberReducedMotion()
+    val progress = remember { Animatable(0f) }
+    LaunchedEffect(active, s.minutes) {
+        progress.snapTo(0f)
+        if (!active) return@LaunchedEffect
+        if (reduced) { progress.snapTo(1f); return@LaunchedEffect }
+        // 6 s total: five 1 s rises with four 250 ms mini-stops at 20/40/60/80 %.
+        val stops = listOf(0.2f, 0.4f, 0.6f, 0.8f, 1f)
+        stops.forEachIndexed { i, stop ->
+            progress.animateTo(stop, tween(1_000, easing = FastOutSlowInEasing))
+            if (i < stops.lastIndex) delay(250)
+        }
+    }
+    val shown = (s.minutes * progress.value).toLong()
+    val fill = progress.value.coerceIn(0f, 1f)
     SlideFrame(RecapRed, decor = { RedCircles() }) {
         Text(
             stringResource(R.string.wrapped_year_label), color = RecapWhite.copy(alpha = 0.72f),
             fontWeight = FontWeight.Black, fontSize = 13.sp, letterSpacing = 2.4.sp,
         )
         Spacer(Modifier.height(14.dp))
-        CountUp(s.minutes, fontSize = 92, color = RecapWhite)
+        Text(
+            shown.toString(), color = RecapWhite, fontFamily = RoundedHeavy, fontWeight = FontWeight.Black,
+            fontSize = 92.sp, letterSpacing = (-3.5).sp, lineHeight = 85.sp, maxLines = 1,
+        )
         Spacer(Modifier.height(8.dp))
         Text(
             pluralStringResource(R.plurals.recap_minute_count, s.minutes.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()),
@@ -684,19 +793,15 @@ private fun MinutesSlide(s: WrappedSummary) {
         )
         Spacer(Modifier.height(28.dp))
         Box(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(RecapBlack.copy(alpha = 0.2f))) {
-            Box(Modifier.fillMaxWidth(0.74f).height(8.dp).clip(CircleShape).background(RecapBlack))
+            Box(Modifier.fillMaxWidth(fill).height(8.dp).clip(CircleShape).background(RecapBlack))
         }
     }
 }
 
 @Composable
-private fun CountSlide(value: Long, label: String, background: Color, accent: Color) {
+private fun CountSlide(value: Long, label: String, background: Color, accent: Color, active: Boolean) {
     SlideFrame(background, decor = { if (background == RecapBlack) BlackCircles() else RedCircles() }) {
-        Text(
-            value.toString(), color = if (background == RecapBlack) accent else RecapWhite,
-            fontFamily = RoundedHeavy, fontWeight = FontWeight.Black, fontSize = 108.sp,
-            letterSpacing = (-5).sp, lineHeight = 102.sp, maxLines = 1,
-        )
+        CountUp(value, fontSize = 108, color = if (background == RecapBlack) accent else RecapWhite, active = active)
         Spacer(Modifier.height(8.dp))
         Text(
             label, color = if (background == RecapBlack) RecapWhite else RecapWhite.copy(alpha = 0.9f),
@@ -778,7 +883,7 @@ private fun HourBars(hours: List<Long>) {
 }
 
 @Composable
-private fun ChannelsSlide(s: WrappedSummary) {
+private fun ChannelsSlide(s: WrappedSummary, active: Boolean) {
     SlideFrame(RecapBlack, decor = { BlackCircles() }) {
         Text(
             stringResource(R.string.wrapped_top), color = RecapWhite, fontFamily = RoundedHeavy,
@@ -790,34 +895,179 @@ private fun ChannelsSlide(s: WrappedSummary) {
         } else {
             val max = s.top.firstOrNull()?.seconds?.coerceAtLeast(1L) ?: 1L
             s.top.forEachIndexed { i, ch ->
-                Row(Modifier.fillMaxWidth().padding(bottom = 15.dp), verticalAlignment = Alignment.CenterVertically) {
+                val top = i == 0
+                val frac = (ch.seconds.toFloat() / max).coerceIn(0f, 1f)
+                val fill by animateFloatAsState(
+                    if (active) frac else 0f,
+                    tween(if (top) 900 else 650, delayMillis = if (top) 180 else 220 + i * 100, easing = Motion.Emphasized),
+                    label = "recapChannelBar",
+                )
+                Row(
+                    Modifier.fillMaxWidth().then(riseIn(active, i))
+                        .clip(RoundedCornerShape(22.dp))
+                        .background(if (top) RecapRed.copy(alpha = 0.24f) else Color.Transparent)
+                        .padding(horizontal = if (top) 10.dp else 0.dp, vertical = if (top) 12.dp else 0.dp)
+                        .padding(bottom = if (top) 0.dp else 15.dp, top = if (top) 0.dp else 0.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     Text(
                         "%02d".format(i + 1), color = RecapRed, fontWeight = FontWeight.Black,
-                        fontSize = 13.sp, modifier = Modifier.width(25.dp),
+                        fontSize = if (top) 17.sp else 13.sp, modifier = Modifier.width(if (top) 30.dp else 25.dp),
                     )
-                    ChannelAvatar(ch.avatar, ch.name, size = 42)
-                    Spacer(Modifier.width(11.dp))
+                    ChannelAvatar(ch.avatar, ch.name, size = if (top) 58 else 42)
+                    Spacer(Modifier.width(if (top) 13.dp else 11.dp))
                     Column(Modifier.weight(1f)) {
                         Text(
-                            ch.name, color = RecapWhite, fontWeight = FontWeight.ExtraBold,
-                            fontSize = 14.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            ch.name, color = RecapWhite, fontWeight = if (top) FontWeight.Black else FontWeight.ExtraBold,
+                            fontSize = if (top) 18.5.sp else 14.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         )
-                        Spacer(Modifier.height(4.dp))
-                        Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(RecapSurface)) {
+                        Spacer(Modifier.height(if (top) 6.dp else 4.dp))
+                        Box(Modifier.fillMaxWidth().height(if (top) 9.dp else 6.dp).clip(CircleShape).background(RecapSurface)) {
                             Box(
-                                Modifier.fillMaxWidth((ch.seconds.toFloat() / max).coerceIn(0f, 1f))
-                                    .height(6.dp).clip(CircleShape).background(RecapRed),
+                                Modifier.fillMaxWidth(fill).height(if (top) 9.dp else 6.dp)
+                                    .clip(CircleShape).background(RecapRed),
                             )
                         }
                     }
                     Spacer(Modifier.width(10.dp))
                     Text(
-                        watchTimeLabel(ch.seconds), color = RecapMuted, fontSize = 11.5.sp,
-                        fontWeight = FontWeight.Bold, maxLines = 1,
+                        watchTimeLabel(ch.seconds), color = if (top) RecapWhite else RecapMuted,
+                        fontSize = if (top) 13.sp else 11.5.sp, fontWeight = FontWeight.Bold, maxLines = 1,
                     )
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun TopicsSlide(s: WrappedSummary, active: Boolean) {
+    SlideFrame(RecapRed, decor = { RedCircles() }) {
+        Text(
+            stringResource(R.string.recap_topics), color = RecapWhite, fontFamily = RoundedHeavy,
+            fontWeight = FontWeight.Black, fontSize = 28.sp, lineHeight = 32.sp, letterSpacing = (-0.8).sp,
+        )
+        Spacer(Modifier.height(22.dp))
+        if (s.topics.isEmpty()) {
+            Text(stringResource(R.string.wrapped_empty), color = RecapWhite.copy(alpha = 0.86f), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        } else {
+            val max = s.topics.firstOrNull()?.seconds?.coerceAtLeast(1L) ?: 1L
+            s.topics.forEachIndexed { i, topic ->
+                val top = i == 0
+                val frac = (topic.seconds.toFloat() / max).coerceIn(0f, 1f)
+                val fill by animateFloatAsState(
+                    if (active) frac else 0f,
+                    tween(if (top) 900 else 650, delayMillis = if (top) 180 else 220 + i * 100, easing = Motion.Emphasized),
+                    label = "recapTopicBar",
+                )
+                Column(
+                    Modifier.fillMaxWidth().then(riseIn(active, i)).padding(bottom = if (top) 20.dp else 14.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.Bottom) {
+                        Text(
+                            topic.name, color = RecapWhite, fontFamily = RoundedHeavy,
+                            fontWeight = FontWeight.Black, fontSize = if (top) 31.sp else 22.sp,
+                            letterSpacing = if (top) (-1).sp else (-0.5).sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Text(
+                            watchTimeLabel(topic.seconds), color = if (top) RecapBlack else RecapWhite.copy(alpha = 0.86f),
+                            fontSize = if (top) 14.sp else 12.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1,
+                        )
+                    }
+                    Spacer(Modifier.height(if (top) 8.dp else 6.dp))
+                    Box(Modifier.fillMaxWidth().height(if (top) 10.dp else 7.dp).clip(CircleShape).background(RecapBlack.copy(alpha = 0.2f))) {
+                        Box(
+                            Modifier.fillMaxWidth(fill).height(if (top) 10.dp else 7.dp)
+                                .clip(CircleShape).background(RecapBlack),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TimeMachineSlide(machine: List<YearSnapshot>, active: Boolean) {
+    SlideFrame(RecapBlack, decor = { BlackCircles() }) {
+        Text(
+            stringResource(R.string.recap_time_machine), color = RecapWhite, fontFamily = RoundedHeavy,
+            fontWeight = FontWeight.Black, fontSize = 28.sp, lineHeight = 32.sp, letterSpacing = (-0.8).sp,
+        )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            stringResource(R.string.recap_time_machine_line), color = RecapMuted, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold,
+        )
+        Spacer(Modifier.height(22.dp))
+        if (machine.isEmpty()) {
+            Text(stringResource(R.string.recap_time_machine_empty), color = RecapMuted, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        } else {
+            machine.forEachIndexed { i, snap ->
+                Column(
+                    Modifier.fillMaxWidth().then(riseIn(active, i)).padding(bottom = 13.dp)
+                        .clip(RoundedCornerShape(22.dp)).background(RecapSurface).padding(horizontal = 16.dp, vertical = 14.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.Bottom) {
+                        Text(
+                            snap.year.toString(), color = RecapRed, fontFamily = RoundedHeavy,
+                            fontWeight = FontWeight.Black, fontSize = 32.sp, letterSpacing = (-1).sp,
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Text(
+                            watchTimeLabel(snap.minutes * 60), color = RecapMuted, fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 4.dp),
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    snap.topChannel?.let {
+                        Text(
+                            stringResource(R.string.recap_time_machine_channel), color = RecapMuted,
+                            fontSize = 10.5.sp, fontWeight = FontWeight.Black, letterSpacing = 1.4.sp,
+                        )
+                        Text(
+                            "$it · ${watchTimeLabel(snap.channelSeconds)}", color = RecapWhite,
+                            fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        )
+                        Spacer(Modifier.height(5.dp))
+                    }
+                    snap.topTopic?.let {
+                        Text(
+                            stringResource(R.string.recap_time_machine_topic), color = RecapMuted,
+                            fontSize = 10.5.sp, fontWeight = FontWeight.Black, letterSpacing = 1.4.sp,
+                        )
+                        Text(
+                            "$it · ${watchTimeLabel(snap.topicSeconds)}", color = RecapWhite,
+                            fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Entrance for rows and cards: fade and rise from below, staggered a little per [index]. */
+@Composable
+private fun riseIn(active: Boolean, index: Int): Modifier {
+    val reduced = rememberReducedMotion()
+    val appear = remember { Animatable(0f) }
+    LaunchedEffect(active) {
+        appear.snapTo(0f)
+        if (active) {
+            if (reduced) appear.snapTo(1f)
+            else {
+                delay(index * 110L)
+                appear.animateTo(1f, tween(520, easing = Motion.Emphasized))
+            }
+        }
+    }
+    val offset = with(LocalDensity.current) { 240.dp.toPx() }
+    return Modifier.graphicsLayer {
+        val v = appear.value.coerceIn(0f, 1f)
+        translationY = (1f - v) * offset
+        alpha = v
     }
 }
 
@@ -897,17 +1147,17 @@ private fun EmptySlide(year: Int) {
 }
 
 @Composable
-private fun CountUp(value: Long, fontSize: Int, color: Color) {
+private fun CountUp(value: Long, fontSize: Int, color: Color, active: Boolean = true, durationMs: Int = 1_600) {
     val reduced = rememberReducedMotion()
-    var started by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { started = true }
-    val shown by animateFloatAsState(
-        if (started) value.toFloat() else 0f,
-        tween(if (reduced) 0 else 1_000, easing = Motion.Emphasized),
-        label = "recapCount",
-    )
+    val shown = remember { Animatable(0f) }
+    LaunchedEffect(active, value) {
+        shown.snapTo(0f)
+        if (!active) return@LaunchedEffect
+        if (reduced) shown.snapTo(value.toFloat())
+        else shown.animateTo(value.toFloat(), tween(durationMs, easing = Motion.Emphasized))
+    }
     Text(
-        shown.toLong().toString(), color = color, fontFamily = RoundedHeavy, fontWeight = FontWeight.Black,
+        shown.value.toLong().toString(), color = color, fontFamily = RoundedHeavy, fontWeight = FontWeight.Black,
         fontSize = fontSize.sp, letterSpacing = (-3.5).sp, lineHeight = (fontSize * 0.92f).sp, maxLines = 1,
     )
 }

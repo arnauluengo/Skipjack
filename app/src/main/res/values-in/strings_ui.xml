@@ -273,4 +273,10 @@
         <item quantity="one">hari beruntun</item>
         <item quantity="other">hari beruntun</item>
     </plurals>
+    <string name="recap_topics">Topik paling banyak ditonton</string>
+    <string name="recap_time_machine">Mesin waktu</string>
+    <string name="recap_time_machine_line">Yang Anda tonton di tahun-tahun sebelumnya di ponsel ini</string>
+    <string name="recap_time_machine_empty">Belum ada tahun sebelumnya di ponsel ini.</string>
+    <string name="recap_time_machine_channel">Kanal teratas</string>
+    <string name="recap_time_machine_topic">Topik teratas</string>
 </resources>

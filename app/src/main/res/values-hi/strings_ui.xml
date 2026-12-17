@@ -277,4 +277,10 @@
         <item quantity="one">लगातार दिन</item>
         <item quantity="other">लगातार दिन</item>
     </plurals>
+    <string name="recap_topics">सबसे ज़्यादा देखे गए विषय</string>
+    <string name="recap_time_machine">टाइम मशीन</string>
+    <string name="recap_time_machine_line">इस फ़ोन पर पिछले सालों में आपने जो देखा</string>
+    <string name="recap_time_machine_empty">इस फ़ोन पर अभी कोई पिछला साल नहीं है।</string>
+    <string name="recap_time_machine_channel">सबसे ज़्यादा देखा गया चैनल</string>
+    <string name="recap_time_machine_topic">सबसे ज़्यादा देखा गया विषय</string>
 </resources>

@@ -277,4 +277,10 @@
         <item quantity="one">gün üst üste</item>
         <item quantity="other">gün üst üste</item>
     </plurals>
+    <string name="recap_topics">En çok izlenen konular</string>
+    <string name="recap_time_machine">Zaman makinesi</string>
+    <string name="recap_time_machine_line">Bu telefonda önceki yıllarda izlediklerin</string>
+    <string name="recap_time_machine_empty">Bu telefonda henüz önceki yıllar yok.</string>
+    <string name="recap_time_machine_channel">En çok izlenen kanal</string>
+    <string name="recap_time_machine_topic">En çok izlenen konu</string>
 </resources>

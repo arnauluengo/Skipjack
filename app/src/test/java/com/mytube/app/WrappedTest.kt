@@ -48,6 +48,25 @@ class WrappedTest {
     }
 
     @Test
+    fun topicsAndTimeMachineComeFromTitlesAndLocalYears() {
+        val today = LocalDate.of(2026, 12, 17).toEpochDay()
+        val lastYear = LocalDate.of(2025, 6, 1).toEpochDay()
+        val local = listOf(
+            Played("a", "Minecraft Survival Tips", "One", 600, today, 12),
+            Played("b", "Minecraft Build Guide", "One", 900, today, 12),
+            Played("c", "Cocina rápida fácil", "Two", 300, today, 12),
+            Played("old", "Minecraft Old Video", "One", 1_200, lastYear, 12),
+        )
+        val year = Wrapped.recap(local, 2026)
+        assertEquals("Minecraft", year.topics.first().name)
+        assertEquals(1_500L, year.topics.first().seconds)
+        val machine = Wrapped.timeMachine(local, 2026)
+        assertEquals(listOf(2025), machine.map { it.year })
+        assertEquals("One", machine.first().topChannel)
+        assertEquals("Minecraft", machine.first().topTopic)
+    }
+
+    @Test
     fun historyPageReadsPercentAndNextToken() {
         val renderer = JSONObject(
             """

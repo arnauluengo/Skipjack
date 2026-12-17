@@ -273,4 +273,10 @@
         <item quantity="one">ngày liên tiếp</item>
         <item quantity="other">ngày liên tiếp</item>
     </plurals>
+    <string name="recap_topics">Chủ đề được xem nhiều nhất</string>
+    <string name="recap_time_machine">Cỗ máy thời gian</string>
+    <string name="recap_time_machine_line">Những gì bạn đã xem các năm trước trên điện thoại này</string>
+    <string name="recap_time_machine_empty">Chưa có năm trước nào trên điện thoại này.</string>
+    <string name="recap_time_machine_channel">Kênh được xem nhiều nhất</string>
+    <string name="recap_time_machine_topic">Chủ đề được xem nhiều nhất</string>
 </resources>

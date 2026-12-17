@@ -281,4 +281,10 @@
         <item quantity="one">giorno di fila</item>
         <item quantity="other">giorni di fila</item>
     </plurals>
+    <string name="recap_topics">Argomenti più visti</string>
+    <string name="recap_time_machine">Macchina del tempo</string>
+    <string name="recap_time_machine_line">Quello che hai visto negli anni passati su questo telefono</string>
+    <string name="recap_time_machine_empty">Ancora nessun anno passato su questo telefono.</string>
+    <string name="recap_time_machine_channel">Canale più visto</string>
+    <string name="recap_time_machine_topic">Argomento più visto</string>
 </resources>

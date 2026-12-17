@@ -290,4 +290,10 @@
         <item quantity="one">dzień z rzędu</item>
         <item quantity="other">dni z rzędu</item>
     </plurals>
+    <string name="recap_topics">Najczęściej oglądane tematy</string>
+    <string name="recap_time_machine">Wehikuł czasu</string>
+    <string name="recap_time_machine_line">Co oglądałeś w poprzednich latach na tym telefonie</string>
+    <string name="recap_time_machine_empty">Na tym telefonie nie ma jeszcze wcześniejszych lat.</string>
+    <string name="recap_time_machine_channel">Najczęściej oglądany kanał</string>
+    <string name="recap_time_machine_topic">Najczęściej oglądany temat</string>
 </resources>

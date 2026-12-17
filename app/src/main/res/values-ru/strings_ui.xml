@@ -285,4 +285,10 @@
         <item quantity="one">день подряд</item>
         <item quantity="other">дней подряд</item>
     </plurals>
+    <string name="recap_topics">Самые просматриваемые темы</string>
+    <string name="recap_time_machine">Машина времени</string>
+    <string name="recap_time_machine_line">Что вы смотрели в прошлые годы на этом телефоне</string>
+    <string name="recap_time_machine_empty">На этом телефоне пока нет прошлых лет.</string>
+    <string name="recap_time_machine_channel">Самый просматриваемый канал</string>
+    <string name="recap_time_machine_topic">Самая просматриваемая тема</string>
 </resources>

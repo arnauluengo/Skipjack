@@ -273,4 +273,10 @@
         <item quantity="one">日連続</item>
         <item quantity="other">日連続</item>
     </plurals>
+    <string name="recap_topics">最も見たトピック</string>
+    <string name="recap_time_machine">タイムマシン</string>
+    <string name="recap_time_machine_line">このスマートフォンで過去に見たもの</string>
+    <string name="recap_time_machine_empty">このスマートフォンにはまだ過去の年がありません。</string>
+    <string name="recap_time_machine_channel">最も見たチャンネル</string>
+    <string name="recap_time_machine_topic">最も見たトピック</string>
 </resources>

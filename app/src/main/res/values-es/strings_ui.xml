@@ -281,4 +281,10 @@
         <item quantity="one">día seguido</item>
         <item quantity="other">días seguidos</item>
     </plurals>
+    <string name="recap_topics">Tópicos más vistos</string>
+    <string name="recap_time_machine">Máquina del tiempo</string>
+    <string name="recap_time_machine_line">Lo que viste en años anteriores en este móvil</string>
+    <string name="recap_time_machine_empty">Aún no hay años anteriores en este móvil.</string>
+    <string name="recap_time_machine_channel">Canal más visto</string>
+    <string name="recap_time_machine_topic">Tópico más visto</string>
 </resources>

@@ -281,4 +281,10 @@
         <item quantity="one">jour d\'affilée</item>
         <item quantity="other">jours d\'affilée</item>
     </plurals>
+    <string name="recap_topics">Sujets les plus regardés</string>
+    <string name="recap_time_machine">Machine à remonter le temps</string>
+    <string name="recap_time_machine_line">Ce que tu as regardé les années précédentes sur ce téléphone</string>
+    <string name="recap_time_machine_empty">Aucune année précédente sur ce téléphone pour le moment.</string>
+    <string name="recap_time_machine_channel">Chaîne la plus regardée</string>
+    <string name="recap_time_machine_topic">Sujet le plus regardé</string>
 </resources>

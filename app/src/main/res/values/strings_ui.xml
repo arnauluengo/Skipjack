@@ -282,4 +282,10 @@
         <item quantity="one">day in a row</item>
         <item quantity="other">days in a row</item>
     </plurals>
+    <string name="recap_topics">Most watched topics</string>
+    <string name="recap_time_machine">Time machine</string>
+    <string name="recap_time_machine_line">What you watched in earlier years on this phone</string>
+    <string name="recap_time_machine_empty">No earlier years on this phone yet.</string>
+    <string name="recap_time_machine_channel">Top channel</string>
+    <string name="recap_time_machine_topic">Top topic</string>
 </resources>
