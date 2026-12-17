@@ -67,6 +67,20 @@ class WrappedTest {
     }
 
     @Test
+    fun rewatchesOnThisPhoneCountAsSeparateViews() {
+        val today = LocalDate.of(2026, 12, 17).toEpochDay()
+        val local = listOf(
+            Played("a", "A", "One", 600, today, 9),
+            Played("a", "A", "One", 600, today, 10),
+            Played("b", "B", "One", 1_200, today, 11),
+        )
+        val year = Wrapped.recap(local, 2026)
+        assertEquals(3, year.plays)
+        assertEquals(40L, year.minutes) // 10 + 10 + 20
+        assertEquals(2_400L, year.top.first().seconds) // channel total sums all plays
+    }
+
+    @Test
     fun historyPageReadsPercentAndNextToken() {
         val renderer = JSONObject(
             """

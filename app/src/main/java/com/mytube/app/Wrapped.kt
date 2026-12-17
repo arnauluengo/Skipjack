@@ -275,24 +275,21 @@ object Wrapped {
         local: List<Played>, year: Int, history: List<Played> = emptyList(),
         localSeconds: (Played) -> Long = { it.seconds },
     ): WrappedSummary {
-        // Phone plays this year, one entry per video; a later open of the same video updates its day/hour.
-        val localById = LinkedHashMap<String, Played>()
-        local.filter { it.day >= 0 && LocalDate.ofEpochDay(it.day).year == year }.forEach { play ->
-            val old = localById[play.id]
-            localById[play.id] = if (old == null) play else play.copy(seconds = maxOf(old.seconds, play.seconds))
-        }
+        // Every play on this phone counts (a rewatch is another view); YouTube history is folded in
+        // once per video, replacing the local estimate with YouTube's watched percentage when present.
+        val localYear = local.filter { it.day >= 0 && LocalDate.ofEpochDay(it.day).year == year }
         val historyById = LinkedHashMap<String, Played>()
         history.filter { it.id.isNotBlank() }.forEach { h ->
             val old = historyById[h.id]
             historyById[h.id] = if (old == null) h else h.copy(seconds = maxOf(old.seconds, h.seconds))
         }
+        val localIds = localYear.mapTo(HashSet()) { it.id }
         val entries = ArrayList<Played>()
-        localById.forEach { (id, p) ->
-            // YouTube's percentage-watched beats a local estimate when the same video is in history.
-            entries += historyById[id]?.let { p.copy(seconds = it.seconds, avatar = it.avatar ?: p.avatar) }
+        localYear.forEach { p ->
+            entries += historyById[p.id]?.let { p.copy(seconds = it.seconds, avatar = it.avatar ?: p.avatar) }
                 ?: p.copy(seconds = localSeconds(p))
         }
-        historyById.forEach { (id, h) -> if (id !in localById) entries += h }
+        historyById.forEach { (id, h) -> if (id !in localIds) entries += h }
         val minutes = entries.sumOf { it.seconds } / 60
         val top = entries.filter { it.channel.isNotBlank() && it.seconds > 0 }
             .groupBy { it.channel }
@@ -307,8 +304,8 @@ object Wrapped {
             days = 0,
             top = top,
             topics = topicsOf(entries),
-            localPlays = localById.size,
-            youtubePlays = entries.size - localById.size,
+            localPlays = localYear.size,
+            youtubePlays = entries.size - localYear.size,
         )
     }
 
@@ -521,12 +518,14 @@ private fun WrappedLoading(year: Int) {
 @Composable
 private fun WrappedStory(year: Int, s: WrappedSummary, machine: List<YearSnapshot>, onDismiss: () -> Unit) {
     val empty = s.plays == 0
-    val slides = remember(empty) {
+    val hasMachine = machine.isNotEmpty()
+    val slides = remember(empty, hasMachine) {
         if (empty) listOf(RecapSlide.Cover, RecapSlide.Empty)
-        else listOf(
-            RecapSlide.Cover, RecapSlide.Minutes, RecapSlide.Videos, RecapSlide.Channels,
-            RecapSlide.Topics, RecapSlide.TimeMachine, RecapSlide.Outro,
-        )
+        else buildList {
+            addAll(listOf(RecapSlide.Cover, RecapSlide.Minutes, RecapSlide.Videos, RecapSlide.Channels, RecapSlide.Topics))
+            if (hasMachine) add(RecapSlide.TimeMachine)
+            add(RecapSlide.Outro)
+        }
     }
     val pager = rememberPagerState(pageCount = { slides.size })
     val progress = remember { Animatable(0f) }
@@ -762,16 +761,17 @@ private fun CoverSlide(year: Int, active: Boolean) {
 private fun MinutesSlide(s: WrappedSummary, active: Boolean) {
     val reduced = rememberReducedMotion()
     val progress = remember { Animatable(0f) }
-    LaunchedEffect(active, s.minutes) {
+    LaunchedEffect(active) {
         progress.snapTo(0f)
         if (!active) return@LaunchedEffect
         if (reduced) { progress.snapTo(1f); return@LaunchedEffect }
-        // 6 s total: five 1 s rises with four 250 ms mini-stops at 20/40/60/80 %.
+        // Exactly 6 s from 0 to 1: five 1 s rises with four 250 ms mini-stops at 20/40/60/80 %.
         val stops = listOf(0.2f, 0.4f, 0.6f, 0.8f, 1f)
         stops.forEachIndexed { i, stop ->
             progress.animateTo(stop, tween(1_000, easing = FastOutSlowInEasing))
             if (i < stops.lastIndex) delay(250)
         }
+        progress.snapTo(1f)
     }
     val shown = (s.minutes * progress.value).toLong()
     val fill = progress.value.coerceIn(0f, 1f)
@@ -996,10 +996,6 @@ private fun TimeMachineSlide(machine: List<YearSnapshot>, active: Boolean) {
             stringResource(R.string.recap_time_machine), color = RecapWhite, fontFamily = RoundedHeavy,
             fontWeight = FontWeight.Black, fontSize = 28.sp, lineHeight = 32.sp, letterSpacing = (-0.8).sp,
         )
-        Spacer(Modifier.height(6.dp))
-        Text(
-            stringResource(R.string.recap_time_machine_line), color = RecapMuted, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold,
-        )
         Spacer(Modifier.height(22.dp))
         if (machine.isEmpty()) {
             Text(stringResource(R.string.recap_time_machine_empty), color = RecapMuted, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
@@ -1149,16 +1145,18 @@ private fun EmptySlide(year: Int) {
 @Composable
 private fun CountUp(value: Long, fontSize: Int, color: Color, active: Boolean = true, durationMs: Int = 1_600) {
     val reduced = rememberReducedMotion()
-    val shown = remember { Animatable(0f) }
-    LaunchedEffect(active, value) {
-        shown.snapTo(0f)
+    val progress = remember { Animatable(0f) }
+    LaunchedEffect(active) {
+        progress.snapTo(0f)
         if (!active) return@LaunchedEffect
-        if (reduced) shown.snapTo(value.toFloat())
-        else shown.animateTo(value.toFloat(), tween(durationMs, easing = Motion.Emphasized))
+        if (reduced) progress.snapTo(1f)
+        else progress.animateTo(1f, tween(durationMs, easing = Motion.Emphasized))
+        progress.snapTo(1f)
     }
     Text(
-        shown.value.toLong().toString(), color = color, fontFamily = RoundedHeavy, fontWeight = FontWeight.Black,
-        fontSize = fontSize.sp, letterSpacing = (-3.5).sp, lineHeight = (fontSize * 0.92f).sp, maxLines = 1,
+        (value * progress.value).toLong().coerceIn(0L, value).toString(), color = color, fontFamily = RoundedHeavy,
+        fontWeight = FontWeight.Black, fontSize = fontSize.sp, letterSpacing = (-3.5).sp,
+        lineHeight = (fontSize * 0.92f).sp, maxLines = 1,
     )
 }
 
