@@ -10,6 +10,8 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.9.1
+
 ### Improved
 - **Time sheet**: tidier layout, a short field for a custom number of minutes and a visible Add button.
 
