@@ -21,7 +21,7 @@ object LocalPlaylists {
     private var prefs: SharedPreferences? = null
 
     @Immutable
-    data class Playlist(val id: String, val title: String, val videos: List<VideoItem>)
+    data class Playlist(val id: String, val title: String, val videos: List<VideoItem>, val remoteId: String? = null)
 
     var lists by mutableStateOf<List<Playlist>>(emptyList())
         private set
@@ -34,6 +34,14 @@ object LocalPlaylists {
     fun isLocal(id: String) = id.startsWith(ID_PREFIX)
 
     fun videos(id: String): List<VideoItem> = lists.firstOrNull { it.id == id }?.videos.orEmpty()
+
+    fun remoteId(id: String): String? = lists.firstOrNull { it.id == id }?.remoteId
+
+    fun setRemoteId(id: String, remoteId: String) {
+        if (GuestMode.active) return
+        lists = lists.map { if (it.id == id) it.copy(remoteId = remoteId) else it }
+        save()
+    }
 
     fun create(title: String, video: VideoItem?): String {
         if (GuestMode.active) return ""
@@ -100,7 +108,7 @@ object LocalPlaylists {
 internal fun localPlaylistsJson(lists: List<LocalPlaylists.Playlist>): String {
     val arr = JSONArray()
     lists.forEach { pl ->
-        arr.put(JSONObject().put("id", pl.id).put("title", pl.title).put("videos", homeCacheJson(pl.videos)))
+        arr.put(JSONObject().put("id", pl.id).put("title", pl.title).put("videos", homeCacheJson(pl.videos)).put("r", pl.remoteId ?: ""))
     }
     return arr.toString()
 }
@@ -125,7 +133,7 @@ internal fun localPlaylistsFromJson(text: String?): List<LocalPlaylists.Playlist
         val arr = JSONArray(text)
         List(arr.length()) { i ->
             val o = arr.getJSONObject(i)
-            LocalPlaylists.Playlist(o.getString("id"), o.optString("title"), homeCacheFromJson(o.optString("videos")))
+            LocalPlaylists.Playlist(o.getString("id"), o.optString("title"), homeCacheFromJson(o.optString("videos")), o.optString("r").ifBlank { null })
         }
     }.getOrDefault(emptyList())
 }

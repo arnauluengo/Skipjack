@@ -10,6 +10,11 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+### Improved
+- **2026 Recap**: Library's December banner opens a bold black-and-red story on YouTube's palette: cover, minutes, videos, active days, streak, hours, top channels with their photos (time per channel), most active day and month, and outro. It opens at once from the cached YouTube history, loads the rest behind, uses YouTube's watched percentage, stays in every language as "2026 Recap", ticks its top bar over 6 seconds, reveals Next at the end, and shares any slide as an image.
+- **Synced history and playlists**: Library refreshes the account's history and playlists when opened, watch-time pings carry the signed-in headers, and saves from the phone's playlists upload to YouTube the first time. Settings › Account shows the minutes Skipjack has saved by skipping segments.
+
+
 ## 1.9.3
 
 ### Improved

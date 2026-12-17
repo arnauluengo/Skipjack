@@ -517,6 +517,7 @@ fun removeFromPlaylist(scope: CoroutineScope, feed: FeedState, playlist: Playlis
     val job = scope.launch {
         kotlinx.coroutines.delay(UndoWindowMs)
         runCatching { InnerTube.setInPlaylist(playlist.id, video.id, add = false) }
+            .onSuccess { Account.contentChanged() }
             .onFailure {
                 AppLog.w("MyTube", "remove ${video.id} from ${playlist.id}", it)
                 feed.putBack(at, video)

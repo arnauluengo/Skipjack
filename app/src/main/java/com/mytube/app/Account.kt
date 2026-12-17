@@ -144,6 +144,11 @@ object Account {
     /** Bumped whenever the session changes (sign-in, sign-out, another account picked). */
     var revision by mutableIntStateOf(0)
         private set
+    /** Bumped after a write that changes YouTube playlists/history, so Library reloads its lists. */
+    var contentRevision by mutableIntStateOf(0)
+        private set
+
+    fun contentChanged() { contentRevision++ }
 
     private var store: SecureStore? = null
     private var accountsStore: SecureStore? = null
@@ -583,20 +588,24 @@ object InnerTube {
      * The signed-in account's YouTube watch history, newest first, read a page at a time. It keeps every
      * entry (not only the first of each video) and YouTube's watched percentage, for Wrapped.
      */
+    /** One page of the account's YouTube watch history and the continuation token for the next. */
+    suspend fun historyPage(continuation: String? = null): Pair<List<HistoryPlay>, String?> = withContext(Dispatchers.IO) {
+        val body = if (continuation != null) JSONObject().put("continuation", continuation) else JSONObject().put("browseId", "FEhistory")
+        parseHistoryPage(post("browse", body))
+    }
+
     // shortcut: the latest 24 pages (about 480 entries); raise if a year's total needs older history.
-    suspend fun historyPlays(maxPages: Int = 24): List<HistoryPlay> = withContext(Dispatchers.IO) {
+    suspend fun historyPlays(maxPages: Int = 24): List<HistoryPlay> {
         val out = ArrayList<HistoryPlay>()
         var next: String? = null
         var pages = 0
         do {
-            val body = if (next != null) JSONObject().put("continuation", next) else JSONObject().put("browseId", "FEhistory")
-            val root = post("browse", body)
-            val (page, token) = parseHistoryPage(root)
+            val (page, token) = historyPage(next)
             out += page
             next = token
             pages++
         } while (next != null && pages < maxPages)
-        out
+        return out
     }
 
     /**
@@ -1010,10 +1019,18 @@ object InnerTube {
     }
 
     private fun ping(base: String, query: String) {
+        val auth = Account.authorization()
         val request = Request.Builder().url(base + (if ('?' in base) "&" else "?") + query)
             .header("User-Agent", Net.USER_AGENT)
             .header("Cookie", Account.cookieHeader())
+            .apply { if (auth != null) header("Authorization", auth) }
+            .header("Origin", Account.ORIGIN)
+            .header("X-Origin", Account.ORIGIN)
             .header("Referer", Account.ORIGIN + "/")
+            .header("X-Goog-AuthUser", "0")
+            .header("X-Youtube-Client-Name", "1")
+            .header("X-Youtube-Client-Version", Account.clientVersion())
+            .apply { Account.visitorData()?.let { header("X-Goog-Visitor-Id", it) } }
             .build()
         Net.client.newCall(request).execute().use { r ->
             Account.absorbSetCookies(r.headers("Set-Cookie"))

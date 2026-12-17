@@ -153,4 +153,6 @@
     <string name="guest_line">Oculta histórico, subscrições e momentos guardados; esta sessão não é gravada.</string>
     <string name="guest_unlock_title">Desativar o modo convidado?</string>
     <string name="guest_unlock_line">Confirme o bloqueio de tela para ver seu histórico e suas listas salvas de novo.</string>
+    <string name="settings_saved_title">Economizado com Skipjack</string>
+    <string name="settings_saved_line">Pulando patrocinadores e promos</string>
 </resources>

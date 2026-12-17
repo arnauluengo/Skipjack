@@ -152,4 +152,6 @@
     <string name="guest_line">Geçmişi, abonelikleri ve kaydedilen anları gizler; bu oturum kaydedilmez.</string>
     <string name="guest_unlock_title">Misafir modu kapatılsın mı?</string>
     <string name="guest_unlock_line">Geçmişinizi ve kayıtlı listelerinizi yeniden görmek için ekran kilidini doğrulayın.</string>
+    <string name="settings_saved_title">Skipjack ile kazanılan</string>
+    <string name="settings_saved_line">Sponsorlar ve tanıtımlar atlanarak</string>
 </resources>

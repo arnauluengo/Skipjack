@@ -254,4 +254,31 @@
     <string name="wrapped_next">Suivant</string>
     <string name="wrapped_from_youtube">Avec ton historique YouTube</string>
     <string name="wrapped_local_only">Seulement ce que tu as regardé sur ce téléphone</string>
+    <string name="recap_title">%1$s Recap</string>
+    <string name="recap_ready">Ton année est prête</string>
+    <string name="recap_share">Partager l\'image</string>
+    <string name="recap_active_times">Tes moments les plus actifs</string>
+    <string name="recap_most_active_day">Jour le plus actif</string>
+    <string name="recap_most_active_month">Mois le plus actif</string>
+    <string name="recap_no_dates">Aucune date enregistrée sur ce téléphone pour le moment.</string>
+    <string name="recap_time_hm">%1$sh %2$sm</string>
+    <string name="recap_time_h">%1$sh</string>
+    <string name="recap_time_m">%1$sm</string>
+    <string name="recap_time_under_min">&lt;1m</string>
+    <plurals name="recap_minute_count">
+        <item quantity="one">minute regardée</item>
+        <item quantity="other">minutes regardées</item>
+    </plurals>
+    <plurals name="recap_video_count">
+        <item quantity="one">vidéo regardée</item>
+        <item quantity="other">vidéos regardées</item>
+    </plurals>
+    <plurals name="recap_active_days">
+        <item quantity="one">jour actif</item>
+        <item quantity="other">jours actifs</item>
+    </plurals>
+    <plurals name="recap_streak_days">
+        <item quantity="one">jour d\'affilée</item>
+        <item quantity="other">jours d\'affilée</item>
+    </plurals>
 </resources>

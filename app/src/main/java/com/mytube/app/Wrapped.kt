@@ -1,9 +1,17 @@
 package com.mytube.app
 
 import android.content.Context
+import android.content.Intent
 import android.content.SharedPreferences
+import android.graphics.Bitmap
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -11,7 +19,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -30,22 +38,39 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.layer.GraphicsLayer
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -54,12 +79,22 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import kotlinx.coroutines.delay
+import androidx.core.content.FileProvider
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
+import java.io.FileOutputStream
+import java.text.DateFormat
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.Month
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.time.format.TextStyle
+import java.util.Date
 
 /** A video played on this phone, logged when it opens (not when it finishes). */
 data class Played(
@@ -69,29 +104,41 @@ data class Played(
     val avatar: String? = null,
 )
 
+data class TopChannel(val name: String, val seconds: Long, val avatar: String?)
+
+data class DayStat(val day: Long, val seconds: Long)
+
+data class MonthStat(val month: Int, val seconds: Long)
+
 data class WrappedSummary(
-    val plays: Int, val minutes: Long, val days: Int, val top: List<Pair<String, Long>>,
-    /** Seconds watched in each hour of the day, 0–23 (this phone only). */
+    val plays: Int, val minutes: Long, val days: Int, val top: List<TopChannel>,
+    /** Seconds watched in each hour of the day, 0–23 (from plays on this phone). */
     val hours: List<Long> = List(24) { 0L },
     /** Longest run of consecutive active days on this phone. */
     val streak: Int = 0,
-    val topVideo: Played? = null,
+    val topDay: DayStat? = null,
+    val topMonth: MonthStat? = null,
     val localPlays: Int = 0,
     val youtubePlays: Int = 0,
 )
 
 /**
- * Private watching stats. Local plays are kept on the phone; when signed in the Wrapped story also
- * folds in the account's YouTube watch history on the fly (nothing from that is stored here).
+ * Private watching stats. Local plays are kept on the phone; when signed in the Recap also folds in the
+ * account's YouTube watch history, whose latest fetch is cached on disk so the screen opens at once.
  */
 object Wrapped {
     private const val MAX = 1_500
     private var prefs: SharedPreferences? = null
     var plays by mutableStateOf(emptyList<Played>())
         private set
+    private var channelAvatars = mutableMapOf<String, String>()
 
     fun init(context: Context) {
         val p = context.getSharedPreferences("wrapped", Context.MODE_PRIVATE).also { prefs = it }
+        runCatching {
+            val avatars = p.getString("avatars", null)?.let(::JSONObject)
+            if (avatars != null) avatars.keys().forEach { key -> avatars.optString(key).takeIf { it.isNotBlank() }?.let { channelAvatars[key] = it } }
+        }
         plays = runCatching {
             val a = JSONArray(p.getString("plays", "[]") ?: "[]")
             List(a.length()) { i ->
@@ -104,12 +151,13 @@ object Wrapped {
         }.getOrDefault(emptyList())
     }
 
-    fun add(video: VideoItem) {
-        if (GuestMode.active) return
-        val now = LocalDateTime.now()
-        plays = (plays + Played(
-            video.id, video.title, video.channel, video.durationSec, now.toLocalDate().toEpochDay(), now.hour, video.avatar,
-        )).takeLast(MAX)
+    private fun persistAvatars() {
+        val avatars = JSONObject()
+        channelAvatars.forEach { (k, v) -> avatars.put(k, v) }
+        prefs?.edit()?.putString("avatars", avatars.toString())?.apply()
+    }
+
+    private fun persist() {
         val a = JSONArray()
         plays.forEach {
             a.put(
@@ -117,27 +165,81 @@ object Wrapped {
                     .put("d", it.day).put("h", it.hour).put("a", it.avatar ?: ""),
             )
         }
-        prefs?.edit()?.putString("plays", a.toString())?.apply()
+        val avatars = JSONObject()
+        channelAvatars.forEach { (k, v) -> avatars.put(k, v) }
+        prefs?.edit()?.putString("plays", a.toString())?.putString("avatars", avatars.toString())?.apply()
     }
 
-    /** Dec 1–31: the yearly Wrapped is on offer. */
+    fun add(video: VideoItem) {
+        if (GuestMode.active) return
+        val now = LocalDateTime.now()
+        if (video.channel.isNotBlank() && !video.avatar.isNullOrBlank()) channelAvatars[video.channel] = video.avatar
+        plays = (plays + Played(
+            video.id, video.title, video.channel, video.durationSec, now.toLocalDate().toEpochDay(), now.hour,
+            video.avatar ?: channelAvatars[video.channel],
+        )).takeLast(MAX)
+        persist()
+    }
+
+    /** The player's details carry the channel's photo after the play is logged; keep it for the ranking. */
+    fun rememberAvatar(channel: String, avatar: String?) {
+        if (GuestMode.active || channel.isBlank() || avatar.isNullOrBlank() || channelAvatars[channel] == avatar) return
+        channelAvatars[channel] = avatar
+        var changed = false
+        plays = plays.map {
+            if (it.channel == channel && it.avatar != avatar) { changed = true; it.copy(avatar = avatar) } else it
+        }
+        if (changed) persist() else persistAvatars()
+    }
+
+    /** Dec 1–31: the yearly Recap is on offer. */
     fun recapAvailable(now: LocalDate = LocalDate.now()) = now.monthValue == 12
 
     fun recapYear(now: LocalDate = LocalDate.now()): Int? = if (recapAvailable(now)) now.year else null
 
-    fun recap(year: Int = LocalDate.now().year, history: List<HistoryPlay> = emptyList()) =
-        recap(plays, year, historyPlayed(history))
+    fun recap(year: Int = LocalDate.now().year, history: List<Played> = emptyList()) =
+        recap(plays, year, history)
+
+    /** Last YouTube history kept for [accountId], so the next open is instant while it refreshes behind. */
+    fun cachedHistory(accountId: String?): List<Played> {
+        if (accountId.isNullOrBlank()) return emptyList()
+        return runCatching {
+            val root = JSONObject(prefs?.getString("history_$accountId", null) ?: return emptyList())
+            val a = root.optJSONArray("items") ?: return emptyList()
+            List(a.length()) { i ->
+                val o = a.getJSONObject(i)
+                Played(
+                    o.getString("i"), o.optString("t"), o.optString("c"), o.getLong("s"), -1, -1,
+                    o.optString("a").ifBlank { null },
+                )
+            }
+        }.getOrDefault(emptyList())
+    }
+
+    fun cacheHistory(accountId: String?, list: List<Played>) {
+        if (accountId.isNullOrBlank() || list.isEmpty()) return
+        val a = JSONArray()
+        list.forEach {
+            a.put(
+                JSONObject().put("i", it.id).put("t", it.title).put("c", it.channel)
+                    .put("s", it.seconds).put("a", it.avatar ?: ""),
+            )
+        }
+        prefs?.edit()?.putString("history_$accountId", JSONObject().put("at", System.currentTimeMillis()).put("items", a).toString())?.apply()
+    }
 
     internal fun recap(local: List<Played>, year: Int, history: List<Played> = emptyList()): WrappedSummary {
-        val localYear = local.filter { LocalDate.ofEpochDay(it.day).year == year }
+        val localYear = local.filter { it.day >= 0 && LocalDate.ofEpochDay(it.day).year == year }
         val seen = localYear.mapTo(HashSet()) { it.id }
         val extra = history.filter { it.id.isNotBlank() && seen.add(it.id) }
         val all = localYear + extra
         val minutes = all.sumOf { it.seconds } / 60
-        val top = all.filter { it.channel.isNotBlank() }
+        val top = all.filter { it.channel.isNotBlank() && it.seconds > 0 }
             .groupBy { it.channel }
-            .map { (channel, plays) -> channel to plays.sumOf { it.seconds } }
-            .sortedByDescending { it.second }
+            .map { (channel, plays) ->
+                TopChannel(channel, plays.sumOf { it.seconds }, plays.firstNotNullOfOrNull { it.avatar } ?: channelAvatars[channel])
+            }
+            .sortedByDescending { it.seconds }
             .take(5)
         val hours = LongArray(24)
         localYear.forEach { if (it.hour in 0..23) hours[it.hour] += it.seconds }
@@ -148,6 +250,12 @@ object Wrapped {
             run = if (i > 0 && day == days[i - 1] + 1) run + 1 else 1
             if (run > streak) streak = run
         }
+        val dayStats = localYear.groupBy { it.day }
+            .map { (day, plays) -> DayStat(day, plays.sumOf { it.seconds }) }
+            .maxByOrNull { it.seconds }
+        val monthStats = localYear.groupBy { LocalDate.ofEpochDay(it.day).monthValue }
+            .map { (month, plays) -> MonthStat(month, plays.sumOf { it.seconds }) }
+            .maxByOrNull { it.seconds }
         return WrappedSummary(
             plays = all.size,
             minutes = minutes,
@@ -155,7 +263,8 @@ object Wrapped {
             top = top,
             hours = hours.toList(),
             streak = streak,
-            topVideo = all.maxByOrNull { it.seconds },
+            topDay = dayStats,
+            topMonth = monthStats,
             localPlays = localYear.size,
             youtubePlays = extra.size,
         )
@@ -164,7 +273,10 @@ object Wrapped {
     internal fun historyPlayed(list: List<HistoryPlay>): List<Played> = list.mapNotNull { hp ->
         val v = hp.item
         if (v.id.isBlank()) return@mapNotNull null
-        Played(v.id, v.title, v.channel, watchedSeconds(v.durationSec, hp.percent), -1, -1, v.avatar)
+        Played(
+            v.id, v.title, v.channel, watchedSeconds(v.durationSec, hp.percent), -1, -1,
+            v.avatar ?: channelAvatars[v.channel],
+        )
     }
 
     internal fun watchedSeconds(duration: Long, percent: Int?): Long =
@@ -173,175 +285,321 @@ object Wrapped {
         else duration
 }
 
-// Wrapped's own editorial palette: Skipjack red, ink and cream, so it reads the same on any theme.
-private val WrappedRed = Color(0xFFD7261E)
-private val WrappedRedDark = Color(0xFFB51B14)
-private val WrappedInk = Color(0xFF121010)
-private val WrappedCream = Color(0xFFF7F1E8)
-private val WrappedCoral = Color(0xFFFF6A5E)
+// Recap's palette: YouTube's black, white and red, the same on any theme.
+private val RecapBlack = Color(0xFF0F0F0F)
+private val RecapSurface = Color(0xFF1F1F1F)
+private val RecapRed = Color(0xFFFF0000)
+private val RecapDarkRed = Color(0xFFB80000)
+private val RecapWhite = Color(0xFFFFFFFF)
+private val RecapMuted = Color(0xFFAAAAAA)
 
-/** December's Library banner: a big, bold doorway into the yearly Wrapped. */
+private enum class RecapSlide { Cover, Minutes, Videos, Days, Streak, Hours, Channels, ActiveTimes, Outro, Empty }
+
+private const val BarDurationMs = 6_000
+
+/** December's Library banner: a bold black-and-red doorway into the yearly {year} Recap. */
 @Composable
 fun WrappedBanner(year: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(
         modifier
             .fillMaxWidth()
-            .height(148.dp)
+            .height(136.dp)
             .pressable(pressedScale = 0.98f, onClick = onClick)
-            .clip(RoundedCornerShape(28.dp))
-            .background(WrappedRed),
+            .clip(RoundedCornerShape(26.dp))
+            .background(RecapBlack),
     ) {
         Canvas(Modifier.fillMaxSize()) {
-            drawCircle(WrappedRedDark, radius = size.height * 0.95f, center = Offset(size.width * 0.98f, size.height * 0.05f))
-            drawCircle(WrappedRedDark.copy(alpha = 0.55f), radius = size.height * 0.55f, center = Offset(size.width * 0.76f, size.height * 1.02f))
-            drawCircle(WrappedCream.copy(alpha = 0.10f), radius = size.height * 0.38f, center = Offset(size.width * 0.60f, size.height * 0.15f))
+            drawCircle(RecapDarkRed.copy(alpha = 0.55f), radius = size.height * 0.9f, center = Offset(size.width * 0.98f, size.height * 0.08f))
+            drawCircle(RecapRed.copy(alpha = 0.22f), radius = size.height * 0.68f, center = Offset(size.width * 0.72f, size.height * 0.95f))
         }
-        Row(Modifier.fillMaxSize().padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.size(width = 58.dp, height = 42.dp).clip(RoundedCornerShape(11.dp)).background(RecapRed),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(Icons.Rounded.PlayArrow, null, tint = RecapWhite, modifier = Modifier.size(26.dp))
+            }
+            Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    stringResource(R.string.wrapped_word), color = WrappedCream, fontFamily = RoundedHeavy,
-                    fontWeight = FontWeight.Black, fontSize = 34.sp, letterSpacing = (-1.2).sp,
+                    stringResource(R.string.recap_title, year.toString()), color = RecapWhite, fontFamily = RoundedHeavy,
+                    fontWeight = FontWeight.Black, fontSize = 24.sp, letterSpacing = (-0.8).sp, maxLines = 1,
                 )
-                Text(year.toString(), color = WrappedCream.copy(alpha = 0.82f), fontWeight = FontWeight.ExtraBold, fontSize = 17.sp)
-                Spacer(Modifier.height(4.dp))
+                Spacer(Modifier.height(2.dp))
                 Text(
-                    stringResource(R.string.wrapped_banner_line), color = WrappedCream.copy(alpha = 0.9f),
-                    fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    stringResource(R.string.wrapped_banner_line), color = RecapMuted, fontSize = 12.5.sp,
+                    fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
             }
-            Box(Modifier.size(44.dp).clip(CircleShape).background(WrappedCream), contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.ChevronRight, null, tint = WrappedRed, modifier = Modifier.size(24.dp))
+            Box(Modifier.size(36.dp).clip(CircleShape).background(RecapRed), contentAlignment = Alignment.Center) {
+                Icon(Icons.Rounded.ChevronRight, null, tint = RecapWhite, modifier = Modifier.size(22.dp))
             }
         }
     }
 }
 
-private enum class StorySlide { Cover, Minutes, Stats, Hours, Channels, TopVideo, Outro, Empty }
-
-/** Full-screen Spotify-style story: one bold card per page, swipe or let it move on by itself. */
+/** Full-screen story: one bold slide per page, swipe or tap Next; everything can be shared as an image. */
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun WrappedScreen(year: Int, onDismiss: () -> Unit) {
-    var history by remember { mutableStateOf(emptyList<HistoryPlay>()) }
-    var loading by remember { mutableStateOf(Account.signedIn && !GuestMode.active) }
-    var fetched by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        if (!loading) return@LaunchedEffect
-        runCatching { InnerTube.historyPlays() }
-            .onSuccess { history = it; fetched = true }
-        loading = false
+    val signedIn = Account.signedIn && !GuestMode.active
+    val accountId = Account.activeId
+    var history by remember(signedIn, accountId) {
+        mutableStateOf(if (signedIn) Wrapped.cachedHistory(accountId) else emptyList())
     }
+    var loading by remember(signedIn, accountId) {
+        mutableStateOf(signedIn && history.isEmpty() && Wrapped.plays.none { LocalDate.ofEpochDay(it.day).year == year })
+    }
+    var refreshing by remember(signedIn, accountId) { mutableStateOf(signedIn) }
+    LaunchedEffect(signedIn, accountId) {
+        if (!signedIn) {
+            refreshing = false
+            loading = false
+            return@LaunchedEffect
+        }
+        refreshing = true
+        var next: String? = null
+        var pages = 0
+        var collected = ArrayList<Played>()
+        var first = true
+        while (pages < 24) {
+            val result = runCatching { InnerTube.historyPage(next) }.getOrNull()
+            if (result == null) {
+                if (pages == 0) loading = false
+                break
+            }
+            val (page, token) = result
+            if (first) {
+                first = false
+                if (page.isNotEmpty()) {
+                    history = emptyList()
+                    collected = ArrayList()
+                }
+            }
+            if (page.isNotEmpty()) {
+                val converted = Wrapped.historyPlayed(page)
+                collected += converted
+                history = history + converted
+                Wrapped.cacheHistory(accountId, collected)
+            }
+            loading = false
+            pages++
+            next = token
+            if (next == null) break
+        }
+        refreshing = false
+    }
+    val local = Wrapped.plays
+    val summary = remember(local, history) { Wrapped.recap(year, history) }
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     ) {
-        Box(Modifier.fillMaxSize().background(WrappedInk)) {
-            if (loading) WrappedLoading(year)
-            else WrappedStory(year, Wrapped.recap(year, history), fetched, onDismiss)
+        Box(Modifier.fillMaxSize().background(RecapBlack)) {
+            if (loading && summary.plays == 0) WrappedLoading(year)
+            else WrappedStory(year, summary, onDismiss)
         }
     }
 }
 
 @Composable
 private fun WrappedLoading(year: Int) {
-    Box(
-        Modifier.fillMaxSize().background(WrappedInk).systemBarsPadding().padding(28.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                stringResource(R.string.wrapped_word), color = WrappedCream, fontFamily = RoundedHeavy,
-                fontWeight = FontWeight.Black, fontSize = 32.sp, letterSpacing = (-1).sp,
-            )
-            Text(year.toString(), color = WrappedCoral, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
-            Spacer(Modifier.height(28.dp))
-            CircularProgressIndicator(color = WrappedCoral, strokeWidth = 4.dp, modifier = Modifier.size(34.dp))
-            Spacer(Modifier.height(18.dp))
-            Text(
-                stringResource(R.string.wrapped_loading), color = WrappedCream.copy(alpha = 0.8f),
-                fontSize = 14.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
-            )
-        }
-    }
-}
-
-@Composable
-private fun WrappedStory(year: Int, s: WrappedSummary, historyFetched: Boolean, onDismiss: () -> Unit) {
-    val slides = remember(s) {
-        buildList {
-            add(StorySlide.Cover)
-            if (s.plays == 0) add(StorySlide.Empty)
-            else {
-                add(StorySlide.Minutes)
-                add(StorySlide.Stats)
-                if (s.hours.any { it > 0 }) add(StorySlide.Hours)
-                if (s.top.isNotEmpty()) add(StorySlide.Channels)
-                if (s.topVideo != null) add(StorySlide.TopVideo)
-                add(StorySlide.Outro)
-            }
-        }
-    }
-    val pager = rememberPagerState(pageCount = { slides.size })
     val reduced = rememberReducedMotion()
-    val scope = rememberCoroutineScope()
-    LaunchedEffect(pager.currentPage, slides.size) {
-        if (reduced || pager.currentPage == slides.lastIndex) return@LaunchedEffect
-        delay(6_500)
-        if (pager.currentPage < slides.lastIndex) pager.animateScrollToPage(pager.currentPage + 1)
+    val pulse = if (reduced) 1f else {
+        val transition = androidx.compose.animation.core.rememberInfiniteTransition(label = "recapLoading")
+        val value by transition.animateFloat(
+            0.86f, 1.06f,
+            androidx.compose.animation.core.infiniteRepeatable(
+                androidx.compose.animation.core.tween(1_100, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+                androidx.compose.animation.core.RepeatMode.Reverse,
+            ),
+            label = "recapPulse",
+        )
+        value
     }
-    Box(Modifier.fillMaxSize()) {
-        HorizontalPager(state = pager, modifier = Modifier.fillMaxSize()) { page ->
-            val active = pager.currentPage == page
-            val alpha by animateFloatAsState(if (active) 1f else 0.3f, tween(if (reduced) 0 else 320), label = "wrappedPage")
-            val content: @Composable () -> Unit = {
-                when (slides[page]) {
-                    StorySlide.Cover -> CoverSlide(year, s, historyFetched)
-                    StorySlide.Minutes -> MinutesSlide(s)
-                    StorySlide.Stats -> StatsSlide(s)
-                    StorySlide.Hours -> HoursSlide(s)
-                    StorySlide.Channels -> ChannelsSlide(s)
-                    StorySlide.TopVideo -> TopVideoSlide(s)
-                    StorySlide.Outro -> OutroSlide(year, s, historyFetched)
-                    StorySlide.Empty -> EmptySlide(year)
-                }
-            }
-            Box(Modifier.fillMaxSize().alpha(alpha)) { content() }
+    Box(Modifier.fillMaxSize().background(RecapBlack), contentAlignment = Alignment.Center) {
+        Canvas(Modifier.fillMaxSize()) {
+            drawCircle(RecapDarkRed.copy(alpha = 0.5f), radius = size.width * 0.65f, center = Offset(size.width * 0.95f, size.height * 0.1f))
+            drawCircle(RecapRed.copy(alpha = 0.18f), radius = size.width * 0.42f, center = Offset(size.width * 0.05f, size.height * 0.85f))
         }
-        WrappedTopBar(slides.size, pager.currentPage, onDismiss, Modifier.align(Alignment.TopCenter))
-        if (!reduced && pager.currentPage < slides.lastIndex) {
-            Row(
-                Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end = 20.dp, bottom = 18.dp)
-                    .clip(CircleShape).background(WrappedCream.copy(alpha = 0.14f))
-                    .pressable { scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } }
-                    .padding(start = 14.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(stringResource(R.string.wrapped_next), color = WrappedCream, fontSize = 12.5.sp, fontWeight = FontWeight.ExtraBold)
-                Icon(Icons.Rounded.ChevronRight, null, tint = WrappedCream, modifier = Modifier.size(18.dp))
-            }
-        }
-    }
-}
-
-@Composable
-private fun WrappedTopBar(count: Int, current: Int, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier.fillMaxWidth().statusBarsPadding().padding(start = 16.dp, end = 12.dp, top = 10.dp)) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            repeat(count) { i ->
-                Box(Modifier.weight(1f).height(3.dp).clip(CircleShape).background(WrappedCream.copy(alpha = 0.28f))) {
-                    if (i <= current) Box(Modifier.fillMaxWidth().height(3.dp).clip(CircleShape).background(WrappedCream))
-                }
-            }
-        }
-        Row(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.End) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 28.dp)) {
             Box(
-                Modifier.size(38.dp).clip(CircleShape).background(WrappedCream.copy(alpha = 0.16f))
-                    .pressable { onDismiss() },
+                Modifier.size(width = 92.dp, height = 64.dp).alpha(pulse.coerceAtMost(1f))
+                    .clip(RoundedCornerShape(18.dp)).background(RecapRed),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Rounded.Close, stringResource(R.string.ui_close), tint = WrappedCream, modifier = Modifier.size(20.dp))
+                Icon(Icons.Rounded.PlayArrow, null, tint = RecapWhite, modifier = Modifier.size(40.dp))
+            }
+            Spacer(Modifier.height(26.dp))
+            Text(
+                stringResource(R.string.recap_title, year.toString()), color = RecapWhite, fontFamily = RoundedHeavy,
+                fontWeight = FontWeight.Black, fontSize = 32.sp, letterSpacing = (-1).sp, maxLines = 1,
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                stringResource(R.string.wrapped_loading), color = RecapMuted, fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(26.dp))
+            CircularProgressIndicator(color = RecapRed, strokeWidth = 4.dp, modifier = Modifier.size(30.dp))
+        }
+    }
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun WrappedStory(year: Int, s: WrappedSummary, onDismiss: () -> Unit) {
+    val empty = s.plays == 0
+    val slides = remember(empty) {
+        if (empty) listOf(RecapSlide.Cover, RecapSlide.Empty)
+        else listOf(
+            RecapSlide.Cover, RecapSlide.Minutes, RecapSlide.Videos, RecapSlide.Days,
+            RecapSlide.Streak, RecapSlide.Hours, RecapSlide.Channels, RecapSlide.ActiveTimes, RecapSlide.Outro,
+        )
+    }
+    val pager = rememberPagerState(pageCount = { slides.size })
+    val progress = remember { Animatable(0f) }
+    val reduced = rememberReducedMotion()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val layers = remember { mutableStateMapOf<Int, GraphicsLayer>() }
+    var sharing by remember { mutableStateOf(false) }
+    LaunchedEffect(pager.currentPage, slides.size) {
+        progress.snapTo(0f)
+        if (reduced) progress.snapTo(1f)
+        else progress.animateTo(1f, tween(BarDurationMs, easing = LinearEasing))
+    }
+    val nextVisible by remember { derivedStateOf { progress.value >= 1f } }
+    Box(Modifier.fillMaxSize().background(RecapBlack)) {
+        HorizontalPager(state = pager, modifier = Modifier.fillMaxSize()) { page ->
+            val layer = rememberGraphicsLayer()
+            SideEffect { layers[page] = layer }
+            val active = pager.currentPage == page
+            val alpha by animateFloatAsState(if (active) 1f else 0.22f, tween(if (reduced) 0 else 280), label = "recapPage")
+            Box(
+                Modifier.fillMaxSize().alpha(alpha)
+                    .drawWithContent {
+                        layer.record { this@drawWithContent.drawContent() }
+                        drawLayer(layer)
+                    },
+            ) {
+                when (slides[page]) {
+                    RecapSlide.Cover -> CoverSlide(year, s)
+                    RecapSlide.Minutes -> MinutesSlide(s)
+                    RecapSlide.Videos -> CountSlide(s.plays.toLong(), pluralStringResource(R.plurals.recap_video_count, s.plays), RecapBlack, RecapRed)
+                    RecapSlide.Days -> CountSlide(s.days.toLong(), pluralStringResource(R.plurals.recap_active_days, s.days), RecapRed, RecapWhite)
+                    RecapSlide.Streak -> StreakSlide(s)
+                    RecapSlide.Hours -> HoursSlide(s)
+                    RecapSlide.Channels -> ChannelsSlide(s)
+                    RecapSlide.ActiveTimes -> ActiveTimesSlide(s)
+                    RecapSlide.Outro -> OutroSlide(year)
+                    RecapSlide.Empty -> EmptySlide(year)
+                }
+            }
+        }
+        RecapTopBar(
+            count = slides.size,
+            current = pager.currentPage,
+            progress = { progress.value },
+            onDismiss = onDismiss,
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
+        if (slides[pager.currentPage] != RecapSlide.Empty) {
+            Box(Modifier.align(Alignment.BottomStart).navigationBarsPadding().padding(start = 20.dp, bottom = 18.dp)) {
+                SharePill(sharing) {
+                    val layer = layers[pager.currentPage] ?: return@SharePill
+                    if (sharing) return@SharePill
+                    sharing = true
+                    scope.launch {
+                        runCatching { layer.toImageBitmap() }
+                            .onSuccess { shareRecapImage(context, it, year) }
+                        sharing = false
+                    }
+                }
+            }
+        }
+        AnimatedVisibility(
+            visible = nextVisible && pager.currentPage < slides.lastIndex && slides[pager.currentPage] != RecapSlide.Empty,
+            modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(end = 20.dp, bottom = 18.dp),
+            enter = fadeIn(tween(if (reduced) 0 else 260)),
+            exit = fadeOut(tween(if (reduced) 0 else 160)),
+        ) {
+            Row(
+                Modifier.clip(RoundedCornerShape(50)).background(RecapWhite)
+                    .pressable { scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } }
+                    .padding(start = 16.dp, end = 10.dp, top = 10.dp, bottom = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(R.string.wrapped_next), color = RecapBlack,
+                    fontSize = 13.sp, fontWeight = FontWeight.ExtraBold,
+                )
+                Icon(Icons.Rounded.ChevronRight, null, tint = RecapBlack, modifier = Modifier.size(20.dp))
             }
         }
     }
+}
+
+@Composable
+private fun RecapTopBar(count: Int, current: Int, progress: () -> Float, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
+    val p = progress().coerceIn(0f, 1f)
+    Row(
+        modifier.fillMaxWidth().statusBarsPadding().padding(start = 14.dp, end = 12.dp, top = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            repeat(count) { i ->
+                val fill = when {
+                    i < current -> 1f
+                    i == current -> p
+                    else -> 0f
+                }
+                Box(
+                    Modifier.weight(1f).height(3.dp).clip(CircleShape).background(RecapWhite.copy(alpha = 0.28f)),
+                ) {
+                    if (fill > 0f) Box(Modifier.fillMaxWidth(fill).fillMaxHeight().clip(CircleShape).background(RecapWhite))
+                }
+            }
+        }
+        Spacer(Modifier.width(10.dp))
+        Box(
+            Modifier.size(36.dp).clip(CircleShape).background(RecapWhite.copy(alpha = 0.16f))
+                .pressable { onDismiss() },
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(Icons.Rounded.Close, stringResource(R.string.ui_close), tint = RecapWhite, modifier = Modifier.size(19.dp))
+        }
+    }
+}
+
+@Composable
+private fun SharePill(busy: Boolean, onClick: () -> Unit) {
+    Row(
+        Modifier.clip(RoundedCornerShape(50)).background(RecapWhite.copy(alpha = 0.16f))
+            .pressable(enabled = !busy, onClick = onClick)
+            .padding(start = 12.dp, end = 14.dp, top = 10.dp, bottom = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Rounded.Share, null, tint = RecapWhite, modifier = Modifier.size(17.dp))
+        Spacer(Modifier.width(7.dp))
+        Text(
+            stringResource(R.string.recap_share), color = RecapWhite,
+            fontSize = 12.5.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1,
+        )
+    }
+}
+
+private suspend fun shareRecapImage(context: Context, bitmap: ImageBitmap, year: Int) {
+    val dir = File(context.cacheDir, "recap").apply { mkdirs() }
+    val file = File(dir, "Recap-$year.png")
+    withContext(Dispatchers.IO) {
+        FileOutputStream(file).use { out -> bitmap.asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, out) }
+    }
+    val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+    val send = Intent(Intent.ACTION_SEND).setType("image/png")
+        .putExtra(Intent.EXTRA_STREAM, uri)
+        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    context.startActivity(Intent.createChooser(send, null))
 }
 
 @Composable
@@ -353,7 +611,7 @@ private fun SlideFrame(
     Box(Modifier.fillMaxSize().background(background)) {
         decor()
         Box(
-            Modifier.fillMaxSize().systemBarsPadding().padding(start = 24.dp, end = 24.dp, top = 86.dp, bottom = 62.dp),
+            Modifier.fillMaxSize().systemBarsPadding().padding(start = 24.dp, end = 24.dp, top = 78.dp, bottom = 76.dp),
             contentAlignment = Alignment.Center,
         ) {
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) { content() }
@@ -362,143 +620,168 @@ private fun SlideFrame(
 }
 
 @Composable
-private fun CoverSlide(year: Int, s: WrappedSummary, historyFetched: Boolean) {
-    SlideFrame(WrappedRed, decor = {
-        Canvas(Modifier.fillMaxSize()) {
-            drawCircle(WrappedRedDark, radius = size.width * 0.72f, center = Offset(size.width * 1.02f, size.height * 0.18f))
-            drawCircle(WrappedRedDark.copy(alpha = 0.55f), radius = size.width * 0.46f, center = Offset(size.width * 0.08f, size.height * 0.95f))
-            drawCircle(WrappedCream.copy(alpha = 0.08f), radius = size.width * 0.28f, center = Offset(size.width * 0.70f, size.height * 0.72f))
-        }
-    }) {
-            Text(
-                stringResource(R.string.wrapped_word).uppercase(), color = WrappedCream.copy(alpha = 0.75f),
-                fontWeight = FontWeight.Black, fontSize = 14.sp, letterSpacing = 3.5.sp,
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                year.toString(), color = WrappedCream, fontFamily = RoundedHeavy, fontWeight = FontWeight.Black,
-                fontSize = 104.sp, letterSpacing = (-5).sp, lineHeight = 100.sp,
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                stringResource(R.string.wrapped_cover_line), color = WrappedCream, fontFamily = RoundedHeavy,
-                fontWeight = FontWeight.ExtraBold, fontSize = 25.sp, lineHeight = 30.sp, letterSpacing = (-0.6).sp,
-            )
-            Spacer(Modifier.height(22.dp))
-            SourcePill(historyFetched, s.youtubePlays)
+private fun RedCircles(decor: @Composable () -> Unit = {}) {
+    Canvas(Modifier.fillMaxSize()) {
+        drawCircle(RecapDarkRed.copy(alpha = 0.75f), radius = size.width * 0.66f, center = Offset(size.width * 0.98f, size.height * 0.16f))
+        drawCircle(RecapDarkRed.copy(alpha = 0.42f), radius = size.width * 0.4f, center = Offset(size.width * 0.04f, size.height * 0.9f))
+        drawCircle(RecapRed.copy(alpha = 0.2f), radius = size.width * 0.26f, center = Offset(size.width * 0.74f, size.height * 0.72f))
     }
 }
 
 @Composable
-private fun SourcePill(historyFetched: Boolean, youtubePlays: Int) {
-    Row(
-        Modifier.clip(CircleShape).background(WrappedInk.copy(alpha = 0.22f)).padding(horizontal = 12.dp, vertical = 7.dp),
-        verticalAlignment = Alignment.CenterVertically,
+private fun BlackCircles() {
+    Canvas(Modifier.fillMaxSize()) {
+        drawCircle(RecapRed.copy(alpha = 0.14f), radius = size.width * 0.62f, center = Offset(size.width * 0.96f, size.height * 0.14f))
+        drawCircle(RecapRed.copy(alpha = 0.08f), radius = size.width * 0.46f, center = Offset(size.width * 0.04f, size.height * 0.92f))
+    }
+}
+
+@Composable
+private fun PlayMark(size: Int = 82, color: Color = RecapRed) {
+    Box(
+        Modifier.size(width = size.dp, height = (size * 0.74f).dp).clip(RoundedCornerShape((size * 0.22f).dp)).background(color),
+        contentAlignment = Alignment.Center,
     ) {
+        Icon(Icons.Rounded.PlayArrow, null, tint = RecapWhite, modifier = Modifier.size((size * 0.48f).dp))
+    }
+}
+
+@Composable
+private fun CoverSlide(year: Int, s: WrappedSummary) {
+    SlideFrame(RecapBlack, decor = { BlackCircles() }) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            PlayMark(54)
+            Spacer(Modifier.width(12.dp))
+            Text(
+                "RECAP", color = RecapRed, fontWeight = FontWeight.Black,
+                fontSize = 15.sp, letterSpacing = 3.8.sp,
+            )
+        }
+        Spacer(Modifier.height(22.dp))
         Text(
-            stringResource(if (historyFetched) R.string.wrapped_from_youtube else R.string.wrapped_local_only),
-            color = WrappedCream, fontSize = 11.5.sp, fontWeight = FontWeight.Bold,
+            year.toString(), color = RecapWhite, fontFamily = RoundedHeavy, fontWeight = FontWeight.Black,
+            fontSize = 106.sp, letterSpacing = (-5).sp, lineHeight = 100.sp, maxLines = 1,
         )
+        Text(
+            stringResource(R.string.wrapped_cover_line), color = RecapWhite, fontFamily = RoundedHeavy,
+            fontWeight = FontWeight.ExtraBold, fontSize = 25.sp, lineHeight = 30.sp, letterSpacing = (-0.6).sp,
+        )
+        Spacer(Modifier.height(24.dp))
+        Box(Modifier.width(72.dp).height(5.dp).clip(CircleShape).background(RecapRed))
+        if (s.plays > 0) {
+            Spacer(Modifier.height(14.dp))
+            Text(
+                stringResource(R.string.recap_ready), color = RecapMuted, fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold,
+            )
+        }
     }
 }
 
 @Composable
 private fun MinutesSlide(s: WrappedSummary) {
-    SlideFrame(WrappedInk) {
+    SlideFrame(RecapRed, decor = { RedCircles() }) {
         Text(
-            stringResource(R.string.wrapped_minutes).uppercase(), color = WrappedCoral,
-            fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, letterSpacing = 2.2.sp,
+            stringResource(R.string.wrapped_year_label), color = RecapWhite.copy(alpha = 0.72f),
+            fontWeight = FontWeight.Black, fontSize = 13.sp, letterSpacing = 2.4.sp,
         )
-        Spacer(Modifier.height(10.dp))
-        CountUp(s.minutes, fontSize = 96, color = WrappedCream)
-        Spacer(Modifier.height(12.dp))
-        Text(stringResource(R.string.wrapped_minutes), color = WrappedCream.copy(alpha = 0.66f), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-        Spacer(Modifier.height(26.dp))
-        Box(Modifier.fillMaxWidth().height(10.dp).clip(CircleShape).background(WrappedCoral.copy(alpha = 0.22f))) {
-            Box(Modifier.fillMaxWidth(0.72f).height(10.dp).clip(CircleShape).background(WrappedCoral))
-        }
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(14.dp))
+        CountUp(s.minutes, fontSize = 92, color = RecapWhite)
+        Spacer(Modifier.height(8.dp))
         Text(
-            stringResource(R.string.wrapped_between, s.plays.toString()), color = WrappedCream.copy(alpha = 0.86f),
-            fontSize = 15.sp, fontWeight = FontWeight.SemiBold, lineHeight = 22.sp,
+            pluralStringResource(R.plurals.recap_minute_count, s.minutes.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()),
+            color = RecapWhite, fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold,
+            fontSize = 24.sp, letterSpacing = (-0.4).sp,
         )
-    }
-}
-
-@Composable
-private fun StatsSlide(s: WrappedSummary) {
-    SlideFrame(WrappedRed) {
-        Text(
-            stringResource(R.string.wrapped_year_label), color = WrappedCream.copy(alpha = 0.72f),
-            fontWeight = FontWeight.Black, fontSize = 13.sp, letterSpacing = 2.2.sp,
-        )
-        Spacer(Modifier.height(10.dp))
-        Text(
-            stringResource(R.string.wrapped_cover_line), color = WrappedCream, fontFamily = RoundedHeavy,
-            fontWeight = FontWeight.Black, fontSize = 34.sp, lineHeight = 38.sp, letterSpacing = (-1.2).sp,
-        )
-        Spacer(Modifier.height(26.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            StatCard(Modifier.weight(1f), s.plays.toString(), stringResource(R.string.ui_videos))
-            StatCard(Modifier.weight(1f), s.days.toString(), stringResource(R.string.wrapped_days))
-            StatCard(Modifier.weight(1f), s.streak.toString(), stringResource(R.string.wrapped_streak))
+        Spacer(Modifier.height(28.dp))
+        Box(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(RecapBlack.copy(alpha = 0.2f))) {
+            Box(Modifier.fillMaxWidth(0.74f).height(8.dp).clip(CircleShape).background(RecapBlack))
         }
     }
 }
 
 @Composable
-private fun StatCard(modifier: Modifier, value: String, label: String) {
-    Column(
-        modifier.clip(RoundedCornerShape(22.dp)).background(WrappedInk.copy(alpha = 0.22f)).padding(horizontal = 12.dp, vertical = 16.dp),
-    ) {
-        Text(value, color = WrappedCream, fontFamily = RoundedHeavy, fontWeight = FontWeight.Black, fontSize = 28.sp, letterSpacing = (-0.8).sp)
-        Spacer(Modifier.height(4.dp))
-        Text(label, color = WrappedCream.copy(alpha = 0.78f), fontSize = 11.sp, fontWeight = FontWeight.Bold, lineHeight = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+private fun CountSlide(value: Long, label: String, background: Color, accent: Color) {
+    SlideFrame(background, decor = { if (background == RecapBlack) BlackCircles() else RedCircles() }) {
+        Text(
+            value.toString(), color = if (background == RecapBlack) accent else RecapWhite,
+            fontFamily = RoundedHeavy, fontWeight = FontWeight.Black, fontSize = 108.sp,
+            letterSpacing = (-5).sp, lineHeight = 102.sp, maxLines = 1,
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(
+            label, color = if (background == RecapBlack) RecapWhite else RecapWhite.copy(alpha = 0.9f),
+            fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 25.sp, letterSpacing = (-0.4).sp,
+        )
+        Spacer(Modifier.height(26.dp))
+        Box(Modifier.width(72.dp).height(5.dp).clip(CircleShape).background(accent))
+    }
+}
+
+@Composable
+private fun StreakSlide(s: WrappedSummary) {
+    SlideFrame(RecapBlack, decor = { BlackCircles() }) {
+        Text(
+            stringResource(R.string.wrapped_streak).uppercase(), color = RecapRed,
+            fontWeight = FontWeight.Black, fontSize = 13.sp, letterSpacing = 2.4.sp,
+        )
+        Spacer(Modifier.height(10.dp))
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text(
+                s.streak.toString(), color = RecapWhite, fontFamily = RoundedHeavy, fontWeight = FontWeight.Black,
+                fontSize = 108.sp, letterSpacing = (-5).sp, lineHeight = 102.sp, maxLines = 1,
+            )
+            Spacer(Modifier.width(10.dp))
+            Text(
+                pluralStringResource(R.plurals.recap_streak_days, s.streak), color = RecapMuted,
+                fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, modifier = Modifier.padding(bottom = 14.dp),
+            )
+        }
+        Spacer(Modifier.height(14.dp))
+        Box(Modifier.width(72.dp).height(5.dp).clip(CircleShape).background(RecapRed))
     }
 }
 
 @Composable
 private fun HoursSlide(s: WrappedSummary) {
-    val reduced = rememberReducedMotion()
     val peak = s.hours.indices.maxByOrNull { s.hours[it] } ?: 0
-    val grow by animateFloatAsState(if (reduced) 1f else 1f, tween(if (reduced) 0 else 700), label = "hoursGrow")
-    SlideFrame(WrappedInk) {
+    SlideFrame(RecapRed, decor = { RedCircles() }) {
         Text(
-            stringResource(R.string.wrapped_hours), color = WrappedCream, fontFamily = RoundedHeavy,
+            stringResource(R.string.wrapped_hours), color = RecapWhite, fontFamily = RoundedHeavy,
             fontWeight = FontWeight.Black, fontSize = 28.sp, letterSpacing = (-0.8).sp,
         )
-        Spacer(Modifier.height(8.dp))
-        Text(
-            stringResource(R.string.wrapped_busy_hour, "%02d:00".format(peak)), color = WrappedCoral,
-            fontWeight = FontWeight.ExtraBold, fontSize = 15.sp,
-        )
-        Spacer(Modifier.height(28.dp))
+        Spacer(Modifier.height(6.dp))
+        if (s.hours.any { it > 0 }) {
+            Text(
+                stringResource(R.string.wrapped_busy_hour, "%02d:00".format(peak)), color = RecapBlack,
+                fontWeight = FontWeight.ExtraBold, fontSize = 15.sp,
+            )
+        }
+        Spacer(Modifier.height(22.dp))
         HourBars(s.hours)
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(12.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("00", color = WrappedCream.copy(alpha = 0.45f), fontSize = 11.sp, fontWeight = FontWeight.Bold)
-            Text("12", color = WrappedCream.copy(alpha = 0.45f), fontSize = 11.sp, fontWeight = FontWeight.Bold)
-            Text("23", color = WrappedCream.copy(alpha = 0.45f), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            listOf("00", "06", "12", "18", "23").forEach {
+                Text(it, color = RecapWhite.copy(alpha = 0.7f), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            }
         }
     }
 }
 
 @Composable
 private fun HourBars(hours: List<Long>) {
-    val reduced = rememberReducedMotion()
     val max = hours.maxOrNull()?.coerceAtLeast(1L) ?: 1L
-    val shown by animateFloatAsState(if (reduced) 1f else 1f, tween(if (reduced) 0 else 700), label = "hourBars")
     Row(
-        Modifier.fillMaxWidth().height(170.dp),
+        Modifier.fillMaxWidth().height(178.dp),
         horizontalArrangement = Arrangement.spacedBy(3.dp),
         verticalAlignment = Alignment.Bottom,
     ) {
         hours.forEach { v ->
-            val frac = if (max <= 0) 0f else (v.toFloat() / max) * shown
-            val h = if (v <= 0L) 4.dp else (12 + 158 * frac.coerceIn(0f, 1f)).dp
+            val frac = if (max <= 0) 0f else (v.toFloat() / max).coerceIn(0f, 1f)
+            val h = if (v <= 0L) 4.dp else (14 + 164 * frac).dp
             Box(
-                Modifier.weight(1f).height(h).clip(RoundedCornerShape(4.dp))
-                    .background(if (v <= 0L) WrappedCream.copy(alpha = 0.12f) else if (v == max) WrappedCoral else WrappedCoral.copy(alpha = 0.55f)),
+                Modifier.weight(1f).height(h).clip(RoundedCornerShape(4.dp)).background(
+                    if (v <= 0L) RecapWhite.copy(alpha = 0.24f) else if (v == max) RecapBlack else RecapWhite,
+                ),
             )
         }
     }
@@ -506,29 +789,42 @@ private fun HourBars(hours: List<Long>) {
 
 @Composable
 private fun ChannelsSlide(s: WrappedSummary) {
-    val reduced = rememberReducedMotion()
-    SlideFrame(WrappedRed) {
+    SlideFrame(RecapBlack, decor = { BlackCircles() }) {
         Text(
-            stringResource(R.string.wrapped_top), color = WrappedCream, fontFamily = RoundedHeavy,
+            stringResource(R.string.wrapped_top), color = RecapWhite, fontFamily = RoundedHeavy,
             fontWeight = FontWeight.Black, fontSize = 28.sp, lineHeight = 32.sp, letterSpacing = (-0.8).sp,
         )
         Spacer(Modifier.height(22.dp))
-        val max = s.top.firstOrNull()?.second?.coerceAtLeast(1L) ?: 1L
-        s.top.forEachIndexed { i, (channel, seconds) ->
-            val frac by animateFloatAsState(
-                if (reduced) 1f else 1f, tween(if (reduced) 0 else 600), label = "channelBar",
-            )
-            Row(Modifier.fillMaxWidth().padding(bottom = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    "%02d".format(i + 1), color = WrappedCream.copy(alpha = 0.52f),
-                    fontWeight = FontWeight.Black, fontSize = 13.sp, modifier = Modifier.width(28.dp),
-                )
-                Column(Modifier.weight(1f)) {
-                    Text(channel, color = WrappedCream, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Spacer(Modifier.height(6.dp))
-                    Box(Modifier.fillMaxWidth().height(7.dp).clip(CircleShape).background(WrappedInk.copy(alpha = 0.22f))) {
-                        Box(Modifier.fillMaxWidth((seconds.toFloat() / max * frac).coerceIn(0f, 1f)).height(7.dp).clip(CircleShape).background(WrappedCream))
+        if (s.top.isEmpty()) {
+            Text(stringResource(R.string.wrapped_empty), color = RecapMuted, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        } else {
+            val max = s.top.firstOrNull()?.seconds?.coerceAtLeast(1L) ?: 1L
+            s.top.forEachIndexed { i, ch ->
+                Row(Modifier.fillMaxWidth().padding(bottom = 15.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "%02d".format(i + 1), color = RecapRed, fontWeight = FontWeight.Black,
+                        fontSize = 13.sp, modifier = Modifier.width(25.dp),
+                    )
+                    ChannelAvatar(ch.avatar, ch.name, size = 42)
+                    Spacer(Modifier.width(11.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            ch.name, color = RecapWhite, fontWeight = FontWeight.ExtraBold,
+                            fontSize = 14.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(RecapSurface)) {
+                            Box(
+                                Modifier.fillMaxWidth((ch.seconds.toFloat() / max).coerceIn(0f, 1f))
+                                    .height(6.dp).clip(CircleShape).background(RecapRed),
+                            )
+                        }
                     }
+                    Spacer(Modifier.width(10.dp))
+                    Text(
+                        watchTimeLabel(ch.seconds), color = RecapMuted, fontSize = 11.5.sp,
+                        fontWeight = FontWeight.Bold, maxLines = 1,
+                    )
                 }
             }
         }
@@ -536,63 +832,76 @@ private fun ChannelsSlide(s: WrappedSummary) {
 }
 
 @Composable
-private fun TopVideoSlide(s: WrappedSummary) {
-    val v = s.topVideo ?: return
-    SlideFrame(WrappedInk) {
+private fun ActiveTimesSlide(s: WrappedSummary) {
+    SlideFrame(RecapRed, decor = { RedCircles() }) {
         Text(
-            stringResource(R.string.wrapped_top_video), color = WrappedCoral, fontWeight = FontWeight.ExtraBold,
-            fontSize = 13.sp, letterSpacing = 1.8.sp,
+            stringResource(R.string.recap_active_times), color = RecapWhite, fontFamily = RoundedHeavy,
+            fontWeight = FontWeight.Black, fontSize = 28.sp, lineHeight = 32.sp, letterSpacing = (-0.8).sp,
         )
-        Spacer(Modifier.height(14.dp))
-        Thumbnail(
-            "https://i.ytimg.com/vi/${v.id}/hqdefault.jpg",
-            Modifier.fillMaxWidth().aspectRatio(16f / 9f), radius = 26,
-        )
-        Spacer(Modifier.height(18.dp))
-        Text(
-            v.title, color = WrappedCream, fontFamily = RoundedHeavy, fontWeight = FontWeight.Black,
-            fontSize = 22.sp, lineHeight = 27.sp, letterSpacing = (-0.5).sp, maxLines = 3, overflow = TextOverflow.Ellipsis,
-        )
-        if (v.channel.isNotBlank()) {
-            Spacer(Modifier.height(8.dp))
-            Text(v.channel, color = WrappedCream.copy(alpha = 0.65f), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Spacer(Modifier.height(24.dp))
+        if (s.topDay == null) {
+            Text(stringResource(R.string.recap_no_dates), color = RecapWhite.copy(alpha = 0.86f), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        } else {
+            ActiveCard(stringResource(R.string.recap_most_active_day), dateLabel(s.topDay.day), watchTimeLabel(s.topDay.seconds))
+            Spacer(Modifier.height(12.dp))
+            s.topMonth?.let { month ->
+                ActiveCard(stringResource(R.string.recap_most_active_month), monthLabel(month.month), watchTimeLabel(month.seconds))
+            }
         }
     }
 }
 
 @Composable
-private fun OutroSlide(year: Int, s: WrappedSummary, historyFetched: Boolean) {
-    SlideFrame(WrappedRed) {
+private fun ActiveCard(title: String, value: String, detail: String) {
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(RecapBlack.copy(alpha = 0.22f))
+            .padding(horizontal = 18.dp, vertical = 16.dp),
+    ) {
+        Text(title.uppercase(), color = RecapWhite.copy(alpha = 0.7f), fontWeight = FontWeight.Black, fontSize = 11.5.sp, letterSpacing = 1.8.sp)
+        Spacer(Modifier.height(6.dp))
+        Text(value, color = RecapWhite, fontFamily = RoundedHeavy, fontWeight = FontWeight.Black, fontSize = 25.sp, letterSpacing = (-0.5).sp, maxLines = 2)
+        Spacer(Modifier.height(4.dp))
+        Text(detail, color = RecapWhite.copy(alpha = 0.82f), fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
+    }
+}
+
+@Composable
+private fun OutroSlide(year: Int) {
+    SlideFrame(RecapBlack, decor = { BlackCircles() }) {
+        PlayMark(74)
+        Spacer(Modifier.height(24.dp))
         Text(
-            stringResource(R.string.wrapped_final_title, (year + 1).toString()), color = WrappedCream,
-            fontFamily = RoundedHeavy, fontWeight = FontWeight.Black, fontSize = 42.sp, lineHeight = 46.sp, letterSpacing = (-1.5).sp,
+            stringResource(R.string.wrapped_final_title, (year + 1).toString()), color = RecapWhite,
+            fontFamily = RoundedHeavy, fontWeight = FontWeight.Black, fontSize = 42.sp, lineHeight = 46.sp, letterSpacing = (-1.6).sp,
         )
         Spacer(Modifier.height(12.dp))
         Text(
-            stringResource(R.string.wrapped_final_line), color = WrappedCream.copy(alpha = 0.84f),
-            fontSize = 16.sp, fontWeight = FontWeight.SemiBold, lineHeight = 22.sp,
+            stringResource(R.string.wrapped_final_line), color = RecapMuted, fontSize = 16.sp,
+            fontWeight = FontWeight.SemiBold, lineHeight = 22.sp,
         )
         Spacer(Modifier.height(24.dp))
-        SourcePill(historyFetched, s.youtubePlays)
+        Text(
+            stringResource(R.string.recap_title, year.toString()), color = RecapRed, fontWeight = FontWeight.Black,
+            fontSize = 14.sp, letterSpacing = 1.6.sp,
+        )
     }
 }
 
 @Composable
 private fun EmptySlide(year: Int) {
-    SlideFrame(WrappedInk) {
+    SlideFrame(RecapBlack, decor = { BlackCircles() }) {
         Text(
-            stringResource(R.string.wrapped_word).uppercase(), color = WrappedCoral, fontWeight = FontWeight.Black,
-            fontSize = 13.sp, letterSpacing = 2.4.sp,
+            "RECAP", color = RecapRed, fontWeight = FontWeight.Black, fontSize = 13.sp, letterSpacing = 2.8.sp,
         )
         Spacer(Modifier.height(10.dp))
         Text(
-            year.toString(), color = WrappedCream, fontFamily = RoundedHeavy, fontWeight = FontWeight.Black,
-            fontSize = 76.sp, letterSpacing = (-3).sp,
+            year.toString(), color = RecapWhite, fontFamily = RoundedHeavy, fontWeight = FontWeight.Black,
+            fontSize = 82.sp, letterSpacing = (-3.5).sp, lineHeight = 78.sp,
         )
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(16.dp))
         Text(
-            stringResource(R.string.wrapped_empty), color = WrappedCream.copy(alpha = 0.75f),
-            fontSize = 16.sp, fontWeight = FontWeight.SemiBold, lineHeight = 23.sp,
+            stringResource(R.string.wrapped_empty), color = RecapMuted, fontSize = 16.sp,
+            fontWeight = FontWeight.SemiBold, lineHeight = 23.sp,
         )
     }
 }
@@ -604,11 +913,30 @@ private fun CountUp(value: Long, fontSize: Int, color: Color) {
     LaunchedEffect(Unit) { started = true }
     val shown by animateFloatAsState(
         if (started) value.toFloat() else 0f,
-        tween(if (reduced) 0 else 1_050, easing = Motion.Emphasized),
-        label = "wrappedCount",
+        tween(if (reduced) 0 else 1_000, easing = Motion.Emphasized),
+        label = "recapCount",
     )
     Text(
         shown.toLong().toString(), color = color, fontFamily = RoundedHeavy, fontWeight = FontWeight.Black,
         fontSize = fontSize.sp, letterSpacing = (-3.5).sp, lineHeight = (fontSize * 0.92f).sp, maxLines = 1,
     )
 }
+
+internal fun watchTimeLabel(seconds: Long): String {
+    val totalMin = (seconds / 60).coerceAtLeast(0)
+    val h = totalMin / 60
+    val m = totalMin % 60
+    return when {
+        h > 0 && m > 0 -> str(R.string.recap_time_hm, h.toString(), m.toString())
+        h > 0 -> str(R.string.recap_time_h, h.toString())
+        totalMin == 0L && seconds > 0 -> str(R.string.recap_time_under_min)
+        else -> str(R.string.recap_time_m, m.toString())
+    }
+}
+
+private fun dateLabel(dayEpoch: Long): String =
+    DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(AppLanguage.locale)
+        .format(LocalDate.ofEpochDay(dayEpoch))
+
+private fun monthLabel(month: Int): String =
+    Month.of(month).getDisplayName(TextStyle.FULL, AppLanguage.locale).replaceFirstChar { it.titlecase(AppLanguage.locale) }

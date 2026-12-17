@@ -266,7 +266,7 @@ fun MyTubeApp() {
     var openChannel by rememberSaveable { mutableStateOf<String?>(null) }
     // Kept after closing so the page can slide out with its content.
     var channelState by remember { mutableStateOf(openChannel?.let { ChannelState(it, scope) }) }
-    val playlistFeed = remember(openPlaylist?.id) { openPlaylist?.let { lib.playlistFeed(it.id) } }
+    val playlistFeed = remember(openPlaylist?.id, Account.contentRevision) { openPlaylist?.let { lib.playlistFeed(it.id) } }
     var tab by rememberSaveable { mutableStateOf(Tab.Home) }
     LaunchedEffect(GuestMode.active) { if (GuestMode.active && tab == Tab.Subscriptions) tab = Tab.Home }
     // Shorts: its own feed and players; ‹ (and Back) return to the tab it was opened from.

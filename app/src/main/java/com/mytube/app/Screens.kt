@@ -551,13 +551,14 @@ fun LibraryScreen(
     val signedIn = Account.signedIn && !GuestMode.active
     var showWrapped by remember { mutableStateOf(false) }
     val wrappedYear = Wrapped.recapYear()
-    val localPlaylists = if (GuestMode.active) emptyList() else LocalPlaylists.refs()
-    val localDupes = if (GuestMode.active) 0 else LocalPlaylists.duplicates()
+    val localPlaylists = if (GuestMode.active) emptyList()
+        else LocalPlaylists.refs().filter { !signedIn || LocalPlaylists.remoteId(it.id) == null }
+    val localDupes = if (GuestMode.active || signedIn) 0 else LocalPlaylists.duplicates()
     val allPlaylists = if (signedIn) lib.playlists + localPlaylists else localPlaylists
-    LaunchedEffect(signedIn) {
+    LaunchedEffect(signedIn, scrollToTop, Account.contentRevision) {
         if (signedIn) {
-            lib.history.ensureLoaded()
-            if (lib.playlists.isEmpty()) lib.loadPlaylists()
+            lib.history.refresh()
+            lib.loadPlaylists()
         }
     }
     CollapsingHeaderLayout(
@@ -850,7 +851,7 @@ fun HistoryScreen(
     onBack: () -> Unit,
     onOpen: (VideoItem) -> Unit,
 ) {
-    LaunchedEffect(Unit) { feed.ensureLoaded() }
+    LaunchedEffect(Unit) { feed.refresh() }
     // YouTube's own history search (recent history only, said under the field): applied 400 ms after typing
     // stops, or at once on the keyboard's Search.
     var query by rememberSaveable { mutableStateOf("") }

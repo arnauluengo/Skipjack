@@ -251,4 +251,31 @@
     <string name="wrapped_next">Weiter</string>
     <string name="wrapped_from_youtube">Mit deinem YouTube-Verlauf</string>
     <string name="wrapped_local_only">Nur, was du auf diesem Telefon gesehen hast</string>
+    <string name="recap_title">%1$s Recap</string>
+    <string name="recap_ready">Dein Jahr ist bereit</string>
+    <string name="recap_share">Bild teilen</string>
+    <string name="recap_active_times">Deine aktivsten Zeiten</string>
+    <string name="recap_most_active_day">Aktivster Tag</string>
+    <string name="recap_most_active_month">Aktivster Monat</string>
+    <string name="recap_no_dates">Auf diesem Telefon sind noch keine Tage gespeichert.</string>
+    <string name="recap_time_hm">%1$sh %2$sm</string>
+    <string name="recap_time_h">%1$sh</string>
+    <string name="recap_time_m">%1$sm</string>
+    <string name="recap_time_under_min">&lt;1m</string>
+    <plurals name="recap_minute_count">
+        <item quantity="one">Minute gesehen</item>
+        <item quantity="other">Minuten gesehen</item>
+    </plurals>
+    <plurals name="recap_video_count">
+        <item quantity="one">Video gesehen</item>
+        <item quantity="other">Videos gesehen</item>
+    </plurals>
+    <plurals name="recap_active_days">
+        <item quantity="one">aktiver Tag</item>
+        <item quantity="other">aktive Tage</item>
+    </plurals>
+    <plurals name="recap_streak_days">
+        <item quantity="one">Tag in Folge</item>
+        <item quantity="other">Tage in Folge</item>
+    </plurals>
 </resources>

@@ -2331,9 +2331,44 @@ private fun NotificationsPage(player: PlayerState) {
 }
 
 @Composable
+private fun SavedCard() {
+    val c = MaterialTheme.colorScheme
+    val savedMs = SponsorBlock.savedMs
+    Joined(1) { _, shape ->
+        SettingBox("saved", shape, padding = 20.dp) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(48.dp).clip(CircleShape).background(c.primaryContainer),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Icons.Rounded.FastForward, null, tint = c.onPrimaryContainer, modifier = Modifier.size(24.dp))
+                }
+                Spacer(Modifier.width(14.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        stringResource(R.string.settings_saved_title), color = c.onSurfaceVariant,
+                        fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold,
+                    )
+                    Text(
+                        watchTimeLabel(savedMs / 1000),
+                        fontFamily = RoundedHeavy, fontWeight = FontWeight.Black, fontSize = 26.sp, letterSpacing = (-0.6).sp,
+                    )
+                    Text(
+                        stringResource(R.string.settings_saved_line), color = c.onSurfaceVariant,
+                        fontSize = 12.sp, fontWeight = FontWeight.SemiBold, lineHeight = 16.sp,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun AccountPage(onSignIn: () -> Unit, onSignedOut: () -> Unit) {
     val c = MaterialTheme.colorScheme
     val profile = Account.profile
+    Spacer(Modifier.height(14.dp))
+    SavedCard()
     Spacer(Modifier.height(14.dp))
     if (profile == null) {
         Joined(1) { _, shape ->

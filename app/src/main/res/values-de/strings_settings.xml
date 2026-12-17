@@ -152,4 +152,6 @@
     <string name="guest_line">Verlauf, Abonnements und gespeicherte Momente ausblenden; diese Sitzung wird nicht gespeichert.</string>
     <string name="guest_unlock_title">Gastmodus ausschalten?</string>
     <string name="guest_unlock_line">Bestätige deine Bildschirmsperre, um Verlauf und gespeicherte Listen wiederzusehen.</string>
+    <string name="settings_saved_title">Mit Skipjack gespart</string>
+    <string name="settings_saved_line">Sponsoren und Werbung übersprungen</string>
 </resources>

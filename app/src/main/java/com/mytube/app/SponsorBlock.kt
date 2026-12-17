@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -64,14 +65,30 @@ object SponsorBlock {
     private var prefs: SharedPreferences? = null
     var enabled by mutableStateOf(true)
         private set
+    /** Total time skipped in segments on this phone, for the saved-time card. */
+    var savedMs by mutableLongStateOf(0L)
+        private set
     private val actions = mutableStateMapOf<Category, Action>()
 
     fun init(context: Context) {
         val p = context.getSharedPreferences("sponsorblock", Context.MODE_PRIVATE).also { prefs = it }
         enabled = p.getBoolean("enabled", true)
+        savedMs = p.getLong("saved_ms", 0L)
         Category.entries.forEach { c ->
             actions[c] = p.getString("action_${c.key}", null)?.let { runCatching { Action.valueOf(it) }.getOrNull() } ?: c.defaultAction
         }
+    }
+
+    fun recordSaved(ms: Long) {
+        if (ms <= 0 || GuestMode.active) return
+        savedMs += ms
+        prefs?.edit()?.putLong("saved_ms", savedMs)?.apply()
+    }
+
+    fun undoSaved(ms: Long) {
+        if (ms <= 0) return
+        savedMs = (savedMs - ms).coerceAtLeast(0L)
+        prefs?.edit()?.putLong("saved_ms", savedMs)?.apply()
     }
 
     fun updateEnabled(value: Boolean) {

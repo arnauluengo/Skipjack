@@ -655,7 +655,10 @@ class PlayerState(private val scope: CoroutineScope) {
             it.action == SponsorBlock.Action.Button && positionMs in it.startMs until it.endMs - 500
         }
 
-    fun skipSegment(segment: SponsorBlock.Segment) = seekTo(segment.endMs)
+    fun skipSegment(segment: SponsorBlock.Segment) {
+        SponsorBlock.recordSaved(segment.lengthMs)
+        seekTo(segment.endMs)
+    }
 
     fun undoSkip(skip: SponsorBlock.Skip) {
         if (skip.videoId == current?.id) seekTo(skip.segment.startMs)
@@ -770,7 +773,7 @@ class PlayerState(private val scope: CoroutineScope) {
     fun saveToWatchLater(video: VideoItem) {
         scope.launch {
             runCatching { InnerTube.setInWatchLater(video.id, true) }
-                .onSuccess { actionMessage = str(R.string.player_saved_watch_later) }
+                .onSuccess { actionMessage = str(R.string.player_saved_watch_later); Account.contentChanged() }
                 .onFailure { actionMessage = str(R.string.player_watch_later_failed); AppLog.w(TAG, "watch later ${video.id}", it) }
         }
     }
@@ -846,12 +849,48 @@ class PlayerState(private val scope: CoroutineScope) {
             if (add) LocalPlaylists.add(choice.id, video) else LocalPlaylists.remove(choice.id, video.id)
             mark(add)
             actionMessage = if (add) str(R.string.player_saved_to, choice.title) else str(R.string.player_removed_from, choice.title)
+            // Signed in: keep the phone's playlist in step with the account, creating it on YouTube the first time.
+            if (Account.signedIn) scope.launch {
+                val title = choice.title
+                val localVideos = LocalPlaylists.videos(choice.id)
+                val run = runCatching {
+                    var remote = LocalPlaylists.remoteId(choice.id)
+                    if (remote == null) {
+                        remote = runCatching { InnerTube.playlists().firstOrNull { it.title.trim().equals(title.trim(), ignoreCase = true) }?.id }.getOrNull()
+                        if (remote == null) {
+                            val seed = localVideos.firstOrNull()?.id ?: video.id
+                            remote = InnerTube.createPlaylist(title, "PRIVATE", seed)
+                            LocalPlaylists.setRemoteId(choice.id, remote)
+                        } else {
+                            LocalPlaylists.setRemoteId(choice.id, remote)
+                        }
+                    }
+                    if (add) {
+                        runCatching { InnerTube.setInPlaylist(remote, video.id, true) }
+                            .getOrThrow()
+                        // Videos saved before the phone list became a YouTube playlist go up too.
+                        localVideos.filter { it.id != video.id }.forEach { v ->
+                            InnerTube.setInPlaylist(remote, v.id, true)
+                        }
+                    } else {
+                        InnerTube.setInPlaylist(remote, video.id, false)
+                    }
+                }
+                run.onSuccess { Account.contentChanged() }
+                    .onFailure {
+                        AppLog.w(TAG, "local playlist ${choice.id} sync", it)
+                        actionMessage = str(R.string.player_playlist_update_failed, title)
+                    }
+            }
             return
         }
         mark(add)
         scope.launch {
             runCatching { InnerTube.setInPlaylist(choice.id, video.id, add) }
-                .onSuccess { actionMessage = if (add) str(R.string.player_saved_to, choice.title) else str(R.string.player_removed_from, choice.title) }
+                .onSuccess {
+                    actionMessage = if (add) str(R.string.player_saved_to, choice.title) else str(R.string.player_removed_from, choice.title)
+                    Account.contentChanged()
+                }
                 .onFailure {
                     mark(choice.contains)
                     actionMessage = str(R.string.player_playlist_update_failed, choice.title)
@@ -876,6 +915,7 @@ class PlayerState(private val scope: CoroutineScope) {
                         wl + made + list.drop(wl.size)
                     }
                     actionMessage = str(R.string.player_saved_to, title)
+                    Account.contentChanged()
                 }
                 .onFailure { actionMessage = str(R.string.player_create_playlist_failed); AppLog.w(TAG, "create playlist", it) }
         }
@@ -1225,7 +1265,10 @@ class PlayerState(private val scope: CoroutineScope) {
         liveChat.clearFor(item.id)
         loadAccountState(item.id)
         loadJob = scope.launch {
-            runCatching { YouTube.details(item.id) }.onSuccess { details = it; current = it.item; captions.useTracks(it.captions, it.item.id) }
+            runCatching { YouTube.details(item.id) }.onSuccess {
+                details = it; current = it.item; captions.useTracks(it.captions, it.item.id)
+                Wrapped.rememberAvatar(it.item.channel, it.item.avatar)
+            }
             comments.load(item.id)
         }
     }

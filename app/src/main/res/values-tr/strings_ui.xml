@@ -250,4 +250,31 @@
     <string name="wrapped_next">İleri</string>
     <string name="wrapped_from_youtube">YouTube geçmişin dahil</string>
     <string name="wrapped_local_only">Yalnızca bu telefonda izlediklerin</string>
+    <string name="recap_title">%1$s Recap</string>
+    <string name="recap_ready">Yılın hazır</string>
+    <string name="recap_share">Görseli paylaş</string>
+    <string name="recap_active_times">En aktif zamanların</string>
+    <string name="recap_most_active_day">En aktif gün</string>
+    <string name="recap_most_active_month">En aktif ay</string>
+    <string name="recap_no_dates">Bu telefonda henüz tarih kaydedilmedi.</string>
+    <string name="recap_time_hm">%1$sh %2$sm</string>
+    <string name="recap_time_h">%1$sh</string>
+    <string name="recap_time_m">%1$sm</string>
+    <string name="recap_time_under_min">&lt;1m</string>
+    <plurals name="recap_minute_count">
+        <item quantity="one">dakika izlendi</item>
+        <item quantity="other">dakika izlendi</item>
+    </plurals>
+    <plurals name="recap_video_count">
+        <item quantity="one">video izlendi</item>
+        <item quantity="other">video izlendi</item>
+    </plurals>
+    <plurals name="recap_active_days">
+        <item quantity="one">aktif gün</item>
+        <item quantity="other">aktif gün</item>
+    </plurals>
+    <plurals name="recap_streak_days">
+        <item quantity="one">gün üst üste</item>
+        <item quantity="other">gün üst üste</item>
+    </plurals>
 </resources>

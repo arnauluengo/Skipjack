@@ -151,4 +151,6 @@
     <string name="guest_line">Sembunyikan riwayat, langganan dan momen tersimpan; sesi ini tidak dicatat.</string>
     <string name="guest_unlock_title">Matikan mode tamu?</string>
     <string name="guest_unlock_line">Konfirmasi kunci layar untuk melihat lagi riwayat dan daftar tersimpan Anda.</string>
+    <string name="settings_saved_title">Dihemat dengan Skipjack</string>
+    <string name="settings_saved_line">Melewati sponsor dan promo</string>
 </resources>

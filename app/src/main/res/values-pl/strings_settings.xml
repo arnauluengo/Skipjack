@@ -170,4 +170,6 @@
     <string name="guest_line">Ukrywa historię, subskrypcje i zapisane momenty; ta sesja nie jest zapisywana.</string>
     <string name="guest_unlock_title">Wyłączyć tryb gościa?</string>
     <string name="guest_unlock_line">Potwierdź blokadę ekranu, aby znów zobaczyć historię i zapisane listy.</string>
+    <string name="settings_saved_title">Zaoszczędzone z Skipjack</string>
+    <string name="settings_saved_line">Pomijanie sponsorów i promocji</string>
 </resources>

@@ -759,6 +759,7 @@ private class SponsorSkipper(private val player: ExoPlayer) : Player.Listener {
         AppLog.i("MyTube", "SponsorBlock: skipping ${segment.category.key} ${segment.startMs}-${segment.endMs} in $videoId")
         ramp(from = 1f, to = 0f, durationMs = 300) {
             player.seekTo(segment.endMs)
+            SponsorBlock.recordSaved(segment.lengthMs)
             SponsorBlock.lastSkip = SponsorBlock.Skip(videoId, segment)
             ramp(from = 0f, to = 1f, durationMs = 450) {}
         }

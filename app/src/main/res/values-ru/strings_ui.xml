@@ -258,4 +258,31 @@
     <string name="wrapped_next">Далее</string>
     <string name="wrapped_from_youtube">С вашей историей YouTube</string>
     <string name="wrapped_local_only">Только то, что вы смотрели на этом телефоне</string>
+    <string name="recap_title">%1$s Recap</string>
+    <string name="recap_ready">Ваш год готов</string>
+    <string name="recap_share">Поделиться изображением</string>
+    <string name="recap_active_times">Ваши самые активные периоды</string>
+    <string name="recap_most_active_day">Самый активный день</string>
+    <string name="recap_most_active_month">Самый активный месяц</string>
+    <string name="recap_no_dates">На этом телефоне пока нет записанных дат.</string>
+    <string name="recap_time_hm">%1$sh %2$sm</string>
+    <string name="recap_time_h">%1$sh</string>
+    <string name="recap_time_m">%1$sm</string>
+    <string name="recap_time_under_min">&lt;1m</string>
+    <plurals name="recap_minute_count">
+        <item quantity="one">минута просмотрена</item>
+        <item quantity="other">минут просмотрено</item>
+    </plurals>
+    <plurals name="recap_video_count">
+        <item quantity="one">видео просмотрено</item>
+        <item quantity="other">видео просмотрено</item>
+    </plurals>
+    <plurals name="recap_active_days">
+        <item quantity="one">активный день</item>
+        <item quantity="other">активных дней</item>
+    </plurals>
+    <plurals name="recap_streak_days">
+        <item quantity="one">день подряд</item>
+        <item quantity="other">дней подряд</item>
+    </plurals>
 </resources>

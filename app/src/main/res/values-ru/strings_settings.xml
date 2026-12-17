@@ -154,4 +154,6 @@
     <string name="guest_line">Скрывает историю, подписки и сохранённые моменты; эта сессия не записывается.</string>
     <string name="guest_unlock_title">Выключить гостевой режим?</string>
     <string name="guest_unlock_line">Подтвердите блокировку экрана, чтобы снова увидеть историю и сохранённые списки.</string>
+    <string name="settings_saved_title">Сэкономлено со Skipjack</string>
+    <string name="settings_saved_line">Пропуск спонсоров и промо</string>
 </resources>
