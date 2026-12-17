@@ -72,6 +72,13 @@ repository's GitHub releases, and the app updates itself from them.
   `Downloads.requestAll` saves and schedules once, and every page is added as it loads.
 - **Remove all downloads**: the broom in Downloads' header, with a confirmation that says how much
   space it frees (each row's bytes go after the Undo window, as a single removal does).
+- **One space limit for every download** (`Downloads.limitGb`, `evictionsFor`): all downloads count
+  toward the space setting. When it's full, ready watched downloads go first (oldest watched first)
+  until it fits, never the one playing; if nothing watched can go, queued downloads wait and their
+  rows say so. "Delete after watching" (`Downloads.clearWatched`) applies to every download.
+- **Merge duplicate local playlists** (`LocalPlaylists.mergeDuplicates`, `mergeLocalPlaylists`):
+  Library's Merge duplicates pill appears when same-named lists or repeated videos exist, joins
+  same-named lists (ignoring case and outer spaces) and keeps each video once.
 - **Search inside a channel** (`ChannelState.runSearch`, `InnerTube.channelSearch`): the channel's
   Search tab, beside Playlists. YouTube's own channel box is a browse continuation holding the
   channel, the "search" tab and the query, built in `channelSearchToken` (its format is pinned by
@@ -81,8 +88,8 @@ repository's GitHub releases, and the app updates itself from them.
 
 ## Accounts and the app itself
 
-- **Your watching stats** (`Wrapped.kt`): `RecentVideos.add` logs a played video (id, title, channel, length, day) into prefs `wrapped`, capped at 1,500 entries; Library's tile opens a sheet with 7 or 30 day minutes, active days and the five most watched channels. Nothing leaves the phone and no account is needed.
-- **Guest mode** (`GuestMode.kt`): a switch in the avatar sheet, kept in prefs `guest`. While on, Home and Library show the signed-out pages, the Subscriptions tab is gone, and the sinks (`WatchedStore.mark`, `ResumeStore.save`, `RecentVideos.add`, `Wrapped.add`, `Moments`, `LocalPlaylists`, `Account.startWatch` / `pingWatchtime`) write nothing. Existing data is untouched; switching off brings it back.
+- **Your watching stats** (`Wrapped.kt`): `RecentVideos.add` logs a played video (id, title, channel, length, day, hour) into prefs `wrapped`, capped at 1,500 entries; Library's tile opens a sheet with 7 or 30 day minutes, active days, longest streak, hours of the day and the five most watched channels. From Dec 1 to 31, Library also shows a Recap tile (`Wrapped.recap`, `startRecap`) for the whole year, like YouTube's recap. Nothing leaves the phone and no account is needed.
+- **Guest mode** (`GuestMode.kt`): a switch in the avatar sheet, kept in prefs `guest`. While on, Home and Library show the signed-out pages, the Subscriptions tab is gone, and the sinks (`WatchedStore.mark`, `ResumeStore.save`, `RecentVideos.add`, `Wrapped.add`, `Moments`, `LocalPlaylists`, `Account.startWatch` / `pingWatchtime`) write nothing. Existing data is untouched; turning the switch off asks for the screen lock first (biometrics or PIN/pattern via `confirmWithBiometrics`, falling back to `KeyguardManager`) and brings it back.
 - **Search on this phone** (`LocalSearch.kt`): Search's folder opens a sheet over history, local playlists and their videos, downloads, subscribed channels and moments (with a jump to the timestamp). `foldWords` matches; no network request.
 - **Several Google accounts** (`Account.kt`): an encrypted list of sessions (`SecureStore` key
   `sessions`), `activeId`, `revision`; `switchTo()` rebuilds the feeds, library and player state

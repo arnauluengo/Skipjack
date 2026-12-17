@@ -550,7 +550,9 @@ fun LibraryScreen(
 ) {
     val signedIn = Account.signedIn && !GuestMode.active
     var showWrapped by remember { mutableStateOf(false) }
+    var showRecap by remember { mutableStateOf(false) }
     val localPlaylists = if (GuestMode.active) emptyList() else LocalPlaylists.refs()
+    val localDupes = if (GuestMode.active) 0 else LocalPlaylists.duplicates()
     val allPlaylists = if (signedIn) lib.playlists + localPlaylists else localPlaylists
     LaunchedEffect(signedIn) {
         if (signedIn) {
@@ -575,12 +577,18 @@ fun LibraryScreen(
         val unfinished = history.filter { ResumeStore.progress(it.id) != null }
         val showContinue = unfinished.isNotEmpty()
         LazyColumn(state = rememberScrollToTop(scrollToTop), contentPadding = contentPadding.withTop(top)) {
-            if (!GuestMode.active) item(key = "wrapped") { WrappedTile({ showWrapped = true }, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) }
+            if (!GuestMode.active) {
+                Wrapped.recapYear()?.let { year ->
+                    item(key = "recap") { RecapTile(year, { showRecap = true }, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) }
+                }
+                item(key = "wrapped") { WrappedTile({ showWrapped = true }, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) }
+            }
             if (!signedIn) {
                 // Downloads work signed out too: on the phone, kept above the sign-in pitch.
                 item(key = "downloads") { DownloadsTile(onOpenDownloads, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) }
                 if (localPlaylists.isNotEmpty()) {
                     item(key = "playlistsTitle") { SectionTitle(stringResource(R.string.ui_playlists)) }
+                    if (localDupes > 0) item(key = "merge-dup") { MergeDuplicatesPill() }
                     items(localPlaylists.chunked(2), key = { row -> "local-" + row.joinToString { it.id } }) { row ->
                         Row(Modifier.padding(horizontal = 16.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             row.forEach { pl -> PlaylistTile(pl, Modifier.weight(1f)) { onOpenPlaylist(pl) } }
@@ -642,6 +650,7 @@ fun LibraryScreen(
             item(key = "downloads") { DownloadsTile(onOpenDownloads, Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 4.dp)) }
             if (allPlaylists.isNotEmpty()) {
                 item(key = "playlistsTitle") { SectionTitle(stringResource(R.string.ui_playlists)) }
+                if (localDupes > 0) item(key = "merge-dup") { MergeDuplicatesPill() }
                 items(allPlaylists.chunked(2), key = { row -> row.joinToString { it.id } }) { row ->
                     Row(Modifier.padding(horizontal = 16.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         row.forEach { pl -> PlaylistTile(pl, Modifier.weight(1f)) { onOpenPlaylist(pl) } }
@@ -653,6 +662,14 @@ fun LibraryScreen(
         }
     }
     if (showWrapped) WrappedSheet { showWrapped = false }
+    if (showRecap) WrappedSheet(startRecap = true) { showRecap = false }
+}
+
+@Composable
+private fun MergeDuplicatesPill() {
+    Row(Modifier.padding(start = 16.dp, end = 16.dp)) {
+        AddPill(stringResource(R.string.ui_merge_duplicates)) { LocalPlaylists.mergeDuplicates() }
+    }
 }
 
 @Composable

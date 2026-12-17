@@ -1,10 +1,21 @@
 package com.mytube.app
 
 import android.annotation.SuppressLint
+import android.app.Activity
+import android.app.KeyguardManager
+import android.content.Context
+import android.content.ContextWrapper
+import android.hardware.biometrics.BiometricManager
+import android.hardware.biometrics.BiometricPrompt
+import android.os.Build
+import android.os.CancellationSignal
 import android.webkit.CookieManager
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -46,12 +57,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.ContextCompat
 import kotlinx.coroutines.launch
 
 // Google's page in the app's language (nothing on it is parsed); YouTube's landing stays English.
@@ -157,13 +170,36 @@ object AccountSwitcher {
 @Composable
 fun AccountSwitcherSheet(onDismiss: () -> Unit, onAdd: () -> Unit) {
     val c = MaterialTheme.colorScheme
+    val context = LocalContext.current
+    val unlockTitle = stringResource(R.string.guest_unlock_title)
+    val unlockLine = stringResource(R.string.guest_unlock_line)
+    val unlockLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == Activity.RESULT_OK) GuestMode.set(false)
+    }
+    // Turning guest mode off asks for the phone's screen lock (PIN, pattern or biometrics) first.
+    fun turnOffGuest() {
+        val activity = context.findActivity()
+        val keyguard = activity?.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+        if (activity == null || keyguard == null || !keyguard.isDeviceSecure) {
+            GuestMode.set(false)
+            return
+        }
+        if (Build.VERSION.SDK_INT >= 30 && confirmWithBiometrics(activity, unlockTitle, unlockLine) { GuestMode.set(false) }) return
+        val intent = runCatching { keyguard.createConfirmDeviceCredentialIntent(unlockTitle, unlockLine) }.getOrNull()
+        if (intent == null) GuestMode.set(false) else runCatching { unlockLauncher.launch(intent) }
+    }
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = c.surfaceContainerLow) {
         Column(
             Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
         ) {
             Text(stringResource(R.string.ui_accounts_title), fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
             Spacer(Modifier.height(8.dp))
-            SheetSwitch(stringResource(R.string.guest_title), stringResource(R.string.guest_line), GuestMode.active) { GuestMode.set(it) }
+            SheetSwitch(stringResource(R.string.guest_title), stringResource(R.string.guest_line), GuestMode.active) { on ->
+                when {
+                    on -> GuestMode.set(true)
+                    GuestMode.active -> turnOffGuest()
+                }
+            }
             Spacer(Modifier.height(6.dp))
             Account.accounts.forEach { account ->
                 Row(
@@ -205,6 +241,33 @@ fun AccountSwitcherSheet(onDismiss: () -> Unit, onAdd: () -> Unit) {
             }
         }
     }
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
+/** Shows the system biometric/PIN prompt; false when it can't (no biometric/PIN, old phone) so the caller falls back. */
+@RequiresApi(30)
+private fun confirmWithBiometrics(activity: Activity, title: String, line: String, onOk: () -> Unit): Boolean {
+    val allowed = BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL
+    val manager = activity.getSystemService(BiometricManager::class.java) ?: return false
+    if (manager.canAuthenticate(allowed) != BiometricManager.BIOMETRIC_SUCCESS) return false
+    val prompt = BiometricPrompt.Builder(activity)
+        .setTitle(title)
+        .setDescription(line)
+        .setAllowedAuthenticators(allowed)
+        .build()
+    prompt.authenticate(
+        CancellationSignal(),
+        ContextCompat.getMainExecutor(activity),
+        object : BiometricPrompt.AuthenticationCallback() {
+            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult?) = onOk()
+        },
+    )
+    return true
 }
 
 /** Account button in the headers: the avatar when signed in, a person icon otherwise. A double tap switches accounts. */

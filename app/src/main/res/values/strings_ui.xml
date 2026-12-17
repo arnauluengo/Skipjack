@@ -243,4 +243,11 @@
     <string name="moment_saved">Moment at %1$s saved</string>
     <string name="moment_remove">Remove</string>
     <string name="ui_done">Done</string>
+    <string name="wrapped_streak">longest streak</string>
+    <string name="wrapped_hours">By time of day</string>
+    <string name="wrapped_busy_hour">Most active at %1$s</string>
+    <string name="wrapped_recap_title">Your %1$s Recap</string>
+    <string name="wrapped_recap_line">The whole year, kept only on this phone</string>
+    <string name="wrapped_recap_chip">Recap %1$s</string>
+    <string name="ui_merge_duplicates">Merge duplicates</string>
 </resources>

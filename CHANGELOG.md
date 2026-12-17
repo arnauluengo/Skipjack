@@ -10,6 +10,15 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+### New
+- **December Recap**: from December 1 to 31, Library has a Recap tile (and a chip in Your watching) with the whole year's minutes, active days, longest streak, hours and top channels — like YouTube's recap, but private to this phone.
+- **Merge duplicate lists**: Library offers a tap to merge same-named local playlists and drop repeated videos.
+- **Screen lock for guest mode**: turning guest mode off now asks for the phone's PIN, pattern or biometrics first.
+
+### Improved
+- **Downloads share one limit**: every download counts toward the space setting. When it's full, watched downloads go first (oldest first), then the rest waits; nothing is deleted while it plays or without being watched. "Delete after watching" now applies to every download.
+- **Your watching**: adds a streak and an hours-of-the-day chart.
+
 ## 1.9.1
 
 ### Improved

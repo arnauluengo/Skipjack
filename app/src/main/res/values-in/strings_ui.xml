@@ -234,4 +234,11 @@
     <string name="moment_saved">Momen pada %1$s tersimpan</string>
     <string name="moment_remove">Hapus</string>
     <string name="ui_done">Selesai</string>
+    <string name="wrapped_streak">rentetan terlama</string>
+    <string name="wrapped_hours">Berdasarkan waktu dalam sehari</string>
+    <string name="wrapped_busy_hour">Paling aktif pukul %1$s</string>
+    <string name="wrapped_recap_title">Rekap %1$s Anda</string>
+    <string name="wrapped_recap_line">Sepanjang tahun, hanya disimpan di ponsel ini</string>
+    <string name="wrapped_recap_chip">Rekap %1$s</string>
+    <string name="ui_merge_duplicates">Gabungkan duplikat</string>
 </resources>

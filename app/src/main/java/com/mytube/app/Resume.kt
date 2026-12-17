@@ -241,6 +241,9 @@ object WatchedStore {
 
     fun watched(id: String) = id in ids
 
+    /** Watched ids, oldest first (for eviction when downloads run out of space). */
+    internal fun watchedOrder(): List<String> = order.toList()
+
     fun mark(id: String) {
         if (GuestMode.active || id.isBlank() || id in ids) return
         order += id

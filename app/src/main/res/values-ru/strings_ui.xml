@@ -246,4 +246,11 @@
     <string name="moment_saved">Момент на %1$s сохранён</string>
     <string name="moment_remove">Удалить</string>
     <string name="ui_done">Готово</string>
+    <string name="wrapped_streak">самая длинная серия</string>
+    <string name="wrapped_hours">По времени суток</string>
+    <string name="wrapped_busy_hour">Больше всего активности в %1$s</string>
+    <string name="wrapped_recap_title">Ваш итог %1$s</string>
+    <string name="wrapped_recap_line">Весь год, только на этом телефоне</string>
+    <string name="wrapped_recap_chip">Итоги %1$s</string>
+    <string name="ui_merge_duplicates">Объединить дубликаты</string>
 </resources>

@@ -254,4 +254,11 @@
     <string name="moment_saved">تم حفظ اللحظة عند %1$s</string>
     <string name="moment_remove">إزالة</string>
     <string name="ui_done">تم</string>
+    <string name="wrapped_streak">أطول سلسلة</string>
+    <string name="wrapped_hours">حسب وقت اليوم</string>
+    <string name="wrapped_busy_hour">الأكثر نشاطًا عند %1$s</string>
+    <string name="wrapped_recap_title">ملخص %1$s الخاص بك</string>
+    <string name="wrapped_recap_line">السنة كلها، محفوظة على هذا الهاتف فقط</string>
+    <string name="wrapped_recap_chip">ملخص %1$s</string>
+    <string name="ui_merge_duplicates">دمج المكرر</string>
 </resources>

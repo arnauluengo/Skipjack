@@ -242,4 +242,11 @@
     <string name="moment_saved">Momento alle %1$s salvato</string>
     <string name="moment_remove">Rimuovi</string>
     <string name="ui_done">Fatto</string>
+    <string name="wrapped_streak">serie più lunga</string>
+    <string name="wrapped_hours">Per momento della giornata</string>
+    <string name="wrapped_busy_hour">Più attivo alle %1$s</string>
+    <string name="wrapped_recap_title">Il tuo riepilogo %1$s</string>
+    <string name="wrapped_recap_line">Tutto l\'anno, custodito solo su questo telefono</string>
+    <string name="wrapped_recap_chip">Riepilogo %1$s</string>
+    <string name="ui_merge_duplicates">Unisci duplicati</string>
 </resources>

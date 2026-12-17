@@ -34,7 +34,7 @@
     <string name="dl_offline">ऑफ़लाइन</string>
     <string name="dl_audio">ऑडियो</string>
     <!-- Storage line on the Downloads page: "1.4 GB on this phone". -->
-    <string name="dl_used">इस फ़ोन पर %1$s</string>
+    <string name="dl_used">%2$s में से %1$s</string>
     <!-- "Automatic: 0.8 GB of 4 GB". -->
     <string name="dl_auto_used">ऑटोमैटिक: %2$s में से %1$s</string>
     <plurals name="dl_count">
@@ -66,17 +66,17 @@
     <string name="dl_set_wl_line">लिस्ट बदलने पर अपने-आप अपडेट रहता है</string>
     <string name="dl_set_wl_signed_out">बाद में देखें से डाउनलोड करने के लिए साइन इन करें</string>
     <string name="dl_set_delete">देखने के बाद हटाएं</string>
-    <string name="dl_set_delete_line">ऑटोमैटिक डाउनलोड देखने के बाद हट जाते हैं</string>
+    <string name="dl_set_delete_line">देख लेने के बाद डाउनलोड हट जाते हैं।</string>
     <string name="dl_set_limits">सीमाएं</string>
     <string name="dl_set_network">डाउनलोड नेटवर्क</string>
     <string name="dl_wifi_only">सिर्फ़ Wi-Fi</string>
     <string name="dl_any_network">कोई भी नेटवर्क</string>
-    <string name="dl_set_space">ऑटोमैटिक डाउनलोड के लिए जगह</string>
-    <string name="dl_set_space_line">जगह भरने पर ऑटोमैटिक डाउनलोड रुक जाते हैं. आपके खुद के डाउनलोड जगह के लिए कभी नहीं हटाए जाते.</string>
+    <string name="dl_set_space">डाउनलोड के लिए जगह</string>
+    <string name="dl_set_space_line">जब जगह भर जाए, तो देखे गए डाउनलोड पहले हटते हैं, सबसे पुराने पहले। बाकी प्रतीक्षा करते हैं।</string>
     <!-- "4 GB" -->
     <string name="dl_gb">%1$s GB</string>
     <string name="dl_set_quality">ऑटोमैटिक डाउनलोड की क्वालिटी</string>
-    <string name="dl_note">आप जो वीडियो खुद डाउनलोड करते हैं, वे आपके हटाने तक बने रहते हैं.</string>
+    <string name="dl_note">चलते समय कुछ नहीं हटता। बिना देखे डाउनलोड तब तक रहते हैं जब तक आप उन्हें न हटाएँ।</string>
     <string name="dl_summary_used">%1$s उपयोग में</string>
     <string name="dl_summary_queue">सूची अपने-आप डाउनलोड होती है</string>
     <string name="dl_summary_none">कुछ डाउनलोड नहीं</string>

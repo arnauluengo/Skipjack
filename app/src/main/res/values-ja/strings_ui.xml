@@ -234,4 +234,11 @@
     <string name="moment_saved">%1$s の瞬間を保存しました</string>
     <string name="moment_remove">削除</string>
     <string name="ui_done">完了</string>
+    <string name="wrapped_streak">最長連続日数</string>
+    <string name="wrapped_hours">時間帯別</string>
+    <string name="wrapped_busy_hour">最も活発な時間 %1$s</string>
+    <string name="wrapped_recap_title">%1$s 年のまとめ</string>
+    <string name="wrapped_recap_line">一年分をこのスマートフォンだけに保存</string>
+    <string name="wrapped_recap_chip">%1$s まとめ</string>
+    <string name="ui_merge_duplicates">重複をまとめる</string>
 </resources>

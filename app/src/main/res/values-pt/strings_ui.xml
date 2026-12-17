@@ -242,4 +242,11 @@
     <string name="moment_saved">Momento em %1$s salvo</string>
     <string name="moment_remove">Remover</string>
     <string name="ui_done">Concluído</string>
+    <string name="wrapped_streak">maior sequência</string>
+    <string name="wrapped_hours">Por hora do dia</string>
+    <string name="wrapped_busy_hour">Mais ativo às %1$s</string>
+    <string name="wrapped_recap_title">Seu resumo de %1$s</string>
+    <string name="wrapped_recap_line">O ano inteiro, guardado só neste celular</string>
+    <string name="wrapped_recap_chip">Resumo %1$s</string>
+    <string name="ui_merge_duplicates">Mesclar duplicatas</string>
 </resources>

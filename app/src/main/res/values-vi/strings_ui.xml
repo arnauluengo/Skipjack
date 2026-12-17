@@ -234,4 +234,11 @@
     <string name="moment_saved">Đã lưu khoảnh khắc tại %1$s</string>
     <string name="moment_remove">Xóa</string>
     <string name="ui_done">Xong</string>
+    <string name="wrapped_streak">chuỗi dài nhất</string>
+    <string name="wrapped_hours">Theo giờ trong ngày</string>
+    <string name="wrapped_busy_hour">Năng động nhất lúc %1$s</string>
+    <string name="wrapped_recap_title">Tổng kết %1$s của bạn</string>
+    <string name="wrapped_recap_line">Cả năm, chỉ lưu trên điện thoại này</string>
+    <string name="wrapped_recap_chip">Tổng kết %1$s</string>
+    <string name="ui_merge_duplicates">Gộp bản trùng</string>
 </resources>

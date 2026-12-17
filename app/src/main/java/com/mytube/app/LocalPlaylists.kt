@@ -79,6 +79,19 @@ object LocalPlaylists {
     fun refs(): List<PlaylistRef> =
         lists.map { PlaylistRef(it.id, it.title, it.videos.firstOrNull()?.thumbnail, null) }
 
+    /** How many duplicate playlists (same name) and repeated videos a merge would remove. */
+    fun duplicates(): Int = duplicateExtras(lists)
+
+    /** Merges same-named local playlists and drops repeated videos in each; returns how many entries went. */
+    fun mergeDuplicates(): Int {
+        if (GuestMode.active) return 0
+        val gone = duplicateExtras(lists)
+        if (gone == 0) return 0
+        lists = mergeLocalPlaylists(lists)
+        save()
+        return gone
+    }
+
     private fun save() {
         prefs?.edit()?.putString(KEY, localPlaylistsJson(lists))?.apply()
     }
@@ -91,6 +104,20 @@ internal fun localPlaylistsJson(lists: List<LocalPlaylists.Playlist>): String {
     }
     return arr.toString()
 }
+
+/** Same-named lists (ignoring case and outer spaces) become one, videos keep first-seen order, ids unique. */
+internal fun mergeLocalPlaylists(lists: List<LocalPlaylists.Playlist>): List<LocalPlaylists.Playlist> {
+    val merged = LinkedHashMap<String, LocalPlaylists.Playlist>()
+    lists.forEach { pl ->
+        val key = pl.title.trim().lowercase()
+        val videos = (merged[key]?.videos.orEmpty() + pl.videos).distinctBy { it.id }
+        merged[key] = merged[key]?.copy(videos = videos) ?: pl.copy(videos = videos)
+    }
+    return merged.values.toList()
+}
+
+internal fun duplicateExtras(lists: List<LocalPlaylists.Playlist>): Int =
+    (lists.size - mergeLocalPlaylists(lists).size) + (lists.sumOf { it.videos.size } - mergeLocalPlaylists(lists).sumOf { it.videos.size })
 
 internal fun localPlaylistsFromJson(text: String?): List<LocalPlaylists.Playlist> {
     if (text.isNullOrBlank()) return emptyList()

@@ -34,7 +34,7 @@
     <string name="dl_offline">Offline</string>
     <string name="dl_audio">Audio</string>
     <!-- Storage line on the Downloads page: "1.4 GB on this phone". -->
-    <string name="dl_used">%1$s su questo telefono</string>
+    <string name="dl_used">%1$s di %2$s</string>
     <!-- "Automatic: 0.8 GB of 4 GB". -->
     <string name="dl_auto_used">Automatici: %1$s di %2$s</string>
     <plurals name="dl_count">
@@ -66,17 +66,17 @@
     <string name="dl_set_wl_line">Sempre aggiornati quando cambia la tua lista</string>
     <string name="dl_set_wl_signed_out">Accedi per scaricare da Guarda più tardi</string>
     <string name="dl_set_delete">Elimina dopo la visione</string>
-    <string name="dl_set_delete_line">I download automatici vengono rimossi dopo averli guardati</string>
+    <string name="dl_set_delete_line">I download spariscono dopo che li hai visti.</string>
     <string name="dl_set_limits">Limiti</string>
     <string name="dl_set_network">Scarica su</string>
     <string name="dl_wifi_only">Solo Wi-Fi</string>
     <string name="dl_any_network">Qualsiasi rete</string>
-    <string name="dl_set_space">Spazio per i download automatici</string>
-    <string name="dl_set_space_line">Quando è pieno, i download automatici aspettano. I tuoi non vengono mai eliminati per fare spazio.</string>
+    <string name="dl_set_space">Spazio per i download</string>
+    <string name="dl_set_space_line">Quando è pieno, vengono eliminati prima i download già visti, dal più vecchio al più recente. Gli altri aspettano.</string>
     <!-- "4 GB" -->
     <string name="dl_gb">%1$s GB</string>
     <string name="dl_set_quality">Qualità dei download automatici</string>
-    <string name="dl_note">I video che scarichi tu restano finché non li elimini.</string>
+    <string name="dl_note">Niente viene eliminato durante la riproduzione. I download non visti restano finché non li elimini.</string>
     <string name="dl_summary_used">%1$s usati</string>
     <string name="dl_summary_queue">La coda si scarica da sola</string>
     <string name="dl_summary_none">Nessun download</string>

@@ -34,7 +34,7 @@
     <string name="dl_offline">Offline</string>
     <string name="dl_audio">Áudio</string>
     <!-- Storage line on the Downloads page: "1.4 GB on this phone". -->
-    <string name="dl_used">%1$s neste telefone</string>
+    <string name="dl_used">%1$s de %2$s</string>
     <!-- "Automatic: 0.8 GB of 4 GB". -->
     <string name="dl_auto_used">Automáticos: %1$s de %2$s</string>
     <plurals name="dl_count">
@@ -66,17 +66,17 @@
     <string name="dl_set_wl_line">Mantido atualizado conforme sua lista muda</string>
     <string name="dl_set_wl_signed_out">Faça login para baixar de Assistir mais tarde</string>
     <string name="dl_set_delete">Excluir depois de assistir</string>
-    <string name="dl_set_delete_line">Downloads automáticos somem depois que você assiste</string>
+    <string name="dl_set_delete_line">Os downloads somem depois que você assiste.</string>
     <string name="dl_set_limits">Limites</string>
     <string name="dl_set_network">Baixar em</string>
     <string name="dl_wifi_only">Somente Wi-Fi</string>
     <string name="dl_any_network">Qualquer rede</string>
-    <string name="dl_set_space">Espaço para downloads automáticos</string>
-    <string name="dl_set_space_line">Quando enche, os downloads automáticos aguardam. Os seus nunca são excluídos por espaço.</string>
+    <string name="dl_set_space">Espaço para downloads</string>
+    <string name="dl_set_space_line">Quando enche, os downloads já assistidos são excluídos primeiro, do mais antigo ao mais recente. Os demais aguardam.</string>
     <!-- "4 GB" -->
     <string name="dl_gb">%1$s GB</string>
     <string name="dl_set_quality">Qualidade para downloads automáticos</string>
-    <string name="dl_note">Vídeos que você mesmo baixa ficam até você excluir.</string>
+    <string name="dl_note">Nada é excluído enquanto está tocando. Downloads não assistidos ficam até você excluí-los.</string>
     <string name="dl_summary_used">%1$s usados</string>
     <string name="dl_summary_queue">A fila baixa sozinha</string>
     <string name="dl_summary_none">Nada baixado</string>

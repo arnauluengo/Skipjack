@@ -34,7 +34,7 @@
     <string name="dl_offline">Hors connexion</string>
     <string name="dl_audio">Audio</string>
     <!-- Storage line on the Downloads page: "1.4 GB on this phone". -->
-    <string name="dl_used">%1$s sur ce téléphone</string>
+    <string name="dl_used">%1$s sur %2$s</string>
     <!-- "Automatic: 0.8 GB of 4 GB". -->
     <string name="dl_auto_used">Automatiques : %1$s sur %2$s</string>
     <plurals name="dl_count">
@@ -66,17 +66,17 @@
     <string name="dl_set_wl_line">Mis à jour quand votre liste change</string>
     <string name="dl_set_wl_signed_out">Connectez-vous pour télécharger depuis À regarder plus tard</string>
     <string name="dl_set_delete">Supprimer après visionnage</string>
-    <string name="dl_set_delete_line">Les téléchargements automatiques disparaissent une fois regardés</string>
+    <string name="dl_set_delete_line">Les téléchargements partent une fois regardés.</string>
     <string name="dl_set_limits">Limites</string>
     <string name="dl_set_network">Télécharger via</string>
     <string name="dl_wifi_only">Wi-Fi uniquement</string>
     <string name="dl_any_network">Tout réseau</string>
-    <string name="dl_set_space">Espace pour les téléchargements automatiques</string>
-    <string name="dl_set_space_line">Quand c\'est plein, les téléchargements automatiques attendent. Les vôtres ne sont jamais supprimés par manque d\'espace.</string>
+    <string name="dl_set_space">Espace pour les téléchargements</string>
+    <string name="dl_set_space_line">Quand il est plein, les téléchargements déjà regardés sont supprimés en premier, du plus ancien au plus récent. Le reste attend.</string>
     <!-- "4 GB" -->
     <string name="dl_gb">%1$s GB</string>
     <string name="dl_set_quality">Qualité des téléchargements automatiques</string>
-    <string name="dl_note">Les vidéos que vous téléchargez vous-même restent jusqu\'à ce que vous les supprimiez.</string>
+    <string name="dl_note">Rien n\'est supprimé pendant la lecture. Les téléchargements non regardés restent jusqu\'à ce que tu les supprimes.</string>
     <string name="dl_summary_used">%1$s utilisés</string>
     <string name="dl_summary_queue">La file se télécharge seule</string>
     <string name="dl_summary_none">Rien de téléchargé</string>

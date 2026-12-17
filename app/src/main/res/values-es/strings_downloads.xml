@@ -34,7 +34,7 @@
     <string name="dl_offline">Sin conexión</string>
     <string name="dl_audio">Audio</string>
     <!-- Storage line on the Downloads page: "1.4 GB on this phone". -->
-    <string name="dl_used">%1$s en este teléfono</string>
+    <string name="dl_used">%1$s de %2$s</string>
     <!-- "Automatic: 0.8 GB of 4 GB". -->
     <string name="dl_auto_used">Automáticas: %1$s de %2$s</string>
     <plurals name="dl_count">
@@ -66,17 +66,17 @@
     <string name="dl_set_wl_line">Se mantiene al día cuando cambia tu lista</string>
     <string name="dl_set_wl_signed_out">Inicia sesión para descargar de Ver más tarde</string>
     <string name="dl_set_delete">Eliminar después de ver</string>
-    <string name="dl_set_delete_line">Las descargas automáticas se borran cuando las terminas de ver</string>
+    <string name="dl_set_delete_line">Las descargas se borran cuando las terminas de ver.</string>
     <string name="dl_set_limits">Límites</string>
     <string name="dl_set_network">Descargar con</string>
     <string name="dl_wifi_only">Solo Wi-Fi</string>
     <string name="dl_any_network">Cualquier red</string>
-    <string name="dl_set_space">Espacio para descargas automáticas</string>
-    <string name="dl_set_space_line">Cuando se llena, las descargas automáticas esperan. Las tuyas nunca se borran por falta de espacio.</string>
+    <string name="dl_set_space">Espacio para descargas</string>
+    <string name="dl_set_space_line">Cuando se llena, se borran primero las descargas ya vistas, de la más antigua a la más reciente. Las demás esperan.</string>
     <!-- "4 GB" -->
     <string name="dl_gb">%1$s GB</string>
     <string name="dl_set_quality">Calidad para descargas automáticas</string>
-    <string name="dl_note">Los videos que descargas tú se quedan hasta que los elimines.</string>
+    <string name="dl_note">Nada se borra mientras se reproduce. Las descargas sin ver se quedan hasta que las elimines.</string>
     <string name="dl_summary_used">%1$s usados</string>
     <string name="dl_summary_queue">La cola se descarga sola</string>
     <string name="dl_summary_none">Nada descargado</string>

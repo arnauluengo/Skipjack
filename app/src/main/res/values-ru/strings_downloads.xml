@@ -34,7 +34,7 @@
     <string name="dl_offline">Офлайн</string>
     <string name="dl_audio">Аудио</string>
     <!-- Storage line on the Downloads page: "1.4 GB on this phone". -->
-    <string name="dl_used">%1$s на этом телефоне</string>
+    <string name="dl_used">%1$s из %2$s</string>
     <!-- "Automatic: 0.8 GB of 4 GB". -->
     <string name="dl_auto_used">Авто: %1$s из %2$s</string>
     <plurals name="dl_count">
@@ -68,17 +68,17 @@
     <string name="dl_set_wl_line">Обновляется по мере изменения списка</string>
     <string name="dl_set_wl_signed_out">Войдите, чтобы скачивать из «Смотреть позже»</string>
     <string name="dl_set_delete">Удалять после просмотра</string>
-    <string name="dl_set_delete_line">Автоматические загрузки удаляются после просмотра</string>
+    <string name="dl_set_delete_line">Загрузки удаляются после просмотра.</string>
     <string name="dl_set_limits">Ограничения</string>
     <string name="dl_set_network">Скачивать через</string>
     <string name="dl_wifi_only">Только Wi-Fi</string>
     <string name="dl_any_network">Любая сеть</string>
-    <string name="dl_set_space">Место для автозагрузок</string>
-    <string name="dl_set_space_line">Когда место закончится, автозагрузки будут ждать. Ваши загрузки никогда не удаляются ради места.</string>
+    <string name="dl_set_space">Место для загрузок</string>
+    <string name="dl_set_space_line">Когда место заканчивается, сначала удаляются просмотренные загрузки, самые старые. Остальные ждут.</string>
     <!-- "4 GB" -->
     <string name="dl_gb">%1$s GB</string>
     <string name="dl_set_quality">Качество автозагрузок</string>
-    <string name="dl_note">Видео, которые вы скачали сами, хранятся, пока вы их не удалите.</string>
+    <string name="dl_note">Во время воспроизведения ничего не удаляется. Непросмотренные загрузки остаются, пока вы их не удалите.</string>
     <string name="dl_summary_used">Занято %1$s</string>
     <string name="dl_summary_queue">Очередь скачивается сама</string>
     <string name="dl_summary_none">Ничего не скачано</string>

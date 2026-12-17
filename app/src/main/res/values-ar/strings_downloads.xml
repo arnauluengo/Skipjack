@@ -34,7 +34,7 @@
     <string name="dl_offline">بلا اتصال</string>
     <string name="dl_audio">صوت</string>
     <!-- Storage line on the Downloads page: "1.4 GB on this phone". -->
-    <string name="dl_used">%1$s على هذا الهاتف</string>
+    <string name="dl_used">%1$s من %2$s</string>
     <!-- "Automatic: 0.8 GB of 4 GB". -->
     <string name="dl_auto_used">تلقائي: %1$s من %2$s</string>
     <plurals name="dl_count">
@@ -70,17 +70,17 @@
     <string name="dl_set_wl_line">يُحدّث تلقائيًا مع تغيّر قائمتك</string>
     <string name="dl_set_wl_signed_out">سجّل الدخول للتنزيل من المشاهدة لاحقًا</string>
     <string name="dl_set_delete">الحذف بعد المشاهدة</string>
-    <string name="dl_set_delete_line">تُحذف التنزيلات التلقائية بمجرد مشاهدتها</string>
+    <string name="dl_set_delete_line">تُحذف التنزيلات بعد مشاهدتها.</string>
     <string name="dl_set_limits">الحدود</string>
     <string name="dl_set_network">التنزيل عبر</string>
     <string name="dl_wifi_only">Wi-Fi فقط</string>
     <string name="dl_any_network">أي شبكة</string>
-    <string name="dl_set_space">مساحة للتنزيلات التلقائية</string>
-    <string name="dl_set_space_line">عند امتلائها، تنتظر التنزيلات التلقائية. تنزيلاتك اليدوية لا تُحذف أبدًا لتوفير المساحة.</string>
+    <string name="dl_set_space">مساحة التنزيلات</string>
+    <string name="dl_set_space_line">عند امتلائها، تُحذف التنزيلات المشاهدة أولًا، الأقدم أولًا. وما عداها ينتظر.</string>
     <!-- "4 GB" -->
     <string name="dl_gb">%1$s GB</string>
     <string name="dl_set_quality">جودة التنزيلات التلقائية</string>
-    <string name="dl_note">الفيديوهات التي تنزّلها بنفسك تبقى حتى تحذفها.</string>
+    <string name="dl_note">لا يُحذف شيء أثناء تشغيله. تبقى التنزيلات غير المشاهدة حتى تحذفها بنفسك.</string>
     <string name="dl_summary_used">مستخدم %1$s</string>
     <string name="dl_summary_queue">قائمة الانتظار تُنزّل تلقائيًا</string>
     <string name="dl_summary_none">لا توجد تنزيلات</string>

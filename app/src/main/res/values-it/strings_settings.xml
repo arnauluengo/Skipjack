@@ -151,4 +151,6 @@
     <string name="settings_donate_line">Se l’app ti è utile, offrimi un caffè su Ko-fi.</string>
     <string name="guest_title">Modalità ospite</string>
     <string name="guest_line">Nasconde cronologia, iscrizioni e momenti salvati; questa sessione non viene registrata.</string>
+    <string name="guest_unlock_title">Disattivare la modalità ospite?</string>
+    <string name="guest_unlock_line">Conferma il blocco schermo per rivedere cronologia e liste salvate.</string>
 </resources>

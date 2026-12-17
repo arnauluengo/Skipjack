@@ -87,7 +87,7 @@ private fun statusLine(e: Downloads.Entry): String = when {
     e.status == Downloads.Status.Failed -> stringResource(R.string.dl_failed)
     e.status == Downloads.Status.Downloading && !Downloads.waitingForWifi -> stringResource(R.string.dl_downloading, (e.progress * 100).toInt().toString())
     Downloads.waitingForWifi -> stringResource(R.string.dl_waiting_wifi)
-    e.auto && Downloads.autoFull -> stringResource(R.string.dl_waiting_room)
+    Downloads.full -> stringResource(R.string.dl_waiting_room)
     else -> stringResource(R.string.dl_queued)
 }
 
@@ -158,7 +158,13 @@ fun DownloadSheet(video: VideoItem, player: PlayerState, onDismiss: () -> Unit) 
                     else listOfNotNull(stringResource(R.string.dl_action), chosen?.bytes?.takeIf { it > 0 }?.let { bytesLabel(it) }).joinDots()
                     SheetButton(label, Icons.Rounded.Download, enabled = chosen != null) {
                         Downloads.request(video, picked)
-                        player.actionMessage = str(if (Downloads.waitingForWifi) R.string.dl_started_wifi else R.string.dl_started)
+                        player.actionMessage = str(
+                            when {
+                                Downloads.waitingForWifi -> R.string.dl_started_wifi
+                                Downloads.full -> R.string.dl_waiting_room
+                                else -> R.string.dl_started
+                            },
+                        )
                         onDismiss()
                     }
                 }
@@ -382,21 +388,22 @@ private fun RemoveAllSheet(onDismiss: () -> Unit, onRemove: () -> Unit) {
 private fun StorageMeter() {
     val c = MaterialTheme.colorScheme
     val used = Downloads.usedBytes
-    val auto = Downloads.autoBytes
-    val limit = Downloads.limitGb * 1_000_000_000L
+    val limit = Downloads.limitBytes
     Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.dl_used, bytesLabel(used)), fontWeight = FontWeight.Bold, fontSize = 13.sp, modifier = Modifier.weight(1f))
-            if (auto > 0 || Downloads.autoQueue || Downloads.autoWatchLater) {
-                Text(stringResource(R.string.dl_auto_used, bytesLabel(auto), stringResource(R.string.dl_gb, Downloads.limitGb.toString())), color = c.onSurfaceVariant, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+            Text(
+                stringResource(R.string.dl_used, bytesLabel(used), stringResource(R.string.dl_gb, Downloads.limitGb.toString())),
+                fontWeight = FontWeight.Bold, fontSize = 13.sp, modifier = Modifier.weight(1f),
+            )
+            if (Downloads.full) {
+                Text(stringResource(R.string.dl_waiting_room), color = c.onSurfaceVariant, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
             }
         }
         Spacer(Modifier.height(8.dp))
-        // Automatic downloads against their space (full primary), the rest after them (primary at 42%).
-        val autoShare by animateFloatAsState((auto.toFloat() / limit).coerceIn(0f, 1f), tween(240, easing = Motion.Emphasized), label = "autoShare")
+        val share by animateFloatAsState((used.toFloat() / limit).coerceIn(0f, 1f), tween(240, easing = Motion.Emphasized), label = "dlShare")
         Box(
             Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(c.surfaceContainerHigh).drawBehind {
-                val w = size.width * autoShare
+                val w = size.width * share
                 drawRect(c.primary, size = Size(w, size.height))
             },
         )

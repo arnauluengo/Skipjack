@@ -34,7 +34,7 @@
     <string name="dl_offline">オフライン</string>
     <string name="dl_audio">音声</string>
     <!-- Storage line on the Downloads page: "1.4 GB on this phone". -->
-    <string name="dl_used">このスマートフォンで %1$s</string>
+    <string name="dl_used">%2$s 中 %1$s</string>
     <!-- "Automatic: 0.8 GB of 4 GB". -->
     <string name="dl_auto_used">自動: %1$s / %2$s</string>
     <plurals name="dl_count">
@@ -65,17 +65,17 @@
     <string name="dl_set_wl_line">リストの変更に合わせて自動で更新されます</string>
     <string name="dl_set_wl_signed_out">後で見るからダウンロードするにはログインしてください</string>
     <string name="dl_set_delete">視聴後に削除</string>
-    <string name="dl_set_delete_line">自動ダウンロードは観終わると削除されます</string>
+    <string name="dl_set_delete_line">視聴が終わるとダウンロードは削除されます。</string>
     <string name="dl_set_limits">制限</string>
     <string name="dl_set_network">ダウンロードするネットワーク</string>
     <string name="dl_wifi_only">Wi-Fi のみ</string>
     <string name="dl_any_network">すべてのネットワーク</string>
-    <string name="dl_set_space">自動ダウンロードの容量</string>
-    <string name="dl_set_space_line">いっぱいになると自動ダウンロードは待機します。手動ダウンロードが容量のために削除されることはありません。</string>
+    <string name="dl_set_space">ダウンロードの容量</string>
+    <string name="dl_set_space_line">いっぱいになると、視聴済みのダウンロードから古い順に削除されます。それ以外は待機します。</string>
     <!-- "4 GB" -->
     <string name="dl_gb">%1$s GB</string>
     <string name="dl_set_quality">自動ダウンロードの画質</string>
-    <string name="dl_note">自分でダウンロードした動画は削除するまで残ります。</string>
+    <string name="dl_note">再生中は何も削除されません。未視聴のダウンロードは削除するまで残ります。</string>
     <string name="dl_summary_used">%1$s 使用中</string>
     <string name="dl_summary_queue">キューを自動ダウンロード</string>
     <string name="dl_summary_none">ダウンロードなし</string>

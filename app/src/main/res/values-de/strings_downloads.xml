@@ -34,7 +34,7 @@
     <string name="dl_offline">Offline</string>
     <string name="dl_audio">Audio</string>
     <!-- Storage line on the Downloads page: "1.4 GB on this phone". -->
-    <string name="dl_used">%1$s auf diesem Smartphone</string>
+    <string name="dl_used">%1$s von %2$s</string>
     <!-- "Automatic: 0.8 GB of 4 GB". -->
     <string name="dl_auto_used">Automatisch: %1$s von %2$s</string>
     <plurals name="dl_count">
@@ -66,17 +66,17 @@
     <string name="dl_set_wl_line">Bleibt aktuell, wenn sich deine Liste ändert</string>
     <string name="dl_set_wl_signed_out">Melde dich an, um aus „Später ansehen“ herunterzuladen</string>
     <string name="dl_set_delete">Nach dem Ansehen löschen</string>
-    <string name="dl_set_delete_line">Automatische Downloads werden entfernt, sobald du sie angesehen hast</string>
+    <string name="dl_set_delete_line">Downloads verschwinden, sobald du sie gesehen hast.</string>
     <string name="dl_set_limits">Grenzen</string>
     <string name="dl_set_network">Herunterladen über</string>
     <string name="dl_wifi_only">Nur Wi-Fi</string>
     <string name="dl_any_network">Jedes Netzwerk</string>
-    <string name="dl_set_space">Speicher für automatische Downloads</string>
-    <string name="dl_set_space_line">Wenn er voll ist, warten automatische Downloads. Deine eigenen werden nie wegen Platzmangel gelöscht.</string>
+    <string name="dl_set_space">Speicherplatz für Downloads</string>
+    <string name="dl_set_space_line">Ist er voll, werden zuerst gesehene Downloads gelöscht, die ältesten zuerst. Alles andere wartet.</string>
     <!-- "4 GB" -->
     <string name="dl_gb">%1$s GB</string>
     <string name="dl_set_quality">Qualität für automatische Downloads</string>
-    <string name="dl_note">Videos, die du selbst herunterlädst, bleiben bis du sie löschst.</string>
+    <string name="dl_note">Nichts wird gelöscht, während es läuft. Ungesehene Downloads bleiben, bis du sie löschst.</string>
     <string name="dl_summary_used">%1$s belegt</string>
     <string name="dl_summary_queue">Wiedergabeliste lädt automatisch</string>
     <string name="dl_summary_none">Nichts heruntergeladen</string>

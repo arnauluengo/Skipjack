@@ -151,4 +151,6 @@
     <string name="settings_donate_line">Si l’appli vous est utile, offrez-moi un café sur Ko-fi.</string>
     <string name="guest_title">Mode invité</string>
     <string name="guest_line">Masque ton historique, tes abonnements et tes moments enregistrés; cette session n est pas enregistrée.</string>
+    <string name="guest_unlock_title">Désactiver le mode invité ?</string>
+    <string name="guest_unlock_line">Confirmez le verrouillage de l\'écran pour revoir votre historique et vos listes enregistrées.</string>
 </resources>

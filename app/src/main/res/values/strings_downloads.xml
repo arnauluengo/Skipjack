@@ -34,7 +34,7 @@
     <string name="dl_offline">Offline</string>
     <string name="dl_audio">Audio</string>
     <!-- Storage line on the Downloads page: "1.4 GB on this phone". -->
-    <string name="dl_used">%1$s on this phone</string>
+    <string name="dl_used">%1$s of %2$s</string>
     <!-- "Automatic: 0.8 GB of 4 GB". -->
     <string name="dl_auto_used">Automatic: %1$s of %2$s</string>
     <plurals name="dl_count">
@@ -66,17 +66,17 @@
     <string name="dl_set_wl_line">Kept up to date as your list changes</string>
     <string name="dl_set_wl_signed_out">Sign in to download from Watch later</string>
     <string name="dl_set_delete">Delete after watching</string>
-    <string name="dl_set_delete_line">Automatic downloads go once you\'ve watched them</string>
+    <string name="dl_set_delete_line">Downloads go once you\'ve watched them.</string>
     <string name="dl_set_limits">Limits</string>
     <string name="dl_set_network">Download on</string>
     <string name="dl_wifi_only">Wi-Fi only</string>
     <string name="dl_any_network">Any network</string>
-    <string name="dl_set_space">Space for automatic downloads</string>
-    <string name="dl_set_space_line">When it\'s full, automatic downloads wait. Yours are never deleted for space.</string>
+    <string name="dl_set_space">Space for downloads</string>
+    <string name="dl_set_space_line">When it\'s full, watched downloads are deleted first, oldest first. Anything else waits.</string>
     <!-- "4 GB" -->
     <string name="dl_gb">%1$s GB</string>
     <string name="dl_set_quality">Quality for automatic downloads</string>
-    <string name="dl_note">Videos you download yourself stay until you delete them.</string>
+    <string name="dl_note">Nothing is deleted while it\'s playing. Unwatched downloads stay until you delete them.</string>
     <string name="dl_summary_used">%1$s used</string>
     <string name="dl_summary_queue">Queue downloads itself</string>
     <string name="dl_summary_none">Nothing downloaded</string>

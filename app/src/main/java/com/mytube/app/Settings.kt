@@ -1512,16 +1512,18 @@ private fun DownloadsPage(onManage: () -> Unit) {
                 IconSquare(Icons.Rounded.Storage)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.dl_used, bytesLabel(Downloads.usedBytes)), fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                    Spacer(Modifier.height(3.dp))
                     Text(
-                        stringResource(R.string.dl_auto_used, bytesLabel(Downloads.autoBytes), stringResource(R.string.dl_gb, Downloads.limitGb.toString())),
-                        color = c.onSurfaceVariant, fontSize = 13.sp, lineHeight = 18.sp,
+                        stringResource(R.string.dl_used, bytesLabel(Downloads.usedBytes), stringResource(R.string.dl_gb, Downloads.limitGb.toString())),
+                        fontWeight = FontWeight.Bold, fontSize = 16.sp,
                     )
+                    if (Downloads.full) {
+                        Spacer(Modifier.height(3.dp))
+                        Text(stringResource(R.string.dl_waiting_room), color = c.onSurfaceVariant, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
                 }
             }
             Spacer(Modifier.height(12.dp))
-            val share by animateFloatAsState((Downloads.autoBytes.toFloat() / (Downloads.limitGb * 1_000_000_000L)).coerceIn(0f, 1f), tween(240), label = "dlShare")
+            val share by animateFloatAsState((Downloads.usedBytes.toFloat() / Downloads.limitBytes).coerceIn(0f, 1f), tween(240), label = "dlShare")
             Box(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(c.surfaceContainerHighest)) {
                 Box(Modifier.fillMaxWidth(share).height(8.dp).clip(CircleShape).background(c.primary))
             }

@@ -149,4 +149,6 @@
     <string name="settings_donate_line">Kalau aplikasi ini bermanfaat, traktir saya kopi di Ko-fi.</string>
     <string name="guest_title">Mode tamu</string>
     <string name="guest_line">Sembunyikan riwayat, langganan dan momen tersimpan; sesi ini tidak dicatat.</string>
+    <string name="guest_unlock_title">Matikan mode tamu?</string>
+    <string name="guest_unlock_line">Konfirmasi kunci layar untuk melihat lagi riwayat dan daftar tersimpan Anda.</string>
 </resources>

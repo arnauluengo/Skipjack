@@ -154,4 +154,6 @@
     <string name="settings_donate_line">إذا وجدت التطبيق مفيدًا، يمكنك شراء قهوة لي على Ko-fi.</string>
     <string name="guest_title">وضع الضيف</string>
     <string name="guest_line">يخفي السجل والاشتراكات واللحظات المحفوظة؛ لا تُسجَّل هذه الجلسة.</string>
+    <string name="guest_unlock_title">إيقاف وضع الضيف؟</string>
+    <string name="guest_unlock_line">أكّد قفل الشاشة لترى سجلك وقوائمك المحفوظة مرة أخرى.</string>
 </resources>

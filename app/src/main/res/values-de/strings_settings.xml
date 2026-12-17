@@ -150,4 +150,6 @@
     <string name="settings_donate_line">Wenn dir die App hilft, gib mir einen Kaffee auf Ko-fi aus.</string>
     <string name="guest_title">Gastmodus</string>
     <string name="guest_line">Verlauf, Abonnements und gespeicherte Momente ausblenden; diese Sitzung wird nicht gespeichert.</string>
+    <string name="guest_unlock_title">Gastmodus ausschalten?</string>
+    <string name="guest_unlock_line">Bestätige deine Bildschirmsperre, um Verlauf und gespeicherte Listen wiederzusehen.</string>
 </resources>

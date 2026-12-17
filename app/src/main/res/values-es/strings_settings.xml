@@ -151,4 +151,6 @@
     <string name="settings_donate_line">Si la app te resulta útil, invítame a un café en Ko-fi.</string>
     <string name="guest_title">Modo invitado</string>
     <string name="guest_line">Oculta tu historial, suscripciones y momentos guardados; esta sesión no se registra.</string>
+    <string name="guest_unlock_title">¿Desactivar el modo invitado?</string>
+    <string name="guest_unlock_line">Confirma el bloqueo de pantalla para volver a ver tu historial y tus listas guardadas.</string>
 </resources>

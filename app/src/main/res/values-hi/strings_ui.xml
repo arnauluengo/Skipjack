@@ -238,4 +238,11 @@
     <string name="moment_saved">%1$s पर क्षण सहेजा गया</string>
     <string name="moment_remove">हटाएँ</string>
     <string name="ui_done">पूर्ण</string>
+    <string name="wrapped_streak">लगातार सबसे लंबे दिन</string>
+    <string name="wrapped_hours">दिन के समय के हिसाब से</string>
+    <string name="wrapped_busy_hour">सबसे सक्रिय %1$s पर</string>
+    <string name="wrapped_recap_title">आपका %1$s रीकैप</string>
+    <string name="wrapped_recap_line">पूरा साल, सिर्फ़ इस फ़ोन पर रखा गया</string>
+    <string name="wrapped_recap_chip">रीकैप %1$s</string>
+    <string name="ui_merge_duplicates">डुप्लिकेट मिलाएँ</string>
 </resources>

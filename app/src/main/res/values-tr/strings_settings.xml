@@ -150,4 +150,6 @@
     <string name="settings_donate_line">Uygulama işine yarıyorsa Ko-fi\'da bana bir kahve ısmarla.</string>
     <string name="guest_title">Misafir modu</string>
     <string name="guest_line">Geçmişi, abonelikleri ve kaydedilen anları gizler; bu oturum kaydedilmez.</string>
+    <string name="guest_unlock_title">Misafir modu kapatılsın mı?</string>
+    <string name="guest_unlock_line">Geçmişinizi ve kayıtlı listelerinizi yeniden görmek için ekran kilidini doğrulayın.</string>
 </resources>

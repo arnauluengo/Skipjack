@@ -150,4 +150,6 @@
     <string name="settings_donate_line">अगर ऐप आपके काम आता है, तो Ko-fi पर मुझे एक कॉफ़ी दिलाइए।</string>
     <string name="guest_title">अतिथि मोड</string>
     <string name="guest_line">इतिहास, सदस्यताएँ और सहेजे गए क्षण छिपाता है; यह सत्र दर्ज नहीं होता।</string>
+    <string name="guest_unlock_title">अतिथि मोड बंद करें?</string>
+    <string name="guest_unlock_line">अपना इतिहास और सहेजी सूचियाँ फिर देखने के लिए स्क्रीन लॉक की पुष्टि करें।</string>
 </resources>

@@ -239,4 +239,11 @@
     <string name="moment_saved">Moment bei %1$s gespeichert</string>
     <string name="moment_remove">Entfernen</string>
     <string name="ui_done">Fertig</string>
+    <string name="wrapped_streak">längste Serie</string>
+    <string name="wrapped_hours">Nach Tageszeit</string>
+    <string name="wrapped_busy_hour">Am aktivsten um %1$s</string>
+    <string name="wrapped_recap_title">Dein %1$s-Rückblick</string>
+    <string name="wrapped_recap_line">Das ganze Jahr, nur auf diesem Telefon gespeichert</string>
+    <string name="wrapped_recap_chip">Rückblick %1$s</string>
+    <string name="ui_merge_duplicates">Duplikate zusammenführen</string>
 </resources>

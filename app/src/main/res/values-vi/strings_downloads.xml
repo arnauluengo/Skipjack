@@ -34,7 +34,7 @@
     <string name="dl_offline">Ngoại tuyến</string>
     <string name="dl_audio">Âm thanh</string>
     <!-- Storage line on the Downloads page: "1.4 GB on this phone". -->
-    <string name="dl_used">%1$s trên điện thoại này</string>
+    <string name="dl_used">%1$s trên %2$s</string>
     <!-- "Automatic: 0.8 GB of 4 GB". -->
     <string name="dl_auto_used">Tự động: %1$s / %2$s</string>
     <plurals name="dl_count">
@@ -65,17 +65,17 @@
     <string name="dl_set_wl_line">Luôn cập nhật khi danh sách của bạn thay đổi</string>
     <string name="dl_set_wl_signed_out">Đăng nhập để tải xuống từ Xem sau</string>
     <string name="dl_set_delete">Xóa sau khi xem</string>
-    <string name="dl_set_delete_line">Bản tải xuống tự động sẽ bị xóa sau khi bạn xem xong</string>
+    <string name="dl_set_delete_line">Bản tải xuống sẽ bị xóa sau khi bạn xem xong.</string>
     <string name="dl_set_limits">Giới hạn</string>
     <string name="dl_set_network">Tải xuống qua</string>
     <string name="dl_wifi_only">Chỉ Wi-Fi</string>
     <string name="dl_any_network">Mọi mạng</string>
-    <string name="dl_set_space">Dung lượng cho tải xuống tự động</string>
-    <string name="dl_set_space_line">Khi đầy, bản tải xuống tự động sẽ chờ. Video bạn tự tải sẽ không bao giờ bị xóa để lấy chỗ.</string>
+    <string name="dl_set_space">Dung lượng cho mục tải xuống</string>
+    <string name="dl_set_space_line">Khi đầy, bản tải xuống đã xem bị xóa trước, cũ nhất trước. Những bản khác sẽ chờ.</string>
     <!-- "4 GB" -->
     <string name="dl_gb">%1$s GB</string>
     <string name="dl_set_quality">Chất lượng tải xuống tự động</string>
-    <string name="dl_note">Video bạn tự tải xuống sẽ ở lại cho đến khi bạn xóa.</string>
+    <string name="dl_note">Không có gì bị xóa khi đang phát. Bản tải xuống chưa xem sẽ ở lại cho đến khi bạn xóa.</string>
     <string name="dl_summary_used">Đã dùng %1$s</string>
     <string name="dl_summary_queue">Hàng đợi tự tải xuống</string>
     <string name="dl_summary_none">Chưa tải xuống gì</string>

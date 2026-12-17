@@ -152,4 +152,6 @@
     <string name="settings_donate_line">Если приложение полезно, угостите меня кофе на Ko-fi.</string>
     <string name="guest_title">Режим гостя</string>
     <string name="guest_line">Скрывает историю, подписки и сохранённые моменты; эта сессия не записывается.</string>
+    <string name="guest_unlock_title">Выключить гостевой режим?</string>
+    <string name="guest_unlock_line">Подтвердите блокировку экрана, чтобы снова увидеть историю и сохранённые списки.</string>
 </resources>

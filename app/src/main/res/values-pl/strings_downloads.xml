@@ -34,7 +34,7 @@
     <string name="dl_offline">Offline</string>
     <string name="dl_audio">Dźwięk</string>
     <!-- Storage line on the Downloads page: "1.4 GB on this phone". -->
-    <string name="dl_used">%1$s na tym telefonie</string>
+    <string name="dl_used">%1$s z %2$s</string>
     <!-- "Automatic: 0.8 GB of 4 GB". -->
     <string name="dl_auto_used">Automatyczne: %1$s z %2$s</string>
     <plurals name="dl_count">
@@ -68,17 +68,17 @@
     <string name="dl_set_wl_line">Aktualizowane, gdy zmienia się Twoja lista</string>
     <string name="dl_set_wl_signed_out">Zaloguj się, aby pobierać z „Do obejrzenia później”</string>
     <string name="dl_set_delete">Usuwaj po obejrzeniu</string>
-    <string name="dl_set_delete_line">Automatycznie pobrane filmy znikają, gdy je obejrzysz</string>
+    <string name="dl_set_delete_line">Pobrane filmy znikają po obejrzeniu.</string>
     <string name="dl_set_limits">Limity</string>
     <string name="dl_set_network">Pobieraj przez</string>
     <string name="dl_wifi_only">Tylko Wi-Fi</string>
     <string name="dl_any_network">Dowolna sieć</string>
-    <string name="dl_set_space">Miejsce na automatyczne pobieranie</string>
-    <string name="dl_set_space_line">Gdy się zapełni, automatyczne pobieranie czeka. Twoje pobrane filmy nigdy nie są usuwane, by zwolnić miejsce.</string>
+    <string name="dl_set_space">Miejsce na pobrane filmy</string>
+    <string name="dl_set_space_line">Gdy się zapełni, najpierw usuwane są obejrzane pobrania, od najstarszego. Reszta czeka.</string>
     <!-- "4 GB" -->
     <string name="dl_gb">%1$s GB</string>
     <string name="dl_set_quality">Jakość automatycznego pobierania</string>
-    <string name="dl_note">Filmy pobrane przez Ciebie zostają, dopóki ich nie usuniesz.</string>
+    <string name="dl_note">Nic nie jest usuwane podczas odtwarzania. Nieobejrzane pobrania zostają, dopóki ich nie usuniesz.</string>
     <string name="dl_summary_used">Zajęte: %1$s</string>
     <string name="dl_summary_queue">Kolejka pobiera się sama</string>
     <string name="dl_summary_none">Nic nie pobrano</string>

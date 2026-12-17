@@ -34,7 +34,7 @@
     <string name="dl_offline">Çevrimdışı</string>
     <string name="dl_audio">Ses</string>
     <!-- Storage line on the Downloads page: "1.4 GB on this phone". -->
-    <string name="dl_used">Bu telefonda %1$s</string>
+    <string name="dl_used">%2$s içinden %1$s</string>
     <!-- "Automatic: 0.8 GB of 4 GB". -->
     <string name="dl_auto_used">Otomatik: %1$s / %2$s</string>
     <plurals name="dl_count">
@@ -66,17 +66,17 @@
     <string name="dl_set_wl_line">Listeniz değiştikçe güncel tutulur</string>
     <string name="dl_set_wl_signed_out">Daha sonra izle\'den indirmek için oturum açın</string>
     <string name="dl_set_delete">İzledikten sonra sil</string>
-    <string name="dl_set_delete_line">Otomatik indirilenler izlendikten sonra silinir</string>
+    <string name="dl_set_delete_line">İndirilenler izlendikten sonra silinir.</string>
     <string name="dl_set_limits">Sınırlar</string>
     <string name="dl_set_network">İndirme ağı</string>
     <string name="dl_wifi_only">Yalnızca Wi-Fi</string>
     <string name="dl_any_network">Herhangi bir ağ</string>
-    <string name="dl_set_space">Otomatik indirmeler için alan</string>
-    <string name="dl_set_space_line">Dolduğunda otomatik indirmeler bekler. Kendi indirdikleriniz yer açmak için asla silinmez.</string>
+    <string name="dl_set_space">İndirilenler için alan</string>
+    <string name="dl_set_space_line">Dolduğunda önce izlenmiş indirmeler silinir, en eski önce. Diğerleri bekler.</string>
     <!-- "4 GB" -->
     <string name="dl_gb">%1$s GB</string>
     <string name="dl_set_quality">Otomatik indirme kalitesi</string>
-    <string name="dl_note">Kendi indirdiğiniz videolar siz silene kadar kalır.</string>
+    <string name="dl_note">Oynatılırken hiçbir şey silinmez. İzlenmemiş indirmeler siz silene kadar kalır.</string>
     <string name="dl_summary_used">%1$s kullanılıyor</string>
     <string name="dl_summary_queue">Sıra kendiliğinden iner</string>
     <string name="dl_summary_none">İndirilen yok</string>

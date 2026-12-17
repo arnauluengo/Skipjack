@@ -242,4 +242,11 @@
     <string name="moment_saved">Moment enregistré à %1$s</string>
     <string name="moment_remove">Supprimer</string>
     <string name="ui_done">Terminé</string>
+    <string name="wrapped_streak">plus longue série</string>
+    <string name="wrapped_hours">Par moment de la journée</string>
+    <string name="wrapped_busy_hour">Le plus actif vers %1$s</string>
+    <string name="wrapped_recap_title">Votre récap %1$s</string>
+    <string name="wrapped_recap_line">Toute l\'année, gardée uniquement sur ce téléphone</string>
+    <string name="wrapped_recap_chip">Récap %1$s</string>
+    <string name="ui_merge_duplicates">Fusionner les doublons</string>
 </resources>

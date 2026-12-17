@@ -238,4 +238,11 @@
     <string name="moment_saved">%1$s anı kaydedildi</string>
     <string name="moment_remove">Kaldır</string>
     <string name="ui_done">Tamam</string>
+    <string name="wrapped_streak">en uzun seri</string>
+    <string name="wrapped_hours">Günün saatine göre</string>
+    <string name="wrapped_busy_hour">En çok %1$s saatinde aktif</string>
+    <string name="wrapped_recap_title">%1$s Özetin</string>
+    <string name="wrapped_recap_line">Tüm yıl, yalnızca bu telefonda</string>
+    <string name="wrapped_recap_chip">%1$s Özeti</string>
+    <string name="ui_merge_duplicates">Yinelenenleri birleştir</string>
 </resources>

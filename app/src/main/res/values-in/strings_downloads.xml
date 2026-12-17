@@ -34,7 +34,7 @@
     <string name="dl_offline">Offline</string>
     <string name="dl_audio">Audio</string>
     <!-- Storage line on the Downloads page: "1.4 GB on this phone". -->
-    <string name="dl_used">%1$s di ponsel ini</string>
+    <string name="dl_used">%1$s dari %2$s</string>
     <!-- "Automatic: 0.8 GB of 4 GB". -->
     <string name="dl_auto_used">Otomatis: %1$s dari %2$s</string>
     <plurals name="dl_count">
@@ -65,17 +65,17 @@
     <string name="dl_set_wl_line">Tetap diperbarui saat daftar Anda berubah</string>
     <string name="dl_set_wl_signed_out">Login untuk mendownload dari Tonton Nanti</string>
     <string name="dl_set_delete">Hapus setelah ditonton</string>
-    <string name="dl_set_delete_line">Download otomatis dihapus setelah Anda tonton</string>
+    <string name="dl_set_delete_line">Unduhan terhapus setelah Anda menontonnya.</string>
     <string name="dl_set_limits">Batas</string>
     <string name="dl_set_network">Download lewat</string>
     <string name="dl_wifi_only">Wi-Fi saja</string>
     <string name="dl_any_network">Jaringan apa pun</string>
-    <string name="dl_set_space">Ruang untuk download otomatis</string>
-    <string name="dl_set_space_line">Jika penuh, download otomatis akan menunggu. Download Anda sendiri tidak pernah dihapus demi ruang.</string>
+    <string name="dl_set_space">Ruang untuk unduhan</string>
+    <string name="dl_set_space_line">Saat penuh, unduhan yang sudah ditonton dihapus lebih dulu, yang paling lama lebih dulu. Sisanya menunggu.</string>
     <!-- "4 GB" -->
     <string name="dl_gb">%1$s GB</string>
     <string name="dl_set_quality">Kualitas download otomatis</string>
-    <string name="dl_note">Video yang Anda download sendiri tetap tersimpan sampai Anda hapus.</string>
+    <string name="dl_note">Tidak ada yang dihapus saat diputar. Unduhan yang belum ditonton tetap ada sampai Anda menghapusnya.</string>
     <string name="dl_summary_used">%1$s digunakan</string>
     <string name="dl_summary_queue">Antrean didownload otomatis</string>
     <string name="dl_summary_none">Belum ada download</string>

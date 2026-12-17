@@ -149,4 +149,6 @@
     <string name="settings_donate_line">Nếu ứng dụng hữu ích với bạn, mời tôi một ly cà phê trên Ko-fi.</string>
     <string name="guest_title">Chế độ khách</string>
     <string name="guest_line">Ẩn lịch sử, kênh đăng ký và khoảnh khắc đã lưu; phiên này không được ghi lại.</string>
+    <string name="guest_unlock_title">Tắt chế độ khách?</string>
+    <string name="guest_unlock_line">Xác nhận khóa màn hình để xem lại lịch sử và danh sách đã lưu.</string>
 </resources>

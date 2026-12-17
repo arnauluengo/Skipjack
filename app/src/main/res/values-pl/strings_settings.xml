@@ -168,4 +168,6 @@
     <string name="settings_donate_line">Jeśli aplikacja jest przydatna, postaw mi kawę na Ko-fi.</string>
     <string name="guest_title">Tryb gościa</string>
     <string name="guest_line">Ukrywa historię, subskrypcje i zapisane momenty; ta sesja nie jest zapisywana.</string>
+    <string name="guest_unlock_title">Wyłączyć tryb gościa?</string>
+    <string name="guest_unlock_line">Potwierdź blokadę ekranu, aby znów zobaczyć historię i zapisane listy.</string>
 </resources>

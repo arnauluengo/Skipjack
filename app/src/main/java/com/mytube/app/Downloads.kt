@@ -73,8 +73,9 @@ object MediaDatabase {
  * going away picks up at the first missing 1 MB piece with fresh links. Playback reads the cache alone
  * ([mediaSource]); nothing is asked of YouTube for a ready download.
  *
- * Manual downloads stay until removed. Automatic ones (the queue, the first five of Watch later) keep to
- * [limitGb] and, with [deleteWatched], go once watched. [DownloadWorker] does the downloading.
+ * Every download shares [limitGb]. When space is needed, watched downloads go first (oldest watched
+ * first), then the rest wait; nothing is deleted while it plays. [deleteWatched] also removes any
+ * watched download as the player moves on. [DownloadWorker] does the downloading.
  */
 @OptIn(UnstableApi::class)
 object Downloads {
@@ -85,6 +86,7 @@ object Downloads {
     private const val MaxCaptionFiles = 6
     const val WatchLaterCount = 5
     private const val WORK = "downloads"
+    private const val GB = 1_000_000_000L
 
     enum class Status { Queued, Downloading, Done, Failed }
 
@@ -182,14 +184,16 @@ object Downloads {
     fun chooseAutoWatchLater(on: Boolean) { autoWatchLater = on; prefs?.edit()?.putBoolean("auto_wl", on)?.apply(); if (!on) dropAuto(Source.WatchLater) else schedule() }
     fun chooseDeleteWatched(on: Boolean) { deleteWatched = on; prefs?.edit()?.putBoolean("delete_watched", on)?.apply(); if (on) clearWatched(currentId = playingId) }
     fun chooseWifiOnly(on: Boolean) { wifiOnly = on; prefs?.edit()?.putBoolean("wifi_only", on)?.apply(); schedule(replace = true) }
-    fun chooseLimitGb(gb: Int) { limitGb = gb; prefs?.edit()?.putInt("limit_gb", gb)?.apply(); schedule() }
+    fun chooseLimitGb(gb: Int) { limitGb = gb; prefs?.edit()?.putInt("limit_gb", gb)?.apply(); makeRoom(); schedule() }
     fun chooseAutoHeight(h: Int) { autoHeight = h; prefs?.edit()?.putInt("auto_height", h)?.apply() }
 
     // ── Reading ──
     fun entry(id: String): Entry? = entries[id]
     fun isReady(id: String) = entries[id]?.ready == true
     val usedBytes: Long get() = entries.values.sumOf { if (it.ready) it.totalBytes else it.doneBytes }
-    val autoBytes: Long get() = entries.values.filter { it.auto }.sumOf { if (it.ready) it.totalBytes else it.doneBytes }
+    val limitBytes: Long get() = limitGb * GB
+    /** No room right now: queued downloads wait until something is deleted or watched ones go. */
+    val full: Boolean get() = usedBytes >= limitBytes
     val waitingForWifi: Boolean get() = wifiOnly && metered
 
     /** The local thumbnail of a download, if kept. */
@@ -202,6 +206,7 @@ object Downloads {
 
     /** By hand from the player's sheet or a card's long-press: [height] null = sound only. */
     fun request(item: VideoItem, height: Int?) {
+        makeRoom()
         val known = entries[item.id]
         if (known != null && known.source == Source.Manual && known.height == height && known.status != Status.Failed) return
         if (known != null && known.height != height) removeBytes(known)
@@ -213,6 +218,7 @@ object Downloads {
 
     /** Many at once (a playlist's "Download all"): one save and one schedule for the whole list. */
     fun requestAll(items: List<VideoItem>, height: Int?) {
+        makeRoom()
         var changed = false
         items.forEach { item ->
             val known = entries[item.id]
@@ -242,6 +248,7 @@ object Downloads {
         // The bytes go a little later: an Undo within the window keeps them (restore puts the entry back).
         pendingRemoval[id] = e
         main.postDelayed({ dropBytesWhenFree(id) }, UndoWindowMs + 500)
+        if (entries.values.any { it.status == Status.Queued }) schedule()
         return e
     }
 
@@ -303,18 +310,28 @@ object Downloads {
     }
 
     /**
-     * Automatic downloads that were watched ([WatchedStore]) go, with [deleteWatched] — never the one playing
+     * Downloads that were watched ([WatchedStore]) go, with [deleteWatched] — never the one playing
      * ([currentId]: its bytes may still be read). Called by the service as the player moves on.
      */
     fun clearWatched(currentId: String?) {
         if (!deleteWatched) return
         main.post {
-            val gone = entries.values.filter { it.auto && it.ready && it.id != currentId && WatchedStore.watched(it.id) }
+            val gone = entries.values.filter { it.ready && it.id != currentId && WatchedStore.watched(it.id) }
             if (gone.isEmpty()) return@post
             gone.forEach { entries.remove(it.id); removeBytes(it) }
             save()
-            AppLog.i(TAG, "downloads: ${gone.size} watched automatic download(s) deleted")
+            if (entries.values.any { it.status == Status.Queued }) schedule()
+            AppLog.i(TAG, "downloads: ${gone.size} watched download(s) deleted")
         }
+    }
+
+    /** Over [limitBytes]: remove the oldest watched ready downloads until it fits (never the one playing). */
+    private fun makeRoom() {
+        val victims = evictionsFor(entries.values, usedBytes, limitBytes, playingId, WatchedStore.watchedOrder())
+        if (victims.isEmpty()) return
+        victims.forEach { entries.remove(it.id); removeBytes(it) }
+        save()
+        AppLog.i(TAG, "downloads: ${victims.size} watched download(s) deleted to keep the limit")
     }
 
     // ── Playing ──
@@ -454,16 +471,14 @@ object Downloads {
         WorkManager.getInstance(app).enqueueUniqueWork(WORK, policy, request)
     }
 
-    /** The next download to do, nearest first: manual, then the queue's, then Watch later's. */
-    internal fun nextPending(): Entry? = entries.values
-        .filter { it.status == Status.Queued || it.status == Status.Downloading }
-        .filter { !it.auto || roomForAuto() }
-        .minWithOrNull(compareBy({ it.source.ordinal }, { it.addedAt }))
-
-    private fun roomForAuto() = autoBytes < limitGb * 1_000_000_000L
-
-    /** Automatic downloads have used their space ([limitGb]): queued ones wait (their rows say so). */
-    val autoFull: Boolean get() = !roomForAuto()
+    /** The next download to do, nearest first: manual, then the queue's, then Watch later's; none while full. */
+    internal fun nextPending(): Entry? {
+        makeRoom()
+        if (full) return null
+        return entries.values
+            .filter { it.status == Status.Queued || it.status == Status.Downloading }
+            .minWithOrNull(compareBy({ it.source.ordinal }, { it.addedAt }))
+    }
 
     /** [e] is still the download it was when the run took it (not removed, nor asked for again in another quality). */
     private fun owns(e: Entry) = entries[e.id]?.addedAt == e.addedAt
@@ -766,6 +781,23 @@ object Downloads {
         if (nm.getNotificationChannel(ChannelId) != null) return
         nm.createNotificationChannel(NotificationChannel(ChannelId, str(R.string.dl_channel), NotificationManager.IMPORTANCE_LOW))
     }
+}
+
+/**
+ * Watched, ready downloads to remove (oldest watched first) until [used] fits [limit]; never the one playing.
+ * Pure so the eviction order is tested without the phone's preferences.
+ */
+internal fun evictionsFor(
+    entries: Collection<Downloads.Entry>, used: Long, limit: Long, playingId: String?, watchedOrder: List<String>,
+): List<Downloads.Entry> {
+    if (used < limit) return emptyList()
+    val rank = watchedOrder.withIndex().associate { it.value to it.index }
+    val out = ArrayList<Downloads.Entry>()
+    var left = used
+    entries.filter { it.ready && it.id != playingId && it.id in rank }
+        .sortedBy { rank.getValue(it.id) }
+        .forEach { if (left >= limit) { out += it; left -= it.totalBytes } }
+    return out
 }
 
 /** Runs the downloads one at a time while the network rule allows; a foreground job with a progress notification. */

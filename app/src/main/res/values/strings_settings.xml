@@ -167,4 +167,6 @@
     <string name="settings_donate_line">If the app is useful to you, buy me a coffee on Ko-fi.</string>
     <string name="guest_title">Guest mode</string>
     <string name="guest_line">Hide your history, subscriptions and saved moments; this session is not recorded.</string>
+    <string name="guest_unlock_title">Turn off guest mode?</string>
+    <string name="guest_unlock_line">Confirm your screen lock to see your history and saved lists again.</string>
 </resources>

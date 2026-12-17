@@ -38,4 +38,19 @@ class LocalPlaylistsTest {
         LocalPlaylists.delete(id)
         assertTrue(LocalPlaylists.refs().none { it.id == id })
     }
+
+    @Test
+    fun mergeSameNamedListsAndDropRepeatedVideos() {
+        val lists = listOf(
+            LocalPlaylists.Playlist("local:1", "Favourites", listOf(video("a"), video("b"))),
+            LocalPlaylists.Playlist("local:2", " Other ", listOf(video("c"))),
+            LocalPlaylists.Playlist("local:3", "favourites", listOf(video("b"), video("d"))),
+        )
+        assertEquals(2, duplicateExtras(lists))
+        val merged = mergeLocalPlaylists(lists)
+        assertEquals(listOf("Favourites", " Other "), merged.map { it.title })
+        assertEquals(listOf("a", "b", "d"), merged[0].videos.map { it.id })
+        assertEquals(listOf("c"), merged[1].videos.map { it.id })
+        assertEquals(0, duplicateExtras(merged))
+    }
 }
