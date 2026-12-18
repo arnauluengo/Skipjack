@@ -12,6 +12,7 @@
     <string name="video_audio_track">Traccia audio</string>
     <string name="video_captions">Sottotitoli</string>
     <string name="video_quality">Qualità</string>
+    <string name="video_aspect_ratio">Proporzioni</string>
     <string name="video_pip">Picture in picture</string>
     <string name="video_next">Successivo</string>
     <string name="video_fullscreen">Schermo intero</string>

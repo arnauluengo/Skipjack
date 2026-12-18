@@ -1112,22 +1112,22 @@ class PlayerState(private val scope: CoroutineScope) {
 
     fun toggleRememberSpeed() = PlaybackSpeed.setRemember(!PlaybackSpeed.remember, speed)
 
-    /** A pinch in fullscreen, for one video: its id and whether it fills the screen. */
-    private var zoomFor by mutableStateOf<Pair<String, Boolean>?>(null)
+    /** A pinch in fullscreen, for one video: its id and how it sits. */
+    private var aspectFor by mutableStateOf<Pair<String, FullscreenAspect>?>(null)
 
-    /** Whether the current video fills the screen in fullscreen: its own pinch, else [FullscreenZoom.fill]. */
-    val zoomedToFill: Boolean
-        get() = zoomFor?.takeIf { it.first == current?.id }?.second ?: FullscreenZoom.fill
+    /** The current video's fullscreen aspect: its own pinch, else [FullscreenAspectSetting.mode]. */
+    val fullscreenAspect: FullscreenAspect
+        get() = aspectFor?.takeIf { it.first == current?.id }?.second ?: FullscreenAspectSetting.mode
 
-    /** A pinch out ([fill]) or in: for this video only; the next one starts from the setting again. */
-    fun setZoomedToFill(fill: Boolean) {
-        zoomFor = current?.id?.let { it to fill }
+    /** A pinch out ([Zoom]) or in ([Fit]): for this video only; the next one starts from the setting again. */
+    fun setFullscreenAspect(aspect: FullscreenAspect) {
+        aspectFor = current?.id?.let { it to aspect }
     }
 
-    /** The setting changed: it wins over a pinch made before, the playing video's too. */
-    fun setZoomFillSetting(on: Boolean) {
-        FullscreenZoom.set(on)
-        zoomFor = null
+    /** The setting changed (Settings or the player's card): it wins over a pinch made before. */
+    fun setFullscreenAspectSetting(aspect: FullscreenAspect) {
+        FullscreenAspectSetting.set(aspect)
+        aspectFor = null
     }
 
     /** A finger is held on the video's right side (GitHub #11/#26/#32/#36): playing at [PlaybackSpeed.HOLD]. */

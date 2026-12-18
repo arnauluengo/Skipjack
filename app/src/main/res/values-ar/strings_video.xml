@@ -12,6 +12,7 @@
     <string name="video_audio_track">المسار الصوتي</string>
     <string name="video_captions">الترجمة</string>
     <string name="video_quality">الجودة</string>
+    <string name="video_aspect_ratio">نسبة العرض</string>
     <string name="video_pip">نافذة ضمن النافذة</string>
     <string name="video_next">التالي</string>
     <string name="video_fullscreen">ملء الشاشة</string>

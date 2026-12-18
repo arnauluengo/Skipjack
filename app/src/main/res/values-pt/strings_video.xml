@@ -12,6 +12,7 @@
     <string name="video_audio_track">Faixa de áudio</string>
     <string name="video_captions">Legendas</string>
     <string name="video_quality">Qualidade</string>
+    <string name="video_aspect_ratio">Proporção</string>
     <string name="video_pip">Picture-in-picture</string>
     <string name="video_next">Próximo</string>
     <string name="video_fullscreen">Tela cheia</string>

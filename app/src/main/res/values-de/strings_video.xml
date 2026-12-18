@@ -12,6 +12,7 @@
     <string name="video_audio_track">Audiospur</string>
     <string name="video_captions">Untertitel</string>
     <string name="video_quality">Qualität</string>
+    <string name="video_aspect_ratio">Seitenverhältnis</string>
     <string name="video_pip">Bild-im-Bild</string>
     <string name="video_next">Nächstes Video</string>
     <string name="video_fullscreen">Vollbild</string>

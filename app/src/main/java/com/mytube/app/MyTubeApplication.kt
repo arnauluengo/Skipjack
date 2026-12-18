@@ -32,7 +32,7 @@ class MyTubeApplication : Application(), ImageLoaderFactory {
         PlaybackSpeed.init(this)
         AudioOnly.init(this)
         PlayerControls.init(this)
-        FullscreenZoom.init(this)
+        FullscreenAspectSetting.init(this)
         FullscreenSwipes.init(this)
         SeekStep.init(this)
         ChaptersStayOpen.init(this)

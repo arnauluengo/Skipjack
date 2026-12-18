@@ -13,6 +13,10 @@ repository's GitHub releases, and the app updates itself from them.
   draws the fullscreen-style overlay instead of the morphing bottom bar. The video's settings
   (quality, speed, captions, audio track, audio only, PiP, sleep timer) are one `SettingsDrop` card
   behind the ⋮ key, shared with fullscreen's gear.
+- **Fullscreen aspect ratio** (`FullscreenAspectSetting`, `PlaybackModes.kt`; `fullscreenScale`,
+  `VideoView.kt`): Fit (whole picture with bars), Zoom (cropped to fill) or Fill (stretched to the
+  screen's shape). Settings › Playback has the default; fullscreen's ⋮ card (`AspectRows`) switches
+  it too. Pinching fullscreen changes it for that video only (`PlayerState.fullscreenAspect`).
 - **Sleep timer** (`SleepTimer`, `PlaybackService.kt`): lives in the service so background audio
   stops too; 15/30/45/60 minutes or the end of the video, and the last four seconds fade the volume
   down. Rows in the settings card (`SleepRows`) and a panel on TV (`TvPanel.Sleep`).
@@ -42,6 +46,9 @@ repository's GitHub releases, and the app updates itself from them.
 
 ## Feeds and lists
 
+- **Auto-hiding tab bar** (`NavAutoHide`, `MainActivity.kt`): on the phone's floating tab bar, scrolling
+  a page down hides it; scrolling back up brings it back. Switching tabs or opening another page
+  resets it; wide windows' rail and the Shorts bar stay put.
 - **Block a channel** (`FeedFilters.mutedChannels` + `blockChannel`): reachable from a video's
   long-press menu, a Short's channel card and a channel page's header. Its videos are left out of
   Home, Subscriptions, search results (videos and the channel itself), More videos, the
@@ -103,9 +110,10 @@ repository's GitHub releases, and the app updates itself from them.
   it over the app.
 - **Launcher shortcuts** (`res/xml/shortcuts.xml`, the `shortcut` intent extra): Search,
   Downloads, Shorts.
-- **App icon** (`AppIcon.kt`, `res/mipmap-anydpi-v26/ic_launcher_*.xml`): Skipjack red by default;
-  Settings › Appearance picks Skipjack red, neon tube, pill or dark by enabling the matching
-  `<activity-alias>` in `AndroidManifest.xml` and disabling the rest.
+- **App icon and header brand** (`AppIcon.kt`, `res/mipmap-anydpi-v26/ic_launcher_*.xml`): Skipjack
+  red by default; Settings › Appearance picks the original green viewfinder (matching the header
+  mark, `BrandMark` in `UiKit.kt`, which follows the choice), Skipjack red, neon tube, pill or dark by
+  enabling the matching `<activity-alias>` in `AndroidManifest.xml` and disabling the rest.
 - **Focus mode** (`FocusMode.kt`): by hand or between two hours every day (start after end =
   overnight), Home (`FocusHome` in `Screens.kt`) shows one card and a search button instead of the
   feed. The clock ticks from `SkipjackApp` every 30 s; "Turn off for now" skips the rest of a

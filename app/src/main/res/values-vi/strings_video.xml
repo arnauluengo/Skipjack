@@ -13,6 +13,7 @@
     <string name="video_audio_track">Bản âm thanh</string>
     <string name="video_captions">Phụ đề</string>
     <string name="video_quality">Chất lượng</string>
+    <string name="video_aspect_ratio">Tỷ lệ khung hình</string>
     <string name="video_pip">Hình trong hình</string>
     <string name="video_next">Tiếp theo</string>
     <string name="video_fullscreen">Toàn màn hình</string>

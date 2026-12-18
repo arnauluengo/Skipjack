@@ -11,9 +11,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
 /**
- * The launcher icon (Settings › Appearance): one activity-alias per style in the manifest, only the
- * chosen one enabled. Skipjack red is the default; the other styles keep the same bold play energy
- * without borrowing YouTube's logo.
+ * The launcher icon and header brand (Settings › Appearance): one activity-alias per style in the manifest,
+ * only the chosen one enabled. Skipjack red is the default; the original mark and the other styles keep the
+ * same bold play energy without borrowing YouTube's logo. The header's brand mark follows this pick too.
  */
 object AppIcon {
     enum class Choice(
@@ -23,6 +23,7 @@ object AppIcon {
         @StringRes val labelRes: Int,
         @DrawableRes val previewRes: Int,
     ) {
+        Original("original", "MainActivityOriginal", R.string.settings_icon_original, R.drawable.ic_icon_original),
         Red("red", "MainActivityRed", R.string.settings_icon_red, R.drawable.ic_icon_red),
         Neon("neon", "MainActivityNeon", R.string.settings_icon_neon, R.drawable.ic_icon_neon),
         Pill("pill", "MainActivityPill", R.string.settings_icon_pill, R.drawable.ic_icon_pill),

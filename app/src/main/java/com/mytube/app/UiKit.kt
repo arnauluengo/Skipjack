@@ -3,6 +3,7 @@ package com.mytube.app
 import java.util.Locale
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -66,6 +67,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -164,19 +166,12 @@ fun ScreenHeader(
 
 @Composable
 fun BrandMark() {
-    // The launcher's mark: the viewfinder and skip chevrons, green on the dark tile.
-    Box(
-        modifier = Modifier
-            .size(width = 40.dp, height = 30.dp)
-            .clip(RoundedCornerShape(11.dp))
-            .background(Color(0xFF070C08)),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            androidx.compose.ui.res.painterResource(R.drawable.ic_launcher_foreground), contentDescription = null,
-            tint = Color(0xFF7BFF96), modifier = Modifier.size(26.dp),
-        )
-    }
+    // Follows the chosen app icon (Settings › Appearance).
+    Image(
+        painter = painterResource(AppIcon.selected.previewRes),
+        contentDescription = null,
+        modifier = Modifier.size(36.dp),
+    )
 }
 
 @Composable

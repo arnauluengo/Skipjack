@@ -226,29 +226,39 @@ object AutoPip {
     }
 }
 
+/** How the picture sits in fullscreen: whole with bars, cropped to fill, or stretched to fill (aspect ignored). */
+enum class FullscreenAspect(val key: String) {
+    Fit("fit"), Zoom("zoom"), Fill("fill"),
+}
+
 /**
- * Zoom to fill in fullscreen (2026-11-02, the author; asked for by many users), as YouTube's app does it:
- * pinch out on the fullscreen video and it fills the screen (the edges past the screen are cropped),
- * pinch in and the whole picture is back with black bars. A pinch only changes that video
- * ([PlayerState.zoomedToFill]); this setting (Settings › Playback) is where every video starts.
+ * The aspect every video starts with in fullscreen (Settings › Playback and the player's ⋮ card).
+ * Pinching in fullscreen switches that video between Fit and Zoom until this setting changes.
  */
-object FullscreenZoom {
-    private const val KEY = "zoom_fill"
+object FullscreenAspectSetting {
+    private const val KEY = "fullscreen_aspect"
+    private const val LEGACY_KEY = "zoom_fill"
     private var prefs: SharedPreferences? = null
 
-    /** True: every video fills the screen in fullscreen until pinched back. */
-    var fill by mutableStateOf(false)
+    var mode by mutableStateOf(FullscreenAspect.Fit)
         private set
 
     fun init(context: Context) {
         prefs = context.getSharedPreferences("playback", Context.MODE_PRIVATE)
-        fill = prefs?.getBoolean(KEY, false) == true
+        mode = prefs?.getString(KEY, null)?.let { saved -> FullscreenAspect.entries.firstOrNull { it.key == saved } }
+            ?: if (prefs?.getBoolean(LEGACY_KEY, false) == true) FullscreenAspect.Zoom else FullscreenAspect.Fit
     }
 
-    fun set(on: Boolean) {
-        fill = on
-        prefs?.edit()?.putBoolean(KEY, on)?.apply()
+    fun set(value: FullscreenAspect) {
+        mode = value
+        prefs?.edit()?.putString(KEY, value.key)?.apply()
     }
+}
+
+internal fun fullscreenAspectLabelRes(aspect: FullscreenAspect): Int = when (aspect) {
+    FullscreenAspect.Fit -> R.string.settings_aspect_fit
+    FullscreenAspect.Zoom -> R.string.settings_aspect_zoom
+    FullscreenAspect.Fill -> R.string.settings_aspect_fill
 }
 
 /**

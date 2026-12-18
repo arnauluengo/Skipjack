@@ -13,6 +13,7 @@
     <string name="video_audio_track">Ścieżka dźwiękowa</string>
     <string name="video_captions">Napisy</string>
     <string name="video_quality">Jakość</string>
+    <string name="video_aspect_ratio">Proporcje</string>
     <string name="video_pip">Obraz w obrazie</string>
     <string name="video_next">Dalej</string>
     <string name="video_fullscreen">Pełny ekran</string>

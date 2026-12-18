@@ -950,7 +950,9 @@ private fun summaryOf(page: SettingsPage): String = when (page) {
         if (PlaybackSpeed.remember) stringResource(R.string.settings_speed_kept_summary, PlaybackSpeed.label(PlaybackSpeed.saved))
         else stringResource(R.string.settings_speed_per_video),
         if (SeekStep.seconds != 10) stringResource(R.string.settings_seek_step_summary, SeekStep.seconds.toString()) else null,
-        if (FullscreenZoom.fill && !LocalWindowLayout.current.tv) stringResource(R.string.settings_zoom_fill_summary) else null,
+        if (FullscreenAspectSetting.mode != FullscreenAspect.Fit && !LocalWindowLayout.current.tv) {
+            stringResource(fullscreenAspectLabelRes(FullscreenAspectSetting.mode))
+        } else null,
         if (AudioOnly.enabled) stringResource(R.string.bar_audio_only) else null,
     ).joinDots()
     SettingsPage.Downloads -> listOfNotNull(
@@ -1053,7 +1055,7 @@ private fun entries(): List<Entry> = buildList {
     add(Entry(pb, "pip", str(R.string.settings_auto_pip_title), listOf(str(R.string.settings_auto_pip_line))))
     add(Entry(pb, "quality", str(R.string.settings_quality_title), listOf(str(R.string.settings_quality_line), str(R.string.player_quality_auto), "1080p", "720p", "480p")))
     add(Entry(pb, "music", str(R.string.settings_music_normal_title), listOf(str(R.string.settings_music_normal_line))))
-    add(Entry(pb, "zoom", str(R.string.settings_zoom_fill_title), listOf(str(R.string.settings_zoom_fill_on), str(R.string.settings_zoom_fill_off))))
+    add(Entry(pb, "aspect", str(R.string.settings_aspect_title), listOf(str(R.string.settings_aspect_line), str(R.string.settings_aspect_fit), str(R.string.settings_aspect_zoom), str(R.string.settings_aspect_fill))))
     add(Entry(pb, "swipe_brightness", str(R.string.settings_swipe_brightness_title), listOf(str(R.string.settings_swipe_brightness_line), str(R.string.settings_swipe_words))))
     add(Entry(pb, "swipe_volume", str(R.string.settings_swipe_volume_title), listOf(str(R.string.settings_swipe_volume_line), str(R.string.settings_swipe_words))))
     add(Entry(pb, "audio", str(R.string.bar_audio_only), listOf(str(R.string.settings_audio_only_line))))
@@ -1420,13 +1422,14 @@ private fun PlaybackPage(player: PlayerState) {
                 PlaybackSpeed.musicAtNormal,
                 icon = Icons.Rounded.MusicNote,
             ) { PlaybackSpeed.chooseMusicAtNormal(it) }
-            2 -> SwitchSetting(
-                "zoom", shape,
-                stringResource(R.string.settings_zoom_fill_title),
-                stringResource(if (FullscreenZoom.fill) R.string.settings_zoom_fill_on else R.string.settings_zoom_fill_off),
-                FullscreenZoom.fill,
+            2 -> ChipsSetting(
+                "aspect", shape,
+                stringResource(R.string.settings_aspect_title),
+                stringResource(R.string.settings_aspect_line),
+                FullscreenAspect.entries.map { it to stringResource(fullscreenAspectLabelRes(it)) },
+                selected = player.fullscreenAspect,
                 icon = Icons.Rounded.ZoomOutMap,
-            ) { player.setZoomFillSetting(it) }
+            ) { player.setFullscreenAspectSetting(it) }
             3 -> SwitchSetting(
                 "audio", shape,
                 stringResource(R.string.bar_audio_only),

@@ -13,6 +13,7 @@
     <string name="video_audio_track">ऑडियो ट्रैक</string>
     <string name="video_captions">कैप्शन</string>
     <string name="video_quality">क्वालिटी</string>
+    <string name="video_aspect_ratio">आस्पेक्ट अनुपात</string>
     <string name="video_pip">पिक्चर में पिक्चर</string>
     <string name="video_next">अगला</string>
     <string name="video_fullscreen">फ़ुलस्क्रीन</string>

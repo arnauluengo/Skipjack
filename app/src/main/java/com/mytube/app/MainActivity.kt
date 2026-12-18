@@ -108,6 +108,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -573,6 +576,34 @@ fun MyTubeApp() {
     val density = LocalDensity.current
     // 1 while Settings is open: the tab bar and mini-player sink out of sight, as Moodii's bar does under a page.
     val settingsAway by animateFloatAsState(if (settingsOpen) 1f else 0f, if (reduced) snap() else MoodiiSpatial(), label = "settingsAway")
+    // Scrolling down a list hides the floating tab bar; scrolling back up brings it back.
+    var navHidden by remember { mutableStateOf(false) }
+    val navAutoHide = remember(density) {
+        NavAutoHide(with(density) { 24.dp.toPx() }, with(density) { 12.dp.toPx() })
+    }
+    val navHiddenAmount by animateFloatAsState(
+        if (navHidden) 1f else 0f,
+        if (reduced) snap() else tween(220, easing = Motion.Emphasized),
+        label = "navAutoHide",
+    )
+    val navAutoHideScroll = remember {
+        object : NestedScrollConnection {
+            override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+                if (source == NestedScrollSource.UserInput && consumed.y != 0f) {
+                    val hidden = navAutoHide.onScroll(consumed.y)
+                    if (hidden != navHidden) navHidden = hidden
+                }
+                return Offset.Zero
+            }
+        }
+    }
+    fun revealNav() {
+        navAutoHide.reset()
+        navHidden = false
+    }
+    LaunchedEffect(tab, openPlaylist, openChannel, openHistory, openDownloads, settingsOpen, playerOpen, showFullscreen, scrollToTop[tab]) {
+        revealNav()
+    }
 
     // Shorts (Shorts.kt) play on their own players: the app's video pauses on the way in and
     // carries on, from the same spot in the mini-player, on the way out (the author, 2026-10-28).
@@ -726,7 +757,12 @@ fun MyTubeApp() {
         ) {
         // Links in the player's comments (and description): read inside, so it sees the channel / search openers above.
         CompositionLocalProvider(LocalLinkOpener provides rememberLinkOpener(player)) {
-        Box(Modifier.padding(start = pagesStart)) {
+        Box(
+            Modifier
+                .padding(start = pagesStart)
+                // The floating tab bar steps out on scroll; a slide-up bar (the rail on wide windows) stays.
+                .then(if (!wide && tab != Tab.Shorts) Modifier.nestedScroll(navAutoHideScroll) else Modifier),
+        ) {
         AnimatedContent(
             targetState = tab,
             transitionSpec = {
@@ -961,7 +997,7 @@ fun MyTubeApp() {
         )
         // With the controls on the video (PlayerControls) the open player has no bar:
         // the tabs step down as it opens and come back up as it collapses.
-        val navAway = { maxOf(settingsAway, if (PlayerControls.inBar) barAside else maxOf(barAside, ramp(morph.progress.value, 0f, 0.5f))) }
+        val navAway = { maxOf(settingsAway, navHiddenAmount, if (PlayerControls.inBar) barAside else maxOf(barAside, ramp(morph.progress.value, 0f, 0.5f))) }
         // A tap anywhere outside the open card / list closes it (and goes no further).
         if (playerBar.isOpen && playerOpen) {
             Box(

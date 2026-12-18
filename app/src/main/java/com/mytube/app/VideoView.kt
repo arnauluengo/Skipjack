@@ -7,6 +7,7 @@ import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.ZoomOutMap
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.animation.togetherWith
 import androidx.compose.animation.slideOutHorizontally
@@ -261,11 +262,15 @@ fun VideoContent(
         burstSeconds += ((abs(moved) + 500) / 1000).toInt()
         burstTaps++
     }
-    // Zoom to fill, fullscreen only (FullscreenZoom): 0 = the whole picture, 1 = filling the screen.
+    // Fullscreen aspect (FullscreenAspectSetting): 0 = whole picture, 1 = zoom to fill (cropped), 2 = stretch to fill.
     // The picture's own motion is the feedback (the author picked "Rubber band", 2026-11-02): a pinch drives it 1:1
     // under the fingers, past either end it stretches on with resistance ([stretched]), and let go it springs
     // to the side the pinch went with one bounce past it (below 0 = a moment smaller than the whole picture).
-    val zoomTarget = if (fullscreen && state.zoomedToFill) 1f else 0f
+    val zoomTarget = if (!fullscreen) 0f else when (state.fullscreenAspect) {
+        FullscreenAspect.Fit -> 0f
+        FullscreenAspect.Zoom -> 1f
+        FullscreenAspect.Fill -> 2f
+    }
     val zoom = remember { Animatable(zoomTarget, visibilityThreshold = 0.0005f) }
     var pinching by remember { mutableStateOf(false) }
     // How fast the pinch was moving the zoom as it let go, so the spring carries on from it.
@@ -297,7 +302,7 @@ fun VideoContent(
                     }
                     if (state.holdingFast || state.error != null || !currentInteractive || currentLocked) return@awaitEachGesture
                     val fill = fillScale(size.width.toFloat(), size.height.toFloat(), state.videoAspect)
-                    val from = 1f + (fill - 1f) * zoom.value
+                    val from = 1f + (fill - 1f) * zoom.value.coerceAtMost(1f)
                     var total = 1f
                     var started = false
                     val tracker = VelocityTracker1D(isDataDifferential = false)
@@ -312,7 +317,7 @@ fun VideoContent(
                             }
                             if (started) {
                                 event.changes.forEach { it.consume() }
-                                if (fill > 1.005f) {
+                                if (fill > 1.005f && state.fullscreenAspect != FullscreenAspect.Fill) {
                                     val to = (stretched(from * total, fill) - 1f) / (fill - 1f)
                                     tracker.addDataPoint(event.changes.first().uptimeMillis, to)
                                     zoomScope.launch { zoom.snapTo(to) }
@@ -321,14 +326,15 @@ fun VideoContent(
                             event = awaitPointerEvent(PointerEventPass.Initial)
                         } while (event.changes.count { it.pressed } >= 2)
                         if (!started) return@awaitEachGesture
-                        // As YouTube: out = fill, in = the whole picture; a pinch that came back to where it began changes nothing.
-                        val toFill = when {
-                            total > 1f + ZoomDecide -> true
-                            total < 1f - ZoomDecide -> false
+                        // As YouTube: out = zoom to fill, in = the whole picture (Fill steps back to Zoom);
+                        // a pinch that came back to where it began changes nothing.
+                        val picked = when {
+                            total > 1f + ZoomDecide && state.fullscreenAspect != FullscreenAspect.Fill -> FullscreenAspect.Zoom
+                            total < 1f - ZoomDecide -> if (state.fullscreenAspect == FullscreenAspect.Fill) FullscreenAspect.Zoom else FullscreenAspect.Fit
                             else -> null
                         }
-                        if (toFill != null && toFill != state.zoomedToFill) view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
-                        if (toFill != null) state.setZoomedToFill(toFill)
+                        if (picked != null && picked != state.fullscreenAspect) view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                        if (picked != null) state.setFullscreenAspect(picked)
                         if (fill > 1.005f) zoomFling[0] = tracker.calculateVelocity().coerceIn(-ZoomFlingMax, ZoomFlingMax)
                     } finally {
                         pinching = false
@@ -419,9 +425,11 @@ fun VideoContent(
                 Modifier
                     .fillMaxSize()
                     .graphicsLayer {
-                        val s = 1f + (fillScale(stage.width.toFloat(), stage.height.toFloat(), state.videoAspect) - 1f) * zoom.value
-                        scaleX = s
-                        scaleY = s
+                        val fx = if (size.width > 0 && stage.width > 0) stage.width.toFloat() / size.width else 1f
+                        val fy = if (size.height > 0 && stage.height > 0) stage.height.toFloat() / size.height else 1f
+                        val s = fullscreenScale(zoom.value, fx, fy)
+                        scaleX = s.width
+                        scaleY = s.height
                     }
                     .clipToBounds(),
             ) {
@@ -1561,7 +1569,7 @@ fun AudioSheet(state: PlayerState, onDismiss: () -> Unit) {
 }
 
 /** Which of fullscreen's overlay cards is open. */
-private enum class DropKind { Settings, Quality, Speed, Audio, Captions, Sleep }
+private enum class DropKind { Settings, Quality, Speed, Audio, Captions, Sleep, Aspect }
 
 /**
  * Fullscreen's one card (0.6.0; Neon's spec): Quality, Speed, Captions and Audio track with what each is set to; a row
@@ -1599,6 +1607,7 @@ private fun BoxScope.SettingsDrop(
                 DropKind.Captions -> R.string.video_drop_captions
                 DropKind.Audio -> R.string.video_drop_audio
                 DropKind.Sleep -> R.string.video_sleep_timer
+                DropKind.Aspect -> R.string.video_aspect_ratio
                 else -> R.string.video_settings
             },
         ).let { if (page == null) it.uppercase(AppLanguage.locale) else it },
@@ -1626,6 +1635,7 @@ private fun BoxScope.SettingsDrop(
                     DropKind.Captions -> CaptionRows(state, open) { picked(scope) }
                     DropKind.Audio -> AudioRows(state, open) { picked(scope) }
                     DropKind.Sleep -> SleepRows(open) { picked(scope) }
+                    DropKind.Aspect -> AspectRows(state, open) { picked(scope) }
                     DropKind.Settings -> Unit
                 }
             }
@@ -1637,6 +1647,7 @@ private fun BoxScope.SettingsDrop(
 private fun openRow(state: PlayerState, page: DropKind?): Int = when (page) {
     DropKind.Quality -> (listOf<Int?>(null) + state.details?.qualities.orEmpty()).indexOf(QualityPreference.height)
     DropKind.Audio -> state.audioTracks.indexOfFirst { it.id == state.activeAudioTrack?.id }
+    DropKind.Aspect -> state.fullscreenAspect.ordinal
     DropKind.Sleep -> when {
         SleepTimer.atEndOfVideo -> SleepChoices.size
         SleepTimer.minutes > 0 -> SleepChoices.indexOf(SleepTimer.minutes) + 1
@@ -1664,6 +1675,10 @@ private fun HubRows(
         Icons.Rounded.Speed, stringResource(R.string.video_playback_speed),
         if (PlaybackSpeed.isNormal(state.speed)) stringResource(R.string.video_speed_normal) else PlaybackSpeed.label(state.speed) + "×",
     ) { onOpen(DropKind.Speed) }
+    HubRow(
+        Icons.Rounded.ZoomOutMap, stringResource(R.string.video_aspect_ratio),
+        stringResource(fullscreenAspectLabelRes(state.fullscreenAspect)),
+    ) { onOpen(DropKind.Aspect) }
     if (state.captions.tracks.isNotEmpty()) HubRow(
         Icons.Rounded.ClosedCaption, stringResource(R.string.video_captions),
         if (state.captions.on) state.captions.choice?.label.orEmpty() else stringResource(R.string.video_captions_off),
@@ -1799,6 +1814,21 @@ private fun HubRow(icon: ImageVector, title: String, value: String, chevron: Boo
             textAlign = TextAlign.Right, modifier = Modifier.weight(1f),
         )
         if (chevron) Icon(Icons.Rounded.ChevronRight, null, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(16.dp))
+    }
+}
+
+@Composable
+private fun AspectRows(state: PlayerState, open: Boolean, onPicked: () -> Unit) {
+    FullscreenAspect.entries.forEach { aspect ->
+        DropRow(
+            title = stringResource(fullscreenAspectLabelRes(aspect)),
+            tag = null,
+            selected = state.fullscreenAspect == aspect,
+        ) {
+            if (!open) return@DropRow
+            state.setFullscreenAspectSetting(aspect)
+            onPicked()
+        }
     }
 }
 
@@ -2247,6 +2277,21 @@ private fun fillScale(w: Float, h: Float, aspect: Float): Float {
     if (w <= 0f || h <= 0f || aspect <= 0f) return 1f
     val stage = w / h
     return max(stage / aspect, aspect / stage)
+}
+
+/**
+ * Fullscreen picture scale at [zoom] (0 fit, 1 zoom-to-fill, 2 stretch-to-fill), where [fillX]/[fillY]
+ * are the stage ÷ picture-box shares: between 1 and 2 the cropped axis eases back to the box's own
+ * (the other axis stays filled), so Fill stretches the picture to the screen's shape.
+ */
+internal fun fullscreenScale(zoom: Float, fillX: Float, fillY: Float): Size {
+    val cover = max(fillX, fillY)
+    if (zoom <= 1f) {
+        val s = 1f + (cover - 1f) * zoom.coerceIn(0f, 1f)
+        return Size(s, s)
+    }
+    val t = (zoom - 1f).coerceIn(0f, 1f)
+    return Size(cover + (fillX - cover) * t, cover + (fillY - cover) * t)
 }
 
 /** A pinch must change the span by this share to switch zoom (less springs back). */

@@ -12,6 +12,7 @@
     <string name="video_audio_track">Ses parçası</string>
     <string name="video_captions">Altyazılar</string>
     <string name="video_quality">Kalite</string>
+    <string name="video_aspect_ratio">En-boy oranı</string>
     <string name="video_pip">Pencere içinde pencere</string>
     <string name="video_next">Sonraki</string>
     <string name="video_fullscreen">Tam ekran</string>

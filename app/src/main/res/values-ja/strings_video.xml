@@ -12,6 +12,7 @@
     <string name="video_audio_track">音声トラック</string>
     <string name="video_captions">字幕</string>
     <string name="video_quality">画質</string>
+    <string name="video_aspect_ratio">アスペクト比</string>
     <string name="video_pip">ピクチャー イン ピクチャー</string>
     <string name="video_next">次へ</string>
     <string name="video_fullscreen">全画面</string>
