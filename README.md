@@ -13,6 +13,16 @@ no ad SDK, no analytics.
 Made by [@arnauluengo](https://github.com/arnauluengo). [How it's put together](docs/features.md)
 lists the pieces and the files behind them. Licensed GPL-3.0.
 
+<div align="center">
+
+## Support Skipjack
+
+Skipjack is free, ad-free and has no tracking. If it saves you time, a coffee funds the next release.
+
+<a href="https://ko-fi.com/arnauluengo"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" width="360" alt="Buy me a coffee on Ko-fi"></a>
+
+</div>
+
 ## Install
 
 1. Download **Skipjack.apk** from [Releases](../../releases/latest).
@@ -133,5 +143,10 @@ Bugs and ideas: the card at the bottom of Settings, or
 
 ## Support
 
-Skipjack is free and has no ads or tracking. If it's useful to you, you can
-[buy me a coffee on Ko-fi](https://ko-fi.com/arnauluengo).
+<div align="center">
+
+Skipjack stays free and ad-free. If it's useful to you, a coffee pays for the next release.
+
+<a href="https://ko-fi.com/arnauluengo"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" width="360" alt="Buy me a coffee on Ko-fi"></a>
+
+</div>
