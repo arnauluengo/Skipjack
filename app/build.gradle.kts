@@ -15,8 +15,8 @@ android {
         applicationId = "com.mytube.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 177
-        versionName = "1.9.5"
+        versionCode = 178
+        versionName = "1.9.6"
     }
 
     buildTypes {

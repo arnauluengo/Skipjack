@@ -10,6 +10,9 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+### Improved
+- **Balanced app icons**: every icon's play mark or chevrons now sits optically centred in its tile, and the original green mark in Settings matches its launcher icon.
+
 ## 1.9.5
 
 ### New
