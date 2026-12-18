@@ -10,6 +10,8 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.9.5
+
 ### New
 - **Aspect ratio in fullscreen**: choose Fit, Zoom or Fill (stretch) from the player's ⋮ card or Settings › Playback as the default; pinch in fullscreen to switch for the current video.
 - **Hide the tab bar**: scrolling down on a phone hides the floating tab bar and the mini-player together; scrolling back up brings them back.
