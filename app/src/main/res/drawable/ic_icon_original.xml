@@ -5,13 +5,13 @@
         android:pathData="M16,0 H56 A16,16 0 0 1 72,16 V56 A16,16 0 0 1 56,72 H16 A16,16 0 0 1 0,56 V16 A16,16 0 0 1 16,0 Z"
         android:fillColor="#070C08" />
     <path
-        android:pathData="M16,33.33 L16,24.67 L24.67,24.67 M47.33,24.67 L56,24.67 L56,33.33 M16,38.67 L16,47.33 L24.67,47.33 M47.33,47.33 L56,47.33 L56,38.67"
+        android:pathData="M6,35 L6,19 L19,19 M53,19 L66,19 L66,35 M6,37 L6,53 L19,53 M53,53 L66,53 L66,37"
         android:fillColor="#00000000"
-        android:strokeColor="#FF7BFF96" android:strokeWidth="3.07"
+        android:strokeColor="#FF7BFF96" android:strokeWidth="4.6"
         android:strokeLineCap="round" android:strokeLineJoin="round" />
     <path
-        android:pathData="M28.67,30 L35.33,36 L28.67,42 M38,30 L44.67,36 L38,42"
+        android:pathData="M25,27 L35,36 L25,45 M39,27 L49,36 L39,45"
         android:fillColor="#00000000"
-        android:strokeColor="#FF7BFF96" android:strokeWidth="3.33"
+        android:strokeColor="#FF7BFF96" android:strokeWidth="5"
         android:strokeLineCap="round" android:strokeLineJoin="round" />
 </vector>
