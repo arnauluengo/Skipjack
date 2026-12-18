@@ -76,8 +76,8 @@
     <string name="feed_snooze">Wycisz kanał na tydzień</string>
     <string name="feed_snoozed">%1$s wyciszony na tydzień</string>
     <string name="feed_unsnooze">Pokaż %1$s teraz</string>
-    <string name="spoiler_title">Ukryj tytuły filmów</string>
-    <string name="spoiler_line">Tytuły i miniaturki są ukryte do czasu odtworzenia.</string>
+    <string name="spoiler_title">Rozmyj miniaturki</string>
+    <string name="spoiler_line">Miniaturki są rozmyte do czasu odtworzenia.</string>
     <string name="spoiler_card">Film ukryty</string>
     <string name="spoiler_choose">Kanały do ukrycia</string>
     <string name="spoiler_all">Wszystkie kanały</string>

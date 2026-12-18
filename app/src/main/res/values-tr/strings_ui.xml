@@ -252,7 +252,7 @@
     <string name="wrapped_local_only">Yalnızca bu telefonda izlediklerin</string>
     <string name="recap_title">%1$s Recap</string>
     <string name="recap_ready">Yılın hazır</string>
-    <string name="recap_share">Görseli paylaş</string>
+    <string name="recap_share">Paylaş</string>
     <string name="recap_active_times">En aktif zamanların</string>
     <string name="recap_most_active_day">En aktif gün</string>
     <string name="recap_most_active_month">En aktif ay</string>

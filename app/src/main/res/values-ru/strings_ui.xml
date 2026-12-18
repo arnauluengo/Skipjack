@@ -260,7 +260,7 @@
     <string name="wrapped_local_only">Только то, что вы смотрели на этом телефоне</string>
     <string name="recap_title">%1$s Recap</string>
     <string name="recap_ready">Ваш год готов</string>
-    <string name="recap_share">Поделиться изображением</string>
+    <string name="recap_share">Поделиться</string>
     <string name="recap_active_times">Ваши самые активные периоды</string>
     <string name="recap_most_active_day">Самый активный день</string>
     <string name="recap_most_active_month">Самый активный месяц</string>

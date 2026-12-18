@@ -2027,7 +2027,10 @@ private fun YourFeedPage(channels: List<ChannelRef> = emptyList()) {
     Note(stringResource(R.string.settings_your_feed_note))
     if (pickSpoilerChannels) SpoilerChannelsSheet(
         channels, FeedFilters.spoilerChannels,
-        onApply = { FeedFilters.chooseSpoilerChannels(it); pickSpoilerChannels = false },
+        onChange = { ids ->
+            val names = channels.filter { it.id in ids }.map { it.name }.toSet()
+            FeedFilters.chooseSpoilerChannels(ids, names)
+        },
         onDismiss = { pickSpoilerChannels = false },
     )
 }
@@ -2035,40 +2038,43 @@ private fun YourFeedPage(channels: List<ChannelRef> = emptyList()) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SpoilerChannelsSheet(
-    channels: List<ChannelRef>, selected: Set<String>, onApply: (Set<String>) -> Unit, onDismiss: () -> Unit,
+    channels: List<ChannelRef>, selected: Set<String>, onChange: (Set<String>) -> Unit, onDismiss: () -> Unit,
 ) {
     val c = MaterialTheme.colorScheme
     var picked by remember { mutableStateOf(selected) }
+    fun pick(next: Set<String>) { picked = next; onChange(next) }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = c.surfaceContainerLow) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 20.dp)) {
             Text(stringResource(R.string.spoiler_choose), fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp)
             Spacer(Modifier.height(6.dp))
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).pressable { picked = emptySet() }.padding(horizontal = 12.dp, vertical = 10.dp),
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).pressable { pick(emptySet()) }.padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(stringResource(R.string.spoiler_all), fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f))
                 if (picked.isEmpty()) Icon(Icons.Rounded.Check, null, tint = c.primary, modifier = Modifier.size(20.dp))
             }
             Spacer(Modifier.height(6.dp))
-            ChannelRowSection(channels, picked) { id ->
-                picked = if (id in picked) picked - id else picked + id
+            ChannelRowSection(channels, picked, Modifier.weight(1f, fill = false)) { id ->
+                pick(if (id in picked) picked - id else picked + id)
             }
             Spacer(Modifier.height(12.dp))
-            PillButton(stringResource(R.string.ui_done), onClick = { onApply(picked) })
+            PillButton(stringResource(R.string.ui_done), onClick = onDismiss)
             Spacer(Modifier.height(20.dp))
         }
     }
 }
 
 @Composable
-private fun ChannelRowSection(channels: List<ChannelRef>, picked: Set<String>, onToggle: (String) -> Unit) {
+private fun ChannelRowSection(
+    channels: List<ChannelRef>, picked: Set<String>, modifier: Modifier = Modifier, onToggle: (String) -> Unit,
+) {
     val c = MaterialTheme.colorScheme
     if (channels.isEmpty()) {
-        Text(stringResource(R.string.feed_muted_channels_none), color = c.onSurfaceVariant, fontSize = 13.sp)
+        Text(stringResource(R.string.feed_muted_channels_none), color = c.onSurfaceVariant, fontSize = 13.sp, modifier = modifier)
         return
     }
-    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+    Column(modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
         channels.forEach { ch ->
             Row(
                 Modifier.fillMaxWidth().pressable { onToggle(ch.id) }.padding(horizontal = 10.dp, vertical = 8.dp),

@@ -256,7 +256,7 @@
     <string name="wrapped_local_only">Só vi o que você assistiu neste celular</string>
     <string name="recap_title">%1$s Recap</string>
     <string name="recap_ready">Seu ano está pronto</string>
-    <string name="recap_share">Compartilhar imagem</string>
+    <string name="recap_share">Compartilhar</string>
     <string name="recap_active_times">Seus momentos mais ativos</string>
     <string name="recap_most_active_day">Dia mais ativo</string>
     <string name="recap_most_active_month">Mês mais ativo</string>

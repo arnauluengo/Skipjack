@@ -64,8 +64,8 @@
     <string name="feed_snooze">Tắt kênh này một tuần</string>
     <string name="feed_snoozed">%1$s đã tắt một tuần</string>
     <string name="feed_unsnooze">Hiện %1$s ngay</string>
-    <string name="spoiler_title">Ẩn tiêu đề video</string>
-    <string name="spoiler_line">Tiêu đề và ảnh thu nhỏ bị ẩn cho đến khi phát video.</string>
+    <string name="spoiler_title">Làm mờ ảnh thu nhỏ</string>
+    <string name="spoiler_line">Ảnh thu nhỏ vẫn mờ cho đến khi phát video.</string>
     <string name="spoiler_card">Video bị ẩn</string>
     <string name="spoiler_choose">Kênh cần ẩn</string>
     <string name="spoiler_all">Tất cả kênh</string>

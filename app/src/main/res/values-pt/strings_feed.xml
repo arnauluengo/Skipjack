@@ -68,8 +68,8 @@
     <string name="feed_snooze">Silenciar este canal por uma semana</string>
     <string name="feed_snoozed">%1$s silenciado por uma semana</string>
     <string name="feed_unsnooze">Mostrar %1$s novamente</string>
-    <string name="spoiler_title">Ocultar títulos dos vídeos</string>
-    <string name="spoiler_line">Títulos e miniaturas ficam ocultos até reproduzir o vídeo.</string>
+    <string name="spoiler_title">Desfocar miniaturas</string>
+    <string name="spoiler_line">As miniaturas ficam desfocadas até reproduzir o vídeo.</string>
     <string name="spoiler_card">Vídeo oculto</string>
     <string name="spoiler_choose">Canais a ocultar</string>
     <string name="spoiler_all">Todos os canais</string>

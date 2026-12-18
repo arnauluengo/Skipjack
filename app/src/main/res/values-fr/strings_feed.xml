@@ -68,8 +68,8 @@
     <string name="feed_snooze">Mettre cette chaîne en pause une semaine</string>
     <string name="feed_snoozed">%1$s en pause une semaine</string>
     <string name="feed_unsnooze">Réafficher %1$s</string>
-    <string name="spoiler_title">Masquer les titres des vidéos</string>
-    <string name="spoiler_line">Les titres et miniatures restent masqués jusqu à la lecture.</string>
+    <string name="spoiler_title">Flouter les miniatures</string>
+    <string name="spoiler_line">Les miniatures restent floues jusqu à la lecture.</string>
     <string name="spoiler_card">Vidéo masquée</string>
     <string name="spoiler_choose">Chaînes à masquer</string>
     <string name="spoiler_all">Toutes les chaînes</string>

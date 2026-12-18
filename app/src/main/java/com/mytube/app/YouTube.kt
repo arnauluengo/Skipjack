@@ -66,6 +66,8 @@ data class VideoItem(
     val startsAt: Long = 0,
     /** YouTube labels it as made with AI (altered or synthetic content); read from the card's badges only. */
     val ai: Boolean = false,
+    /** Anti-spoiler: its thumbnail is blurred until played. */
+    val spoiler: Boolean = false,
 )
 
 /** Tokens YouTube puts on a signed-in card for its feedback items; sent back as they are ([InnerTube.sendFeedback]). */

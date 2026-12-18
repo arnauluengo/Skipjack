@@ -253,7 +253,7 @@
     <string name="wrapped_local_only">Nur, was du auf diesem Telefon gesehen hast</string>
     <string name="recap_title">%1$s Recap</string>
     <string name="recap_ready">Dein Jahr ist bereit</string>
-    <string name="recap_share">Bild teilen</string>
+    <string name="recap_share">Teilen</string>
     <string name="recap_active_times">Deine aktivsten Zeiten</string>
     <string name="recap_most_active_day">Aktivster Tag</string>
     <string name="recap_most_active_month">Aktivster Monat</string>

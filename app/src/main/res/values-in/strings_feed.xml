@@ -64,8 +64,8 @@
     <string name="feed_snooze">Tunda kanal ini selama seminggu</string>
     <string name="feed_snoozed">%1$s ditunda selama seminggu</string>
     <string name="feed_unsnooze">Tampilkan %1$s sekarang</string>
-    <string name="spoiler_title">Sembunyikan judul video</string>
-    <string name="spoiler_line">Judul dan gambar tetap tersembunyi sampai video diputar.</string>
+    <string name="spoiler_title">Buramkan gambar mini</string>
+    <string name="spoiler_line">Gambar mini tetap buram sampai video diputar.</string>
     <string name="spoiler_card">Video tersembunyi</string>
     <string name="spoiler_choose">Kanal yang disembunyikan</string>
     <string name="spoiler_all">Semua kanal</string>

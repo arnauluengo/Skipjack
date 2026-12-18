@@ -68,8 +68,8 @@
     <string name="feed_snooze">Kanal eine Woche aussetzen</string>
     <string name="feed_snoozed">%1$s für eine Woche ausgesetzt</string>
     <string name="feed_unsnooze">%1$s jetzt wieder zeigen</string>
-    <string name="spoiler_title">Videotitel verbergen</string>
-    <string name="spoiler_line">Titel und Vorschaubilder bleiben bis zum Abspielen verborgen.</string>
+    <string name="spoiler_title">Vorschaubilder verwischen</string>
+    <string name="spoiler_line">Vorschaubilder bleiben bis zum Abspielen unscharf.</string>
     <string name="spoiler_card">Video verborgen</string>
     <string name="spoiler_choose">Kanäle zum Verbergen</string>
     <string name="spoiler_all">Alle Kanäle</string>

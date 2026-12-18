@@ -256,7 +256,7 @@
     <string name="wrapped_local_only">Seulement ce que tu as regardé sur ce téléphone</string>
     <string name="recap_title">%1$s Recap</string>
     <string name="recap_ready">Ton année est prête</string>
-    <string name="recap_share">Partager l\'image</string>
+    <string name="recap_share">Partager</string>
     <string name="recap_active_times">Tes moments les plus actifs</string>
     <string name="recap_most_active_day">Jour le plus actif</string>
     <string name="recap_most_active_month">Mois le plus actif</string>

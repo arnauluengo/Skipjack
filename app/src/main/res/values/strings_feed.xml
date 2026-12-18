@@ -68,8 +68,8 @@
     <string name="feed_snooze">Snooze this channel for a week</string>
     <string name="feed_snoozed">%1$s snoozed for a week</string>
     <string name="feed_unsnooze">Bring %1$s back now</string>
-    <string name="spoiler_title">Hide video titles</string>
-    <string name="spoiler_line">Titles and thumbnails stay hidden until you play the video.</string>
+    <string name="spoiler_title">Blur thumbnails</string>
+    <string name="spoiler_line">Thumbnails stay blurred until you play the video.</string>
     <string name="spoiler_card">Video hidden</string>
     <string name="spoiler_choose">Channels to hide</string>
     <string name="spoiler_all">All channels</string>

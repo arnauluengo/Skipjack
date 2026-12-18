@@ -252,7 +252,7 @@
     <string name="wrapped_local_only">सिर्फ़ वही जो आपने इस फ़ोन पर देखा</string>
     <string name="recap_title">%1$s Recap</string>
     <string name="recap_ready">आपका साल तैयार है</string>
-    <string name="recap_share">छवि शेयर करें</string>
+    <string name="recap_share">शेयर करें</string>
     <string name="recap_active_times">आपके सबसे सक्रिय समय</string>
     <string name="recap_most_active_day">सबसे सक्रिय दिन</string>
     <string name="recap_most_active_month">सबसे सक्रिय महीना</string>

@@ -76,8 +76,8 @@
     <string name="feed_snooze">Отключить канал на неделю</string>
     <string name="feed_snoozed">%1$s отключён на неделю</string>
     <string name="feed_unsnooze">Вернуть %1$s</string>
-    <string name="spoiler_title">Скрывать названия видео</string>
-    <string name="spoiler_line">Названия и миниатюры скрыты до воспроизведения.</string>
+    <string name="spoiler_title">Размывать миниатюры</string>
+    <string name="spoiler_line">Миниатюры остаются размытыми до воспроизведения.</string>
     <string name="spoiler_card">Видео скрыто</string>
     <string name="spoiler_choose">Каналы для скрытия</string>
     <string name="spoiler_all">Все каналы</string>

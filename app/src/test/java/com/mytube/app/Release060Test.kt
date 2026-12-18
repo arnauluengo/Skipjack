@@ -143,4 +143,27 @@ class Release060Test {
         assertEquals("UCsXVk37bltHxD1rDPwtNM8Q", video("x", "t", 1, "UCsXVk37bltHxD1rDPwtNM8Q").channelId())
         assertNull(video("x", "t", 1).copy(channelUrl = "https://www.youtube.com/@someone").channelId())
     }
+
+    @Test fun antiSpoilerPerChannelBlursThumbnailAndKeepsTitle() {
+        val a = video("aaaaaaaaaaa", "One", 600, channel = "UCaaaaaaaaaaaaaaaaaaaaaa")
+        val b = VideoItem(
+            id = "bbbbbbbbbbb", title = "Two", channel = "Two Channel", channelUrl = "https://www.youtube.com/@two",
+            thumbnail = "thumb", avatar = null, durationSec = 600, views = 0, uploaded = null,
+        )
+        val c = video("ccccccccccc", "Three", 600, channel = "UCcccccccccccccccccccccc")
+        FeedFilters.chooseAntiSpoiler(true)
+        FeedFilters.chooseSpoilerChannels(setOf("UCaaaaaaaaaaaaaaaaaaaaaa", "UCdddddddddddddddddddddd"), setOf("Two Channel"))
+        try {
+            val out = FeedFilters.apply(listOf(a, b, c))
+            assertEquals(listOf(true, true, false), out.map { it.spoiler })
+            assertEquals(listOf("One", "Two", "Three"), out.map { it.title })
+            assertEquals("thumb", out[1].thumbnail)
+            WatchedStore.mark("bbbbbbbbbbb")
+            assertEquals(listOf(true, false, false), FeedFilters.apply(listOf(a, b, c)).map { it.spoiler })
+        } finally {
+            WatchedStore.unmark("bbbbbbbbbbb")
+            FeedFilters.chooseAntiSpoiler(false)
+            FeedFilters.chooseSpoilerChannels(emptySet())
+        }
+    }
 }

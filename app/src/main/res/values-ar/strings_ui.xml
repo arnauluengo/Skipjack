@@ -268,7 +268,7 @@
     <string name="wrapped_local_only">فقط ما شاهدته على هذا الهاتف</string>
     <string name="recap_title">%1$s Recap</string>
     <string name="recap_ready">عامك جاهز</string>
-    <string name="recap_share">مشاركة الصورة</string>
+    <string name="recap_share">مشاركة</string>
     <string name="recap_active_times">أوقاتك الأكثر نشاطًا</string>
     <string name="recap_most_active_day">اليوم الأكثر نشاطًا</string>
     <string name="recap_most_active_month">الشهر الأكثر نشاطًا</string>

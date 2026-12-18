@@ -68,8 +68,8 @@
     <string name="feed_snooze">इस चैनल को एक सप्ताह के लिए रोकें</string>
     <string name="feed_snoozed">%1$s एक सप्ताह के लिए रोका गया</string>
     <string name="feed_unsnooze">%1$s अभी वापस दिखाएँ</string>
-    <string name="spoiler_title">वीडियो शीर्षक छिपाएँ</string>
-    <string name="spoiler_line">चलाने तक शीर्षक और छवि छिपे रहते हैं।</string>
+    <string name="spoiler_title">थंबनेल धुंधले करें</string>
+    <string name="spoiler_line">वीडियो चलाने तक थंबनेल धुंधले रहते हैं।</string>
     <string name="spoiler_card">वीडियो छिपा</string>
     <string name="spoiler_choose">छिपाने के लिए चैनल</string>
     <string name="spoiler_all">सभी चैनल</string>

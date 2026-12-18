@@ -64,8 +64,8 @@
     <string name="feed_snooze">このチャンネルを1週間ミュート</string>
     <string name="feed_snoozed">%1$s を1週間ミュートしました</string>
     <string name="feed_unsnooze">%1$s をすぐ戻す</string>
-    <string name="spoiler_title">動画のタイトルを隠す</string>
-    <string name="spoiler_line">再生するまでタイトルとサムネイルは隠れたままです。</string>
+    <string name="spoiler_title">サムネイルをぼかす</string>
+    <string name="spoiler_line">再生するまでサムネイルはぼかされたままです。</string>
     <string name="spoiler_card">動画を非表示</string>
     <string name="spoiler_choose">隠すチャンネル</string>
     <string name="spoiler_all">すべてのチャンネル</string>

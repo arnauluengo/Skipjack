@@ -248,7 +248,7 @@
     <string name="wrapped_local_only">このスマホで見たものだけ</string>
     <string name="recap_title">%1$s Recap</string>
     <string name="recap_ready">あなたの一年ができました</string>
-    <string name="recap_share">画像を共有</string>
+    <string name="recap_share">共有</string>
     <string name="recap_active_times">最も活発な時期</string>
     <string name="recap_most_active_day">最も活発な日</string>
     <string name="recap_most_active_month">最も活発な月</string>

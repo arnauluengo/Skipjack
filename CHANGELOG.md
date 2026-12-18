@@ -11,8 +11,12 @@ changes something people see or feel (faster, fewer errors); then say that.
 ## Unreleased
 
 ### Improved
-- **2026 Recap**: Library's December banner opens a bold black-and-red story on YouTube's palette: cover, minutes, videos, top channels with their photos (time per channel), topics and a time machine of earlier local years, plus outro. The minutes counter goes from 0 to the year's total in exactly 6 seconds and stops, filling its bottom bar in sync with four small stops; videos count up once; channels, topics and years rise from below with the top item highlighted; tapping the right or left side of the screen moves forward or back. Time machine only appears when earlier years exist. It opens at once from the cached YouTube history, uses YouTube's watched percentage, stays in every language as "2026 Recap", and shares any slide as an image.
+- **2026 Recap**: Library's December banner opens a bold black-and-red story on YouTube's palette: cover, minutes, videos, top channels with their photos (time per channel), topics and a time machine of earlier local years, plus outro. The minutes counter goes from 0 to the year's total in exactly 6 seconds and stops, filling its bottom bar in sync with four small stops; videos count up once; channels, topics and years rise from below with the top item highlighted; tapping the right or left side of the screen moves forward or back. Time machine only appears when earlier years exist. It opens at once from the cached YouTube history, uses YouTube's watched percentage, stays in every language as "2026 Recap", and shares any slide as an image with a compact Share button.
 - **Synced history and playlists**: Library refreshes the account's history and playlists when opened, watch-time pings carry the signed-in headers, and saves from the phone's playlists upload to YouTube the first time. Settings › Account shows the minutes Skipjack has saved by skipping segments.
+- **Anti-spoiler**: titles stay readable and only thumbnails are softly blurred until the video is watched; the channel picker saves each tap as you make it and keeps the selection when you leave.
+
+### Fixed
+- **Channels to blur**: the Done button stays visible below the list and closing the picker no longer resets it to All channels.
 
 
 ## 1.9.3

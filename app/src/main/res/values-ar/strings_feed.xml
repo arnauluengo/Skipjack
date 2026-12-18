@@ -84,8 +84,8 @@
     <string name="feed_snooze">إسكات هذه القناة أسبوعاً</string>
     <string name="feed_snoozed">تم إسكات %1$s أسبوعاً</string>
     <string name="feed_unsnooze">إظهار %1$s الآن</string>
-    <string name="spoiler_title">إخفاء عناوين الفيديو</string>
-    <string name="spoiler_line">تظل العناوين والصور مخفية حتى تشغيل الفيديو.</string>
+    <string name="spoiler_title">تمويه الصور المصغرة</string>
+    <string name="spoiler_line">تبقى الصور المصغرة مموهة حتى تشغيل الفيديو.</string>
     <string name="spoiler_card">فيديو مخفي</string>
     <string name="spoiler_choose">قنوات لإخفائها</string>
     <string name="spoiler_all">كل القنوات</string>

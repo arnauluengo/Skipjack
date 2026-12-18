@@ -69,6 +69,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.BlurredEdgeTreatment
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
@@ -322,7 +324,7 @@ val LocalVideoMenu = staticCompositionLocalOf<(VideoItem) -> Unit> { {} }
 val LocalQueueIndex = compositionLocalOf<Map<String, Int>> { emptyMap() }
 
 @Composable
-fun Thumbnail(url: String?, modifier: Modifier = Modifier, radius: Int = 22) {
+fun Thumbnail(url: String?, modifier: Modifier = Modifier, radius: Int = 22, blur: Boolean = false) {
     // Wide windows (tablets, open foldables, TVs) draw cards far past hqdefault's 480 × 270 picture
     // (GitHub #18: blurry on a tablet): ask for hq720 there, and fall back to hqdefault where a
     // video has none (old uploads answer 404).
@@ -336,7 +338,8 @@ fun Thumbnail(url: String?, modifier: Modifier = Modifier, radius: Int = 22) {
         contentScale = ContentScale.Crop,
         modifier = modifier
             .clip(RoundedCornerShape(radius.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerHighest),
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+            .then(if (blur) Modifier.blur(12.dp, BlurredEdgeTreatment.Unbounded) else Modifier),
     )
 }
 
@@ -464,7 +467,7 @@ fun VideoCard(video: VideoItem, onClick: () -> Unit, modifier: Modifier = Modifi
             .padding(5.dp),
     ) {
         Box {
-            Thumbnail(video.thumbnail, Modifier.fillMaxWidth().aspectRatio(16f / 9f), radius = 23)
+            Thumbnail(video.thumbnail, Modifier.fillMaxWidth().aspectRatio(16f / 9f), radius = 23, blur = video.spoiler)
             QueuedBadge(video.id, Modifier.align(Alignment.TopStart).padding(10.dp))
             VideoCornerBadge(video, Modifier.align(Alignment.BottomEnd).padding(10.dp))
             ResumeBar(video.id, Modifier.align(Alignment.BottomStart))
@@ -554,7 +557,7 @@ fun VideoRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.width(140.dp)) {
-            Thumbnail(video.thumbnail, Modifier.fillMaxWidth().aspectRatio(16f / 9f), radius = VideoRowCorner.value.toInt())
+            Thumbnail(video.thumbnail, Modifier.fillMaxWidth().aspectRatio(16f / 9f), radius = VideoRowCorner.value.toInt(), blur = video.spoiler)
             VideoCornerBadge(video, Modifier.align(Alignment.BottomEnd).padding(6.dp), small = true)
             // Not in the queue itself, where every row is queued.
             if (longPressMenu) QueuedBadge(video.id, Modifier.align(Alignment.TopStart).padding(6.dp), small = true)

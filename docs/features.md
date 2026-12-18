@@ -51,8 +51,9 @@ repository's GitHub releases, and the app updates itself from them.
 - **Snooze a channel** (`FeedFilters.snoozed`): one week, from a channel page or a video's ⋮ menu;
   `blocksChannel` checks the expiry so it comes back on its own. Undo from the same places.
 - **Anti-spoiler** (`FeedFilters.antiSpoiler` / `spoilerChannels`): Settings › Your feed's switch plus
-  a channel picker (empty = all); `FeedFilters.apply` leaves the id and duration but swaps the title,
-  channel and thumbnail for a placeholder until the video is played. Home and Subscriptions only.
+  a channel picker (empty = all); `FeedFilters.apply` keeps the title and blurs the thumbnail
+  (`VideoItem.spoiler`) until the video is played. Matches by channel id, falling back to name when
+  the card has no id link. Home and Subscriptions only.
 - **Fit the queue to a time** (`TimeFit.kt`): Home's clock button opens a sheet with 10/15/30/60 min
   or a custom number; `fitVideos` takes unseen videos shortest-first without going over the budget and
   hands them to `addToQueue`.

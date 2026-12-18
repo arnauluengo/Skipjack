@@ -104,12 +104,13 @@ object FeedFilters {
     data class Snoozed(val ref: ChannelRef, val until: Long)
     var snoozed by mutableStateOf<List<Snoozed>>(emptyList())
         private set
-    /** Titles and thumbnails stay hidden until played: all channels, or just the picked ones. */
+    /** Thumbnails stay blurred until played: all channels, or just the picked ones. */
     var antiSpoiler by mutableStateOf(false)
         private set
     /** Empty = every channel. */
     var spoilerChannels by mutableStateOf<Set<String>>(emptySet())
         private set
+    private var spoilerChannelNames by mutableStateOf<Set<String>>(emptySet())
     var mutedWords by mutableStateOf<List<String>>(emptyList())
         private set
     var mutedChannels by mutableStateOf<List<ChannelRef>>(emptyList())
@@ -126,6 +127,9 @@ object FeedFilters {
         minSeconds = p.getInt("min_seconds", 0).takeIf { it in minChoices } ?: 0
         antiSpoiler = p.getBoolean("anti_spoiler", false)
         spoilerChannels = p.getString("spoiler_channels", null)?.let { s ->
+            runCatching { JSONArray(s).let { a -> List(a.length()) { a.getString(it) }.toSet() } }.getOrNull()
+        }.orEmpty()
+        spoilerChannelNames = p.getString("spoiler_channel_names", null)?.let { s ->
             runCatching { JSONArray(s).let { a -> List(a.length()) { a.getString(it) }.toSet() } }.getOrNull()
         }.orEmpty()
         snoozed = p.getString("snoozed", null)?.let { s ->
@@ -150,9 +154,13 @@ object FeedFilters {
     fun chooseHideWatched(on: Boolean) { hideWatched = on; prefs?.edit()?.putBoolean("hide_watched", on)?.apply() }
     fun chooseHideAi(on: Boolean) { hideAi = on; prefs?.edit()?.putBoolean("hide_ai", on)?.apply() }
     fun chooseAntiSpoiler(on: Boolean) { antiSpoiler = on; prefs?.edit()?.putBoolean("anti_spoiler", on)?.apply() }
-    fun chooseSpoilerChannels(ids: Set<String>) {
+    fun chooseSpoilerChannels(ids: Set<String>, names: Set<String> = emptySet()) {
         spoilerChannels = ids
-        prefs?.edit()?.putString("spoiler_channels", JSONArray(ids).toString())?.apply()
+        spoilerChannelNames = names.map { foldWords(it.trim()) }.toSet()
+        prefs?.edit()
+            ?.putString("spoiler_channels", JSONArray(ids).toString())
+            ?.putString("spoiler_channel_names", JSONArray(spoilerChannelNames).toString())
+            ?.apply()
     }
     fun chooseMinSeconds(s: Int) { minSeconds = s; prefs?.edit()?.putInt("min_seconds", s)?.apply() }
     fun chooseSubscriptionShorts(on: Boolean) { subscriptionShorts = on; prefs?.edit()?.putBoolean("subscription_shorts", on)?.apply() }
@@ -236,11 +244,13 @@ object FeedFilters {
 
     fun apply(videos: List<VideoItem>): List<VideoItem> = if (!active) videos else videos.filterNot(::hides).map(::spoilerize)
 
-    /** The card keeps its id (so opening it works) but gives away neither its title nor its picture. */
-    private fun spoilerize(v: VideoItem): VideoItem =
-        if (antiSpoiler && (spoilerChannels.isEmpty() || spoilerChannels.contains(v.channelId())))
-            v.copy(title = str(R.string.spoiler_card), channel = "", thumbnail = null)
-        else v
+    /** The card keeps its title; only its thumbnail is blurred until played. */
+    private fun spoilerize(v: VideoItem): VideoItem {
+        if (!antiSpoiler) return v
+        val picked = spoilerChannels.isEmpty() || v.channelId()?.let { it in spoilerChannels } == true ||
+            (v.channel.isNotBlank() && foldWords(v.channel) in spoilerChannelNames)
+        return if (picked && !WatchedStore.watched(v.id)) v.copy(spoiler = true) else v
+    }
 }
 
 /** A group of subscribed channels, made on the phone (Subscriptions' chips). */
