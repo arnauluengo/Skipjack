@@ -46,9 +46,9 @@ repository's GitHub releases, and the app updates itself from them.
 
 ## Feeds and lists
 
-- **Auto-hiding tab bar** (`NavAutoHide`, `MainActivity.kt`): on the phone's floating tab bar, scrolling
-  a page down hides it; scrolling back up brings it back. Switching tabs or opening another page
-  resets it; wide windows' rail and the Shorts bar stay put.
+- **Auto-hiding tab bar** (`NavAutoHide`, `MainActivity.kt`): on the phone's floating tab bar and the
+  mini-player over it, scrolling a page down hides both; scrolling back up brings them back. Switching
+  tabs or opening another page resets them; wide windows' rail and the Shorts bar stay put.
 - **Block a channel** (`FeedFilters.mutedChannels` + `blockChannel`): reachable from a video's
   long-press menu, a Short's channel card and a channel page's header. Its videos are left out of
   Home, Subscriptions, search results (videos and the channel itself), More videos, the

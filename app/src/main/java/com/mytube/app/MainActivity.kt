@@ -934,12 +934,13 @@ fun MyTubeApp() {
                     .align(if (wide) Alignment.BottomEnd else Alignment.BottomCenter)
                     .padding(start = 16.dp, end = 16.dp + if (wide) endInset else 0.dp, bottom = if (wide) stackBottom else stackBottom + NavHeight + MiniGap)
                     .widthIn(max = MiniWidth)
-                    // Fades as the video grows out of it; slides and fades as it's dismissed.
+                    // Fades as the video grows out of it; slides and fades as it's dismissed or the tab bar hides.
                     .graphicsLayer {
-                        translationY = dismiss.value + settingsAway * (MiniHeight + MiniGap + NavHeight + stackBottom + 24.dp).toPx()
+                        val away = maxOf(settingsAway, navHiddenAmount)
+                        translationY = dismiss.value + away * (MiniHeight + MiniGap + NavHeight + stackBottom + 24.dp).toPx()
                         // Hidden for the whole morph: the shrinking page draws the mini-player
                         // itself (it stays touchable underneath, so taps still work mid-collapse).
-                        alpha = (if (showPlayer) 0f else 1f) * (1f - (dismiss.value / (dismissDistance * 1.6f)).coerceIn(0f, 1f)) * (1f - settingsAway)
+                        alpha = (if (showPlayer) 0f else 1f) * (1f - (dismiss.value / (dismissDistance * 1.6f)).coerceIn(0f, 1f)) * (1f - away)
                     }
                     .draggable(
                         state = rememberDraggableState { delta ->
