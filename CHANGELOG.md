@@ -10,6 +10,8 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.9.8
+
 ### New
 - **Notification history**: the Home bell opens YouTube's notifications, tap one to watch it.
 
