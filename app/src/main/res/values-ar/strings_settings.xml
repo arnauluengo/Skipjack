@@ -101,6 +101,8 @@
     <string name="settings_swipe_brightness_line">في وضع ملء الشاشة، اسحب لأعلى أو لأسفل على الجانب الأيسر من الفيديو.</string>
     <string name="settings_swipe_volume_title">السحب لضبط مستوى الصوت</string>
     <string name="settings_swipe_volume_line">في وضع ملء الشاشة، اسحب لأعلى أو لأسفل على الجانب الأيمن من الفيديو.</string>
+    <string name="settings_pinch_zoom_title">القرص للتكبير في ملء الشاشة</string>
+    <string name="settings_pinch_zoom_line">القرص للخارج لملء الشاشة وللداخل لرؤية الفيديو كاملاً. إيقافه يبقي نسبة العرض أعلاه.</string>
     <!-- Only for Settings' search: other words people use for them. -->
     <string name="settings_swipe_words">إيماءة، إيماءات، سحب، تمرير، السطوع، مستوى الصوت، الصوت</string>
     <string name="settings_background_play_title">التشغيل في الخلفية</string>
@@ -148,9 +150,9 @@
     <string name="settings_icon_title">أيقونة التطبيق</string>
     <string name="settings_icon_original">الأصلي</string>
     <string name="settings_icon_red">Skipjack أحمر</string>
-    <string name="settings_icon_neon">أنبوب نيون</string>
-    <string name="settings_icon_pill">كبسولة</string>
-    <string name="settings_icon_dark">داكن</string>
+    <string name="settings_icon_black">Skipjack أسود</string>
+    <string name="settings_icon_pill">كبسولة فاتحة</string>
+    <string name="settings_icon_dark_pill">كبسولة داكنة</string>
     <string name="settings_icon_note">يغيّر الأيقونة في الشاشة الرئيسية والترويسة؛ بعض المشغلات تحتاج لحظة لتحديثها.</string>
     <string name="settings_donate_title">ادعم Skipjack</string>
     <string name="settings_donate_line">إذا وجدت التطبيق مفيدًا، يمكنك شراء قهوة لي على Ko-fi.</string>

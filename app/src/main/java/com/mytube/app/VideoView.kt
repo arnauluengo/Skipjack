@@ -289,7 +289,7 @@ fun VideoContent(
         modifier.background(Color.Black)
             .then(if (fullscreen) Modifier.clipToBounds() else Modifier)
             .onSizeChanged { stage = it }
-            .then(if (!fullscreen) Modifier else Modifier.pointerInput(state) {
+            .then(if (!fullscreen || !FullscreenAspectSetting.pinchOn) Modifier else Modifier.pointerInput(state) {
                 // Initial pass: once two fingers have pinched past touch slop, every change is the pinch's
                 // (the tap handler, the brightness / volume slides and swipe down all see them consumed and back off).
                 // One finger is never taken.
@@ -588,16 +588,24 @@ fun VideoContent(
                             ) { ink -> Icon(Icons.Rounded.ChatBubble, null, tint = ink, modifier = Modifier.size(tool * 0.46f)) }
                         }
                     } else {
-                        // Portrait: a spacer on the left, then audio only, comments and the ⋮ as one group at the
-                        // right edge.
+                        // Portrait: a spacer on the left, then audio only, PiP (or comments without PiP) and the ⋮
+                        // as one group at the right edge.
                         Spacer(Modifier.weight(1f))
                         // Audio only has no fullscreen, so it's offered in portrait only.
                         OverlayTile(stringResource(R.string.video_audio_only), enabled, tool, filled = AudioOnly.enabled, onClick = { touched(); state.setAudioOnly(!AudioOnly.enabled) }) { ink ->
                             Icon(Icons.Outlined.Headphones, null, tint = ink, modifier = Modifier.size(tool * 0.5f))
                         }
-                        // The comments, one tap away, without scrolling to their card.
-                        OverlayTile(stringResource(R.string.comments_title), enabled, tool, onClick = { touched(); state.sheet = PlayerSheet.Comments }) { ink ->
-                            Icon(Icons.Rounded.Comment, null, tint = ink, modifier = Modifier.size(tool * 0.5f))
+                        // Portrait: PiP replaces the comments button (comments stay one card below).
+                        if (pip?.supported == true && !state.audioOnlyDownload) {
+                            OverlayTile(stringResource(R.string.video_pip), enabled, tool, onClick = {
+                                touched()
+                                controlsVisible = false
+                                if (!pip.enter(state.videoAspect)) state.actionMessage = str(R.string.video_pip_off)
+                            }) { ink -> Icon(Icons.Rounded.PictureInPictureAlt, null, tint = ink, modifier = Modifier.size(tool * 0.5f)) }
+                        } else {
+                            OverlayTile(stringResource(R.string.comments_title), enabled, tool, onClick = { touched(); state.sheet = PlayerSheet.Comments }) { ink ->
+                                Icon(Icons.Rounded.Comment, null, tint = ink, modifier = Modifier.size(tool * 0.5f))
+                            }
                         }
                     }
                     if (fullscreen) {
@@ -622,7 +630,7 @@ fun VideoContent(
                         }
                     } else {
                         // Portrait keeps one key: the video's own settings (quality, speed, captions,
-                        // audio track) plus audio only and PiP, behind a ⋮. Everything else is on the picture.
+                        // audio track) plus audio only, behind a ⋮. Everything else is on the picture.
                         val changed = !PlaybackSpeed.isNormal(state.speed) || state.captions.on || state.isDubbedAudio || AudioOnly.enabled
                         Box {
                             OverlayTile(
@@ -736,13 +744,8 @@ fun VideoContent(
                     state, drop == DropKind.Settings, dropAnchor, dropRoom,
                     onClose = { drop = null },
                     onMoment = { ms -> state.actionMessage = str(R.string.moment_saved, formatDuration(ms)) },
-                    // Portrait only: audio only and PiP ride in the same card (no fullscreen to leave).
+                    // Portrait only: audio only rides in the same card (no fullscreen to leave).
                     onAudioOnly = if (fullscreen) null else ({ touched(); state.setAudioOnly(!AudioOnly.enabled); drop = null }),
-                    onPip = if (fullscreen || pip?.supported != true || state.audioOnlyDownload) null else ({
-                        controlsVisible = false
-                        drop = null
-                        if (!pip.enter(state.videoAspect)) state.actionMessage = str(R.string.video_pip_off)
-                    }),
                 )
             }
         }
@@ -1586,9 +1589,8 @@ private fun BoxScope.SettingsDrop(
     boxHeight: Float,
     onClose: () -> Unit,
     onMoment: (Long) -> Unit,
-    /** Portrait: audio only and PiP as rows of the card (null where they are their own buttons). */
+    /** Portrait: audio only as a row of the card (null where it has its own button). */
     onAudioOnly: (() -> Unit)? = null,
-    onPip: (() -> Unit)? = null,
 ) {
     val shown = dropShown(open)
     if (shown <= 0f || anchor == Rect.Zero) return
@@ -1629,7 +1631,7 @@ private fun BoxScope.SettingsDrop(
         ) { p ->
             Column {
                 when (p) {
-                    null -> HubRows(state, open, onAudioOnly, onPip, onClose, onMoment) { page = it }
+                    null -> HubRows(state, open, onAudioOnly, onClose, onMoment) { page = it }
                     DropKind.Quality -> QualityRows(state, open) { picked(scope) }
                     DropKind.Speed -> SpeedRows(state, open) { picked(scope) }
                     DropKind.Captions -> CaptionRows(state, open) { picked(scope) }
@@ -1658,7 +1660,7 @@ private fun openRow(state: PlayerState, page: DropKind?): Int = when (page) {
 
 @Composable
 private fun HubRows(
-    state: PlayerState, open: Boolean, onAudioOnly: (() -> Unit)?, onPip: (() -> Unit)?,
+    state: PlayerState, open: Boolean, onAudioOnly: (() -> Unit)?,
     onClose: () -> Unit, onMoment: (Long) -> Unit, onOpen: (DropKind) -> Unit,
 ) {
     val quality = (state.decodedHeight?.let { "${it}p" } ?: state.details?.quality).orEmpty()
@@ -1692,10 +1694,6 @@ private fun HubRows(
         stringResource(if (AudioOnly.enabled) R.string.settings_on else R.string.settings_off),
         chevron = false,
     ) { if (open) onAudioOnly() }
-    if (onPip != null) HubRow(
-        Icons.Rounded.PictureInPictureAlt, stringResource(R.string.video_pip), "",
-        chevron = false,
-    ) { if (open) onPip() }
     HubRow(
         Icons.Rounded.Bookmark, stringResource(R.string.moment_add),
         if (Moments.marks(state.current?.id).isEmpty()) "" else formatDuration(state.positionMs),

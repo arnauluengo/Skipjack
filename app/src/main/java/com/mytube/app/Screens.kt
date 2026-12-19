@@ -934,10 +934,32 @@ fun PlaylistScreen(
     // Download all: the height picked, and every page as it lands goes in until the list ends.
     var bulkHeight by remember { mutableStateOf<Int?>(null) }
     var bulkOn by remember(playlist.id) { mutableStateOf(false) }
+    var playAllShuffle by remember(playlist.id) { mutableStateOf<Boolean?>(null) }
+    var playAllLoading by remember(playlist.id) { mutableStateOf(false) }
     LaunchedEffect(bulkOn, feed.videos.size) {
         if (!bulkOn) return@LaunchedEffect
         onDownloadAll(feed.videos, bulkHeight)
         if (!feed.hasMore) bulkOn = false
+    }
+    // Play all / Shuffle loads every page first (a long playlist only has its first ~100 loaded until then).
+    LaunchedEffect(playAllShuffle, feed.loadingAll, feed.hasMore, feed.error, feed.videos.size) {
+        val shuffle = playAllShuffle ?: return@LaunchedEffect
+        when {
+            feed.loadingAll -> Unit
+            feed.hasMore && !playAllLoading -> {
+                playAllLoading = true
+                feed.loadAll()
+            }
+            feed.hasMore || feed.error != null -> {
+                playAllShuffle = null
+                playAllLoading = false
+            }
+            else -> {
+                playAllShuffle = null
+                playAllLoading = false
+                if (feed.videos.isNotEmpty()) onPlayAll(shuffle)
+            }
+        }
     }
     if (confirmingDelete && onDelete != null) DeletePlaylistSheet(
         title = playlist.title,
@@ -1051,7 +1073,7 @@ fun PlaylistScreen(
                 feed, contentPadding.withTop(top), onOpen, indicatorTop = top,
                 header = {
                     if (feed.videos.isNotEmpty()) item(key = "play-all") {
-                        PlayAllRow(onPlayAll) { height -> bulkHeight = height; bulkOn = true; feed.loadAll() }
+                        PlayAllRow({ shuffle -> playAllShuffle = shuffle }, busy = playAllShuffle != null) { height -> bulkHeight = height; bulkOn = true; feed.loadAll() }
                     }
                 },
                 onSwipeAway = onRemove,
@@ -1193,7 +1215,7 @@ private fun PickOneButton(enabled: Boolean, onClick: () -> Unit) {
 
 /** A playlist's Play all (full primary) and Shuffle (tonal) pills, over its videos (#81), and Download all. */
 @Composable
-private fun PlayAllRow(onPlayAll: (shuffle: Boolean) -> Unit, onDownloadAll: (Int?) -> Unit) {
+private fun PlayAllRow(onPlayAll: (shuffle: Boolean) -> Unit, busy: Boolean = false, onDownloadAll: (Int?) -> Unit) {
     val c = MaterialTheme.colorScheme
     Row(
         Modifier.padding(start = 14.dp, end = 14.dp, top = 2.dp, bottom = 6.dp).horizontalScroll(rememberScrollState()),
@@ -1203,11 +1225,12 @@ private fun PlayAllRow(onPlayAll: (shuffle: Boolean) -> Unit, onDownloadAll: (In
             val bg = if (shuffle) c.surfaceContainerHigh else c.primary
             val ink = if (shuffle) c.onSurface else c.onPrimary
             Row(
-                Modifier.pressable { onPlayAll(shuffle) }.height(44.dp).clip(CircleShape).background(bg)
+                Modifier.pressable(enabled = !busy) { onPlayAll(shuffle) }.height(44.dp).clip(CircleShape).background(bg)
                     .padding(start = 14.dp, end = 18.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(if (shuffle) Icons.Rounded.Shuffle else Icons.Rounded.PlayArrow, null, tint = ink, modifier = Modifier.size(20.dp))
+                if (busy) CircularProgressIndicator(color = ink, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
+                else Icon(if (shuffle) Icons.Rounded.Shuffle else Icons.Rounded.PlayArrow, null, tint = ink, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(
                     stringResource(if (shuffle) R.string.ui_shuffle else R.string.ui_play_all),

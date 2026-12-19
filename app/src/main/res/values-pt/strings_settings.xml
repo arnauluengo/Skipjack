@@ -98,6 +98,8 @@
     <string name="settings_swipe_brightness_line">Em tela cheia, deslize para cima ou para baixo no lado esquerdo do vídeo.</string>
     <string name="settings_swipe_volume_title">Deslizar para ajustar o volume</string>
     <string name="settings_swipe_volume_line">Em tela cheia, deslize para cima ou para baixo no lado direito do vídeo.</string>
+    <string name="settings_pinch_zoom_title">Belisque para ampliar em tela cheia</string>
+    <string name="settings_pinch_zoom_line">Belisque para fora para preencher a tela, para dentro para ver o vídeo inteiro. Desligado mantém a proporção acima.</string>
     <!-- Only for Settings' search: other words people use for them. -->
     <string name="settings_swipe_words">gesto, gestos, deslizar, brilho, volume, som</string>
     <string name="settings_background_play_title">Reprodução em segundo plano</string>
@@ -145,9 +147,9 @@
     <string name="settings_icon_title">Ícone do app</string>
     <string name="settings_icon_original">Original</string>
     <string name="settings_icon_red">Skipjack vermelho</string>
-    <string name="settings_icon_neon">Tubo de neon</string>
-    <string name="settings_icon_pill">Pílula</string>
-    <string name="settings_icon_dark">Escuro</string>
+    <string name="settings_icon_black">Skipjack preto</string>
+    <string name="settings_icon_pill">Pílula clara</string>
+    <string name="settings_icon_dark_pill">Pílula escura</string>
     <string name="settings_icon_note">Muda o ícone na tela inicial e no cabeçalho; alguns launchers demoram um pouco para atualizar.</string>
     <string name="settings_donate_title">Apoiar o Skipjack</string>
     <string name="settings_donate_line">Se a app te for útil, paga-me um café no Ko-fi.</string>

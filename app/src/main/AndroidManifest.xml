@@ -163,11 +163,11 @@
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".MainActivityNeon"
+            android:name=".MainActivityBlack"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_neon"
-            android:roundIcon="@mipmap/ic_launcher_neon"
+            android:icon="@mipmap/ic_launcher_black"
+            android:roundIcon="@mipmap/ic_launcher_black"
             android:label="@string/app_name"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -193,11 +193,11 @@
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity-alias>
         <activity-alias
-            android:name=".MainActivityDark"
+            android:name=".MainActivityDarkPill"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_dark"
-            android:roundIcon="@mipmap/ic_launcher_dark"
+            android:icon="@mipmap/ic_launcher_dark_pill"
+            android:roundIcon="@mipmap/ic_launcher_dark_pill"
             android:label="@string/app_name"
             android:targetActivity=".MainActivity">
             <intent-filter>

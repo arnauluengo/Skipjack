@@ -25,9 +25,9 @@ object AppIcon {
     ) {
         Original("original", "MainActivityOriginal", R.string.settings_icon_original, R.drawable.ic_icon_original),
         Red("red", "MainActivityRed", R.string.settings_icon_red, R.drawable.ic_icon_red),
-        Neon("neon", "MainActivityNeon", R.string.settings_icon_neon, R.drawable.ic_icon_neon),
+        Black("black", "MainActivityBlack", R.string.settings_icon_black, R.drawable.ic_icon_black),
         Pill("pill", "MainActivityPill", R.string.settings_icon_pill, R.drawable.ic_icon_pill),
-        Dark("dark", "MainActivityDark", R.string.settings_icon_dark, R.drawable.ic_icon_dark),
+        DarkPill("dark_pill", "MainActivityDarkPill", R.string.settings_icon_dark_pill, R.drawable.ic_icon_dark_pill),
     }
 
     private var prefs: SharedPreferences? = null

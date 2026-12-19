@@ -745,14 +745,20 @@ private fun Composer(state: CommentsState) {
                 Modifier.weight(1f).clip(RoundedCornerShape(24.dp)).background(c.surfaceContainerHighest)
                     .padding(horizontal = 16.dp, vertical = 12.dp),
             ) {
-                if (state.draft.isEmpty()) {
-                    Text(stringResource(if (state.replyingTo != null) R.string.comments_add_reply else R.string.comments_add_comment), color = c.onSurfaceVariant, fontSize = 15.sp)
-                }
                 BasicTextField(
                     value = state.draft,
                     onValueChange = { state.draft = it },
                     textStyle = OwnDirectionText.merge(TextStyle(color = c.onSurface, fontSize = 15.sp)),
-                    cursorBrush = SolidColor(c.primary),
+                    // No cursor before the first letter: when empty it hangs on the placeholder.
+                    cursorBrush = SolidColor(c.primary.copy(alpha = if (state.draft.isEmpty()) 0f else 1f)),
+                    decorationBox = { inner ->
+                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
+                            if (state.draft.isEmpty()) {
+                                Text(stringResource(if (state.replyingTo != null) R.string.comments_add_reply else R.string.comments_add_comment), color = c.onSurfaceVariant, fontSize = 15.sp)
+                            }
+                            inner()
+                        }
+                    },
                     maxLines = 5,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send, capitalization = KeyboardCapitalization.Sentences),
                     keyboardActions = KeyboardActions(onSend = { send() }, onDone = { send() }),

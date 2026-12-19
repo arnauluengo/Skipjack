@@ -97,6 +97,8 @@
     <string name="settings_swipe_brightness_line">Im Vollbild auf der linken Seite des Videos nach oben oder unten wischen.</string>
     <string name="settings_swipe_volume_title">Wischen für Lautstärke</string>
     <string name="settings_swipe_volume_line">Im Vollbild auf der rechten Seite des Videos nach oben oder unten wischen.</string>
+    <string name="settings_pinch_zoom_title">Mit zwei Fingern im Vollbild zoomen</string>
+    <string name="settings_pinch_zoom_line">Auseinanderziehen füllt den Bildschirm, Zusammenziehen zeigt das ganze Video. Aus behält das Seitenverhältnis oben.</string>
     <!-- Only for Settings' search: other words people use for them. -->
     <string name="settings_swipe_words">Geste, Gesten, wischen, Helligkeit, Lautstärke, Ton</string>
     <string name="settings_background_play_title">Wiedergabe im Hintergrund</string>
@@ -144,9 +146,9 @@
     <string name="settings_icon_title">App-Symbol</string>
     <string name="settings_icon_original">Original</string>
     <string name="settings_icon_red">Skipjack Rot</string>
-    <string name="settings_icon_neon">Neonröhre</string>
-    <string name="settings_icon_pill">Pille</string>
-    <string name="settings_icon_dark">Dunkel</string>
+    <string name="settings_icon_black">Skipjack schwarz</string>
+    <string name="settings_icon_pill">Helle Pille</string>
+    <string name="settings_icon_dark_pill">Dunkle Pille</string>
     <string name="settings_icon_note">Ändert das Symbol auf dem Startbildschirm und im Kopfbereich; manche Launcher brauchen einen Moment zum Aktualisieren.</string>
     <string name="settings_donate_title">Skipjack unterstützen</string>
     <string name="settings_donate_line">Wenn dir die App hilft, gib mir einen Kaffee auf Ko-fi aus.</string>

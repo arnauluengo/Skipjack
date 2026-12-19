@@ -96,6 +96,8 @@
     <string name="settings_swipe_brightness_line">Khi toàn màn hình, vuốt lên hoặc xuống ở bên trái video.</string>
     <string name="settings_swipe_volume_title">Vuốt để chỉnh âm lượng</string>
     <string name="settings_swipe_volume_line">Khi toàn màn hình, vuốt lên hoặc xuống ở bên phải video.</string>
+    <string name="settings_pinch_zoom_title">Chụm để thu phóng toàn màn hình</string>
+    <string name="settings_pinch_zoom_line">Chụm ra ngoài để lấp đầy màn hình, chụm vào trong để xem toàn bộ video. Tắt sẽ giữ tỷ lệ khung hình ở trên.</string>
     <!-- Only for Settings' search: other words people use for them. -->
     <string name="settings_swipe_words">cử chỉ, vuốt, độ sáng, âm lượng, âm thanh</string>
     <string name="settings_background_play_title">Phát trong nền</string>
@@ -143,9 +145,9 @@
     <string name="settings_icon_title">Biểu tượng ứng dụng</string>
     <string name="settings_icon_original">Gốc</string>
     <string name="settings_icon_red">Skipjack đỏ</string>
-    <string name="settings_icon_neon">Ống neon</string>
-    <string name="settings_icon_pill">Viên nang</string>
-    <string name="settings_icon_dark">Tối</string>
+    <string name="settings_icon_black">Skipjack đen</string>
+    <string name="settings_icon_pill">Viên nang sáng</string>
+    <string name="settings_icon_dark_pill">Viên nang tối</string>
     <string name="settings_icon_note">Đổi biểu tượng trên màn hình chính và thanh tiêu đề; một số trình khởi chạy cần chút thời gian để làm mới.</string>
     <string name="settings_donate_title">Ủng hộ Skipjack</string>
     <string name="settings_donate_line">Nếu ứng dụng hữu ích với bạn, mời tôi một ly cà phê trên Ko-fi.</string>

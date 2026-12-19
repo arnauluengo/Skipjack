@@ -98,6 +98,8 @@
     <string name="settings_swipe_brightness_line">En pantalla completa, desliza hacia arriba o abajo en el lado izquierdo del video.</string>
     <string name="settings_swipe_volume_title">Deslizar para ajustar el volumen</string>
     <string name="settings_swipe_volume_line">En pantalla completa, desliza hacia arriba o abajo en el lado derecho del video.</string>
+    <string name="settings_pinch_zoom_title">Pellizcar para hacer zoom en pantalla completa</string>
+    <string name="settings_pinch_zoom_line">Pellizca hacia fuera para llenar la pantalla y hacia dentro para ver todo el vídeo. Desactivado mantiene la relación de aspecto de arriba.</string>
     <!-- Only for Settings' search: other words people use for them. -->
     <string name="settings_swipe_words">gesto, gestos, deslizar, brillo, volumen, sonido</string>
     <string name="settings_background_play_title">Reproducción en segundo plano</string>
@@ -145,9 +147,9 @@
     <string name="settings_icon_title">Icono de la app</string>
     <string name="settings_icon_original">Original</string>
     <string name="settings_icon_red">Skipjack rojo</string>
-    <string name="settings_icon_neon">Tubo neón</string>
-    <string name="settings_icon_pill">Píldora</string>
-    <string name="settings_icon_dark">Oscuro</string>
+    <string name="settings_icon_black">Skipjack negro</string>
+    <string name="settings_icon_pill">Píldora clara</string>
+    <string name="settings_icon_dark_pill">Píldora oscura</string>
     <string name="settings_icon_note">Cambia el icono de la pantalla de inicio y el del encabezado; algunos lanzadores tardan un poco en actualizarlo.</string>
     <string name="settings_donate_title">Apoyar Skipjack</string>
     <string name="settings_donate_line">Si la app te resulta útil, invítame a un café en Ko-fi.</string>

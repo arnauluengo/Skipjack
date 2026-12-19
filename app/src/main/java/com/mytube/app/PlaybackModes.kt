@@ -238,20 +238,31 @@ enum class FullscreenAspect(val key: String) {
 object FullscreenAspectSetting {
     private const val KEY = "fullscreen_aspect"
     private const val LEGACY_KEY = "zoom_fill"
+    private const val PINCH_KEY = "fullscreen_pinch"
     private var prefs: SharedPreferences? = null
 
     var mode by mutableStateOf(FullscreenAspect.Fit)
+        private set
+
+    /** Pinching switches this video's fullscreen aspect (out = Zoom, in = Fit). */
+    var pinchOn by mutableStateOf(true)
         private set
 
     fun init(context: Context) {
         prefs = context.getSharedPreferences("playback", Context.MODE_PRIVATE)
         mode = prefs?.getString(KEY, null)?.let { saved -> FullscreenAspect.entries.firstOrNull { it.key == saved } }
             ?: if (prefs?.getBoolean(LEGACY_KEY, false) == true) FullscreenAspect.Zoom else FullscreenAspect.Fit
+        pinchOn = prefs?.getBoolean(PINCH_KEY, true) ?: true
     }
 
     fun set(value: FullscreenAspect) {
         mode = value
         prefs?.edit()?.putString(KEY, value.key)?.apply()
+    }
+
+    fun setPinch(on: Boolean) {
+        pinchOn = on
+        prefs?.edit()?.putBoolean(PINCH_KEY, on)?.apply()
     }
 }
 

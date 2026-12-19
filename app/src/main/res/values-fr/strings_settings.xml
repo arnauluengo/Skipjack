@@ -98,6 +98,8 @@
     <string name="settings_swipe_brightness_line">En plein écran, glissez vers le haut ou le bas sur le côté gauche de la vidéo.</string>
     <string name="settings_swipe_volume_title">Glisser pour régler le volume</string>
     <string name="settings_swipe_volume_line">En plein écran, glissez vers le haut ou le bas sur le côté droit de la vidéo.</string>
+    <string name="settings_pinch_zoom_title">Pincer pour zoomer en plein écran</string>
+    <string name="settings_pinch_zoom_line">Pincer vers l\'extérieur pour remplir l\'écran, vers l\'intérieur pour voir toute la vidéo. Désactivé conserve le format ci-dessus.</string>
     <!-- Only for Settings' search: other words people use for them. -->
     <string name="settings_swipe_words">geste, gestes, glisser, balayer, luminosité, volume, son</string>
     <string name="settings_background_play_title">Lecture en arrière-plan</string>
@@ -145,9 +147,9 @@
     <string name="settings_icon_title">Icône de l\'appli</string>
     <string name="settings_icon_original">Original</string>
     <string name="settings_icon_red">Skipjack rouge</string>
-    <string name="settings_icon_neon">Tube néon</string>
-    <string name="settings_icon_pill">Pilule</string>
-    <string name="settings_icon_dark">Sombre</string>
+    <string name="settings_icon_black">Skipjack noir</string>
+    <string name="settings_icon_pill">Pilule claire</string>
+    <string name="settings_icon_dark_pill">Pilule sombre</string>
     <string name="settings_icon_note">Change l\'icône de l\'écran d\'accueil et de l\'en-tête ; certains lanceurs mettent un instant à actualiser.</string>
     <string name="settings_donate_title">Soutenir Skipjack</string>
     <string name="settings_donate_line">Si l’appli vous est utile, offrez-moi un café sur Ko-fi.</string>

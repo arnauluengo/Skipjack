@@ -97,6 +97,8 @@
     <string name="settings_swipe_brightness_line">फ़ुलस्क्रीन में वीडियो के बाईं ओर ऊपर या नीचे स्वाइप करें।</string>
     <string name="settings_swipe_volume_title">स्वाइप करके आवाज़ बदलें</string>
     <string name="settings_swipe_volume_line">फ़ुलस्क्रीन में वीडियो के दाईं ओर ऊपर या नीचे स्वाइप करें।</string>
+    <string name="settings_pinch_zoom_title">फ़ुलस्क्रीन में ज़ूम करने के लिए चुटकी लगाएँ</string>
+    <string name="settings_pinch_zoom_line">स्क्रीन भरने के लिए बाहर की ओर चुटकी लगाएँ, पूरा वीडियो देखने के लिए अंदर की ओर। बंद होने पर ऊपर का आस्पेक्ट अनुपात बना रहता है।</string>
     <!-- Only for Settings' search: other words people use for them. -->
     <string name="settings_swipe_words">जेस्चर, स्वाइप, ब्राइटनेस, चमक, वॉल्यूम, आवाज़</string>
     <string name="settings_background_play_title">बैकग्राउंड में चलाएं</string>
@@ -144,9 +146,9 @@
     <string name="settings_icon_title">ऐप आइकन</string>
     <string name="settings_icon_original">मूल</string>
     <string name="settings_icon_red">Skipjack लाल</string>
-    <string name="settings_icon_neon">नियॉन ट्यूब</string>
-    <string name="settings_icon_pill">गोली</string>
-    <string name="settings_icon_dark">डार्क</string>
+    <string name="settings_icon_black">Skipjack काला</string>
+    <string name="settings_icon_pill">हल्की गोली</string>
+    <string name="settings_icon_dark_pill">गहरी गोली</string>
     <string name="settings_icon_note">होम स्क्रीन और हेडर का आइकन बदलता है; कुछ लॉन्चर को अपडेट होने में थोड़ा समय लगता है।</string>
     <string name="settings_donate_title">Skipjack का समर्थन करें</string>
     <string name="settings_donate_line">अगर ऐप आपके काम आता है, तो Ko-fi पर मुझे एक कॉफ़ी दिलाइए।</string>

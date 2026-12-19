@@ -96,6 +96,8 @@
     <string name="settings_swipe_brightness_line">Di layar penuh, geser ke atas atau ke bawah di sisi kiri video.</string>
     <string name="settings_swipe_volume_title">Geser untuk mengatur volume</string>
     <string name="settings_swipe_volume_line">Di layar penuh, geser ke atas atau ke bawah di sisi kanan video.</string>
+    <string name="settings_pinch_zoom_title">Cubit untuk memperbesar di layar penuh</string>
+    <string name="settings_pinch_zoom_line">Cubit keluar untuk mengisi layar, cubit masuk untuk melihat seluruh video. Mati mempertahankan rasio aspek di atas.</string>
     <!-- Only for Settings' search: other words people use for them. -->
     <string name="settings_swipe_words">gestur, geser, usap, kecerahan, volume, suara</string>
     <string name="settings_background_play_title">Putar di latar belakang</string>
@@ -143,9 +145,9 @@
     <string name="settings_icon_title">Ikon aplikasi</string>
     <string name="settings_icon_original">Asli</string>
     <string name="settings_icon_red">Skipjack merah</string>
-    <string name="settings_icon_neon">Tabung neon</string>
-    <string name="settings_icon_pill">Kapsul</string>
-    <string name="settings_icon_dark">Gelap</string>
+    <string name="settings_icon_black">Skipjack hitam</string>
+    <string name="settings_icon_pill">Kapsul terang</string>
+    <string name="settings_icon_dark_pill">Kapsul gelap</string>
     <string name="settings_icon_note">Mengubah ikon di layar utama dan header; beberapa peluncur perlu waktu untuk memperbaruinya.</string>
     <string name="settings_donate_title">Dukung Skipjack</string>
     <string name="settings_donate_line">Kalau aplikasi ini bermanfaat, traktir saya kopi di Ko-fi.</string>

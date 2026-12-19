@@ -99,6 +99,8 @@
     <string name="settings_swipe_brightness_line">В полноэкранном режиме проведите вверх или вниз по левой стороне видео.</string>
     <string name="settings_swipe_volume_title">Громкость жестом</string>
     <string name="settings_swipe_volume_line">В полноэкранном режиме проведите вверх или вниз по правой стороне видео.</string>
+    <string name="settings_pinch_zoom_title">Щипок для масштаба в полноэкранном режиме</string>
+    <string name="settings_pinch_zoom_line">Разведите пальцы, чтобы заполнить экран, сведите — чтобы увидеть видео целиком. Выключено оставляет соотношение сторон выше.</string>
     <!-- Only for Settings' search: other words people use for them. -->
     <string name="settings_swipe_words">жест, жесты, свайп, провести, яркость, громкость, звук</string>
     <string name="settings_background_play_title">Фоновое воспроизведение</string>
@@ -146,9 +148,9 @@
     <string name="settings_icon_title">Значок приложения</string>
     <string name="settings_icon_original">Исходный</string>
     <string name="settings_icon_red">Skipjack красный</string>
-    <string name="settings_icon_neon">Неоновая трубка</string>
-    <string name="settings_icon_pill">Таблетка</string>
-    <string name="settings_icon_dark">Тёмный</string>
+    <string name="settings_icon_black">Skipjack чёрный</string>
+    <string name="settings_icon_pill">Светлая таблетка</string>
+    <string name="settings_icon_dark_pill">Тёмная таблетка</string>
     <string name="settings_icon_note">Меняет значок на главном экране и в заголовке; некоторым лаунчерам нужно время на обновление.</string>
     <string name="settings_donate_title">Поддержать Skipjack</string>
     <string name="settings_donate_line">Если приложение полезно, угостите меня кофе на Ko-fi.</string>

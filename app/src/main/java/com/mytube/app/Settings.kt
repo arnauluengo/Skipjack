@@ -1058,6 +1058,7 @@ private fun entries(): List<Entry> = buildList {
     add(Entry(pb, "aspect", str(R.string.settings_aspect_title), listOf(str(R.string.settings_aspect_line), str(R.string.settings_aspect_fit), str(R.string.settings_aspect_zoom), str(R.string.settings_aspect_fill))))
     add(Entry(pb, "swipe_brightness", str(R.string.settings_swipe_brightness_title), listOf(str(R.string.settings_swipe_brightness_line), str(R.string.settings_swipe_words))))
     add(Entry(pb, "swipe_volume", str(R.string.settings_swipe_volume_title), listOf(str(R.string.settings_swipe_volume_line), str(R.string.settings_swipe_words))))
+    add(Entry(pb, "pinch_zoom", str(R.string.settings_pinch_zoom_title), listOf(str(R.string.settings_pinch_zoom_line))))
     add(Entry(pb, "audio", str(R.string.bar_audio_only), listOf(str(R.string.settings_audio_only_line))))
     add(Entry(pb, "background", str(R.string.settings_background_play_title), listOf(str(R.string.settings_background_play_on), str(R.string.settings_background_play_off))))
     add(Entry(pb, "live", str(R.string.settings_live_title), listOf(str(R.string.settings_live_line), str(R.string.settings_live_words))))
@@ -1467,21 +1468,30 @@ private fun PlaybackPage(player: PlayerState) {
     // Fullscreen's side swipes (#62). A TV's player has no touch gestures.
     if (!tv) {
         Spacer(Modifier.height(14.dp))
-        Joined(2) { i, shape ->
-            if (i == 0) SwitchSetting(
-                "swipe_brightness", shape,
-                stringResource(R.string.settings_swipe_brightness_title),
-                stringResource(R.string.settings_swipe_brightness_line),
-                FullscreenSwipes.brightness,
-                icon = Icons.Rounded.BrightnessMedium,
-            ) { FullscreenSwipes.turnBrightness(it) }
-            else SwitchSetting(
-                "swipe_volume", shape,
-                stringResource(R.string.settings_swipe_volume_title),
-                stringResource(R.string.settings_swipe_volume_line),
-                FullscreenSwipes.volume,
-                icon = Icons.AutoMirrored.Rounded.VolumeUp,
-            ) { FullscreenSwipes.turnVolume(it) }
+        Joined(3) { i, shape ->
+            when (i) {
+                0 -> SwitchSetting(
+                    "swipe_brightness", shape,
+                    stringResource(R.string.settings_swipe_brightness_title),
+                    stringResource(R.string.settings_swipe_brightness_line),
+                    FullscreenSwipes.brightness,
+                    icon = Icons.Rounded.BrightnessMedium,
+                ) { FullscreenSwipes.turnBrightness(it) }
+                1 -> SwitchSetting(
+                    "swipe_volume", shape,
+                    stringResource(R.string.settings_swipe_volume_title),
+                    stringResource(R.string.settings_swipe_volume_line),
+                    FullscreenSwipes.volume,
+                    icon = Icons.AutoMirrored.Rounded.VolumeUp,
+                ) { FullscreenSwipes.turnVolume(it) }
+                else -> SwitchSetting(
+                    "pinch_zoom", shape,
+                    stringResource(R.string.settings_pinch_zoom_title),
+                    stringResource(R.string.settings_pinch_zoom_line),
+                    FullscreenAspectSetting.pinchOn,
+                    icon = Icons.Rounded.ZoomOutMap,
+                ) { FullscreenAspectSetting.setPinch(it) }
+            }
         }
     }
     // Live streams (Live.kt): shown with scheduled ones, or left out everywhere as before 0.6.8.

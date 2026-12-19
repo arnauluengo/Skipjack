@@ -10,6 +10,17 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+### New
+- **Pinch zoom switch**: Settings › Playback turns fullscreen pinch-to-zoom on or off.
+
+### Improved
+- **App icons**: replaced Neon tube and Dark with Skipjack black and Dark Pill, each optically centred.
+- **Reply box**: the cursor stays hidden while the placeholder shows, so it no longer hangs misaligned before the first letter.
+- **Portrait player**: PiP takes the top comments button's place; comments stay on the card below.
+
+### Fixed
+- **Play all on long playlists**: loads every page before queueing, so a 300-video playlist queues all 300 instead of showing a spinner or stopping at 99.
+
 ## 1.9.6
 
 ### Improved

@@ -96,6 +96,8 @@
     <string name="settings_swipe_brightness_line">全画面で動画の左側を上下にスワイプします。</string>
     <string name="settings_swipe_volume_title">スワイプで音量を調整</string>
     <string name="settings_swipe_volume_line">全画面で動画の右側を上下にスワイプします。</string>
+    <string name="settings_pinch_zoom_title">全画面でピンチしてズーム</string>
+    <string name="settings_pinch_zoom_line">ピンチアウトで画面いっぱいに、ピンチインで動画全体を表示します。オフのときは上のアスペクト比のままです。</string>
     <!-- Only for Settings' search: other words people use for them. -->
     <string name="settings_swipe_words">ジェスチャー、スワイプ、明るさ、輝度、音量、サウンド</string>
     <string name="settings_background_play_title">バックグラウンド再生</string>
@@ -143,9 +145,9 @@
     <string name="settings_icon_title">アプリアイコン</string>
     <string name="settings_icon_original">オリジナル</string>
     <string name="settings_icon_red">Skipjack レッド</string>
-    <string name="settings_icon_neon">ネオンチューブ</string>
-    <string name="settings_icon_pill">ピル</string>
-    <string name="settings_icon_dark">ダーク</string>
+    <string name="settings_icon_black">Skipjack ブラック</string>
+    <string name="settings_icon_pill">ライトピル</string>
+    <string name="settings_icon_dark_pill">ダークピル</string>
     <string name="settings_icon_note">ホーム画面とヘッダーのアイコンを変更します。一部のランチャーでは更新に少し時間がかかります。</string>
     <string name="settings_donate_title">Skipjackを応援</string>
     <string name="settings_donate_line">このアプリが役に立ったら、Ko-fiでコーヒーをごちそうしてください。</string>

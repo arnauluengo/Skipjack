@@ -114,6 +114,8 @@
     <string name="settings_swipe_brightness_line">In fullscreen, swipe up or down on the left side of the video.</string>
     <string name="settings_swipe_volume_title">Swipe to adjust volume</string>
     <string name="settings_swipe_volume_line">In fullscreen, swipe up or down on the right side of the video.</string>
+    <string name="settings_pinch_zoom_title">Pinch to zoom in fullscreen</string>
+    <string name="settings_pinch_zoom_line">Pinch out to fill the screen, in to see the whole video. Off keeps the aspect ratio above.</string>
     <!-- Only for Settings' search: other words people use for them. -->
     <string name="settings_swipe_words">gesture, gestures, swipe, slide, brightness, volume, sound</string>
     <string name="settings_background_play_title">Background play</string>
@@ -161,9 +163,9 @@
     <string name="settings_icon_title">App icon</string>
     <string name="settings_icon_original">Original</string>
     <string name="settings_icon_red">Skipjack red</string>
-    <string name="settings_icon_neon">Neon tube</string>
-    <string name="settings_icon_pill">Pill</string>
-    <string name="settings_icon_dark">Dark</string>
+    <string name="settings_icon_black">Skipjack black</string>
+    <string name="settings_icon_pill">Light Pill</string>
+    <string name="settings_icon_dark_pill">Dark Pill</string>
     <string name="settings_icon_note">Changes the icon on the home screen and the header; some launchers take a moment to refresh it.</string>
     <string name="settings_donate_title">Support Skipjack</string>
     <string name="settings_donate_line">If the app is useful to you, buy me a coffee on Ko-fi.</string>
