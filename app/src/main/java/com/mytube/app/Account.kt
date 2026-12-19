@@ -1090,7 +1090,7 @@ object InnerTube {
         return found
     }
 
-    /** The account's notification history: YouTube notifications that lead to a video. */
+    /** The account's notification history: every notification, including comment replies and Shorts. */
     internal fun parseNotifications(root: JSONObject): FeedPage {
         val videos = LinkedHashMap<String, VideoItem>()
         var next: String? = null
@@ -1106,18 +1106,26 @@ object InnerTube {
     }
 
     private fun parseNotification(o: JSONObject): VideoItem? {
-        val videoId = (o.optJSONObject("navigationEndpoint")?.optJSONObject("watchEndpoint")?.optString("videoId")
-            ?: o.findObject("watchEndpoint")?.optString("videoId"))?.takeIf { it.length == 11 } ?: return null
         val message = (o.text("shortMessage") ?: o.text("longMessage") ?: return null).replace("\u00AD", "").trim()
+        val videoId = (o.optJSONObject("navigationEndpoint")?.optJSONObject("watchEndpoint")?.optString("videoId")
+            ?: o.findObject("watchEndpoint")?.optString("videoId")
+            ?: o.collectStrings("url").firstOrNull { it.contains("watch?v=") }?.substringAfter("watch?v=")?.take(11))
+            ?.takeIf { it.length == 11 }
+        val notificationId = o.optString("notificationId").ifBlank { message.hashCode().toString() }
+        val id = videoId ?: "n:$notificationId"
         val colon = message.indexOf(": ")
         val before = if (colon > 0) message.substring(0, colon).trim() else ""
         val title = if (colon > 0) message.substring(colon + 2).trim().ifBlank { message } else message
         val channel = notificationChannel(o) ?: before
-        val thumbnail = o.optJSONObject("videoThumbnail")?.thumbnails()?.lastOrNull()?.let(::absoluteUrl)
-            ?: "https://i.ytimg.com/vi/$videoId/hqdefault.jpg"
+        val videoThumb = o.optJSONObject("videoThumbnail")?.thumbnails()?.lastOrNull()?.let(::absoluteUrl)
+            ?: o.optJSONObject("thumbnail")?.thumbnails()?.lastOrNull()?.let(::absoluteUrl)
+            ?: videoId?.let { "https://i.ytimg.com/vi/$it/hqdefault.jpg" }
+        val logo = listOf("thumbnail", "authorThumbnail", "channelThumbnail").firstNotNullOfOrNull { key ->
+            o.optJSONObject(key)?.thumbnails()?.lastOrNull()?.let(::absoluteUrl)
+        }
         return VideoItem(
-            id = videoId, title = title, channel = channel, channelUrl = null,
-            thumbnail = thumbnail, avatar = null, durationSec = 0, views = -1,
+            id = id, title = title, channel = channel, channelUrl = null,
+            thumbnail = videoThumb, avatar = logo, durationSec = 0, views = -1,
             uploaded = o.text("sentTimeText") ?: o.text("publishedTimeText"),
         )
     }
@@ -1127,7 +1135,9 @@ object InnerTube {
         for (i in 0 until items.length()) {
             val runs = items.optJSONObject(i)?.optJSONObject("menuServiceItemRenderer")
                 ?.optJSONObject("text")?.optJSONArray("runs") ?: continue
-            runs.optJSONObject(1)?.optString("text")?.trim()?.ifBlank { null }?.let { return it }
+            for (j in 1 until runs.length()) {
+                runs.optJSONObject(j)?.optString("text")?.trim()?.ifBlank { null }?.let { return it }
+            }
         }
         return null
     }

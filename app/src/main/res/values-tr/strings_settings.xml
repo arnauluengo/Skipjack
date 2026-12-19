@@ -145,8 +145,9 @@
     <string name="settings_update_note">Güncellemek hesabınızı ve indirmelerinizi korur. Onları silen şey kaldırmaktır ve Android bunu yalnızca APK başka bir anahtarla imzalandığında ister. Virüs uyarısı Play Store dışındaki her uygulama için Play Protect’ten gelir.</string>
     <string name="settings_icon_title">Uygulama simgesi</string>
     <string name="settings_icon_original">Orijinal</string>
-    <string name="settings_icon_red">Skipjack kırmızı</string>
-    <string name="settings_icon_black">Skipjack siyah</string>
+    <string name="settings_icon_original_light">Orijinal açık</string>
+    <string name="settings_icon_red">Skipjack açık</string>
+    <string name="settings_icon_black">Skipjack koyu</string>
     <string name="settings_icon_pill">Açık kapsül</string>
     <string name="settings_icon_dark_pill">Koyu kapsül</string>
     <string name="settings_icon_note">Ana ekrandaki ve başlıktaki simgeyi değiştirir; bazı başlatıcıların yenilemesi biraz sürebilir.</string>

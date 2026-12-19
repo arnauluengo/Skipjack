@@ -146,8 +146,9 @@
     <string name="settings_update_note">Mettre à jour garde votre compte et vos téléchargements. C’est désinstaller qui les efface, et Android ne le demande que si une APK est signée avec une autre clé. L’avertissement de virus vient de Play Protect, pour toute app hors Play Store.</string>
     <string name="settings_icon_title">Icône de l\'appli</string>
     <string name="settings_icon_original">Original</string>
-    <string name="settings_icon_red">Skipjack rouge</string>
-    <string name="settings_icon_black">Skipjack noir</string>
+    <string name="settings_icon_original_light">Original clair</string>
+    <string name="settings_icon_red">Skipjack clair</string>
+    <string name="settings_icon_black">Skipjack sombre</string>
     <string name="settings_icon_pill">Pilule claire</string>
     <string name="settings_icon_dark_pill">Pilule sombre</string>
     <string name="settings_icon_note">Change l\'icône de l\'écran d\'accueil et de l\'en-tête ; certains lanceurs mettent un instant à actualiser.</string>

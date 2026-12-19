@@ -166,11 +166,12 @@ fun ScreenHeader(
 
 @Composable
 fun BrandMark() {
-    // Follows the chosen app icon (Settings › Appearance).
-    Image(
-        painter = painterResource(AppIcon.selected.previewRes),
+    // Follows the chosen app icon's glyph, tinted by the header, with no tile behind it.
+    Icon(
+        painter = painterResource(AppIcon.selected.markRes),
         contentDescription = null,
-        modifier = Modifier.size(36.dp),
+        tint = MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier.size(32.dp),
     )
 }
 

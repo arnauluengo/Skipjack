@@ -146,8 +146,9 @@
     <string name="settings_update_note">Actualizar conserva tu cuenta y tus descargas. Lo que las borra es desinstalar, y Android solo lo pide cuando una APK está firmada con otra clave. El aviso de virus es de Play Protect, para cualquier app fuera de Play Store.</string>
     <string name="settings_icon_title">Icono de la app</string>
     <string name="settings_icon_original">Original</string>
-    <string name="settings_icon_red">Skipjack rojo</string>
-    <string name="settings_icon_black">Skipjack negro</string>
+    <string name="settings_icon_original_light">Original claro</string>
+    <string name="settings_icon_red">Skipjack claro</string>
+    <string name="settings_icon_black">Skipjack oscuro</string>
     <string name="settings_icon_pill">Píldora clara</string>
     <string name="settings_icon_dark_pill">Píldora oscura</string>
     <string name="settings_icon_note">Cambia el icono de la pantalla de inicio y el del encabezado; algunos lanzadores tardan un poco en actualizarlo.</string>

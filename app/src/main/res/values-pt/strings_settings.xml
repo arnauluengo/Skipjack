@@ -146,8 +146,9 @@
     <string name="settings_update_note">Atualizar mantém sua conta e seus downloads. Desinstalar é o que apaga tudo, e o Android só pede isso quando um APK está assinado com outra chave. O aviso de vírus é do Play Protect, para qualquer app fora da Play Store.</string>
     <string name="settings_icon_title">Ícone do app</string>
     <string name="settings_icon_original">Original</string>
-    <string name="settings_icon_red">Skipjack vermelho</string>
-    <string name="settings_icon_black">Skipjack preto</string>
+    <string name="settings_icon_original_light">Original claro</string>
+    <string name="settings_icon_red">Skipjack claro</string>
+    <string name="settings_icon_black">Skipjack escuro</string>
     <string name="settings_icon_pill">Pílula clara</string>
     <string name="settings_icon_dark_pill">Pílula escura</string>
     <string name="settings_icon_note">Muda o ícone na tela inicial e no cabeçalho; alguns launchers demoram um pouco para atualizar.</string>

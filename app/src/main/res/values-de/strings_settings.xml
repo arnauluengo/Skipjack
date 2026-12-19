@@ -145,8 +145,9 @@
     <string name="settings_update_note">Updates behalten dein Konto und deine Downloads. Erst ein Deinstallieren löscht sie, und Android fragt nur danach, wenn eine APK mit einem anderen Schlüssel signiert ist. Die Virenwarnung kommt von Play Protect, für jede App außerhalb des Play Store.</string>
     <string name="settings_icon_title">App-Symbol</string>
     <string name="settings_icon_original">Original</string>
-    <string name="settings_icon_red">Skipjack Rot</string>
-    <string name="settings_icon_black">Skipjack schwarz</string>
+    <string name="settings_icon_original_light">Original hell</string>
+    <string name="settings_icon_red">Skipjack hell</string>
+    <string name="settings_icon_black">Skipjack dunkel</string>
     <string name="settings_icon_pill">Helle Pille</string>
     <string name="settings_icon_dark_pill">Dunkle Pille</string>
     <string name="settings_icon_note">Ändert das Symbol auf dem Startbildschirm und im Kopfbereich; manche Launcher brauchen einen Moment zum Aktualisieren.</string>

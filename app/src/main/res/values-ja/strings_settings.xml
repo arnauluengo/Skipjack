@@ -144,8 +144,9 @@
     <string name="settings_update_note">更新してもアカウントとダウンロードは残ります。消えるのはアンインストールしたときで、Android がそれを求めるのは APK が別の鍵で署名されている場合だけです。ウイルスの警告は Play ストア外のアプリに対する Play Protect のものです。</string>
     <string name="settings_icon_title">アプリアイコン</string>
     <string name="settings_icon_original">オリジナル</string>
-    <string name="settings_icon_red">Skipjack レッド</string>
-    <string name="settings_icon_black">Skipjack ブラック</string>
+    <string name="settings_icon_original_light">オリジナル ライト</string>
+    <string name="settings_icon_red">Skipjack ライト</string>
+    <string name="settings_icon_black">Skipjack ダーク</string>
     <string name="settings_icon_pill">ライトピル</string>
     <string name="settings_icon_dark_pill">ダークピル</string>
     <string name="settings_icon_note">ホーム画面とヘッダーのアイコンを変更します。一部のランチャーでは更新に少し時間がかかります。</string>

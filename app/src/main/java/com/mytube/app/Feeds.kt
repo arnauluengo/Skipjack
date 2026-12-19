@@ -188,7 +188,7 @@ class FeedState(
 
     fun loadMore() {
         val token = next ?: return
-        if (loading) return
+        if (loading || loadingAll) return
         loading = true
         error = null
         val pick = chip
@@ -218,7 +218,7 @@ class FeedState(
      * load already running; a refresh cancels it ([job]); stops at the first failure ([error] set, Try again
      * calls this again).
      */
-    fun loadAll() {
+    fun loadAll(onPage: ((List<VideoItem>) -> Unit)? = null) {
         if (next == null || loadingAll) return
         loadingAll = true
         error = null
@@ -233,11 +233,13 @@ class FeedState(
                     if (!isActive) return@launch
                     val page = result.getOrElse { error = friendly(it); break }
                     val seen = videos.mapTo(HashSet()) { it.id }
-                    videos = videos + page.videos.filter { seen.add(it.id) }
+                    val added = page.videos.filter { seen.add(it.id) }
+                    videos = videos + added
                     next = page.next
+                    if (added.isNotEmpty()) onPage?.invoke(added)
                 }
-                loading = false
             } finally {
+                loading = false
                 loadingAll = false
             }
         }

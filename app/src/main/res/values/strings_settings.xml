@@ -162,8 +162,9 @@
     <string name="settings_update_note">Updates keep your account and your downloads. Uninstalling is what erases them, and Android only asks for that when an APK is signed with a different key. The virus warning is Play Protect\'s, for any app outside the Play Store.</string>
     <string name="settings_icon_title">App icon</string>
     <string name="settings_icon_original">Original</string>
-    <string name="settings_icon_red">Skipjack red</string>
-    <string name="settings_icon_black">Skipjack black</string>
+    <string name="settings_icon_original_light">Original Light</string>
+    <string name="settings_icon_red">Skipjack Light</string>
+    <string name="settings_icon_black">Skipjack Dark</string>
     <string name="settings_icon_pill">Light Pill</string>
     <string name="settings_icon_dark_pill">Dark Pill</string>
     <string name="settings_icon_note">Changes the icon on the home screen and the header; some launchers take a moment to refresh it.</string>

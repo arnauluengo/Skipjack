@@ -483,14 +483,16 @@ class PlayerState(private val scope: CoroutineScope) {
 
     /** Play all / Shuffle's videos after the first, queued once the first is in the current slot. */
     private var pendingList: Pair<String, List<VideoItem>>? = null
+    private var playAllGeneration = 0
 
     /**
      * A whole list (a playlist's Play all / Shuffle, GitHub #81): the first plays now, the rest
-     * becomes the queue, replacing what was queued.
+     * becomes the queue, replacing what was queued. Later pages can be appended with [appendPlayAll].
      */
-    fun playAll(items: List<VideoItem>, shuffle: Boolean = false) {
+    fun playAll(items: List<VideoItem>, shuffle: Boolean = false): Int {
+        val generation = ++playAllGeneration
         val list = (if (shuffle) items.shuffled() else items).distinctBy { it.id }
-        val first = list.firstOrNull() ?: return
+        val first = list.firstOrNull() ?: return generation
         pendingList = first.id to list.drop(1)
         if (current?.id == first.id && error == null) {
             // Already the current video: open() wouldn't restart it, so queue the rest here.
@@ -504,7 +506,7 @@ class PlayerState(private val scope: CoroutineScope) {
                 if (player.playbackState == Player.STATE_IDLE) player.prepare()
                 player.play()
             }
-            return
+            return generation
         }
         // Something in the player already: queue the rest now, behind it, so they're there (and Next works) even if the
         // first one fails to load; opening it then swaps the current slot and keeps the queue. An empty player has no
@@ -516,6 +518,22 @@ class PlayerState(private val scope: CoroutineScope) {
             player.addMediaItems(list.drop(1).map(::mediaItemFor))
         }
         open(first)
+        return generation
+    }
+
+    /** Appends a later playlist page to an active Play all / Shuffle queue; stale generations are ignored. */
+    fun appendPlayAll(generation: Int, items: List<VideoItem>, shuffle: Boolean = false) {
+        if (generation != playAllGeneration) return
+        val existing = (listOfNotNull(current) + queue).mapTo(HashSet()) { it.id }
+        val list = (if (shuffle) items.shuffled() else items).filter { existing.add(it.id) }
+        if (list.isEmpty()) return
+        list.forEach { known[it.id] = it }
+        val pending = pendingList
+        if (pending != null && pending.first == current?.id) {
+            pendingList = pending.first to (pending.second + list)
+        } else {
+            controller?.addMediaItems(list.map(::mediaItemFor))
+        }
     }
 
     /**

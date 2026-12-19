@@ -51,10 +51,12 @@ repository's GitHub releases, and the app updates itself from them.
 - **Auto-hiding tab bar** (`NavAutoHide`, `MainActivity.kt`): on the phone's floating tab bar and the
   mini-player over it, scrolling a page down hides both; scrolling back up brings them back. Switching
   tabs or opening another page resets them; wide windows' rail and the Shorts bar stay put.
-- **Play all / Shuffle** (`PlaylistScreen` in `Screens.kt`): a long playlist loads its remaining
-  pages (`FeedState.loadAll`) before queueing everything; the buttons show a spinner meanwhile.
+- **Play all / Shuffle** (`PlaylistScreen` in `Screens.kt`): plays the loaded videos immediately and
+  appends later pages to the queue as `FeedState.loadAll` fetches them (`PlayerState.appendPlayAll`),
+  so the queue count grows to the real total without blocking the player.
 - **Notification history** (`InnerTube.parseNotifications`, `NotificationsScreen`): Home's signed-in
-  bell opens the account's YouTube notifications as a list of videos (community posts skipped).
+  bell opens every account notification, including comment replies and Shorts; items without a video
+  still show (synthetic `n:` id), and each card uses YouTube's channel thumbnail as its avatar.
 - **Block a channel** (`FeedFilters.mutedChannels` + `blockChannel`): reachable from a video's
   long-press menu, a Short's channel card and a channel page's header. Its videos are left out of
   Home, Subscriptions, search results (videos and the channel itself), More videos, the
@@ -124,10 +126,10 @@ repository's GitHub releases, and the app updates itself from them.
 - **Launcher shortcuts** (`res/xml/shortcuts.xml`, the `shortcut` intent extra): Search,
   Downloads, Shorts.
 - **App icon and header brand** (`AppIcon.kt`, `res/mipmap-anydpi-v26/ic_launcher_*.xml`): Skipjack
-  red by default; Settings › Appearance picks the original green viewfinder (matching the header
-  mark, `BrandMark` in `UiKit.kt`, which follows the choice), Skipjack red, Skipjack black, Light
-  Pill or Dark Pill by enabling the matching `<activity-alias>` in `AndroidManifest.xml` and
-  disabling the rest.
+  red by default; Settings › Appearance picks Original, Original Light, Skipjack Light, Skipjack
+  Dark, Light Pill or Dark Pill by enabling the matching `<activity-alias>` in `AndroidManifest.xml`
+  and disabling the rest. `BrandMark` in `UiKit.kt` uses each choice's `markRes` glyph only, tinted
+  without a tile behind it.
 - **Focus mode** (`FocusMode.kt`): by hand or between two hours every day (start after end =
   overnight), Home (`FocusHome` in `Screens.kt`) shows one card and a search button instead of the
   feed. The clock ticks from `SkipjackApp` every 30 s; "Turn off for now" skips the rest of a

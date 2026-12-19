@@ -163,8 +163,9 @@
     <string name="settings_update_note">Aktualizacja zachowuje konto i pobrane pliki. Kasuje je odinstalowanie, o które Android prosi tylko wtedy, gdy APK jest podpisany innym kluczem. Ostrzeżenie o wirusie to Play Protect, dla każdej aplikacji spoza Play Store.</string>
     <string name="settings_icon_title">Ikona aplikacji</string>
     <string name="settings_icon_original">Oryginał</string>
-    <string name="settings_icon_red">Skipjack czerwony</string>
-    <string name="settings_icon_black">Skipjack czarny</string>
+    <string name="settings_icon_original_light">Oryginał jasny</string>
+    <string name="settings_icon_red">Skipjack jasny</string>
+    <string name="settings_icon_black">Skipjack ciemny</string>
     <string name="settings_icon_pill">Jasna kapsułka</string>
     <string name="settings_icon_dark_pill">Ciemna kapsułka</string>
     <string name="settings_icon_note">Zmienia ikonę na ekranie głównym i w nagłówku; niektóre launcherowi potrzebują chwili na odświeżenie.</string>

@@ -149,8 +149,9 @@
     <string name="settings_update_note">التحديث يحفظ حسابك وتنزيلاتك. إزالة التطبيق هي التي تمحوها، ولا يطلبها Android إلا إذا كانت APK موقّعة بمفتاح آخر. تحذير الفيروس من Play Protect لكل تطبيق خارج Play Store.</string>
     <string name="settings_icon_title">أيقونة التطبيق</string>
     <string name="settings_icon_original">الأصلي</string>
-    <string name="settings_icon_red">Skipjack أحمر</string>
-    <string name="settings_icon_black">Skipjack أسود</string>
+    <string name="settings_icon_original_light">أصلي فاتح</string>
+    <string name="settings_icon_red">Skipjack فاتح</string>
+    <string name="settings_icon_black">Skipjack داكن</string>
     <string name="settings_icon_pill">كبسولة فاتحة</string>
     <string name="settings_icon_dark_pill">كبسولة داكنة</string>
     <string name="settings_icon_note">يغيّر الأيقونة في الشاشة الرئيسية والترويسة؛ بعض المشغلات تحتاج لحظة لتحديثها.</string>

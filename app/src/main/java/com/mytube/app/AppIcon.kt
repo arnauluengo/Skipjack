@@ -22,12 +22,15 @@ object AppIcon {
         val alias: String,
         @StringRes val labelRes: Int,
         @DrawableRes val previewRes: Int,
+        /** Glyph only, tinted in the header (no tile behind it). */
+        @DrawableRes val markRes: Int,
     ) {
-        Original("original", "MainActivityOriginal", R.string.settings_icon_original, R.drawable.ic_icon_original),
-        Red("red", "MainActivityRed", R.string.settings_icon_red, R.drawable.ic_icon_red),
-        Black("black", "MainActivityBlack", R.string.settings_icon_black, R.drawable.ic_icon_black),
-        Pill("pill", "MainActivityPill", R.string.settings_icon_pill, R.drawable.ic_icon_pill),
-        DarkPill("dark_pill", "MainActivityDarkPill", R.string.settings_icon_dark_pill, R.drawable.ic_icon_dark_pill),
+        Original("original", "MainActivityOriginal", R.string.settings_icon_original, R.drawable.ic_icon_original, R.drawable.ic_mark_original),
+        OriginalLight("original_light", "MainActivityOriginalLight", R.string.settings_icon_original_light, R.drawable.ic_icon_original_light, R.drawable.ic_mark_original),
+        Red("red", "MainActivityRed", R.string.settings_icon_red, R.drawable.ic_icon_red, R.drawable.ic_mark_chevrons),
+        Black("black", "MainActivityBlack", R.string.settings_icon_black, R.drawable.ic_icon_black, R.drawable.ic_mark_chevrons),
+        Pill("pill", "MainActivityPill", R.string.settings_icon_pill, R.drawable.ic_icon_pill, R.drawable.ic_mark_pill),
+        DarkPill("dark_pill", "MainActivityDarkPill", R.string.settings_icon_dark_pill, R.drawable.ic_icon_dark_pill, R.drawable.ic_mark_pill),
     }
 
     private var prefs: SharedPreferences? = null

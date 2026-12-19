@@ -146,8 +146,9 @@
     <string name="settings_update_note">Aggiornare mantiene account e download. È la disinstallazione a cancellarli, e Android la chiede solo se un APK è firmato con un’altra chiave. L’avviso di virus è di Play Protect, per ogni app fuori dal Play Store.</string>
     <string name="settings_icon_title">Icona dell\'app</string>
     <string name="settings_icon_original">Originale</string>
-    <string name="settings_icon_red">Skipjack rosso</string>
-    <string name="settings_icon_black">Skipjack nero</string>
+    <string name="settings_icon_original_light">Originale chiaro</string>
+    <string name="settings_icon_red">Skipjack chiaro</string>
+    <string name="settings_icon_black">Skipjack scuro</string>
     <string name="settings_icon_pill">Pillola chiara</string>
     <string name="settings_icon_dark_pill">Pillola scura</string>
     <string name="settings_icon_note">Cambia l\'icona nella schermata home e nell\'intestazione; alcuni launcher impiegano un momento ad aggiornarla.</string>

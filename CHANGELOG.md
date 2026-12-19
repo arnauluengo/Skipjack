@@ -10,7 +10,15 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+### New
+- **Original Light app icon**: a clear-background version of the original green mark, in addition to Original, Skipjack Light, Skipjack Dark, Light Pill and Dark Pill.
+
+### Improved
+- **App icon names and header mark**: renamed the icons to Skipjack Light/Dark and Light/Dark Pill; the header mark follows the choice without a tile behind it.
+- **Notification history**: shows every notification, including comment replies and Shorts, with the channel's logo.
+
 ### Fixed
+- **Long playlist Play all**: playback starts immediately and remaining pages join the queue as they load; the spinner no longer sticks and the queue count reaches the real total.
 - **Watch history**: videos played in the app are kept locally (up to 500) and shown in Library and the History page even when YouTube's remote history is missing or delayed. Watch starts send the same playback context and nonce as the web player, with a log line when YouTube returns no tracking URL.
 
 ## 1.9.8

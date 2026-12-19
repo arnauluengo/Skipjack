@@ -144,8 +144,9 @@
     <string name="settings_update_note">Cập nhật giữ tài khoản và bản tải xuống của bạn. Gỡ cài đặt mới xóa chúng, và Android chỉ hỏi điều đó khi APK được ký bằng khóa khác. Cảnh báo vi-rút là của Play Protect, cho mọi ứng dụng ngoài Play Store.</string>
     <string name="settings_icon_title">Biểu tượng ứng dụng</string>
     <string name="settings_icon_original">Gốc</string>
-    <string name="settings_icon_red">Skipjack đỏ</string>
-    <string name="settings_icon_black">Skipjack đen</string>
+    <string name="settings_icon_original_light">Gốc sáng</string>
+    <string name="settings_icon_red">Skipjack sáng</string>
+    <string name="settings_icon_black">Skipjack tối</string>
     <string name="settings_icon_pill">Viên nang sáng</string>
     <string name="settings_icon_dark_pill">Viên nang tối</string>
     <string name="settings_icon_note">Đổi biểu tượng trên màn hình chính và thanh tiêu đề; một số trình khởi chạy cần chút thời gian để làm mới.</string>

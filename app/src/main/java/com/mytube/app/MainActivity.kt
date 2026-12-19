@@ -839,7 +839,7 @@ fun MyTubeApp() {
             exit = if (reduced) fadeOut(snap()) else slideOutHorizontally(tween(300, easing = Motion.Emphasized)) { it } + fadeOut(tween(220)),
         ) {
             Box(Modifier.tvPage(toRail = true)) {
-                NotificationsScreen(lib.notifications, contentPadding, onBack = { openNotifications = false }, onOpen = player::open)
+                NotificationsScreen(lib.notifications, contentPadding, onBack = { openNotifications = false }, onOpen = { if (it.id.length == 11) player.open(it) })
             }
         }
 
@@ -876,7 +876,11 @@ fun MyTubeApp() {
                     (Account.signedIn && (pl.id == "WL" || lib.playlists.any { it.id == pl.id }))
                 PlaylistScreen(
                     pl, feed, contentPadding, onBack = { openPlaylist = null }, onOpen = player::open,
-                    onPlayAll = { shuffle -> player.playAll(feed.videos.filterNot(Dismissed::hides), shuffle) },
+                    onPlayAll = { shuffle, f ->
+                        val token = player.playAll(f.videos.filterNot(Dismissed::hides), shuffle)
+                        // Play starts at once; remaining pages join the queue as they land.
+                        f.loadAll { added -> player.appendPlayAll(token, added.filterNot(Dismissed::hides), shuffle) }
+                    },
                     onDownloadAll = { videos, height ->
                         val list = videos.filterNot(Dismissed::hides)
                         Downloads.requestAll(list, height)
