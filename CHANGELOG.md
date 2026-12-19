@@ -10,6 +10,8 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.9.7
+
 ### New
 - **Pinch zoom switch**: Settings › Playback turns fullscreen pinch-to-zoom on or off.
 
