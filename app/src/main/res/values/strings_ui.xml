@@ -105,6 +105,8 @@
     <string name="ui_library_signed_out_body">Sign in with Google for your history, Watch later, liked videos and playlists.</string>
     <!-- Section title in Library: videos watched. -->
     <string name="ui_history">History</string>
+    <string name="ui_notifications_title">Notifications</string>
+    <string name="ui_notifications_empty">No notifications yet.</string>
     <string name="ui_history_empty">Nothing watched yet.</string>
     <!-- Section title in Library. -->
     <string name="ui_playlists">Playlists</string>

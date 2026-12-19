@@ -37,8 +37,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.NotificationsNone
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.FilterListOff
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -385,69 +385,9 @@ internal fun AddPill(label: String, onClick: () -> Unit) {
     }
 }
 
-/**
- * "Your feed" (Neon's spec): hide watched, hide shorter than, muted words (inline add), muted channels (added from
- * a card's long-press), and the subscriptions' Shorts row (#96). Every change applies at once; [hidden] says how
- * many loaded videos the rules hide right now.
- */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun FeedFiltersSheet(hidden: Int, onDismiss: () -> Unit) {
-    val c = MaterialTheme.colorScheme
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = c.surfaceContainerLow,
-    ) {
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 28.dp)) {
-            Text(
-                stringResource(R.string.feed_title), fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp,
-                modifier = Modifier.padding(horizontal = 20.dp),
-            )
-            Text(
-                if (hidden > 0) pluralStringResource(R.plurals.feed_hiding, hidden, hidden.toString()) else stringResource(R.string.feed_hiding_none),
-                color = c.onSurfaceVariant, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 6.dp),
-            )
-            SheetSwitch(stringResource(R.string.feed_hide_watched), stringResource(R.string.feed_hide_watched_line), FeedFilters.hideWatched) { FeedFilters.chooseHideWatched(it) }
-            SheetSwitch(stringResource(R.string.settings_ai_title), stringResource(R.string.settings_ai_line), FeedFilters.hideAi) { FeedFilters.chooseHideAi(it) }
-            SheetLabel(stringResource(R.string.feed_shorter_than))
-            LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(FeedFilters.minChoices) { s ->
-                    FilterPill(
-                        if (s == 0) stringResource(R.string.feed_off) else stringResource(R.string.feed_minutes, (s / 60).toString()),
-                        selected = FeedFilters.minSeconds == s,
-                    ) { FeedFilters.chooseMinSeconds(s) }
-                }
-            }
-            SheetLabel(stringResource(R.string.feed_muted_words))
-            MutedWords()
-            SheetLabel(stringResource(R.string.feed_muted_channels))
-            if (FeedFilters.mutedChannels.isEmpty()) {
-                Text(
-                    stringResource(R.string.feed_muted_channels_none), color = c.onSurfaceVariant, fontSize = 13.sp,
-                    modifier = Modifier.padding(horizontal = 20.dp),
-                )
-            } else {
-                LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(FeedFilters.mutedChannels, key = { it.id }) { ch ->
-                        Box(Modifier.animateItem()) {
-                            RemovableChip(ch.name, ch.avatar, stringResource(R.string.feed_unmute, ch.name)) { FeedFilters.unmute(ch) }
-                        }
-                    }
-                }
-            }
-            Spacer(Modifier.height(8.dp))
-            SheetSwitch(stringResource(R.string.feed_subscription_shorts), stringResource(R.string.feed_subscription_shorts_line), FeedFilters.subscriptionShorts) {
-                FeedFilters.chooseSubscriptionShorts(it)
-            }
-        }
-    }
-}
-
 /** Muted words: "+ Add" first (always in reach), then the words; Add opens a field in its place (Done adds). */
 @Composable
-private fun MutedWords() {
+internal fun MutedWords() {
     val c = MaterialTheme.colorScheme
     var adding by remember { mutableStateOf(false) }
     var draft by remember { mutableStateOf("") }
@@ -653,12 +593,12 @@ fun UnwatchedChip() {
     }
 }
 
-/** The header's "Your feed" button: always the round action's plain tone (the author: never coloured while a rule is on). */
+/** The Home header's bell: YouTube's notification history. */
 @Composable
-fun FeedFilterAction(onClick: () -> Unit) {
+fun NotificationsAction(onClick: () -> Unit) {
     val c = MaterialTheme.colorScheme
     Box(Modifier.size(44.dp).pressable(onClick = onClick).clip(CircleShape).background(c.surfaceContainerHigh), contentAlignment = Alignment.Center) {
-        Icon(Icons.Rounded.Tune, stringResource(R.string.feed_filters), tint = c.onSurface, modifier = Modifier.size(22.dp))
+        Icon(Icons.Rounded.NotificationsNone, stringResource(R.string.ui_notifications_title), tint = c.onSurface, modifier = Modifier.size(22.dp))
     }
 }
 

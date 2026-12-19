@@ -106,6 +106,8 @@
     <string name="ui_library_signed_out_body">Accede con Google para ver tu historial, Ver más tarde, los videos que te gustan y tus listas de reproducción.</string>
     <!-- Section title in Library: videos watched. -->
     <string name="ui_history">Historial</string>
+    <string name="ui_notifications_title">Notificaciones</string>
+    <string name="ui_notifications_empty">Aún no hay notificaciones.</string>
     <string name="ui_history_empty">Aún no has visto nada.</string>
     <!-- Section title in Library. -->
     <string name="ui_playlists">Listas de reproducción</string>

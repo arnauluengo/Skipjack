@@ -262,6 +262,7 @@ fun MyTubeApp() {
     var settingsOpen by rememberSaveable { mutableStateOf(false) }
     var openPlaylist by remember { mutableStateOf<PlaylistRef?>(null) }
     var openHistory by rememberSaveable { mutableStateOf(false) }
+    var openNotifications by rememberSaveable { mutableStateOf(false) }
     // Library › Downloads (0.6.0): a page over the tabs, like History.
     var openDownloads by rememberSaveable { mutableStateOf(false) }
     // Settings opened on a category (Downloads' gear); null = its front page.
@@ -554,8 +555,9 @@ fun MyTubeApp() {
         else if (tvPlayerWasOpen) { tvPlayerWasOpen = false; TvFocusMemory.opener?.focusWhenReady() }
     }
     BackHandler(enabled = player.expanded) { player.expanded = false }
-    BackHandler(enabled = !player.expanded && tab != Tab.Home && openPlaylist == null && !openHistory && !openDownloads) { if (tab == Tab.Shorts) leaveShorts() else tab = Tab.Home }
+    BackHandler(enabled = !player.expanded && tab != Tab.Home && openPlaylist == null && !openHistory && !openNotifications && !openDownloads) { if (tab == Tab.Shorts) leaveShorts() else tab = Tab.Home }
     BackHandler(enabled = !player.expanded && openHistory) { openHistory = false }
+    BackHandler(enabled = !player.expanded && openNotifications) { openNotifications = false }
     BackHandler(enabled = !player.expanded && openDownloads && openPlaylist == null) { openDownloads = false }
     BackHandler(enabled = !player.expanded && openPlaylist != null) { openPlaylist = null }
     BackHandler(enabled = signingIn) { signingIn = false }
@@ -659,11 +661,12 @@ fun MyTubeApp() {
             selected == tab && openChannel != null -> openChannel = null
             selected == tab && openPlaylist != null -> openPlaylist = null
             selected == tab && openHistory -> openHistory = false
+            selected == tab && openNotifications -> openNotifications = false
             selected == tab && openDownloads -> openDownloads = false
             selected == tab -> scrollToTop[selected] = (scrollToTop[selected] ?: 0) + 1
             else -> {
                 if (selected == Tab.Shorts) shortsFrom = tab
-                openPlaylist = null; openHistory = false; openDownloads = false; openChannel = null; tab = selected
+                openPlaylist = null; openHistory = false; openNotifications = false; openDownloads = false; openChannel = null; tab = selected
             }
         }
     }
@@ -780,6 +783,8 @@ fun MyTubeApp() {
                     lib, contentPadding, onOpen = player::open,
                     onQueue = { list -> list.forEach(player::addToQueue) }, onSearch = { tab = Tab.Search },
                     onSignIn = { signingIn = true }, onAccount = { settingsOpen = true },
+                    onNotifications = { openNotifications = true },
+                    onEditFilters = { settingsStart = SettingsPage.YourFeed; settingsOpen = true },
                     scrollToTop = scrollToTop[Tab.Home] ?: 0,
                     state = homeList,
                     shortsCard = if (wide && ShortsSetting.enabled && shorts.items.isNotEmpty()) {
@@ -790,6 +795,7 @@ fun MyTubeApp() {
                 Tab.Subscriptions -> SubscriptionsScreen(
                     lib, contentPadding, onOpen = player::open,
                     onSignIn = { signingIn = true }, onAccount = { settingsOpen = true },
+                    onEditFilters = { settingsStart = SettingsPage.YourFeed; settingsOpen = true },
                     scrollToTop = scrollToTop[Tab.Subscriptions] ?: 0,
                     state = subsList,
                     onOpenShorts = ::openShorts,
@@ -823,6 +829,17 @@ fun MyTubeApp() {
         ) {
             Box(Modifier.tvPage(toRail = true)) {
                 HistoryScreen(lib.history, contentPadding, onBack = { openHistory = false }, onOpen = player::open)
+            }
+        }
+
+        // YouTube's notification history, opened from Home's bell.
+        AnimatedVisibility(
+            visible = openNotifications,
+            enter = if (reduced) fadeIn(snap()) else slideInHorizontally(tween(340, easing = Motion.Emphasized)) { it } + fadeIn(tween(120)),
+            exit = if (reduced) fadeOut(snap()) else slideOutHorizontally(tween(300, easing = Motion.Emphasized)) { it } + fadeOut(tween(220)),
+        ) {
+            Box(Modifier.tvPage(toRail = true)) {
+                NotificationsScreen(lib.notifications, contentPadding, onBack = { openNotifications = false }, onOpen = player::open)
             }
         }
 

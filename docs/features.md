@@ -53,6 +53,8 @@ repository's GitHub releases, and the app updates itself from them.
   tabs or opening another page resets them; wide windows' rail and the Shorts bar stay put.
 - **Play all / Shuffle** (`PlaylistScreen` in `Screens.kt`): a long playlist loads its remaining
   pages (`FeedState.loadAll`) before queueing everything; the buttons show a spinner meanwhile.
+- **Notification history** (`InnerTube.parseNotifications`, `NotificationsScreen`): Home's signed-in
+  bell opens the account's YouTube notifications as a list of videos (community posts skipped).
 - **Block a channel** (`FeedFilters.mutedChannels` + `blockChannel`): reachable from a video's
   long-press menu, a Short's channel card and a channel page's header. Its videos are left out of
   Home, Subscriptions, search results (videos and the channel itself), More videos, the
@@ -68,8 +70,10 @@ repository's GitHub releases, and the app updates itself from them.
 - **Fit the queue to a time** (`TimeFit.kt`): Home's clock button opens a sheet with 10/15/30/60 min
   or a custom number; `fitVideos` takes unseen videos shortest-first without going over the budget and
   hands them to `addToQueue`.
-- **Settings › Your feed** (`YourFeedPage`): Hide watched, Hide videos made with AI, anti-spoiler, and the blocked
-  channels with one-tap unblocking. The same switches also sit in Home's Your feed sheet.
+- **Settings › Your feed** (`YourFeedPage`): Hide watched, Hide videos with AI, shorter-than limit,
+  background Shorts row, anti-spoiler, muted words, and the blocked channels with one-tap unblocking.
+  Home's filter link and Subscriptions' empty-filter link open this page; the header's bell opens
+  YouTube's notification history (`InnerTube.notifications`, `NotificationsScreen`).
 - **AI-labelled videos**: `InnerTube.isAiLabeled` reads YouTube's own label from a card's badges
   only (never its title), `VideoItem.ai` carries it, and `FeedFilters.hideAi` (off by default)
   leaves those cards out of Home and Subscriptions. If YouTube moves the label, add its words to
@@ -82,6 +86,8 @@ repository's GitHub releases, and the app updates itself from them.
   Watch later's filter and Downloads' watched cleanup follow.
 - **Download all** on a playlist page (and on Watch later / Liked): one quality for the list,
   `Downloads.requestAll` saves and schedules once, and every page is added as it loads.
+- **Library continue watching** (`LibraryScreen`, `Screens.kt`): the recent-history row always shows
+  the full recent history (20), not only unfinished videos; unfinished ones use the progress card.
 - **Remove all downloads**: the broom in Downloads' header, with a confirmation that says how much
   space it frees (each row's bytes go after the Undo window, as a single removal does).
 - **One space limit for every download** (`Downloads.limitGb`, `evictionsFor`): all downloads count

@@ -10,6 +10,15 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+### New
+- **Notification history**: the Home bell opens YouTube's notifications, tap one to watch it.
+
+### Improved
+- **Feed filters in Settings**: Your feed's switches, shorter-than limit, muted words, blocked channels and subscriptions' Shorts row now live in Settings › Your feed; the header filter button is replaced by the bell.
+
+### Fixed
+- **Library continue watching**: shows the whole recent history row with progress on unfinished videos, instead of collapsing to a single card.
+
 ## 1.9.7
 
 ### New

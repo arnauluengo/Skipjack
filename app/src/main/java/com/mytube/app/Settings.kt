@@ -106,6 +106,8 @@ import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.NotificationsNone
 import androidx.compose.material.icons.rounded.FilterCenterFocus
 import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Subscriptions
+import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.Favorite
@@ -1971,7 +1973,7 @@ private fun YourFeedPage(channels: List<ChannelRef> = emptyList()) {
     val c = MaterialTheme.colorScheme
     var pickSpoilerChannels by remember { mutableStateOf(false) }
     Spacer(Modifier.height(14.dp))
-    Joined(3) { i, shape ->
+    Joined(5) { i, shape ->
         when (i) {
             0 -> SwitchSetting(
                 "feed_watched", shape, stringResource(R.string.feed_hide_watched), stringResource(R.string.feed_hide_watched_line),
@@ -1981,6 +1983,17 @@ private fun YourFeedPage(channels: List<ChannelRef> = emptyList()) {
                 "feed_ai", shape, stringResource(R.string.settings_ai_title), stringResource(R.string.settings_ai_line),
                 FeedFilters.hideAi, icon = Icons.Rounded.AutoAwesome,
             ) { FeedFilters.chooseHideAi(it) }
+            2 -> ChipsSetting(
+                "feed_min", shape, stringResource(R.string.feed_shorter_than), null,
+                FeedFilters.minChoices.map { s ->
+                    s to if (s == 0) stringResource(R.string.feed_off) else stringResource(R.string.feed_minutes, (s / 60).toString())
+                },
+                FeedFilters.minSeconds, icon = Icons.Rounded.Timer,
+            ) { FeedFilters.chooseMinSeconds(it) }
+            3 -> SwitchSetting(
+                "feed_sub_shorts", shape, stringResource(R.string.feed_subscription_shorts), stringResource(R.string.feed_subscription_shorts_line),
+                FeedFilters.subscriptionShorts, icon = Icons.Rounded.Subscriptions,
+            ) { FeedFilters.chooseSubscriptionShorts(it) }
             else -> SwitchSetting(
                 "feed_spoiler", shape, stringResource(R.string.spoiler_title), stringResource(R.string.spoiler_line),
                 FeedFilters.antiSpoiler, icon = Icons.Rounded.PrivacyTip,
@@ -2005,6 +2018,12 @@ private fun YourFeedPage(channels: List<ChannelRef> = emptyList()) {
             )
         }
     }
+    Spacer(Modifier.height(20.dp))
+    Text(
+        stringResource(R.string.feed_muted_words), fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold,
+        fontSize = 18.sp, modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp),
+    )
+    MutedWords()
     Spacer(Modifier.height(20.dp))
     Text(
         stringResource(R.string.feed_muted_channels), fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold,

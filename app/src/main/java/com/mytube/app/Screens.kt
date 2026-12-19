@@ -74,6 +74,7 @@ import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.FilterCenterFocus
 import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.NotificationsNone
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Subscriptions
 import androidx.compose.material.icons.rounded.TravelExplore
@@ -128,6 +129,8 @@ fun HomeScreen(
     onSearch: () -> Unit,
     onSignIn: () -> Unit,
     onAccount: () -> Unit,
+    onNotifications: () -> Unit = {},
+    onEditFilters: () -> Unit = {},
     scrollToTop: Int = 0,
     /** Kept above the tab switcher, so leaving and coming back shows the same place. */
     state: LazyListState = rememberScrollToTop(scrollToTop),
@@ -157,7 +160,6 @@ fun HomeScreen(
     LaunchedEffect(signedIn, subsShorts, lib.home.generation) {
         if (signedIn && subsShorts) lib.subscriptionsForHome()
     }
-    var showFilters by remember { mutableStateOf(false) }
     var showFit by remember { mutableStateOf(false) }
     CollapsingHeaderLayout(
         resetKey = scrollToTop to lib.home.generation,
@@ -167,7 +169,7 @@ fun HomeScreen(
                 if (signedIn) Box(Modifier.size(44.dp).pressable { showFit = true }, contentAlignment = Alignment.Center) {
                     Icon(Icons.Rounded.Schedule, stringResource(R.string.timefit_action), tint = c.onSurface, modifier = Modifier.size(21.dp))
                 }
-                if (signedIn) FeedFilterAction { showFilters = true }
+                if (signedIn) NotificationsAction(onNotifications)
                 AccountAction(onAccount)
             }
         },
@@ -176,7 +178,7 @@ fun HomeScreen(
             FeedList(home, contentPadding.withTop(top), onOpen, videos = FeedFilters.apply(home.videos), filtered = FeedFilters.active,
                 state = state,
                 filteredEmpty = { more ->
-                    FilteredOut(stringResource(R.string.feed_filtered_out_title), stringResource(R.string.feed_filtered_out_body), stringResource(R.string.feed_edit_filters), { showFilters = true }, more)
+                    FilteredOut(stringResource(R.string.feed_filtered_out_title), stringResource(R.string.feed_filtered_out_body), stringResource(R.string.feed_edit_filters), onEditFilters, more)
                 },
                 header = {
                 // Always present (empty until YouTube sends chips) so their arrival never shifts the list.
@@ -205,7 +207,6 @@ fun HomeScreen(
                     )
                 }
             }, scrollToTop = scrollToTop, indicatorTop = top, gridExtra = shortsCard)
-            if (showFilters) FeedFiltersSheet(hidden = home.videos.count(FeedFilters::hides), onDismiss = { showFilters = false })
         } else {
             LazyColumn(state = state, contentPadding = contentPadding.withTop(top)) {
                 item {
@@ -246,6 +247,7 @@ fun SubscriptionsScreen(
     onOpen: (VideoItem) -> Unit,
     onSignIn: () -> Unit,
     onAccount: () -> Unit,
+    onEditFilters: () -> Unit = {},
     scrollToTop: Int = 0,
     /** Kept above the tab switcher, so leaving and coming back shows the same place. */
     state: LazyListState = rememberScrollToTop(scrollToTop),
@@ -256,7 +258,6 @@ fun SubscriptionsScreen(
     LaunchedEffect(signedIn) {
         if (signedIn) lib.showSubscriptions()
     }
-    var showFilters by remember { mutableStateOf(false) }
     // The group editor: null closed; [editingGroup] null with it open = a new group.
     var editorOpen by remember { mutableStateOf(false) }
     var editingGroup by remember { mutableStateOf<SubscriptionGroup?>(null) }
@@ -264,7 +265,6 @@ fun SubscriptionsScreen(
         resetKey = scrollToTop to lib.subscriptions.generation,
         header = {
             ScreenHeader(title = stringResource(R.string.ui_subscriptions_title)) {
-                if (signedIn) FeedFilterAction { showFilters = true }
                 AccountAction(onAccount)
             }
         },
@@ -285,7 +285,7 @@ fun SubscriptionsScreen(
                         stringResource(R.string.feed_group_edit), { editingGroup = group; editorOpen = true }, more,
                     ) else FilteredOut(
                         stringResource(R.string.feed_filtered_out_title), stringResource(R.string.feed_filtered_out_body),
-                        stringResource(R.string.feed_edit_filters), { showFilters = true }, more,
+                        stringResource(R.string.feed_edit_filters), onEditFilters, more,
                     )
                 },
                 header = {
@@ -308,7 +308,6 @@ fun SubscriptionsScreen(
                 },
                 scrollToTop = scrollToTop, indicatorTop = top,
             )
-            if (showFilters) FeedFiltersSheet(hidden = subs.videos.count(FeedFilters::hides), onDismiss = { showFilters = false })
             if (editorOpen) GroupEditorSheet(editingGroup, lib.channels, onDismiss = { editorOpen = false })
         } else {
             LazyColumn(state = state, contentPadding = contentPadding.withTop(top)) {
@@ -575,8 +574,7 @@ fun LibraryScreen(
         val watchLater = stringResource(R.string.ui_watch_later)
         val likedVideos = stringResource(R.string.ui_liked_videos)
         val history = lib.history.videos
-        val unfinished = history.filter { ResumeStore.progress(it.id) != null }
-        val showContinue = unfinished.isNotEmpty()
+        val showContinue = history.any { ResumeStore.progress(it.id) != null }
         LazyColumn(state = rememberScrollToTop(scrollToTop), contentPadding = contentPadding.withTop(top)) {
             if (!GuestMode.active && wrappedYear != null) {
                 item(key = "wrapped") { WrappedBanner(wrappedYear, { showWrapped = true }, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) }
@@ -613,19 +611,14 @@ fun LibraryScreen(
             }
             item(key = "history") {
                 when {
-                    showContinue -> LazyRow(
-                        contentPadding = PaddingValues(horizontal = 16.dp),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        items(unfinished.take(15), key = { "cw-" + it.id }) { video ->
-                            ContinueWatchingCard(video) { onOpen(video) }
-                        }
-                    }
                     history.isNotEmpty() -> LazyRow(
                         contentPadding = PaddingValues(horizontal = 16.dp),
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        items(history.take(20), key = { "h-" + it.id }) { video -> HistoryCard(video) { onOpen(video) } }
+                        items(history.take(20), key = { (if (showContinue) "cw-" else "h-") + it.id }) { video ->
+                            if (ResumeStore.progress(video.id) != null) ContinueWatchingCard(video) { onOpen(video) }
+                            else HistoryCard(video) { onOpen(video) }
+                        }
                     }
                     lib.history.loading -> Box(Modifier.fillMaxWidth().padding(24.dp), Alignment.Center) {
                         CircularProgressIndicator(color = MaterialTheme.colorScheme.primary, strokeWidth = 4.dp, modifier = Modifier.size(28.dp))
@@ -907,6 +900,48 @@ fun HistoryScreen(
                         }
                     },
                 )
+            }
+        }
+    }
+}
+
+/** YouTube's notification history (the Home header bell), a page over the tabs like History. */
+@Composable
+fun NotificationsScreen(
+    feed: FeedState,
+    contentPadding: PaddingValues,
+    onBack: () -> Unit,
+    onOpen: (VideoItem) -> Unit,
+) {
+    LaunchedEffect(Unit) { feed.refresh() }
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
+        CollapsingHeaderLayout(
+            resetKey = feed.generation,
+            header = {
+                Row(
+                    Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    CircleAction(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.ui_back), onBack)
+                    Spacer(Modifier.width(12.dp))
+                    Text(
+                        stringResource(R.string.ui_notifications_title),
+                        fontFamily = RoundedHeavy, fontWeight = FontWeight.ExtraBold, fontSize = 24.sp, letterSpacing = (-0.8).sp,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            },
+        ) { top ->
+            if (feed.videos.isEmpty() && !feed.loading && feed.error == null && !feed.hasMore) {
+                Box(Modifier.padding(top = top)) {
+                    EmptyState(
+                        Icons.Rounded.NotificationsNone,
+                        stringResource(R.string.ui_notifications_title),
+                        stringResource(R.string.ui_notifications_empty),
+                    )
+                }
+            } else {
+                FeedList(feed, contentPadding.withTop(top), onOpen, indicatorTop = top)
             }
         }
     }

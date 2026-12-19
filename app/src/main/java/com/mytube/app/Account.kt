@@ -584,6 +584,12 @@ object InnerTube {
     }
     suspend fun history(next: String? = null) = browse("FEhistory", next)
 
+    /** YouTube's notification history ("FEnotifications_inbox"), newest first. */
+    suspend fun notifications(next: String? = null): FeedPage = withContext(Dispatchers.IO) {
+        val body = if (next != null) JSONObject().put("continuation", next) else JSONObject().put("browseId", "FEnotifications_inbox")
+        parseNotifications(post("browse", body))
+    }
+
     /**
      * The signed-in account's YouTube watch history, newest first, read a page at a time. It keeps every
      * entry (not only the first of each video) and YouTube's watched percentage, for Wrapped.
@@ -1073,6 +1079,48 @@ object InnerTube {
             }
         }
         return found
+    }
+
+    /** The account's notification history: YouTube notifications that lead to a video. */
+    internal fun parseNotifications(root: JSONObject): FeedPage {
+        val videos = LinkedHashMap<String, VideoItem>()
+        var next: String? = null
+        root.walk { key, obj ->
+            when (key) {
+                "notificationRenderer" -> parseNotification(obj)?.let { videos.putIfAbsent(it.id, it) }
+                "continuationItemRenderer", "continuationItemViewModel" ->
+                    if (next == null) obj.collectStrings("token").firstOrNull()?.let { next = it }
+            }
+        }
+        if (next == null) next = root.collectStrings("ctoken").firstOrNull()
+        return FeedPage(videos.values.toList(), next)
+    }
+
+    private fun parseNotification(o: JSONObject): VideoItem? {
+        val videoId = (o.optJSONObject("navigationEndpoint")?.optJSONObject("watchEndpoint")?.optString("videoId")
+            ?: o.findObject("watchEndpoint")?.optString("videoId"))?.takeIf { it.length == 11 } ?: return null
+        val message = (o.text("shortMessage") ?: o.text("longMessage") ?: return null).replace("\u00AD", "").trim()
+        val colon = message.indexOf(": ")
+        val before = if (colon > 0) message.substring(0, colon).trim() else ""
+        val title = if (colon > 0) message.substring(colon + 2).trim().ifBlank { message } else message
+        val channel = notificationChannel(o) ?: before
+        val thumbnail = o.optJSONObject("videoThumbnail")?.thumbnails()?.lastOrNull()?.let(::absoluteUrl)
+            ?: "https://i.ytimg.com/vi/$videoId/hqdefault.jpg"
+        return VideoItem(
+            id = videoId, title = title, channel = channel, channelUrl = null,
+            thumbnail = thumbnail, avatar = null, durationSec = 0, views = -1,
+            uploaded = o.text("sentTimeText") ?: o.text("publishedTimeText"),
+        )
+    }
+
+    private fun notificationChannel(o: JSONObject): String? {
+        val items = o.optJSONObject("contextualMenu")?.optJSONObject("menuRenderer")?.optJSONArray("items") ?: return null
+        for (i in 0 until items.length()) {
+            val runs = items.optJSONObject(i)?.optJSONObject("menuServiceItemRenderer")
+                ?.optJSONObject("text")?.optJSONArray("runs") ?: continue
+            runs.optJSONObject(1)?.optString("text")?.trim()?.ifBlank { null }?.let { return it }
+        }
+        return null
     }
 
     internal fun parseFeed(root: JSONObject): FeedPage {

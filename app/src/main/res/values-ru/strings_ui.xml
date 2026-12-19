@@ -107,6 +107,8 @@
     <string name="ui_library_signed_out_body">Войдите через Google, чтобы видеть историю, «Смотреть позже», понравившиеся видео и плейлисты.</string>
     <!-- Section title in Library: videos watched. -->
     <string name="ui_history">История</string>
+    <string name="ui_notifications_title">Уведомления</string>
+    <string name="ui_notifications_empty">Уведомлений пока нет.</string>
     <string name="ui_history_empty">Вы ещё ничего не смотрели.</string>
     <!-- Section title in Library. -->
     <string name="ui_playlists">Плейлисты</string>

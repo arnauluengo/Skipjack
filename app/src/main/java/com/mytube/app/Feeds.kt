@@ -325,6 +325,7 @@ class LibraryData(scope: CoroutineScope, context: Context) {
     val home = FeedState(scope, prefetchTop = 2, freshOnRefresh = true, onFirstPage = { prefs.edit().putString(KEY_HOME, homeCacheJson(it)).apply() }) { InnerTube.home(it) }
     val subscriptions = FeedState(scope, prefetchTop = 2) { InnerTube.subscriptionsFeed(it) }
     val history = FeedState(scope) { InnerTube.history(it) }
+    val notifications = FeedState(scope) { InnerTube.notifications(it) }
     var channels by mutableStateOf(readChannels())
         private set
 
@@ -388,7 +389,7 @@ class LibraryData(scope: CoroutineScope, context: Context) {
         else FeedState(scope) { InnerTube.playlist(id, it) }
 
     fun reset() {
-        home.reset(); subscriptions.reset(); history.reset()
+        home.reset(); subscriptions.reset(); history.reset(); notifications.reset()
         channelsJob?.cancel(); channelsJob = null; subscriptionsShown = false
         channels = emptyList(); playlists = emptyList()
         prefs.edit().remove(KEY_CHANNELS).remove(KEY_HOME).apply()

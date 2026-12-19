@@ -106,6 +106,8 @@
     <string name="ui_library_signed_out_body">Accedi con Google per la cronologia, Guarda più tardi, i video piaciuti e le playlist.</string>
     <!-- Section title in Library: videos watched. -->
     <string name="ui_history">Cronologia</string>
+    <string name="ui_notifications_title">Notifiche</string>
+    <string name="ui_notifications_empty">Ancora nessuna notifica.</string>
     <string name="ui_history_empty">Non hai ancora guardato niente.</string>
     <!-- Section title in Library. -->
     <string name="ui_playlists">Playlist</string>
