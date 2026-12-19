@@ -144,12 +144,10 @@
     <string name="settings_install_line">इस ऐप के लिए Android का पेज। एक बार अनुमति दें; आगे के अपडेट ऐप से ही लगते हैं, ब्राउज़र से नहीं।</string>
     <string name="settings_update_note">अपडेट करने से आपका खाता और डाउनलोड बने रहते हैं। उन्हें अनइंस्टॉल करना मिटाता है, और Android यह तभी माँगता है जब APK किसी दूसरी कुंजी से साइन हो। वायरस चेतावनी Play Store के बाहर हर ऐप के लिए Play Protect की होती है।</string>
     <string name="settings_icon_title">ऐप आइकन</string>
-    <string name="settings_icon_original">मूल</string>
-    <string name="settings_icon_original_light">मूल हल्का</string>
-    <string name="settings_icon_red">Skipjack हल्का</string>
-    <string name="settings_icon_black">Skipjack गहरा</string>
-    <string name="settings_icon_pill">हल्की गोली</string>
-    <string name="settings_icon_dark_pill">गहरी गोली</string>
+    <string name="settings_icon_red">Skipjack 1</string>
+    <string name="settings_icon_black">Skipjack 2</string>
+    <string name="settings_icon_pill">Pill 2</string>
+    <string name="settings_icon_dark_pill">Pill 1</string>
     <string name="settings_icon_note">होम स्क्रीन और हेडर का आइकन बदलता है; कुछ लॉन्चर को अपडेट होने में थोड़ा समय लगता है।</string>
     <string name="settings_donate_title">Skipjack का समर्थन करें</string>
     <string name="settings_donate_line">अगर ऐप आपके काम आता है, तो Ko-fi पर मुझे एक कॉफ़ी दिलाइए।</string>

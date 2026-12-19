@@ -10,6 +10,13 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+### New
+- **Skipjack 1 branding**: the red tile with white skip chevrons now brands the app icon, header mark, README banner, website and Android TV banner; the site uses the same red accent.
+
+### Improved
+- **App icon choices**: renamed to Skipjack 1, Skipjack 2, Pill 1 and Pill 2; Original and Original Light are gone, and anyone using them switches to Skipjack 1.
+- **Notification history**: tapping a channel logo opens the channel, a Short plays in Shorts, and a comment or like notification plays its video or Short and opens the comments.
+
 ## 1.9.9
 
 ### New

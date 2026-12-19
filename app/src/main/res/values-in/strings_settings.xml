@@ -143,12 +143,10 @@
     <string name="settings_install_line">Halaman Android untuk aplikasi ini. Izinkan sekali; pembaruan berikutnya dipasang dari aplikasi, tanpa peramban.</string>
     <string name="settings_update_note">Memperbarui mempertahankan akun dan unduhan Anda. Menghapus aplikasi yang menghilangkannya, dan Android hanya memintanya bila APK ditandatangani dengan kunci lain. Peringatan virus berasal dari Play Protect, untuk aplikasi di luar Play Store.</string>
     <string name="settings_icon_title">Ikon aplikasi</string>
-    <string name="settings_icon_original">Asli</string>
-    <string name="settings_icon_original_light">Asli terang</string>
-    <string name="settings_icon_red">Skipjack terang</string>
-    <string name="settings_icon_black">Skipjack gelap</string>
-    <string name="settings_icon_pill">Kapsul terang</string>
-    <string name="settings_icon_dark_pill">Kapsul gelap</string>
+    <string name="settings_icon_red">Skipjack 1</string>
+    <string name="settings_icon_black">Skipjack 2</string>
+    <string name="settings_icon_pill">Pill 2</string>
+    <string name="settings_icon_dark_pill">Pill 1</string>
     <string name="settings_icon_note">Mengubah ikon di layar utama dan header; beberapa peluncur perlu waktu untuk memperbaruinya.</string>
     <string name="settings_donate_title">Dukung Skipjack</string>
     <string name="settings_donate_line">Kalau aplikasi ini bermanfaat, traktir saya kopi di Ko-fi.</string>

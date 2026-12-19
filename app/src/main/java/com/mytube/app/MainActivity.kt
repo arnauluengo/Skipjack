@@ -299,13 +299,24 @@ fun MyTubeApp() {
     }
     // A playlist opened from a channel page goes over it (else the channel goes over the playlist).
     var playlistOverChannel by remember { mutableStateOf(false) }
-    // A new-video notification's tap: that video opens in the player (leaving Shorts, as a channel page's video does).
+    /** A channel's short tapped (or a Short notification): Shorts plays the list from it; the page waits for ‹ / Back. */
+    fun openShorts(list: ShortsList) {
+        shortsBackTo = openChannel
+        shortsListOnTab = tab == Tab.Shorts
+        openChannel = null
+        shorts.openList(list)
+        if (tab != Tab.Shorts) { shortsFrom = tab; tab = Tab.Shorts }
+    }
+    // A new-video notification's tap: a Short opens in Shorts, any other video in the player.
     LaunchedEffect(NewVideos.opening) {
         val video = NewVideos.opening ?: return@LaunchedEffect
         NewVideos.opening = null
         settingsOpen = false
-        if (tab == Tab.Shorts) tab = shortsFrom
-        player.open(video)
+        if (video.short) openShorts(ShortsList(listOf(video), 0))
+        else {
+            if (tab == Tab.Shorts) tab = shortsFrom
+            player.open(video)
+        }
     }
     // The live activity's tap (LiveActivity.kt): the player opens on what's playing, once the controller has it back.
     LaunchedEffect(LiveControls.openPlayer, player.current) {
@@ -482,15 +493,6 @@ fun MyTubeApp() {
         if (channelState?.url != url) channelState = ChannelState(url, scope)
         playlistOverChannel = false
         openChannel = url
-    }
-
-    /** A channel's short tapped: Shorts plays the channel's list from it, the page waits for ‹ / Back. */
-    fun openShorts(list: ShortsList) {
-        shortsBackTo = openChannel
-        shortsListOnTab = tab == Tab.Shorts
-        openChannel = null
-        shorts.openList(list)
-        if (tab != Tab.Shorts) { shortsFrom = tab; tab = Tab.Shorts }
     }
 
     // A YouTube link from another app (IncomingLinks, GitHub #59): routed like a description link.
@@ -839,7 +841,21 @@ fun MyTubeApp() {
             exit = if (reduced) fadeOut(snap()) else slideOutHorizontally(tween(300, easing = Motion.Emphasized)) { it } + fadeOut(tween(220)),
         ) {
             Box(Modifier.tvPage(toRail = true)) {
-                NotificationsScreen(lib.notifications, contentPadding, onBack = { openNotifications = false }, onOpen = { if (it.id.length == 11) player.open(it) })
+                NotificationsScreen(
+                    lib.notifications, contentPadding, onBack = { openNotifications = false },
+                    onOpen = { v ->
+                        if (v.id.length == 11) {
+                            if (v.short) {
+                                openNotifications = false
+                                openShorts(ShortsList(listOf(v), 0))
+                                if (v.openComments) shorts.openComments()
+                            } else {
+                                player.open(v)
+                                if (v.openComments) player.sheet = PlayerSheet.Comments
+                            }
+                        }
+                    },
+                )
             }
         }
 

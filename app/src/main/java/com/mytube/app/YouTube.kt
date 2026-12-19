@@ -68,6 +68,10 @@ data class VideoItem(
     val ai: Boolean = false,
     /** Anti-spoiler: its thumbnail is blurred until played. */
     val spoiler: Boolean = false,
+    /** A Short from YouTube's notification history: opens in the Shorts pager. */
+    val short: Boolean = false,
+    /** A comment notification: open the comments panel when the video opens. */
+    val openComments: Boolean = false,
 )
 
 /** Tokens YouTube puts on a signed-in card for its feedback items; sent back as they are ([InnerTube.sendFeedback]). */

@@ -60,6 +60,7 @@ object NewVideos {
     internal const val EXTRA_CHANNEL = "com.mytube.app.video.channel"
     private const val EXTRA_CHANNEL_ID = "com.mytube.app.video.channel_id"
     private const val EXTRA_AVATAR = "com.mytube.app.video.avatar"
+    private const val EXTRA_SHORT = "com.mytube.app.video.short"
 
     /** A video a notification asked to play; the shell opens it and clears this. */
     var opening by mutableStateOf<VideoItem?>(null)
@@ -243,6 +244,7 @@ object NewVideos {
             .putExtra(EXTRA_CHANNEL, channelName)
             .putExtra(EXTRA_CHANNEL_ID, ch.id)
             .putExtra(EXTRA_AVATAR, ch.avatar)
+            .putExtra(EXTRA_SHORT, entry.short)
         val notification = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_mytube)
             .setContentTitle(channelName)
@@ -285,6 +287,7 @@ object NewVideos {
             thumbnail = "https://i.ytimg.com/vi/$id/hqdefault.jpg",
             avatar = intent.getStringExtra(EXTRA_AVATAR),
             durationSec = 0, views = 0, uploaded = null,
+            short = intent.getBooleanExtra(EXTRA_SHORT, false),
         )
         intent.removeExtra(EXTRA_ID)
         return item

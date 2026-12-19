@@ -12,8 +12,8 @@ import androidx.compose.runtime.setValue
 
 /**
  * The launcher icon and header brand (Settings › Appearance): one activity-alias per style in the manifest,
- * only the chosen one enabled. Skipjack red is the default; the original mark and the other styles keep the
- * same bold play energy without borrowing YouTube's logo. The header's brand mark follows this pick too.
+ * only the chosen one enabled. The four styles are Skipjack 1, Skipjack 2, Pill 1 and Pill 2; the header's
+ * brand mark follows this pick too.
  */
 object AppIcon {
     enum class Choice(
@@ -25,12 +25,10 @@ object AppIcon {
         /** Glyph only, tinted in the header (no tile behind it). */
         @DrawableRes val markRes: Int,
     ) {
-        Original("original", "MainActivityOriginal", R.string.settings_icon_original, R.drawable.ic_icon_original, R.drawable.ic_mark_original),
-        OriginalLight("original_light", "MainActivityOriginalLight", R.string.settings_icon_original_light, R.drawable.ic_icon_original_light, R.drawable.ic_mark_original),
         Red("red", "MainActivityRed", R.string.settings_icon_red, R.drawable.ic_icon_red, R.drawable.ic_mark_chevrons),
         Black("black", "MainActivityBlack", R.string.settings_icon_black, R.drawable.ic_icon_black, R.drawable.ic_mark_chevrons),
-        Pill("pill", "MainActivityPill", R.string.settings_icon_pill, R.drawable.ic_icon_pill, R.drawable.ic_mark_pill),
         DarkPill("dark_pill", "MainActivityDarkPill", R.string.settings_icon_dark_pill, R.drawable.ic_icon_dark_pill, R.drawable.ic_mark_pill),
+        Pill("pill", "MainActivityPill", R.string.settings_icon_pill, R.drawable.ic_icon_pill, R.drawable.ic_mark_pill),
     }
 
     private var prefs: SharedPreferences? = null
@@ -39,8 +37,16 @@ object AppIcon {
 
     fun init(context: Context) {
         val p = context.getSharedPreferences("appearance", Context.MODE_PRIVATE).also { prefs = it }
-        selected = Choice.entries.firstOrNull { it.key == p.getString("icon", null) } ?: Choice.Red
-        sync(context.applicationContext, selected, onlyIfNeeded = true)
+        val stored = p.getString("icon", null)
+        val choice = Choice.entries.firstOrNull { it.key == stored } ?: Choice.Red
+        selected = choice
+        // A removed icon ("original"/"original_light") falls back to Red; force-sync so its alias is enabled.
+        if (stored != choice.key) {
+            p.edit().putString("icon", choice.key).apply()
+            sync(context.applicationContext, choice, onlyIfNeeded = false)
+        } else {
+            sync(context.applicationContext, choice, onlyIfNeeded = true)
+        }
     }
 
     fun choose(context: Context, choice: Choice) {
