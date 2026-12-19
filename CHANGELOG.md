@@ -10,6 +10,8 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.9.9
+
 ### New
 - **Original Light app icon**: a clear-background version of the original green mark, in addition to Original, Skipjack Light, Skipjack Dark, Light Pill and Dark Pill.
 
