@@ -266,7 +266,7 @@ object WatchedStore {
  * service as the player moves to a video.
  */
 object RecentVideos {
-    private const val MAX = 30
+    private const val MAX = 500
     private var prefs: SharedPreferences? = null
     val items = mutableStateListOf<VideoItem>()
 
@@ -308,3 +308,7 @@ object RecentVideos {
     /** Started but not finished, newest first: Continue watching. */
     fun unfinished(): List<VideoItem> = if (GuestMode.active) emptyList() else items.filter { ResumeStore.progress(it.id) != null }
 }
+
+/** Watch history shown in the app: local plays first, then account entries not played here. */
+internal fun mergeWatchHistory(local: List<VideoItem>, remote: List<VideoItem>): List<VideoItem> =
+    (local + remote).distinctBy { it.id }

@@ -573,7 +573,8 @@ fun LibraryScreen(
         // Resolved here: the list's builder below isn't composable.
         val watchLater = stringResource(R.string.ui_watch_later)
         val likedVideos = stringResource(R.string.ui_liked_videos)
-        val history = lib.history.videos
+        val localHistory = if (GuestMode.active) emptyList() else RecentVideos.items
+        val history = mergeWatchHistory(localHistory, lib.history.videos)
         val showContinue = history.any { ResumeStore.progress(it.id) != null }
         LazyColumn(state = rememberScrollToTop(scrollToTop), contentPadding = contentPadding.withTop(top)) {
             if (!GuestMode.active && wrappedYear != null) {
@@ -844,7 +845,7 @@ fun HistoryScreen(
     onBack: () -> Unit,
     onOpen: (VideoItem) -> Unit,
 ) {
-    LaunchedEffect(Unit) { feed.refresh() }
+    LaunchedEffect(Unit) { if (Account.signedIn) feed.refresh() }
     // YouTube's own history search (recent history only, said under the field): applied 400 ms after typing
     // stops, or at once on the keyboard's Search.
     var query by rememberSaveable { mutableStateOf("") }
@@ -859,6 +860,8 @@ fun HistoryScreen(
     }
     LaunchedEffect(searchFeed) { searchFeed?.ensureLoaded() }
     val shown = searchFeed ?: feed
+    val localHistory = if (GuestMode.active) emptyList() else RecentVideos.items
+    val display = if (searchFeed == null) mergeWatchHistory(localHistory, shown.videos) else shown.videos
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
         CollapsingHeaderLayout(
             resetKey = feed.generation,
@@ -877,13 +880,14 @@ fun HistoryScreen(
                 }
             },
         ) { top ->
-            if (feed.videos.isEmpty() && !feed.loading && feed.error == null && !feed.hasMore) {
+            if (display.isEmpty() && !shown.loading && shown.error == null && !shown.hasMore) {
                 Box(Modifier.padding(top = top)) {
                     EmptyState(Icons.Rounded.History, stringResource(R.string.ui_history), stringResource(R.string.ui_history_empty))
                 }
             } else {
                 FeedList(
                     shown, contentPadding.withTop(top), onOpen, indicatorTop = top,
+                    videos = display,
                     header = {
                         item(key = "search") {
                             ListSearchField(

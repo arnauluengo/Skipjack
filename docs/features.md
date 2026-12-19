@@ -86,8 +86,11 @@ repository's GitHub releases, and the app updates itself from them.
   Watch later's filter and Downloads' watched cleanup follow.
 - **Download all** on a playlist page (and on Watch later / Liked): one quality for the list,
   `Downloads.requestAll` saves and schedules once, and every page is added as it loads.
-- **Library continue watching** (`LibraryScreen`, `Screens.kt`): the recent-history row always shows
-  the full recent history (20), not only unfinished videos; unfinished ones use the progress card.
+- **Library continue watching** (`LibraryScreen`, `Screens.kt`): the recent-history row shows local
+  plays (`RecentVideos`, up to 500) merged with the account's history (`mergeWatchHistory`), not only
+  unfinished videos; unfinished ones use the progress card. HistoryScreen uses the same merge, so
+  plays stay visible signed out or when YouTube's watch-time pings are rejected. `Account.startWatch`
+  sends `cpn` and `playbackContext` and logs when the player answer has no `playbackTracking`.
 - **Remove all downloads**: the broom in Downloads' header, with a confirmation that says how much
   space it frees (each row's bytes go after the Undo window, as a single removal does).
 - **One space limit for every download** (`Downloads.limitGb`, `evictionsFor`): all downloads count

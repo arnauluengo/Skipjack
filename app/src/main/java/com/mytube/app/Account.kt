@@ -991,8 +991,17 @@ object InnerTube {
      */
     fun startWatch(videoId: String): WatchSession? {
         if (GuestMode.active) return null
-        val tracking = post("player", JSONObject().put("videoId", videoId)).optJSONObject("playbackTracking") ?: return null
         val cpn = (1..16).map { CPN_ALPHABET[Random.nextInt(CPN_ALPHABET.length)] }.joinToString("")
+        val body = JSONObject()
+            .put("videoId", videoId)
+            .put("cpn", cpn)
+            .put("playbackContext", JSONObject().put("contentPlaybackContext", JSONObject()
+                .put("html5Preference", "HTML5_PREF_WANTS").put("cpn", cpn)))
+        val tracking = post("player", body).optJSONObject("playbackTracking")
+        if (tracking == null) {
+            AppLog.w("MyTube", "watch start for $videoId: player answer had no playbackTracking")
+            return null
+        }
         tracking.optJSONObject("videostatsPlaybackUrl")?.optString("baseUrl")?.ifBlank { null }?.let { base ->
             ping(base, "ver=2&cpn=$cpn")
         }

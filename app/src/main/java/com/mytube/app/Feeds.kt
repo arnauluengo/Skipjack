@@ -704,7 +704,7 @@ fun FeedList(
         when {
             // No keys on these trailing items: a keyed loader at index 0 makes LazyColumn
             // hold it in view when videos arrive above it, landing at the bottom of the page.
-            feed.error != null && feed.videos.isEmpty() -> item {
+            feed.error != null && videos.isEmpty() -> item {
                 // Offline with downloads kept: they're one tap away (Neon's spec).
                 val openDownloads = LocalDownloadsOpener.current?.takeIf { Downloads.entries.values.any { it.ready } }
                 EmptyState(
@@ -744,7 +744,7 @@ fun FeedList(
                 Box(Modifier.fillMaxWidth().padding(20.dp), Alignment.Center) { PillButton(stringResource(R.string.feed_load_more), loadOn) }
             }
             // The first page: the cards it's about to fill the list with, not a spinner.
-            showLoader && feed.loading && feed.videos.isEmpty() -> item { FeedSkeleton(columns) }
+            showLoader && feed.loading && videos.isEmpty() -> item { FeedSkeleton(columns) }
             showLoader && (feed.loading || feed.hasMore) -> item {
                 Box(Modifier.fillMaxWidth().padding(28.dp), Alignment.Center) {
                     CircularProgressIndicator(color = c.primary, strokeWidth = 4.dp, modifier = Modifier.size(32.dp))

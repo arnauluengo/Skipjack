@@ -10,6 +10,9 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+### Fixed
+- **Watch history**: videos played in the app are kept locally (up to 500) and shown in Library and the History page even when YouTube's remote history is missing or delayed. Watch starts send the same playback context and nonce as the web player, with a log line when YouTube returns no tracking URL.
+
 ## 1.9.8
 
 ### New
