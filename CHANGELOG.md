@@ -10,6 +10,8 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.9.11
+
 ### New
 - **Notification menu**: long-press a notification to hide it, show fewer from its channel, or turn off all from that channel.
 - **Mark as watched**: watched videos now show in Continue watching with a full progress bar; marking one unwatched removes it from history.
