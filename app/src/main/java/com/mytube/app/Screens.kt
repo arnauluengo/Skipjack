@@ -164,13 +164,20 @@ fun HomeScreen(
     CollapsingHeaderLayout(
         resetKey = scrollToTop to lib.home.generation,
         header = {
-            ScreenHeader(title = "Skipjack", brandMark = true) {
-                UpdateAction()
-                if (signedIn) Box(Modifier.size(44.dp).pressable { showFit = true }, contentAlignment = Alignment.Center) {
-                    Icon(Icons.Rounded.Schedule, stringResource(R.string.timefit_action), tint = c.onSurface, modifier = Modifier.size(21.dp))
+            Column {
+                ScreenHeader(title = "Skipjack", brandMark = true) {
+                    UpdateAction()
+                    if (signedIn) Box(Modifier.size(44.dp).pressable { showFit = true }, contentAlignment = Alignment.Center) {
+                        Icon(Icons.Rounded.Schedule, stringResource(R.string.timefit_action), tint = c.onSurface, modifier = Modifier.size(21.dp))
+                    }
+                    if (signedIn) NotificationsAction(onNotifications)
+                    AccountAction(onAccount)
                 }
-                if (signedIn) NotificationsAction(onNotifications)
-                AccountAction(onAccount)
+                if (signedIn) {
+                    // Part of the header: slides away with Skipjack, and returns with it on any upward scroll.
+                    if (home.chips.isNotEmpty()) HomeChips(home.chips, home.chip, home::selectChip)
+                    else if (home.waiting || (home.loading && home.videos.isEmpty())) HomeChipsSkeleton()
+                }
             }
         },
     ) { top ->
@@ -181,11 +188,6 @@ fun HomeScreen(
                     FilteredOut(stringResource(R.string.feed_filtered_out_title), stringResource(R.string.feed_filtered_out_body), stringResource(R.string.feed_edit_filters), onEditFilters, more)
                 },
                 header = {
-                // Always present (empty until YouTube sends chips) so their arrival never shifts the list.
-                item(key = "chips") {
-                    if (home.chips.isNotEmpty()) HomeChips(home.chips, home.chip, home::selectChip)
-                    else if (home.waiting || (home.loading && home.videos.isEmpty())) HomeChipsSkeleton()
-                }
                 // Only on the plain feed ("All"), never under a topic chip.
                 val subShorts = lib.subscriptions.shorts
                 if (subsShorts && home.chip?.token == null) {

@@ -858,6 +858,9 @@ fun MyTubeApp() {
                                 player.open(v)
                                 if (v.openComments) player.sheet = PlayerSheet.Comments
                             }
+                        } else {
+                            // A notification without a video (channel post): its logo opens the channel.
+                            v.channelUrl?.let { openNotifications = false; showChannel(it) }
                         }
                     },
                 )

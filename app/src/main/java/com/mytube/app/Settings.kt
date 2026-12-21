@@ -2160,7 +2160,7 @@ private fun AppearancePage() {
     val context = LocalContext.current
     val dark = isDarkTheme()
     Spacer(Modifier.height(14.dp))
-    Joined(5) { i, shape ->
+    Joined(6) { i, shape ->
         if (i == 0) {
             ChipsSetting(
                 "mode", shape, stringResource(R.string.settings_mode), null,
@@ -2228,8 +2228,14 @@ private fun AppearancePage() {
                     }
                 }
             }
-        } else {
+        } else if (i == 4) {
             AppIconSetting(shape)
+        } else {
+            SwitchSetting(
+                "recap", shape, stringResource(R.string.settings_recap_title),
+                stringResource(R.string.settings_recap_line),
+                Wrapped.showRecap, icon = Icons.Rounded.AutoAwesome,
+            ) { Wrapped.chooseRecap(it) }
         }
     }
 }

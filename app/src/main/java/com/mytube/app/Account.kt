@@ -1116,11 +1116,13 @@ object InnerTube {
     private fun parseNotification(o: JSONObject): VideoItem? {
         val message = (o.text("shortMessage") ?: o.text("longMessage") ?: return null).replace("\u00AD", "").trim()
         val urls = o.collectStrings("url")
+        val videoThumb = o.optJSONObject("videoThumbnail")?.thumbnails()?.lastOrNull()?.let(::absoluteUrl)
+            ?: o.optJSONObject("thumbnail")?.thumbnails()?.lastOrNull()?.let(::absoluteUrl)
         val videoId = (o.optJSONObject("navigationEndpoint")?.optJSONObject("watchEndpoint")?.optString("videoId")
             ?: o.findObject("watchEndpoint")?.optString("videoId")
             ?: o.findObject("reelWatchEndpoint")?.optString("videoId")
-            ?: urls.firstNotNullOfOrNull { SHORT_URL.find(it)?.groupValues?.get(1) }
-            ?: urls.firstOrNull { it.contains("watch?v=") }?.substringAfter("watch?v=")?.take(11))
+            ?: urls.firstNotNullOfOrNull { VIDEO_IN_URL.find(it)?.groupValues?.get(1) }
+            ?: (videoThumb ?: "").let { VIDEO_IN_URL.find(it)?.groupValues?.get(1) })
             ?.takeIf { VideoIdOk.matches(it) }
         val notificationId = o.optString("notificationId").ifBlank { message.hashCode().toString() }
         val id = videoId ?: "n:$notificationId"
@@ -1128,9 +1130,6 @@ object InnerTube {
         val before = if (colon > 0) message.substring(0, colon).trim() else ""
         val title = if (colon > 0) message.substring(colon + 2).trim().ifBlank { message } else message
         val channel = notificationChannel(o) ?: before
-        val videoThumb = o.optJSONObject("videoThumbnail")?.thumbnails()?.lastOrNull()?.let(::absoluteUrl)
-            ?: o.optJSONObject("thumbnail")?.thumbnails()?.lastOrNull()?.let(::absoluteUrl)
-            ?: videoId?.let { "https://i.ytimg.com/vi/$it/hqdefault.jpg" }
         val logo = listOf("thumbnail", "authorThumbnail", "channelThumbnail").firstNotNullOfOrNull { key ->
             o.optJSONObject(key)?.thumbnails()?.lastOrNull()?.let(::absoluteUrl)
         }
@@ -1140,34 +1139,35 @@ object InnerTube {
                 urls.any { it.contains("/shorts/") } ||
                 SHORT_WORD.containsMatchIn(head)
             )
-        val openComments = message.contains("comment", ignoreCase = true) ||
+        val commentKeys = o.collectStrings("commentId").isNotEmpty() || o.findObject("commentThreadRenderer") != null
+        val openComments = commentKeys || message.contains("comment", ignoreCase = true) ||
             message.contains("mentioned you", ignoreCase = true) ||
             REPLY_WORD.containsMatchIn(message)
         return VideoItem(
-            id = id, title = title, channel = channel, channelUrl = notificationChannelUrl(o),
-            thumbnail = videoThumb, avatar = logo, durationSec = 0, views = -1,
+            id = id, title = title, channel = channel,
+            channelUrl = notificationChannelUrl(o) ?: channel.takeIf { it.startsWith("@") }?.let { "https://www.youtube.com/$it" },
+            thumbnail = videoThumb ?: videoId?.let { "https://i.ytimg.com/vi/$it/hqdefault.jpg" },
+            avatar = logo, durationSec = 0, views = -1,
             uploaded = o.text("sentTimeText") ?: o.text("publishedTimeText"),
             short = short, openComments = openComments,
         )
     }
 
     private val VideoIdOk = Regex("[A-Za-z0-9_-]{11}")
+    private val VIDEO_IN_URL = Regex("(?:/shorts/|/embed/|/live/|/vi(?:_webp)?/|youtu\\.be/|watch\\?v=)([A-Za-z0-9_-]{11})(?:[/?&#]|$)")
 
-    /** The channel behind the notification's logo: a browseEndpoint's UC id or canonical channel URL. */
+    /** The channel behind the notification's logo: a browseEndpoint's UC id or canonical URL. */
     private fun notificationChannelUrl(o: JSONObject): String? {
-        var url: String? = null
-        o.forEachObject { obj ->
-            if (url == null) {
-                val id = obj.optString("browseId")
-                val canonical = obj.optString("canonicalBaseUrl")
-                url = when {
-                    id.startsWith("UC") -> "https://www.youtube.com/channel/$id"
-                    canonical.startsWith("/") && canonical.length > 1 -> "https://www.youtube.com$canonical"
-                    else -> null
-                }
-            }
+        o.collectStrings("browseId").firstOrNull { it.startsWith("UC") }?.let { return "https://www.youtube.com/channel/$it" }
+        val strings = o.collectStrings("canonicalBaseUrl") + o.collectStrings("url") + o.collectStrings("browseId")
+        for (s in strings) {
+            if (s.startsWith("/channel/UC")) return "https://www.youtube.com$s"
+            if (s.startsWith("/@") || s.startsWith("/c/") || s.startsWith("/user/")) return "https://www.youtube.com$s"
+            if (s.startsWith("@")) return "https://www.youtube.com/$s"
+            Regex("youtube\\.com/(channel/UC[A-Za-z0-9_-]+|@[A-Za-z0-9_.-]+|c/[A-Za-z0-9_.-]+|user/[A-Za-z0-9_.-]+)").find(s)
+                ?.let { return "https://www.youtube.com/${it.groupValues[1]}" }
         }
-        return url
+        return null
     }
 
     private fun notificationChannel(o: JSONObject): String? {

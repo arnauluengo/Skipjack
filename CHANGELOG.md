@@ -10,6 +10,17 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+### New
+- **Recap switch**: Settings › Appearance now turns the yearly recap banner on Home's Library page off (on by default).
+
+### Improved
+- **Home topics**: the topic chips sit under the top bar and slide away and back with it.
+- **Play all / Shuffle**: extra playlist pages wait until the first video is on screen, so opening it stays fast.
+
+### Fixed
+- **Subscribe button**: after subscribing, the button no longer vanishes; it stays visible as "Unsubscribe" with its bell in the player and channel pages.
+- **Comment notifications**: reply/like notifications resolve the video from their thumbnail too, play it, and open comments; channel logos open the channel from canonical URLs and handles.
+
 ## 1.9.11
 
 ### New

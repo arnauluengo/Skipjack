@@ -44,12 +44,20 @@ class NotificationsParseTest {
                 "sentTimeText":{"simpleText":"4 hours ago"},
                 "thumbnail":{"thumbnails":[{"url":"https://yt3.ggpht.com/like-logo=hq.jpg"}]}
               }},
+              {"notificationRenderer":{
+                "notificationId":"n5",
+                "navigationEndpoint":{"commandExecutorCommand":{"commands":[{"browseEndpoint":{"browseId":"UCreplychan","canonicalBaseUrl":"/@replychan"}}]}},
+                "shortMessage":{"simpleText":"@creator replied to your comment: Great point"},
+                "sentTimeText":{"simpleText":"5 days ago"},
+                "videoThumbnail":{"thumbnails":[{"url":"https://i.ytimg.com/vi/replyVid123/hq.jpg"}]},
+                "thumbnail":{"thumbnails":[{"url":"https://yt3.ggpht.com/reply-logo=hq.jpg"}]}
+              }},
               {"continuationItemRenderer":{"continuationEndpoint":{"continuationCommand":{"token":"next-token"}}}}
             ]}}]}}}}]}
             """.trimIndent(),
         )
         val page = InnerTube.parseNotifications(root)
-        assertEquals(4, page.videos.size)
+        assertEquals(5, page.videos.size)
         val video = page.videos[0]
         assertEquals("dQw4w9WgXcQ", video.id)
         assertEquals("A title", video.title)
@@ -75,6 +83,11 @@ class NotificationsParseTest {
         assertEquals("Thanks", like.title)
         assertFalse(like.short)
         assertTrue(like.openComments)
+        val replyNoEndpoint = page.videos[4]
+        assertEquals("replyVid123", replyNoEndpoint.id)
+        assertEquals("https://www.youtube.com/channel/UCreplychan", replyNoEndpoint.channelUrl)
+        assertEquals("Great point", replyNoEndpoint.title)
+        assertTrue(replyNoEndpoint.openComments)
         assertEquals("next-token", page.next)
     }
 }

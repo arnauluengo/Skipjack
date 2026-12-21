@@ -148,6 +148,8 @@ data class WrappedSummary(
  */
 object Wrapped {
     private const val MAX = 1_500
+    var showRecap by mutableStateOf(true)
+        private set
     private var prefs: SharedPreferences? = null
     var plays by mutableStateOf(emptyList<Played>())
         private set
@@ -155,6 +157,7 @@ object Wrapped {
 
     fun init(context: Context) {
         val p = context.getSharedPreferences("wrapped", Context.MODE_PRIVATE).also { prefs = it }
+        showRecap = p.getBoolean("recap", true)
         runCatching {
             val avatars = p.getString("avatars", null)?.let(::JSONObject)
             if (avatars != null) avatars.keys().forEach { key -> avatars.optString(key).takeIf { it.isNotBlank() }?.let { channelAvatars[key] = it } }
@@ -215,7 +218,12 @@ object Wrapped {
     /** Dec 1–31: the yearly Recap is on offer. */
     fun recapAvailable(now: LocalDate = LocalDate.now()) = now.monthValue == 12
 
-    fun recapYear(now: LocalDate = LocalDate.now()): Int? = if (recapAvailable(now)) now.year else null
+    fun recapYear(now: LocalDate = LocalDate.now()): Int? = if (showRecap && recapAvailable(now)) now.year else null
+
+    fun chooseRecap(on: Boolean) {
+        showRecap = on
+        prefs?.edit()?.putBoolean("recap", on)?.apply()
+    }
 
     fun recap(year: Int = LocalDate.now().year, history: List<Played> = emptyList()) =
         recap(plays, year, history) { localWatchSeconds(it) }

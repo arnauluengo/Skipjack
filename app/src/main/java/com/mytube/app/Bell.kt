@@ -236,30 +236,22 @@ fun SubscribeWithBell(
     wide: Boolean = false,
 ) {
     val c = MaterialTheme.colorScheme
-    val reduced = rememberReducedMotion()
     val toggleBell = rememberBellToggle(onMessage)
     val height = if (wide) 46.dp else 44.dp
     val outer = height / 2
     val keyWidth = if (wide) 64.dp else 48.dp
     val showKey = subscribed && channel != null
     val bell = showKey && Bells.isOn(channel?.id)
-    val shape = if (reduced) tween<Dp>(0) else spring(dampingRatio = 0.6f, stiffness = 500f)
-    val inner by animateDpAsState(if (showKey) 7.dp else outer, shape, label = "subInner")
-    val keyStart by animateDpAsState(if (bell) outer else 7.dp, shape, label = "bellStart")
-    val keyShown by animateFloatAsState(
-        if (showKey) 1f else 0f,
-        if (reduced) tween(0) else spring(dampingRatio = 0.7f, stiffness = 500f),
-        label = "bellKey",
-    )
-    val keyBg by animateColorAsState(if (bell) c.primary else c.secondaryContainer, tween(220), label = "bellBg")
-    val keyInk by animateColorAsState(if (bell) c.onPrimary else c.onSecondaryContainer, tween(220), label = "bellInk")
+    val keyBg = if (bell) c.primary else c.secondaryContainer
+    val keyInk = if (bell) c.onPrimary else c.onSecondaryContainer
+    // Flat, deterministic layout: the label keeps its measured width and the key never
+    // collapses the button while it is appearing (no weight/measure tricks).
     Row(modifier.height(height), verticalAlignment = Alignment.CenterVertically) {
         Row(
             modifier = (if (wide) Modifier.weight(1f) else Modifier)
-                .squishOn(subscribed)
                 .fillMaxHeight()
                 .pressable(onClick = onSubscribe)
-                .clip(RoundedCornerShape(topStart = outer, bottomStart = outer, topEnd = inner, bottomEnd = inner))
+                .clip(RoundedCornerShape(topStart = outer, bottomStart = outer, topEnd = if (showKey) 7.dp else outer, bottomEnd = if (showKey) 7.dp else outer))
                 .background(if (subscribed) c.secondaryContainer else c.onSurface)
                 .padding(horizontal = if (subscribed) 16.dp else 20.dp),
             horizontalArrangement = Arrangement.Center,
@@ -271,22 +263,14 @@ fun SubscribeWithBell(
                 fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, maxLines = 1,
             )
         }
-        if (keyShown > 0f) {
-            // Grows out of Subscribed's right edge: the gap and key take their width as it shows.
-            Spacer(Modifier.width(3.dp * keyShown))
+        if (showKey) {
+            Spacer(Modifier.width(3.dp))
             Box(
                 Modifier
-                    .graphicsLayer { alpha = keyShown.coerceIn(0f, 1f); clip = true }
-                    .layout { measurable, constraints ->
-                        val w = (keyWidth.roundToPx() * keyShown).roundToInt().coerceAtLeast(0)
-                        val p = measurable.measure(constraints.copy(minWidth = keyWidth.roundToPx(), maxWidth = keyWidth.roundToPx()))
-                        layout(w, p.height) { p.place(0, 0) }
-                    }
-                    .fillMaxHeight()
                     .width(keyWidth)
-                    .squishOn(bell)
+                    .fillMaxHeight()
                     .pressable(enabled = showKey) { channel?.let(toggleBell) }
-                    .clip(RoundedCornerShape(topStart = keyStart, bottomStart = keyStart, topEnd = outer, bottomEnd = outer))
+                    .clip(RoundedCornerShape(topStart = 7.dp, bottomStart = 7.dp, topEnd = outer, bottomEnd = outer))
                     .background(keyBg),
                 contentAlignment = Alignment.Center,
             ) {
