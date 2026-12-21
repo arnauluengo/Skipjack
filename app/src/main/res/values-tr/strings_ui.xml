@@ -107,6 +107,10 @@
     <string name="ui_history">Geçmiş</string>
     <string name="ui_notifications_title">Bildirimler</string>
     <string name="ui_notifications_empty">Henüz bildirim yok.</string>
+    <string name="ui_notification_hide">Bu bildirimi gizle</string>
+    <string name="ui_notification_fewer">%1$s kanalından daha az göster</string>
+    <string name="ui_notification_off">%1$s kanalından tümünü kapat</string>
+    <string name="ui_notification_filtered_empty">Tüm bildirimler gizlendi veya filtrelendi.</string>
     <string name="ui_history_empty">Henüz hiçbir şey izlenmedi.</string>
     <!-- Section title in Library. -->
     <string name="ui_playlists">Oynatma listeleri</string>

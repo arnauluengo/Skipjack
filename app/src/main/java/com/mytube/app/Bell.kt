@@ -266,7 +266,7 @@ fun SubscribeWithBell(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                stringResource(if (subscribed) R.string.app_subscribed else R.string.app_subscribe),
+                stringResource(if (subscribed) R.string.app_unsubscribe else R.string.app_subscribe),
                 color = if (subscribed) c.onSecondaryContainer else c.surface,
                 fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, maxLines = 1,
             )
@@ -297,5 +297,66 @@ fun SubscribeWithBell(
                 )
             }
         }
+    }
+}
+
+/**
+ * Notification-history menu rules kept on the phone: hide one notification, show fewer from a
+ * channel (newest kept), or turn a channel off. The channel rules are also sent to YouTube.
+ */
+object NotificationFilters {
+    const val SHOW_FEWER = 1
+    const val TURN_OFF = 3
+    private const val SEP = "\u001F"
+    private var prefs: SharedPreferences? = null
+    private val hidden = mutableStateMapOf<String, Unit>()
+    private val fewer = mutableStateMapOf<String, Unit>()
+    private val off = mutableStateMapOf<String, Unit>()
+
+    fun init(context: Context) {
+        val p = context.getSharedPreferences("notification_filters", Context.MODE_PRIVATE).also { prefs = it }
+        p.getString("hidden", null)?.split(SEP)?.filter { it.isNotBlank() }?.forEach { hidden[it] = Unit }
+        p.getString("fewer", null)?.split(SEP)?.filter { it.isNotBlank() }?.forEach { fewer[it] = Unit }
+        p.getString("off", null)?.split(SEP)?.filter { it.isNotBlank() }?.forEach { off[it] = Unit }
+    }
+
+    private fun channelKey(video: VideoItem) = video.channelId() ?: video.channelUrl ?: video.channel.ifBlank { null }
+
+    fun hideThis(video: VideoItem) {
+        hidden[video.id] = Unit
+        save()
+    }
+
+    fun showFewer(video: VideoItem) {
+        channelKey(video)?.let { fewer[it] = Unit }
+        save()
+    }
+
+    fun turnOff(video: VideoItem) {
+        channelKey(video)?.let {
+            off[it] = Unit
+            fewer.remove(it)
+        }
+        save()
+    }
+
+    fun filter(videos: List<VideoItem>): List<VideoItem> {
+        val seen = HashSet<String>()
+        return videos.filter { video ->
+            val key = channelKey(video)
+            when {
+                video.id in hidden || (key != null && key in off) -> false
+                key != null && key in fewer -> seen.add(key)
+                else -> true
+            }
+        }
+    }
+
+    private fun save() {
+        prefs?.edit()
+            ?.putString("hidden", hidden.keys.joinToString(SEP))
+            ?.putString("fewer", fewer.keys.joinToString(SEP))
+            ?.putString("off", off.keys.joinToString(SEP))
+            ?.apply()
     }
 }

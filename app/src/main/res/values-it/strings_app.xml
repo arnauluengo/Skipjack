@@ -36,6 +36,7 @@
     <!-- The Subscribe button (player and channel page). Short: shares a row with the bell key. -->
     <string name="app_subscribe">Iscriviti</string>
     <string name="app_subscribed">Iscritto</string>
+    <string name="app_unsubscribe">Annulla iscrizione</string>
     <!-- Accessibility labels of the bell key next to Subscribed. -->
     <string name="app_bell_on_description">Campanella attiva: ogni nuovo video. Tocca per disattivarla</string>
     <string name="app_bell_off_description">Campanella: ricevi una notifica per ogni nuovo video</string>

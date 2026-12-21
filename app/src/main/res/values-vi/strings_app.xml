@@ -37,6 +37,7 @@
     <!-- The Subscribe button (player and channel page). Short: shares a row with the bell key. -->
     <string name="app_subscribe">Đăng ký</string>
     <string name="app_subscribed">Đã đăng ký</string>
+    <string name="app_unsubscribe">Hủy đăng ký</string>
     <!-- Accessibility labels of the bell key next to Subscribed. -->
     <string name="app_bell_on_description">Chuông đang bật: mọi video mới. Nhấn để tắt</string>
     <string name="app_bell_off_description">Chuông: nhận thông báo cho mọi video mới</string>

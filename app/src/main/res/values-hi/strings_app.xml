@@ -37,6 +37,7 @@
     <!-- The Subscribe button (player and channel page). Short: shares a row with the bell key. -->
     <string name="app_subscribe">सदस्यता लें</string>
     <string name="app_subscribed">सदस्यता ली गई</string>
+    <string name="app_unsubscribe">सदस्यता रद्द करें</string>
     <!-- Accessibility labels of the bell key next to Subscribed. -->
     <string name="app_bell_on_description">घंटी चालू: हर नया वीडियो. बंद करने के लिए टैप करें</string>
     <string name="app_bell_off_description">घंटी: हर नए वीडियो की सूचना पाएं</string>

@@ -54,6 +54,8 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.positionChangeIgnoreConsumed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.NotificationsNone
+import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
@@ -173,10 +175,12 @@ fun VideoOptionsSheet(
         OptionRow(if (WatchedStore.watched(video.id)) Icons.Rounded.VisibilityOff else Icons.Rounded.CheckCircle, watchedLabel) {
             if (WatchedStore.watched(video.id)) {
                 WatchedStore.unmark(video.id)
-                ResumeStore.save(video.id, 0, 1)
+                ResumeStore.clear(video.id)
+                RecentVideos.remove(video.id)
             } else {
                 WatchedStore.mark(video.id)
-                ResumeStore.save(video.id, Long.MAX_VALUE, Long.MAX_VALUE)
+                ResumeStore.clear(video.id)
+                RecentVideos.record(video)
             }
             player.actionMessage = watchedLabel
             onDismiss()
@@ -456,6 +460,29 @@ private fun OptionRow(icon: ImageVector, label: String, onClick: () -> Unit) {
         Icon(icon, null, tint = c.onSurface)
         Spacer(Modifier.width(18.dp))
         Text(label, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun NotificationOptionsSheet(
+    video: VideoItem,
+    onDismiss: () -> Unit,
+    onHide: () -> Unit,
+    onFewer: () -> Unit,
+    onOff: () -> Unit,
+) {
+    val c = MaterialTheme.colorScheme
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = c.surfaceContainerLow,
+    ) {
+        Column(Modifier.padding(bottom = 12.dp)) {
+            OptionRow(Icons.Rounded.VisibilityOff, stringResource(R.string.ui_notification_hide), onHide)
+            OptionRow(Icons.Rounded.NotificationsNone, stringResource(R.string.ui_notification_fewer, video.channel), onFewer)
+            OptionRow(Icons.Rounded.NotificationsOff, stringResource(R.string.ui_notification_off, video.channel), onOff)
+        }
     }
 }
 

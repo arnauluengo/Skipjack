@@ -106,6 +106,10 @@
     <string name="ui_history">履歴</string>
     <string name="ui_notifications_title">通知</string>
     <string name="ui_notifications_empty">通知はまだありません。</string>
+    <string name="ui_notification_hide">この通知を非表示</string>
+    <string name="ui_notification_fewer">%1$s からの通知を減らす</string>
+    <string name="ui_notification_off">%1$s からの通知をすべてオフ</string>
+    <string name="ui_notification_filtered_empty">すべての通知が非表示またはフィルタされています。</string>
     <string name="ui_history_empty">まだ何も視聴していません。</string>
     <!-- Section title in Library. -->
     <string name="ui_playlists">再生リスト</string>

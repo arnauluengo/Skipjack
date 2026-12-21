@@ -665,7 +665,11 @@ fun MyTubeApp() {
             selected == tab && openHistory -> openHistory = false
             selected == tab && openNotifications -> openNotifications = false
             selected == tab && openDownloads -> openDownloads = false
-            selected == tab -> scrollToTop[selected] = (scrollToTop[selected] ?: 0) + 1
+            selected == tab -> {
+                val onSearch = tab == Tab.Search && openChannel == null && openPlaylist == null && !openHistory && !openNotifications && !openDownloads && !player.expanded
+                if (onSearch) search.focusField++
+                scrollToTop[selected] = (scrollToTop[selected] ?: 0) + 1
+            }
             else -> {
                 if (selected == Tab.Shorts) shortsFrom = tab
                 openPlaylist = null; openHistory = false; openNotifications = false; openDownloads = false; openChannel = null; tab = selected
@@ -850,6 +854,7 @@ fun MyTubeApp() {
                                 openShorts(ShortsList(listOf(v), 0))
                                 if (v.openComments) shorts.openComments()
                             } else {
+                                openNotifications = false
                                 player.open(v)
                                 if (v.openComments) player.sheet = PlayerSheet.Comments
                             }

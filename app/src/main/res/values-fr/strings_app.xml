@@ -36,6 +36,7 @@
     <!-- The Subscribe button (player and channel page). Short: shares a row with the bell key. -->
     <string name="app_subscribe">S\'abonner</string>
     <string name="app_subscribed">Abonné</string>
+    <string name="app_unsubscribe">Se désabonner</string>
     <!-- Accessibility labels of the bell key next to Subscribed. -->
     <string name="app_bell_on_description">Cloche activée : chaque nouvelle vidéo. Appuyez pour la désactiver</string>
     <string name="app_bell_off_description">Cloche : recevoir une notification pour chaque nouvelle vidéo</string>

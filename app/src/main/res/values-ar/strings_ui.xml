@@ -111,6 +111,10 @@
     <string name="ui_history">السجلّ</string>
     <string name="ui_notifications_title">الإشعارات</string>
     <string name="ui_notifications_empty">لا توجد إشعارات بعد.</string>
+    <string name="ui_notification_hide">إخفاء هذا الإشعار</string>
+    <string name="ui_notification_fewer">إظهار عدد أقل من %1$s</string>
+    <string name="ui_notification_off">إيقاف الكل من %1$s</string>
+    <string name="ui_notification_filtered_empty">كل الإشعارات مخفية أو مفلترة.</string>
     <string name="ui_history_empty">لم تشاهد أي شيء بعد.</string>
     <!-- Section title in Library. -->
     <string name="ui_playlists">قوائم التشغيل</string>

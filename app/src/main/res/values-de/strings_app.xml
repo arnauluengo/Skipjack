@@ -36,6 +36,7 @@
     <!-- The Subscribe button (player and channel page). Short: shares a row with the bell key. -->
     <string name="app_subscribe">Abonnieren</string>
     <string name="app_subscribed">Abonniert</string>
+    <string name="app_unsubscribe">Abo beenden</string>
     <!-- Accessibility labels of the bell key next to Subscribed. -->
     <string name="app_bell_on_description">Glocke an: jedes neue Video. Zum Ausschalten tippen</string>
     <string name="app_bell_off_description">Glocke: bei jedem neuen Video benachrichtigt werden</string>

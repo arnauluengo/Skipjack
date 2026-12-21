@@ -37,6 +37,7 @@
     <!-- The Subscribe button (player and channel page). Short: shares a row with the bell key. -->
     <string name="app_subscribe">Подписаться</string>
     <string name="app_subscribed">Вы подписаны</string>
+    <string name="app_unsubscribe">Отписаться</string>
     <!-- Accessibility labels of the bell key next to Subscribed. -->
     <string name="app_bell_on_description">Колокольчик включён: все новые видео. Нажмите, чтобы отключить</string>
     <string name="app_bell_off_description">Колокольчик: уведомления о каждом новом видео</string>

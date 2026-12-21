@@ -108,6 +108,10 @@
     <string name="ui_history">Historique</string>
     <string name="ui_notifications_title">Notifications</string>
     <string name="ui_notifications_empty">Aucune notification pour l\'instant.</string>
+    <string name="ui_notification_hide">Masquer cette notification</string>
+    <string name="ui_notification_fewer">Montrer moins de %1$s</string>
+    <string name="ui_notification_off">Désactiver tout de %1$s</string>
+    <string name="ui_notification_filtered_empty">Toutes les notifications sont masquées ou filtrées.</string>
     <string name="ui_history_empty">Aucune vidéo regardée pour l\'instant.</string>
     <!-- Section title in Library. -->
     <string name="ui_playlists">Playlists</string>

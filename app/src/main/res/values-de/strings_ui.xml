@@ -108,6 +108,10 @@
     <string name="ui_history">Verlauf</string>
     <string name="ui_notifications_title">Benachrichtigungen</string>
     <string name="ui_notifications_empty">Noch keine Benachrichtigungen.</string>
+    <string name="ui_notification_hide">Diese Benachrichtigung ausblenden</string>
+    <string name="ui_notification_fewer">Weniger von %1$s anzeigen</string>
+    <string name="ui_notification_off">Alle von %1$s deaktivieren</string>
+    <string name="ui_notification_filtered_empty">Alle Benachrichtigungen sind ausgeblendet oder gefiltert.</string>
     <string name="ui_history_empty">Noch nichts angesehen.</string>
     <!-- Section title in Library. -->
     <string name="ui_playlists">Playlists</string>

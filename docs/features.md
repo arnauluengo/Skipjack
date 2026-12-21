@@ -58,8 +58,10 @@ repository's GitHub releases, and the app updates itself from them.
   bell opens every account notification, including comment replies, comment likes and Shorts; items
   without a video still show (synthetic `n:` id), and each card uses YouTube's channel thumbnail as
   its avatar. Tapping the logo opens the channel, a Short plays in the Shorts pager, and a comment
-  notification opens the comments panel. (New-video notifications also route Shorts to the Shorts
-  pager.)
+  notification opens the comments panel. Long-press hides one notification (`NotificationFilters`),
+  keeps only the newest from a channel, or turns all of that channel's notifications off (also sent
+  to YouTube's notification preference when signed in). (New-video notifications also route Shorts
+  to the Shorts pager.)
 - **Block a channel** (`FeedFilters.mutedChannels` + `blockChannel`): reachable from a video's
   long-press menu, a Short's channel card and a channel page's header. Its videos are left out of
   Home, Subscriptions, search results (videos and the channel itself), More videos, the

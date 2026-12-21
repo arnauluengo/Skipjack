@@ -36,6 +36,7 @@
     <!-- The Subscribe button (player and channel page). Short: shares a row with the bell key. -->
     <string name="app_subscribe">登録</string>
     <string name="app_subscribed">登録済み</string>
+    <string name="app_unsubscribe">登録解除</string>
     <!-- Accessibility labels of the bell key next to Subscribed. -->
     <string name="app_bell_on_description">通知オン: すべての新しい動画。タップでオフ</string>
     <string name="app_bell_off_description">通知: 新しい動画ごとに通知を受け取る</string>

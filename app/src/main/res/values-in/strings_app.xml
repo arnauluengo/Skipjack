@@ -36,6 +36,7 @@
     <!-- The Subscribe button (player and channel page). Short: shares a row with the bell key. -->
     <string name="app_subscribe">Subscribe</string>
     <string name="app_subscribed">Disubscribe</string>
+    <string name="app_unsubscribe">Berhenti berlangganan</string>
     <!-- Accessibility labels of the bell key next to Subscribed. -->
     <string name="app_bell_on_description">Lonceng aktif: setiap video baru. Ketuk untuk menonaktifkan</string>
     <string name="app_bell_off_description">Lonceng: dapatkan notifikasi untuk setiap video baru</string>

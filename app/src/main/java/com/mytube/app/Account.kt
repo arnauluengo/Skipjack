@@ -923,13 +923,17 @@ object InnerTube {
     }
 
     /** The channel's bell: [all] = "All" (every upload), else "Personalized", YouTube's default. */
-    suspend fun setBell(channelId: String, all: Boolean) = withContext(Dispatchers.IO) {
-        post("notification/modify_channel_preference", JSONObject().put("params", bellParams(channelId, if (all) BELL_ALL else BELL_PERSONALIZED)))
+    suspend fun setBell(channelId: String, all: Boolean) = setNotificationPreference(channelId, if (all) BELL_ALL else BELL_PERSONALIZED)
+
+    /** YouTube's channel notification preference: 1 = personalized/fewer, 2 = all, 3 = none. */
+    suspend fun setNotificationPreference(channelId: String, preference: Int) = withContext(Dispatchers.IO) {
+        post("notification/modify_channel_preference", JSONObject().put("params", bellParams(channelId, preference)))
         Unit
     }
 
     private const val BELL_PERSONALIZED = 1
     private const val BELL_ALL = 2
+    internal const val BELL_NONE = 3
 
     /**
      * What the bell menu's items carry (modifyChannelNotificationPreferenceEndpoint.params, a

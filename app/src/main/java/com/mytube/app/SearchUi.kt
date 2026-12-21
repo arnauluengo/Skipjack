@@ -344,7 +344,7 @@ private fun SearchField(state: SearchState, focused: Boolean, onFocus: (Boolean)
                 onValueChange = { state.type(it) },
                 singleLine = true,
                 textStyle = OwnDirectionText.merge(TextStyle(color = c.onSurface, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)),
-                cursorBrush = SolidColor(c.primary),
+                cursorBrush = SolidColor(c.primary.copy(alpha = if (state.query.isEmpty()) 0f else 1f)),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { onSubmit() }, onDone = { onSubmit() }),
                 // Hardware Enter doesn't go through the IME action; treat it the same.

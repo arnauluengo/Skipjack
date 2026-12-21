@@ -57,6 +57,10 @@ object ResumeStore {
         return if (dur > 0L) (dur - pos).coerceAtLeast(0L) else null
     }
 
+    fun clear(id: String) {
+        if (positions.remove(id) != null) prefs?.edit()?.remove(id)?.apply()
+    }
+
     fun save(id: String, positionMs: Long, durationMs: Long) {
         if (GuestMode.active || id.isBlank() || durationMs <= 0 || durationMs == C.TIME_UNSET) return
         if (positionMs < EDGE_MS || positionMs > durationMs - EDGE_MS) {
@@ -269,20 +273,27 @@ object RecentVideos {
     private const val MAX = 500
     private var prefs: SharedPreferences? = null
     val items = mutableStateListOf<VideoItem>()
+    private val hiddenIds = LinkedHashSet<String>()
 
     fun init(context: Context) {
         val p = context.getSharedPreferences("recent", Context.MODE_PRIVATE).also { prefs = it }
         runCatching {
-            val arr = JSONArray(p.getString("items", null) ?: return)
+            val arr = JSONArray(p.getString("items", null) ?: "[]")
             for (i in 0 until arr.length()) {
                 val o = arr.getJSONObject(i)
                 items += VideoItem(
-                    id = o.getString("id"), title = o.optString("title"), channel = o.optString("channel"), channelUrl = null,
-                    thumbnail = o.optString("thumbnail").ifBlank { null }, avatar = null, durationSec = o.optLong("durationSec"),
-                    views = -1, uploaded = null,
+                    id = o.getString("id"), title = o.optString("title"), channel = o.optString("channel"),
+                    channelUrl = o.optString("channelUrl").ifBlank { null },
+                    thumbnail = o.optString("thumbnail").ifBlank { null },
+                    avatar = o.optString("avatar").ifBlank { null },
+                    durationSec = o.optLong("durationSec"), views = -1, uploaded = null,
                 )
             }
         }.onFailure { p.edit().remove("items").apply() }
+        runCatching {
+            val arr = JSONArray(p.getString("hidden", null) ?: "[]")
+            for (i in 0 until arr.length()) hiddenIds += arr.getString(i)
+        }.onFailure { p.edit().remove("hidden").apply() }
     }
 
     fun add(media: MediaItem) {
@@ -292,23 +303,81 @@ object RecentVideos {
         val title = m.title?.toString().orEmpty()
         if (title.isBlank()) return
         val item = VideoItem(
-            id = id, title = title, channel = m.artist?.toString().orEmpty(), channelUrl = null,
-            thumbnail = m.artworkUri?.toString() ?: "https://i.ytimg.com/vi/$id/hqdefault.jpg", avatar = null,
+            id = id, title = title, channel = m.artist?.toString().orEmpty(),
+            channelUrl = m.extras?.getString("channelUrl"),
+            thumbnail = m.artworkUri?.toString() ?: "https://i.ytimg.com/vi/$id/hqdefault.jpg",
+            avatar = m.extras?.getString("avatar"),
             durationSec = (m.durationMs ?: 0L) / 1000L, views = -1, uploaded = null,
         )
         items.removeAll { it.id == id }
         items.add(0, item)
+        hiddenIds.remove(id)
         Wrapped.add(item)
-        while (items.size > MAX) items.removeAt(items.lastIndex)
-        val arr = JSONArray()
-        items.forEach { arr.put(JSONObject().put("id", it.id).put("title", it.title).put("channel", it.channel).put("thumbnail", it.thumbnail).put("durationSec", it.durationSec)) }
-        prefs?.edit()?.putString("items", arr.toString())?.apply()
+        trim()
+        save()
     }
 
+    /** Puts [item] at the top of the recent list (for example when marked as watched by hand). */
+    fun record(item: VideoItem) {
+        if (GuestMode.active) return
+        items.removeAll { it.id == item.id }
+        items.add(0, item)
+        hiddenIds.remove(item.id)
+        trim()
+        save()
+    }
+
+    /** Details arrived for [item]: fill in its channel logo/URL even if playback was saved earlier. */
+    fun refresh(item: VideoItem) {
+        if (GuestMode.active) return
+        val i = items.indexOfFirst { it.id == item.id }
+        if (i < 0) return
+        val old = items[i]
+        val updated = old.copy(
+            title = item.title.ifBlank { old.title },
+            channel = item.channel.ifBlank { old.channel },
+            channelUrl = item.channelUrl ?: old.channelUrl,
+            thumbnail = item.thumbnail ?: old.thumbnail,
+            avatar = item.avatar ?: old.avatar,
+            durationSec = if (item.durationSec > 0) item.durationSec else old.durationSec,
+        )
+        if (updated == old) return
+        items[i] = updated
+        save()
+    }
+
+    private fun trim() {
+        while (items.size > MAX) items.removeAt(items.lastIndex)
+    }
+
+    private fun save() {
+        val arr = JSONArray()
+        items.forEach {
+            arr.put(
+                JSONObject().put("id", it.id).put("title", it.title).put("channel", it.channel)
+                    .put("channelUrl", it.channelUrl.orEmpty()).put("thumbnail", it.thumbnail.orEmpty())
+                    .put("avatar", it.avatar.orEmpty()).put("durationSec", it.durationSec),
+            )
+        }
+        prefs?.edit()?.putString("items", arr.toString())?.putString("hidden", JSONArray(hiddenIds.toList()).toString())?.apply()
+    }
+
+    /** The video is taken out of history (this device now, the YouTube account too when signed in). */
+    fun remove(id: String) {
+        items.removeAll { it.id == id }
+        hiddenIds.add(id)
+        while (hiddenIds.size > MAX) hiddenIds.remove(hiddenIds.first())
+        save()
+    }
+
+    fun hidden(id: String): Boolean = id in hiddenIds
+
     /** Started but not finished, newest first: Continue watching. */
-    fun unfinished(): List<VideoItem> = if (GuestMode.active) emptyList() else items.filter { ResumeStore.progress(it.id) != null }
+    fun unfinished(): List<VideoItem> = if (GuestMode.active) emptyList() else items.filter {
+        ResumeStore.progress(it.id) != null || WatchedStore.watched(it.id)
+    }
 }
 
 /** Watch history shown in the app: local plays first, then account entries not played here. */
 internal fun mergeWatchHistory(local: List<VideoItem>, remote: List<VideoItem>): List<VideoItem> =
-    (local + remote).distinctBy { it.id }
+    (local + remote).distinctBy { it.id }.filterNot { RecentVideos.hidden(it.id) }

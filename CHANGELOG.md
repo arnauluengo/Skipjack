@@ -10,6 +10,16 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+### New
+- **Notification menu**: long-press a notification to hide it, show fewer from its channel, or turn off all from that channel.
+- **Mark as watched**: watched videos now show in Continue watching with a full progress bar; marking one unwatched removes it from history.
+- **Search tab retap**: tapping the active Search tab opens the keyboard, with no cursor over the hint.
+
+### Fixed
+- **History logos**: missing channel logos are filled from playback details and saved with recent videos.
+- **Unsubscribe label**: the subscribed button now reads "Unsubscribe" in the player and on channel pages.
+- **Notification taps**: comment and like notifications now close the notifications page before playing the video and opening comments; Shorts notifications finish loading before opening comments.
+
 ## 1.9.10
 
 ### New

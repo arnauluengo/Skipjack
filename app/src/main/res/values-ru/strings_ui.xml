@@ -109,6 +109,10 @@
     <string name="ui_history">История</string>
     <string name="ui_notifications_title">Уведомления</string>
     <string name="ui_notifications_empty">Уведомлений пока нет.</string>
+    <string name="ui_notification_hide">Скрыть это уведомление</string>
+    <string name="ui_notification_fewer">Показывать меньше от %1$s</string>
+    <string name="ui_notification_off">Отключить все от %1$s</string>
+    <string name="ui_notification_filtered_empty">Все уведомления скрыты или отфильтрованы.</string>
     <string name="ui_history_empty">Вы ещё ничего не смотрели.</string>
     <!-- Section title in Library. -->
     <string name="ui_playlists">Плейлисты</string>

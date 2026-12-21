@@ -36,6 +36,7 @@
     <!-- The Subscribe button (player and channel page). Short: shares a row with the bell key. -->
     <string name="app_subscribe">Abone ol</string>
     <string name="app_subscribed">Abone olundu</string>
+    <string name="app_unsubscribe">Abonelikten çık</string>
     <!-- Accessibility labels of the bell key next to Subscribed. -->
     <string name="app_bell_on_description">Zil açık: her yeni video. Kapatmak için dokunun</string>
     <string name="app_bell_off_description">Zil: her yeni video için bildirim alın</string>

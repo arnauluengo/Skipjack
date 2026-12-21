@@ -1,6 +1,7 @@
 package com.mytube.app
 
 import android.content.ComponentName
+import android.os.Bundle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -369,6 +370,7 @@ class PlayerState(private val scope: CoroutineScope) {
                     // page fetch and only slowed down the critical path.
                     comments.load(item.id)
                     known[item.id] = d.item
+                    RecentVideos.refresh(d.item)
                     // Opened from a bare id (a description link): the details fill in the title, channel, etc.
                     if (current?.id == d.item.id && current?.title.isNullOrBlank()) current = d.item
                     captions.useTracks(d.captions, d.item.id)
@@ -460,6 +462,10 @@ class PlayerState(private val scope: CoroutineScope) {
                 .setTitle(item.title)
                 .setArtist(item.channel)
                 .setArtworkUri(item.thumbnail?.toUri())
+                .setExtras(Bundle().apply {
+                    putString("avatar", item.avatar)
+                    putString("channelUrl", item.channelUrl)
+                })
                 .apply { if (item.durationSec > 0) setDurationMs(item.durationSec * 1000L) }
                 .build(),
         )

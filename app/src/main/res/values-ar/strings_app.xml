@@ -36,6 +36,7 @@
     <!-- The Subscribe button (player and channel page). Short: shares a row with the bell key. -->
     <string name="app_subscribe">اشتراك</string>
     <string name="app_subscribed">تم الاشتراك</string>
+    <string name="app_unsubscribe">إلغاء الاشتراك</string>
     <!-- Accessibility labels of the bell key next to Subscribed. -->
     <string name="app_bell_on_description">الجرس مفعّل: كل فيديو جديد. انقر لإيقافه</string>
     <string name="app_bell_off_description">الجرس: تلقَّ إشعارًا بكل فيديو جديد</string>

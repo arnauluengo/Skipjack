@@ -107,6 +107,10 @@
     <string name="ui_history">इतिहास</string>
     <string name="ui_notifications_title">सूचनाएँ</string>
     <string name="ui_notifications_empty">अभी तक कोई सूचना नहीं।</string>
+    <string name="ui_notification_hide">यह सूचना छिपाएँ</string>
+    <string name="ui_notification_fewer">%1$s से कम दिखाएँ</string>
+    <string name="ui_notification_off">%1$s से सभी बंद करें</string>
+    <string name="ui_notification_filtered_empty">सभी सूचनाएँ छिपी या फ़िल्टर की गई हैं।</string>
     <string name="ui_history_empty">अभी तक कुछ नहीं देखा गया.</string>
     <!-- Section title in Library. -->
     <string name="ui_playlists">प्लेलिस्ट</string>

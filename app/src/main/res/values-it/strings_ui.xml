@@ -108,6 +108,10 @@
     <string name="ui_history">Cronologia</string>
     <string name="ui_notifications_title">Notifiche</string>
     <string name="ui_notifications_empty">Ancora nessuna notifica.</string>
+    <string name="ui_notification_hide">Nascondi questa notifica</string>
+    <string name="ui_notification_fewer">Mostra meno da %1$s</string>
+    <string name="ui_notification_off">Disattiva tutte da %1$s</string>
+    <string name="ui_notification_filtered_empty">Tutte le notifiche sono nascoste o filtrate.</string>
     <string name="ui_history_empty">Non hai ancora guardato niente.</string>
     <!-- Section title in Library. -->
     <string name="ui_playlists">Playlist</string>

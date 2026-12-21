@@ -575,7 +575,7 @@ fun LibraryScreen(
         val likedVideos = stringResource(R.string.ui_liked_videos)
         val localHistory = if (GuestMode.active) emptyList() else RecentVideos.items
         val history = mergeWatchHistory(localHistory, lib.history.videos)
-        val showContinue = history.any { ResumeStore.progress(it.id) != null }
+        val showContinue = history.any { ResumeStore.progress(it.id) != null || WatchedStore.watched(it.id) }
         LazyColumn(state = rememberScrollToTop(scrollToTop), contentPadding = contentPadding.withTop(top)) {
             if (!GuestMode.active && wrappedYear != null) {
                 item(key = "wrapped") { WrappedBanner(wrappedYear, { showWrapped = true }, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) }
@@ -617,7 +617,7 @@ fun LibraryScreen(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         items(history.take(20), key = { (if (showContinue) "cw-" else "h-") + it.id }) { video ->
-                            if (ResumeStore.progress(video.id) != null) ContinueWatchingCard(video) { onOpen(video) }
+                            if (ResumeStore.progress(video.id) != null || WatchedStore.watched(video.id)) ContinueWatchingCard(video) { onOpen(video) }
                             else HistoryCard(video) { onOpen(video) }
                         }
                     }
@@ -918,6 +918,16 @@ fun NotificationsScreen(
     onOpen: (VideoItem) -> Unit,
 ) {
     LaunchedEffect(Unit) { feed.refresh() }
+    var optionsFor by remember { mutableStateOf<VideoItem?>(null) }
+    val scope = rememberCoroutineScope()
+    val shown = NotificationFilters.filter(feed.videos)
+    fun applyPref(video: VideoItem, pref: Int) {
+        val id = video.channelId() ?: return
+        if (Account.signedIn && !GuestMode.active) scope.launch {
+            runCatching { InnerTube.setNotificationPreference(id, pref) }
+                .onSuccess { if (pref == NotificationFilters.TURN_OFF) Bells.forget(id) }
+        }
+    }
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
         CollapsingHeaderLayout(
             resetKey = feed.generation,
@@ -936,7 +946,7 @@ fun NotificationsScreen(
                 }
             },
         ) { top ->
-            if (feed.videos.isEmpty() && !feed.loading && feed.error == null && !feed.hasMore) {
+            if (shown.isEmpty() && !feed.loading && feed.error == null && !feed.hasMore) {
                 Box(Modifier.padding(top = top)) {
                     EmptyState(
                         Icons.Rounded.NotificationsNone,
@@ -945,9 +955,30 @@ fun NotificationsScreen(
                     )
                 }
             } else {
-                FeedList(feed, contentPadding.withTop(top), onOpen, indicatorTop = top)
+                CompositionLocalProvider(LocalVideoMenu provides { optionsFor = it }) {
+                    FeedList(feed, contentPadding.withTop(top), onOpen, indicatorTop = top, videos = shown,
+                        header = {
+                            if (feed.videos.isNotEmpty() && shown.isEmpty() && !feed.loading) item(key = "filtered-out") {
+                                EmptyState(
+                                    Icons.Rounded.NotificationsNone,
+                                    stringResource(R.string.ui_notifications_title),
+                                    stringResource(R.string.ui_notification_filtered_empty),
+                                )
+                            }
+                        },
+                    )
+                }
             }
         }
+    }
+    optionsFor?.let { video ->
+        NotificationOptionsSheet(
+            video,
+            onDismiss = { optionsFor = null },
+            onHide = { NotificationFilters.hideThis(video); optionsFor = null },
+            onFewer = { NotificationFilters.showFewer(video); applyPref(video, NotificationFilters.SHOW_FEWER); optionsFor = null },
+            onOff = { NotificationFilters.turnOff(video); applyPref(video, NotificationFilters.TURN_OFF); optionsFor = null },
+        )
     }
 }
 

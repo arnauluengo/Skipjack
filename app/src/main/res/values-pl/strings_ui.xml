@@ -109,6 +109,10 @@
     <string name="ui_history">Historia</string>
     <string name="ui_notifications_title">Powiadomienia</string>
     <string name="ui_notifications_empty">Brak powiadomień.</string>
+    <string name="ui_notification_hide">Ukryj to powiadomienie</string>
+    <string name="ui_notification_fewer">Pokazuj mniej od %1$s</string>
+    <string name="ui_notification_off">Wyłącz wszystkie od %1$s</string>
+    <string name="ui_notification_filtered_empty">Wszystkie powiadomienia są ukryte lub przefiltrowane.</string>
     <string name="ui_history_empty">Nic jeszcze nie obejrzano.</string>
     <!-- Section title in Library. -->
     <string name="ui_playlists">Playlisty</string>

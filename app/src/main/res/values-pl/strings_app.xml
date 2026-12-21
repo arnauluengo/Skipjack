@@ -37,6 +37,7 @@
     <!-- The Subscribe button (player and channel page). Short: shares a row with the bell key. -->
     <string name="app_subscribe">Subskrybuj</string>
     <string name="app_subscribed">Subskrybujesz</string>
+    <string name="app_unsubscribe">Anuluj subskrypcję</string>
     <!-- Accessibility labels of the bell key next to Subscribed. -->
     <string name="app_bell_on_description">Dzwonek włączony: każdy nowy film. Kliknij, aby wyłączyć</string>
     <string name="app_bell_off_description">Dzwonek: powiadomienie o każdym nowym filmie</string>
