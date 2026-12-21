@@ -15,7 +15,14 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-export JAVA_HOME="${JAVA_HOME:-/Applications/Android Studio.app/Contents/jbr/Contents/Home}"
+# Use JAVA_HOME when it points at a real JDK, otherwise the java on PATH (this shell may be fresh).
+if [ -z "${JAVA_HOME:-}" ] || [ ! -x "$JAVA_HOME/bin/java" ]; then
+  if command -v java >/dev/null 2>&1; then
+    JAVA_HOME="$(java -XshowSettings:properties -version 2>&1 | awk -F' = ' '/java.home =/{print $2; exit}')"
+  fi
+fi
+: "${JAVA_HOME:?Set JAVA_HOME to a JDK 21}"
+export JAVA_HOME
 GH="$(command -v gh || echo "$HOME/.local/bin/gh")"
 
 version="$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)"
