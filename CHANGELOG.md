@@ -10,6 +10,8 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.9.12
+
 ### New
 - **Recap switch**: Settings › Appearance now turns the yearly recap banner on Home's Library page off (on by default).
 
