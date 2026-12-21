@@ -899,8 +899,17 @@ fun MyTubeApp() {
                     pl, feed, contentPadding, onBack = { openPlaylist = null }, onOpen = player::open,
                     onPlayAll = { shuffle, f ->
                         val token = player.playAll(f.videos.filterNot(Dismissed::hides), shuffle)
-                        // Play starts at once; remaining pages join the queue as they land.
-                        f.loadAll { added -> player.appendPlayAll(token, added.filterNot(Dismissed::hides), shuffle) }
+                        val firstId = player.current?.id
+                        // Play immediately; later pages join only after the first video is on screen, so
+                        // page fetching and queue updates don't compete with opening it.
+                        scope.launch {
+                            while (player.current?.id == firstId && !player.firstFrameRendered && player.error == null) {
+                                kotlinx.coroutines.delay(50)
+                            }
+                            if (player.current?.id == firstId && player.error == null) {
+                                f.loadAll { added -> player.appendPlayAll(token, added.filterNot(Dismissed::hides), shuffle) }
+                            }
+                        }
                     },
                     onDownloadAll = { videos, height ->
                         val list = videos.filterNot(Dismissed::hides)
