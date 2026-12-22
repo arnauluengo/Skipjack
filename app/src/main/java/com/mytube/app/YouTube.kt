@@ -359,22 +359,30 @@ object YouTube {
         }
     }
 
-    /** Turns extractor failures into a sentence a person can act on. */
-    fun friendlyError(t: Throwable): String = when (t) {
-        is AgeRestrictedContentException -> str(R.string.player_error_age_restricted)
-        is GeographicRestrictionException -> str(R.string.player_error_geo)
-        is SignInConfirmNotBotException ->
-            str(R.string.player_error_bot_check) + "\n" + str(R.string.player_error_bot_check_hint)
-        is org.schabi.newpipe.extractor.exceptions.PrivateContentException -> str(R.string.player_error_private)
-        // Members-only videos (e.g. "Insider Edition") need a channel membership; Skipjack's
-        // stream extraction is anonymous, so it can't play them even when you're a member.
-        is ContentNotAvailableException ->
-            if (t.message.orEmpty().contains("member", ignoreCase = true) || t is org.schabi.newpipe.extractor.exceptions.PaidContentException)
-                str(R.string.player_error_members_only)
-            else str(R.string.player_error_unavailable)
-        is ReCaptchaException -> str(R.string.player_error_rate_limited)
-        is IOException -> str(R.string.player_error_offline)
-        else -> str(R.string.player_error_generic)
+    /** Turns extractor failures into a sentence a person can act on (wrapped causes included). */
+    fun friendlyError(t: Throwable): String {
+        val chain = generateSequence(t) { it.cause.takeIf { c -> c !== it } }.take(6).toList()
+        if (chain.any { it is SignInConfirmNotBotException || it is ReCaptchaException }) {
+            if (chain.any { it is SignInConfirmNotBotException }) return str(R.string.player_error_bot_check) + "\n" + str(R.string.player_error_bot_check_hint)
+            return str(R.string.player_error_rate_limited)
+        }
+        return when (val e = chain.firstOrNull {
+            it is AgeRestrictedContentException || it is GeographicRestrictionException ||
+                it is org.schabi.newpipe.extractor.exceptions.PrivateContentException ||
+                it is ContentNotAvailableException || it is IOException
+        } ?: t) {
+            is AgeRestrictedContentException -> str(R.string.player_error_age_restricted)
+            is GeographicRestrictionException -> str(R.string.player_error_geo)
+            is org.schabi.newpipe.extractor.exceptions.PrivateContentException -> str(R.string.player_error_private)
+            // Members-only videos (e.g. "Insider Edition") need a channel membership; Skipjack's
+            // stream extraction is anonymous, so it can't play them even when you're a member.
+            is ContentNotAvailableException ->
+                if (e.message.orEmpty().contains("member", ignoreCase = true) || e is org.schabi.newpipe.extractor.exceptions.PaidContentException)
+                    str(R.string.player_error_members_only)
+                else str(R.string.player_error_unavailable)
+            is IOException -> str(R.string.player_error_offline)
+            else -> str(R.string.player_error_generic)
+        }
     }
 }
 

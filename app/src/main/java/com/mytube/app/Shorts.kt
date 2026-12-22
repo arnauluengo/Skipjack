@@ -300,6 +300,7 @@ class ShortsState(context: Context, private val scope: CoroutineScope) {
     val details = mutableStateMapOf<String, VideoDetails>()
     val failed = mutableStateMapOf<String, String>()
     private val detailJobs = HashMap<String, Job>()
+    private val retriedOnce = HashSet<String>()
     /** Width / height of the frames actually decoded (better than the stream's numbers). */
     val aspects = mutableStateMapOf<String, Float>()
 
@@ -846,11 +847,16 @@ class ShortsState(context: Context, private val scope: CoroutineScope) {
     private fun inUseUrls(): Set<String> = pool.flatMapTo(HashSet()) { it.urls }
 
     private fun want(id: String) {
-        if (details.containsKey(id) || failed.containsKey(id) || detailJobs[id]?.isActive == true) return
+        if (details.containsKey(id)) return
+        val currentFailed = failed.containsKey(id)
+        if (currentFailed && (id != current?.id || !retriedOnce.add(id))) return
+        if (detailJobs[id]?.isActive == true) return
         if (detailJobs.values.count { it.isActive } >= LinkFetches) return
+        if (currentFailed) failed.remove(id)
         val startedAt = SystemClock.elapsedRealtime()
         detailJobs[id] = scope.launch {
-            runCatching { YouTube.details(id, wait = false) }
+            // The Short on screen waits out a bot check like any video; prefetches don't.
+            runCatching { YouTube.details(id, wait = id == current?.id) }
                 .onSuccess {
                     AppLog.i(TAG, "shorts: links for $id in ${SystemClock.elapsedRealtime() - startedAt} ms")
                     details[id] = it

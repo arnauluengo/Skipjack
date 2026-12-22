@@ -903,13 +903,15 @@ fun MyTubeApp() {
                     onPlayAll = { shuffle, f ->
                         val token = player.playAll(f.videos.filterNot(Dismissed::hides), shuffle)
                         val firstId = player.current?.id
-                        // Play immediately; later pages join only after the first video is on screen, so
-                        // page fetching and queue updates don't compete with opening it.
+                        // Play immediately; later pages join as soon as the first frame is on screen,
+                        // an error shows, or 8 s have passed, so the queue still reaches the list's end.
                         scope.launch {
-                            while (player.current?.id == firstId && !player.firstFrameRendered && player.error == null) {
+                            val startedAt = android.os.SystemClock.elapsedRealtime()
+                            while (player.current?.id == firstId && !player.firstFrameRendered && player.error == null &&
+                                android.os.SystemClock.elapsedRealtime() - startedAt < 8_000) {
                                 kotlinx.coroutines.delay(50)
                             }
-                            if (player.current?.id == firstId && player.error == null) {
+                            if (player.current?.id == firstId) {
                                 f.loadAll { added -> player.appendPlayAll(token, added.filterNot(Dismissed::hides), shuffle) }
                             }
                         }
