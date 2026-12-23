@@ -10,6 +10,8 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.9.13
+
 ### Fixed
 - **Play all queue**: later pages still load when the first video errors or takes over 8 s to draw, so the queue reaches the playlist's full count.
 - **Shorts bot check**: the Short on screen retries its details with the bot-check wait once, instead of giving up instantly with "This Short can't play".
