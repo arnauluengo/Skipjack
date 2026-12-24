@@ -10,6 +10,19 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+### New
+- **Shorts from subscriptions only**: Settings › Shorts can limit the Shorts feed to channels you subscribe to, and the launcher's Shorts shortcut opens Shorts even when the Shorts tab is off.
+- **Theme and ambient in Shorts**: the Shorts page and its glass bar follow the selected colour theme and ambient light.
+
+### Improved
+- **Year Recap**: renamed from "2026 Recap" to "Year Recap" and offered in December every year.
+- **Player controls**: the controls over the video take a frosted-glass backdrop from the playing frame.
+
+### Fixed
+- **Channel page subscribe state**: channels already subscribed now show Unsubscribe on the channel page instead of Subscribe.
+- **Notification tap**: comment replies resolve their video and open comments or the Short.
+- **Widgets removed**: the old home-screen widgets were broken and have been taken out.
+
 ## 1.9.13
 
 ### Fixed

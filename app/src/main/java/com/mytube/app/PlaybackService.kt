@@ -139,7 +139,6 @@ class PlaybackService : MediaSessionService() {
         player.addListener(SessionSaver())
         watchTime = WatchTimeReporter(player).also(player::addListener)
         live = LiveActivity(this, player, resolver)
-        widgets = WidgetBridge(this, player)
         UpNextHold.bind(player)
         SleepTimer.bind(player)
         session = MediaSession.Builder(this, player)
@@ -169,7 +168,6 @@ class PlaybackService : MediaSessionService() {
     private var liveGuard: LiveGuard? = null
     private var watchTime: WatchTimeReporter? = null
     private var live: LiveActivity? = null
-    private var widgets: WidgetBridge? = null
 
     override fun onDestroy() {
         playing = false
@@ -179,7 +177,6 @@ class PlaybackService : MediaSessionService() {
         resumeSaver?.saveNow()
         watchTime?.finish()
         live?.release()
-        widgets?.release()
         session?.run {
             player.release()
             release()

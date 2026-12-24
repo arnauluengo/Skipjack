@@ -154,7 +154,6 @@ class MainActivity : ComponentActivity() {
         }
         NewVideos.takeVideo(intent)?.let { NewVideos.opening = it }
         LiveControls.takeOpen(intent)
-        WidgetUpdater.takePlay(intent)
         takeDownloadsIntent(intent)
         takeShortcut(intent)
         // Not when the window is rebuilt (the link was already handled; take() clears it anyway).
@@ -167,7 +166,6 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         NewVideos.takeVideo(intent)?.let { NewVideos.opening = it }
         LiveControls.takeOpen(intent)
-        WidgetUpdater.takePlay(intent)
         takeDownloadsIntent(intent)
         takeShortcut(intent)
         IncomingLinks.take(intent)
@@ -185,10 +183,6 @@ class MainActivity : ComponentActivity() {
         if (intent?.getBooleanExtra(DownloadWorker.EXTRA_OPEN_DOWNLOADS, false) == true) {
             intent.removeExtra(DownloadWorker.EXTRA_OPEN_DOWNLOADS)
             OpenDownloads.requested = true
-        }
-        if (intent?.getBooleanExtra(WidgetUpdater.EXTRA_OPEN_SEARCH, false) == true) {
-            intent.removeExtra(WidgetUpdater.EXTRA_OPEN_SEARCH)
-            OpenDownloads.search = true
         }
     }
 
@@ -326,8 +320,6 @@ fun MyTubeApp() {
         settingsOpen = false
         if (tab == Tab.Shorts) tab = shortsFrom
         player.open(video)
-        // The widget's play button with nothing running: the restored video plays too (open() leaves it paused).
-        if (WidgetUpdater.playOnOpen) { WidgetUpdater.playOnOpen = false; if (!player.isPlaying) player.togglePlay() }
     }
     LaunchedEffect(OpenDownloads.search) {
         if (!OpenDownloads.search) return@LaunchedEffect
@@ -413,10 +405,8 @@ fun MyTubeApp() {
                     // (Picture-in-picture is still on screen and never stops the window.)
                     if (!BackgroundPlay.on && !AudioOnly.enabled && !host.isInPictureInPictureMode) player.pause()
                     player.setBackground(true); shorts.setForeground(false); LiveControls.setOnScreen(false)
-                    // The widgets take over from the app: fresh at once, then their 15 s refresh.
-                    WidgetUpdater.appOnScreen = false; WidgetUpdater.update(host)
                 }
-                androidx.lifecycle.Lifecycle.Event.ON_START -> { player.setBackground(false); shorts.setForeground(true); LiveControls.setOnScreen(true); WidgetUpdater.appOnScreen = true }
+                androidx.lifecycle.Lifecycle.Event.ON_START -> { player.setBackground(false); shorts.setForeground(true); LiveControls.setOnScreen(true); }
                 else -> Unit
             }
         }
@@ -630,6 +620,7 @@ fun MyTubeApp() {
     }
     // Shorts turned off (account sheet) while it was the tab: back to where it was opened from.
     LaunchedEffect(ShortsSetting.enabled) { if (!ShortsSetting.enabled && tab == Tab.Shorts) tab = shortsFrom }
+    LaunchedEffect(ShortsSetting.onlySubscriptions) { if (shorts.active) shorts.reload() }
     LaunchedEffect(tab == Tab.Shorts) {
         if (tab == Tab.Shorts) shortsMorph.animateTo(1f, if (reduced) snap() else tween(ShortsEnterMs, easing = androidx.compose.animation.core.LinearEasing))
         else shortsMorph.animateTo(0f, if (reduced) snap() else tween(ShortsExitMs, easing = ShortsExitEasing))

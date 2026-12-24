@@ -116,6 +116,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
@@ -131,6 +132,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.PointerEventTimeoutCancellationException
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.layout
@@ -248,7 +250,7 @@ fun VideoContent(
     }
     val currentInactiveTap by androidx.compose.runtime.rememberUpdatedState(onInactiveTap)
     fun toggleControls() { if (overlay) { controlsVisible = !controlsVisible; touched() } }
-    SideEffect { edge?.controlsShown = controlsVisible && interactive }
+    SideEffect { edge?.controlsShown = controlsVisible && interactive; VideoGlass.sampling = overlay && controlsVisible && state.error == null }
     // Scrubbing the bottom edge: the controls step aside for the landing frame, and the hide timer
     // starts over once it's let go.
     val scrubbing = edge?.fraction != null
@@ -257,6 +259,7 @@ fun VideoContent(
         if (scrubbing) 1f else 0f,
         if (reduced) tween(0) else tween(160, easing = Motion.Emphasized), label = "scrubFade",
     )
+    LaunchedEffect(state.current?.id) { VideoGlass.clear() }
     fun seekStep(side: Int) {
         val moved = state.seekBy(side * SeekStep.ms)
         burstSeconds += ((abs(moved) + 500) / 1000).toInt()
@@ -417,7 +420,7 @@ fun VideoContent(
                 // the video's shape, so bars appear only past its limits (and in fullscreen).
                 .fillMaxSize()
                 .aspectFit(state.videoAspect)
-                .onGloballyPositioned { pip?.updateVideoBounds(it.boundsInWindow()) },
+                .onGloballyPositioned { val b = it.boundsInRoot(); VideoGlass.rect = b; pip?.updateVideoBounds(it.boundsInWindow()) },
         ) {
             // Zoomed, the picture (and its clip) grows past this box to cover the stage; the captions
             // and the burst line below stay on the unzoomed box.
@@ -994,7 +997,7 @@ private fun OverlayTile(
             .size(size)
             .pressable(enabled = enabled) { view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); onClick() }
             .clip(CircleShape)
-            .background(if (filled) c.primary else tile)
+            .glassOverVideo(solid = if (filled) c.primary else tile, tint = if (filled) c.primary.copy(alpha = 0.82f) else Color.Black.copy(alpha = 0.42f))
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) { content(if (filled) c.onPrimary else c.onSurface) }
@@ -1021,7 +1024,7 @@ private fun OverlayPill(
             .widthIn(min = height)
             .pressable(enabled = enabled) { view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); onClick() }
             .clip(CircleShape)
-            .background(if (filled) c.primary else tile)
+            .glassOverVideo(solid = if (filled) c.primary else tile, tint = if (filled) c.primary.copy(alpha = 0.82f) else Color.Black.copy(alpha = 0.42f))
             .padding(horizontal = 11.dp)
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
@@ -1083,7 +1086,7 @@ private fun OverlaySeek(side: Int, enabled: Boolean, size: Dp, tile: Color = Mat
                 if (!reduced) scope.launch { spin.animateTo(0f, keyframes { durationMillis = 420; side * 50f at 150 }) }
             }
             .clip(CircleShape)
-            .background(tile),
+            .glassOverVideo(solid = tile, tint = Color.Black.copy(alpha = 0.42f)),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
@@ -1105,7 +1108,7 @@ private fun OverlayPlay(playing: Boolean, buffering: Boolean, size: Dp, enabled:
             .size(size)
             .pressable(enabled = enabled) { view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK); onClick() }
             .clip(CircleShape)
-            .background(c.primary),
+            .glassOverVideo(solid = c.primary, tint = c.primary.copy(alpha = 0.82f)),
         contentAlignment = Alignment.Center,
     ) {
         if (buffering) {
@@ -2481,3 +2484,27 @@ private fun Scrubber(
     }
 }
 
+/** Frosted video frame clipped to the control's shape, tinted [tint] (solid [solid] before the first frame). */
+@Composable
+private fun Modifier.glassOverVideo(solid: Color, tint: Color): Modifier {
+    var box by remember { mutableStateOf(Rect.Zero) }
+    return this
+        .onGloballyPositioned { box = it.boundsInRoot() }
+        .drawBehind {
+            val im = VideoGlass.image
+            val vr = VideoGlass.rect
+            if (im != null && VideoGlass.sampling && vr.width > 0f && vr.height > 0f) {
+                drawImage(
+                    im,
+                    dstOffset = IntOffset((vr.left - box.left).roundToInt(), (vr.top - box.top).roundToInt()),
+                    dstSize = IntSize(vr.width.roundToInt(), vr.height.roundToInt()),
+                    alpha = 1f,
+                    colorFilter = VideoGlass.tone,
+                    filterQuality = FilterQuality.Low,
+                )
+                drawRect(tint)
+            } else {
+                drawRect(solid)
+            }
+        }
+}

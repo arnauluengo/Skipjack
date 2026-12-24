@@ -158,6 +158,8 @@
     <string name="guest_unlock_line">Conferma il blocco schermo per rivedere cronologia e liste salvate.</string>
     <string name="settings_saved_title">Risparmiato con Skipjack</string>
     <string name="settings_saved_line">Saltando sponsor e promozioni</string>
-    <string name="settings_recap_title">Riepilogo 2026</string>
+    <string name="settings_recap_title">Riepilogo annuale</string>
     <string name="settings_recap_line">Mostra il banner del riepilogo annuale nella Libreria a dicembre.</string>
+    <string name="settings_shorts_only_subs">Shorts solo dalle iscrizioni</string>
+    <string name="settings_shorts_only_subs_line">Riproduci gli Shorts solo dai canali a cui sei iscritto.</string>
 </resources>

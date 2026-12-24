@@ -7,6 +7,8 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
@@ -515,7 +517,28 @@ object InnerTube {
             if ((key == "subscribeButtonRenderer" || key == "subscriptionStateEntity") && obj.has("subscribed") && subscribed == null) {
                 subscribed = obj.optBoolean("subscribed")
             }
+            // Modern channel pages have no boolean: the header's button says Subscribe or Subscribed
+            // (the app asks YouTube in English), and a signed-in subscribed tap carries unsubscribe endpoints.
+            if (key == "buttonViewModel" && subscribed == null) {
+                val title = obj.optString("title").trim()
+                if (title.equals("Subscribed", ignoreCase = true)) subscribed = true
+                else if (title.equals("Subscribe", ignoreCase = true)) subscribed = false
+            }
+            if (key == "subscribeButtonRenderer" && subscribed == null) {
+                val text = obj.toString()
+                if ("unsubscribeEndpoint" in text || "UNSUBSCRIBE" in text) subscribed = true
+                else if ("subscribeEndpoint" in text) subscribed = false
+            }
             if (key == "subscriptionNotificationToggleButtonRenderer" && bell == null) bell = parseBell(obj)
+        }
+        if (subscribed == null) {
+            root.walk { key, _ ->
+                if (key == "unsubscribeEndpoint") subscribed = true
+                else if (key == "subscribeEndpoint" && subscribed == null) subscribed = false
+            }
+        }
+        if (subscribed == null && Account.signedIn) {
+            subscribed = runCatching { subscriptions()?.any { it.ref.id == channelId } }.getOrNull()
         }
         Bells.learn(channelId, subscribed, bell, name, avatar)
         home.copy(subscribed = subscribed)
@@ -576,6 +599,26 @@ object InnerTube {
         else JSONObject().put("browseId", channelId).put("params", params)
         val root = postAny("browse", body)
         PlaylistPage(parsePlaylists(root), parseFeed(root).next)
+    }
+
+    /**
+     * Shorts from the account's subscribed channels, for Shorts › "From subscriptions only":
+     * each channel's Shorts tab contributes up to two, fetched in parallel and capped.
+     */
+    suspend fun subscribedShorts(limit: Int = 24): FeedPage = withContext(Dispatchers.IO) {
+        val ids = Bells.ids().ifEmpty { subscriptions().orEmpty().map { it.ref.id } }.take(12)
+        val pages = ids.map { id ->
+            async {
+                runCatching {
+                    val home = channelHome(id, null, null)
+                    val params = home.tabs[ChannelTab.Shorts] ?: return@runCatching emptyList()
+                    channelShorts(id, params).videos.take(2)
+                }.getOrDefault(emptyList())
+            }
+        }.awaitAll()
+        val out = LinkedHashMap<String, VideoItem>()
+        pages.flatten().forEach { if (out.size < limit) out.putIfAbsent(it.id, it) }
+        FeedPage(out.values.toList(), null)
     }
 
     suspend fun subscriptionsFeed(next: String? = null): FeedPage = withContext(Dispatchers.IO) {
@@ -1122,7 +1165,9 @@ object InnerTube {
             ?: o.findObject("watchEndpoint")?.optString("videoId")
             ?: o.findObject("reelWatchEndpoint")?.optString("videoId")
             ?: urls.firstNotNullOfOrNull { VIDEO_IN_URL.find(it)?.groupValues?.get(1) }
-            ?: (videoThumb ?: "").let { VIDEO_IN_URL.find(it)?.groupValues?.get(1) })
+                ?: urls.firstNotNullOfOrNull { Regex("[?&]v=([A-Za-z0-9_-]{11})").find(it)?.groupValues?.get(1) }
+            ?: (videoThumb ?: "").let { VIDEO_IN_URL.find(it)?.groupValues?.get(1) }
+            ?: o.collectStrings("videoId").firstOrNull { VideoIdOk.matches(it) })
             ?.takeIf { VideoIdOk.matches(it) }
         val notificationId = o.optString("notificationId").ifBlank { message.hashCode().toString() }
         val id = videoId ?: "n:$notificationId"
@@ -1159,6 +1204,7 @@ object InnerTube {
     /** The channel behind the notification's logo: a browseEndpoint's UC id or canonical URL. */
     private fun notificationChannelUrl(o: JSONObject): String? {
         o.collectStrings("browseId").firstOrNull { it.startsWith("UC") }?.let { return "https://www.youtube.com/channel/$it" }
+        o.collectStrings("channelId").firstOrNull { it.startsWith("UC") }?.let { return "https://www.youtube.com/channel/$it" }
         val strings = o.collectStrings("canonicalBaseUrl") + o.collectStrings("url") + o.collectStrings("browseId")
         for (s in strings) {
             if (s.startsWith("/channel/UC")) return "https://www.youtube.com$s"

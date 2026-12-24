@@ -173,15 +173,23 @@ private val PillInset = 6.dp
 /** The tab bar's left end that becomes ‹ (its first slot). */
 private val BackFrom = 62.dp
 /** One UI's dark glass tint (#252525), much lighter than its 85% so the video shows through. */
-private val GlassTint = Color(0xFF252525).copy(alpha = 0.38f)
+private val GlassTint get() = ShortsPalette.glassTint
 /** Before the first frame there's nothing to blur: a darker plain tint. */
-private val GlassTintBare = Color(0xFF252525).copy(alpha = 0.6f)
-private val Ink = Color(0xFFFAFAFA)
+private val GlassTintBare get() = ShortsPalette.glassBare
+private val Ink get() = ShortsPalette.ink
 
 /** In over 620 ms (linear; each part eases on its own ramp below), out over 460 ms, fast first. */
 const val ShortsEnterMs = 620
 const val ShortsExitMs = 460
 val ShortsExitEasing = CubicBezierEasing(0.33f, 1f, 0.68f, 1f)
+
+/** Palette handed to Shorts' custom draw code from the selected app theme. */
+object ShortsPalette {
+    var ink by mutableStateOf(Color(0xFFFAFAFA))
+    var glassTint by mutableStateOf(Color(0xFF252525).copy(alpha = 0.38f))
+    var glassBare by mutableStateOf(Color(0xFF252525).copy(alpha = 0.6f))
+    var menuTint by mutableStateOf(Color(0xFF252525).copy(alpha = 0.62f))
+}
 
 private fun decel(t: Float): Float { val u = 1f - t; return 1f - u * u * u }
 
@@ -221,14 +229,23 @@ private const val GlassBlurRadius = 2
  */
 object ShortsSetting {
     private const val KEY = "shorts_enabled"
+    private const val KEY_ONLY_SUBS = "shorts_only_subscriptions"
     private var prefs: android.content.SharedPreferences? = null
 
     var enabled by mutableStateOf(true)
+        private set
+    var onlySubscriptions by mutableStateOf(false)
         private set
 
     fun init(context: Context) {
         prefs = context.getSharedPreferences("playback", Context.MODE_PRIVATE)
         enabled = prefs?.getBoolean(KEY, true) != false
+        onlySubscriptions = prefs?.getBoolean(KEY_ONLY_SUBS, false) == true
+    }
+
+    fun chooseOnlySubscriptions(on: Boolean) {
+        onlySubscriptions = on
+        prefs?.edit()?.putBoolean(KEY_ONLY_SUBS, on)?.apply()
     }
 
     fun set(context: Context, on: Boolean) {
@@ -459,6 +476,17 @@ class ShortsState(context: Context, private val scope: CoroutineScope) {
         loop = scope.launch { while (isActive) { tick(); delay(TickMs) } }
     }
 
+    /** The feed's rules changed (subscription-only): fetch a fresh feed where it is. */
+    fun reload() {
+        if (!active) return
+        pageJob?.cancel()
+        releasePlayers()
+        items = emptyList()
+        next = null
+        index = 0
+        refresh()
+    }
+
     /**
      * The tab closed: everything stops at once; the feed and the spot stay. The players go after
      * the bar has turned back into tabs, one a frame: releasing an ExoPlayer blocks until its
@@ -625,7 +653,12 @@ class ShortsState(context: Context, private val scope: CoroutineScope) {
         loading = true
         error = null
         pageJob = scope.launch {
-            runCatching { InnerTube.shorts() }
+            runCatching {
+                if (ShortsSetting.onlySubscriptions) {
+                    if (Account.signedIn) InnerTube.subscribedShorts()
+                    else FeedPage(emptyList(), null)
+                } else InnerTube.shorts()
+            }
                 .onSuccess { page ->
                     releasePlayers()
                     items = page.videos
@@ -1278,11 +1311,24 @@ fun ShortsScreen(
     // A TV remote (Tv.kt): the short itself takes focus — ▲ ▼ change short, OK pauses, ▶ goes to the glass bar's Like
     // (the short covers the screen, so nothing lies "to its right" for the D-pad to find).
     val tv = LocalWindowLayout.current.tv
+    val c = MaterialTheme.colorScheme
+    androidx.compose.runtime.SideEffect {
+        ShortsPalette.ink = c.onSurface
+        ShortsPalette.glassTint = c.surfaceContainerHighest.copy(alpha = 0.45f)
+        ShortsPalette.glassBare = c.surfaceContainerHighest.copy(alpha = 0.68f)
+        ShortsPalette.menuTint = c.surfaceContainerHighest.copy(alpha = 0.72f)
+    }
     LaunchedEffect(tv) { if (tv) shortFocus.focusWhenReady() }
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(c.background)
+            .drawBehind {
+                if (!Ambient.on) return@drawBehind
+                val pic = shorts.glassFrames[shorts.index] ?: return@drawBehind
+                drawImage(pic, dstOffset = IntOffset.Zero, dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()), alpha = 0.55f, colorFilter = Ambient.filter, filterQuality = FilterQuality.Low)
+                drawRect(Color.Black.copy(alpha = 0.22f))
+            }
             .then(
                 if (!tv) Modifier else Modifier
                     .onKeyEvent { event ->
@@ -1430,7 +1476,7 @@ private fun ShortPage(shorts: ShortsState, page: Int, overlayBottom: Dp, barProg
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(MaterialTheme.colorScheme.background)
             .shortTaps(
                 page,
                 onTap = { if (shorts.index == page) shorts.togglePause() },
@@ -2096,7 +2142,7 @@ private fun ShortsState.framesUnder(origin: Offset, size: Size) = glassFrames.ma
 }
 
 /** The channel card's glass: darker than the bar's, so its words read over any picture. */
-private val MenuTint = Color(0xFF252525).copy(alpha = 0.62f)
+private val MenuTint get() = ShortsPalette.menuTint
 
 /**
  * The channel button's card (the author, 2026-10-29: "two options, one to subscribe, one to go to the

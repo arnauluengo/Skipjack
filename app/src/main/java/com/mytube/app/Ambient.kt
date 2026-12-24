@@ -9,8 +9,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 
@@ -106,5 +108,33 @@ object Ambient {
             return
         }
         keep(scratch.copy(Bitmap.Config.ARGB_8888, false).asImageBitmap())
+    }
+}
+
+/** Frosted frame behind the player's on-video controls, like Shorts' glass bar. */
+object VideoGlass {
+    var image by mutableStateOf<ImageBitmap?>(null)
+        private set
+    /** Bounds of the video box in root coordinates. */
+    var rect: Rect = Rect.Zero
+    @Volatile var sampling = false
+    private var lastAt = 0L
+    private val scratch = Bitmap.createBitmap(48, 27, Bitmap.Config.ARGB_8888)
+    val tone: ColorFilter = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(1.25f) })
+
+    fun clear() {
+        image = null
+        lastAt = 0L
+    }
+
+    fun onFrame(view: TextureView) {
+        if (!sampling || !view.isAvailable) return
+        val now = SystemClock.uptimeMillis()
+        if (now - lastAt < 33L || view.width <= 0 || view.height <= 0) return
+        lastAt = now
+        runCatching {
+            val bmp = view.getBitmap(scratch.width, scratch.height)
+            if (bmp != null) image = bmp.asImageBitmap()
+        }
     }
 }

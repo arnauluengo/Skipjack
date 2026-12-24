@@ -157,6 +157,8 @@
     <string name="guest_unlock_line">Bestätige deine Bildschirmsperre, um Verlauf und gespeicherte Listen wiederzusehen.</string>
     <string name="settings_saved_title">Mit Skipjack gespart</string>
     <string name="settings_saved_line">Sponsoren und Werbung übersprungen</string>
-    <string name="settings_recap_title">Rückblick 2026</string>
+    <string name="settings_recap_title">Jahresrückblick</string>
     <string name="settings_recap_line">Zeige das Rückblick-Banner im Dezember auf der Bibliothek-Seite.</string>
+    <string name="settings_shorts_only_subs">Shorts nur von Abos</string>
+    <string name="settings_shorts_only_subs_line">Shorts nur von abonnierten Kanälen abspielen.</string>
 </resources>

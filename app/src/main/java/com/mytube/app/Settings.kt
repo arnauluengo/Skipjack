@@ -1965,6 +1965,14 @@ private fun ShortsPage() {
             ShortsSetting.enabled, icon = Icons.Rounded.SlowMotionVideo,
         ) { ShortsSetting.set(context, it) }
     }
+    Spacer(Modifier.height(10.dp))
+    Joined(1) { _, shape ->
+        SwitchSetting(
+            "shorts_only_subs", shape, stringResource(R.string.settings_shorts_only_subs),
+            stringResource(R.string.settings_shorts_only_subs_line),
+            ShortsSetting.onlySubscriptions, icon = Icons.Rounded.Subscriptions,
+        ) { ShortsSetting.chooseOnlySubscriptions(it) }
+    }
 }
 
 /** This phone's feed rules and the channels it blocks, with one-tap unblocking. */

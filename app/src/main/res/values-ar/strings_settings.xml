@@ -161,6 +161,8 @@
     <string name="guest_unlock_line">أكّد قفل الشاشة لترى سجلك وقوائمك المحفوظة مرة أخرى.</string>
     <string name="settings_saved_title">وُفّر مع Skipjack</string>
     <string name="settings_saved_line">بتخطي الرعايات والإعلانات</string>
-    <string name="settings_recap_title">ملخص 2026</string>
+    <string name="settings_recap_title">ملخص السنة</string>
     <string name="settings_recap_line">إظهار لافتة الملخص السنوي في صفحة المكتبة خلال ديسمبر.</string>
+    <string name="settings_shorts_only_subs">شورتس من الاشتراكات فقط</string>
+    <string name="settings_shorts_only_subs_line">تشغيل الشورتس فقط من القنوات المشترك بها.</string>
 </resources>

@@ -58,8 +58,6 @@ class MyTubeApplication : Application(), ImageLoaderFactory {
         SubscriptionGroups.init(this)
         Downloads.init(this)
         LocalPlaylists.init(this)
-        // A fresh process: widget buttons drawn by one Android killed may still expect a running player; redraw them.
-        WidgetUpdater.update(this)
         SavedSession.init(this)
         Account.init(this)
         Bells.init(this)
