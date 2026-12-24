@@ -10,6 +10,8 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.9.14
+
 ### New
 - **Shorts from subscriptions only**: Settings › Shorts can limit the Shorts feed to channels you subscribe to, and the launcher's Shorts shortcut opens Shorts even when the Shorts tab is off.
 - **Theme and ambient in Shorts**: the Shorts page and its glass bar follow the selected colour theme and ambient light.
