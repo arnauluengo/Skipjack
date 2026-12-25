@@ -210,22 +210,6 @@ fun PlayerScreen(
 
     val pageColor = c.surface
     val miniColor = c.surfaceContainerHighest
-    // Ambient light (Appearance): a tiny copy of the whole video, blurred by the scaling and drawn across the page;
-    // it follows every frame the decoder draws (Ambient.onFrame, up to 30 a second). The loop is only a fallback
-    // for a still picture or a view that never reports.
-    LaunchedEffect(item.id) { Ambient.clear() }
-    LaunchedEffect(state.expanded, Ambient.on, AudioOnly.enabled) {
-        Ambient.sampling = Ambient.on && state.expanded && !AudioOnly.enabled
-        if (!Ambient.sampling) return@LaunchedEffect
-        try {
-            while (true) {
-                if (Ambient.image == null) Ambient.sampleNow()
-                kotlinx.coroutines.delay(2_000)
-            }
-        } finally {
-            Ambient.sampling = false
-        }
-    }
     Box(
         Modifier
             .fillMaxSize()
@@ -248,48 +232,13 @@ fun PlayerScreen(
                 val p = morph.progress.value
                 // Opaque throughout: at the small end it IS the mini-player card (same color).
                 drawRect(lerpColor(miniColor, pageColor, ramp(p, 0f, 0.6f)))
-                // Ambient light, the extension's way: the whole picture, 32x18, stretched over the WHOLE page
-                // (the scaling is the blur), following the video. A wash of the page colour, stronger toward the
-                // bottom, keeps the words over it readable without hiding it.
-                if (Ambient.on) {
-                    val image = Ambient.image
-                    val lift = ramp(p, 0.55f, 1f)
-                    if (image != null && lift > 0f) {
-                        val dark = pageColor.luminance() < 0.3f
-                        val strength = if (dark) 0.5f else 0.58f
-                        val to = androidx.compose.ui.unit.IntSize(size.width.toInt(), size.height.toInt())
-                        val at = androidx.compose.ui.unit.IntOffset.Zero
-                        // The previous frame underneath and this one over it: colour changes glide (smooth motion).
-                        Ambient.previous?.let {
-                            drawImage(it, dstOffset = at, dstSize = to, alpha = strength * lift, colorFilter = Ambient.filter, filterQuality = androidx.compose.ui.graphics.FilterQuality.Medium)
-                        }
-                        drawImage(
-                            image,
-                            dstOffset = at,
-                            dstSize = to,
-                            alpha = (if (Ambient.previous != null) strength * 0.55f else strength) * lift,
-                            colorFilter = Ambient.filter,
-                            filterQuality = androidx.compose.ui.graphics.FilterQuality.Medium,
-                        )
-                        // The page's own colour, faint at the top and stronger at the bottom: the picture shows
-                        // through everywhere, and the list below the video still reads.
-                        drawRect(
-                            brush = Brush.verticalGradient(
-                                0f to pageColor.copy(alpha = 0.06f * lift),
-                                0.35f to pageColor.copy(alpha = (if (dark) 0.24f else 0.34f) * lift),
-                                1f to pageColor.copy(alpha = (if (dark) 0.62f else 0.72f) * lift),
-                            ),
-                            size = Size(size.width, size.height),
-                        )
-                    }
-                }
             }
             // Open: a hit target over the whole screen, so taps never reach the tabs beneath.
             // Collapsing: no hit target at all, so touches fall through to the mini-player.
             .then(if (interactive) Modifier.pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } } else Modifier),
     ) {
-        // Soft tint behind the video, fading into the page (ambient light paints the page itself instead).
-        if (!Ambient.on) Box(
+        // Soft tint behind the video, fading into the page.
+        Box(
             Modifier.fillMaxWidth().height(520.dp)
                 .graphicsLayer { alpha = ramp(morph.progress.value, DetailsFadeStart) }
                 .background(Brush.verticalGradient(listOf(c.primaryContainer.copy(alpha = 0.75f), c.surface))),

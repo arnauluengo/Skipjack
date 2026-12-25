@@ -16,6 +16,18 @@ class ChannelParseTest {
     private fun fixture(name: String) = JSONObject(javaClass.classLoader!!.getResource("$name.json")!!.readText())
     private val veritasium = "UCHnyfMqiRRG1u-2MsSQLbXA"
 
+    @Test fun subscribedHeader() {
+        assertEquals(false, InnerTube.parseChannelSubscribed(fixture("channel_home"), veritasium))
+        val subscribed = JSONObject(
+            """{"header":{"pageHeaderRenderer":{"content":{"pageHeaderViewModel":{"actions":{"flexibleActionsViewModel":{"actionsRows":[{"actions":[{"buttonViewModel":{"title":"Subscribed"}}]}]}}}}}},"contents":{"decoy":{"subscribeButtonRenderer":{"channelId":"UCother","subscribed":false}}}}""",
+        )
+        assertEquals(true, InnerTube.parseChannelSubscribed(subscribed, veritasium))
+        val unsub = JSONObject(
+            """{"header":{"pageHeaderRenderer":{"content":{"pageHeaderViewModel":{"actions":{"flexibleActionsViewModel":{"actionsRows":[{"actions":[{"buttonViewModel":{"title":"Unsubscribe"}}]}]}}}}}}}""",
+        )
+        assertEquals(true, InnerTube.parseChannelSubscribed(unsub, veritasium))
+    }
+
     @Test fun homeTabs() {
         val home = InnerTube.parseChannelHome(fixture("channel_home"), veritasium)
         assertEquals(listOf(ChannelTab.Home, ChannelTab.Videos, ChannelTab.Shorts, ChannelTab.Playlists), home.tabs.keys.toList())

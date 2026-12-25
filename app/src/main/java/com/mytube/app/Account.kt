@@ -7,8 +7,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
@@ -511,34 +509,10 @@ object InnerTube {
         val root = postAny("browse", JSONObject().put("browseId", channelId))
         val home = parseChannelHome(root, channelId)
         if (!Account.signedIn) return@withContext home
-        var subscribed: Boolean? = null
+        val subscribed = parseChannelSubscribed(root, channelId)
         var bell: Boolean? = null
         root.walk { key, obj ->
-            if ((key == "subscribeButtonRenderer" || key == "subscriptionStateEntity") && obj.has("subscribed") && subscribed == null) {
-                subscribed = obj.optBoolean("subscribed")
-            }
-            // Modern channel pages have no boolean: the header's button says Subscribe or Subscribed
-            // (the app asks YouTube in English), and a signed-in subscribed tap carries unsubscribe endpoints.
-            if (key == "buttonViewModel" && subscribed == null) {
-                val title = obj.optString("title").trim()
-                if (title.equals("Subscribed", ignoreCase = true)) subscribed = true
-                else if (title.equals("Subscribe", ignoreCase = true)) subscribed = false
-            }
-            if (key == "subscribeButtonRenderer" && subscribed == null) {
-                val text = obj.toString()
-                if ("unsubscribeEndpoint" in text || "UNSUBSCRIBE" in text) subscribed = true
-                else if ("subscribeEndpoint" in text) subscribed = false
-            }
             if (key == "subscriptionNotificationToggleButtonRenderer" && bell == null) bell = parseBell(obj)
-        }
-        if (subscribed == null) {
-            root.walk { key, _ ->
-                if (key == "unsubscribeEndpoint") subscribed = true
-                else if (key == "subscribeEndpoint" && subscribed == null) subscribed = false
-            }
-        }
-        if (subscribed == null && Account.signedIn) {
-            subscribed = runCatching { subscriptions()?.any { it.ref.id == channelId } }.getOrNull()
         }
         Bells.learn(channelId, subscribed, bell, name, avatar)
         home.copy(subscribed = subscribed)
@@ -599,26 +573,6 @@ object InnerTube {
         else JSONObject().put("browseId", channelId).put("params", params)
         val root = postAny("browse", body)
         PlaylistPage(parsePlaylists(root), parseFeed(root).next)
-    }
-
-    /**
-     * Shorts from the account's subscribed channels, for Shorts › "From subscriptions only":
-     * each channel's Shorts tab contributes up to two, fetched in parallel and capped.
-     */
-    suspend fun subscribedShorts(limit: Int = 24): FeedPage = withContext(Dispatchers.IO) {
-        val ids = Bells.ids().ifEmpty { subscriptions().orEmpty().map { it.ref.id } }.take(12)
-        val pages = ids.map { id ->
-            async {
-                runCatching {
-                    val home = channelHome(id, null, null)
-                    val params = home.tabs[ChannelTab.Shorts] ?: return@runCatching emptyList()
-                    channelShorts(id, params).videos.take(2)
-                }.getOrDefault(emptyList())
-            }
-        }.awaitAll()
-        val out = LinkedHashMap<String, VideoItem>()
-        pages.flatten().forEach { if (out.size < limit) out.putIfAbsent(it.id, it) }
-        FeedPage(out.values.toList(), null)
     }
 
     suspend fun subscriptionsFeed(next: String? = null): FeedPage = withContext(Dispatchers.IO) {
@@ -804,13 +758,27 @@ object InnerTube {
                     else -> like
                 }
                 "subscribeButtonRenderer" -> {
-                    if (obj.has("subscribed")) subscribed = obj.optBoolean("subscribed")
-                    obj.optString("channelId").ifBlank { null }?.let { channelId = it }
+                    obj.optString("channelId").ifBlank { null }?.let { if (channelId == null) channelId = it }
                 }
-                "subscriptionStateEntity" -> if (obj.has("subscribed")) subscribed = obj.optBoolean("subscribed")
+                "subscriptionStateEntity" -> Unit
                 "subscriptionNotificationToggleButtonRenderer" -> if (bell == null) bell = parseBell(obj)
                 "videoOwnerRenderer" -> obj.optJSONObject("navigationEndpoint")?.optJSONObject("browseEndpoint")
                     ?.optString("browseId")?.takeIf { it.startsWith("UC") }?.let { if (channelId == null) channelId = it }
+            }
+        }
+        val owner = channelId
+        next.walk { key, obj ->
+            if (subscribed != null) return@walk
+            if (key == "subscribeButtonRenderer" || key == "subscriptionStateEntity") {
+                val id = obj.optString("channelId")
+                if (obj.has("subscribed") && (id.isBlank() || owner == null || id == owner)) subscribed = obj.optBoolean("subscribed")
+            }
+        }
+        if (subscribed == null) listOf("videoOwnerRenderer", "videoSecondaryInfoRenderer").forEach { section ->
+            next.findObject(section)?.walk { key, obj ->
+                if (subscribed == null && (key == "buttonViewModel" || key == "subscribeButtonViewModel")) {
+                    subscribed = subscriptionStateOf(obj)
+                }
             }
         }
         return VideoAccountState(like, subscribed, channelId, bell)
@@ -1165,9 +1133,7 @@ object InnerTube {
             ?: o.findObject("watchEndpoint")?.optString("videoId")
             ?: o.findObject("reelWatchEndpoint")?.optString("videoId")
             ?: urls.firstNotNullOfOrNull { VIDEO_IN_URL.find(it)?.groupValues?.get(1) }
-                ?: urls.firstNotNullOfOrNull { Regex("[?&]v=([A-Za-z0-9_-]{11})").find(it)?.groupValues?.get(1) }
-            ?: (videoThumb ?: "").let { VIDEO_IN_URL.find(it)?.groupValues?.get(1) }
-            ?: o.collectStrings("videoId").firstOrNull { VideoIdOk.matches(it) })
+            ?: (videoThumb ?: "").let { VIDEO_IN_URL.find(it)?.groupValues?.get(1) })
             ?.takeIf { VideoIdOk.matches(it) }
         val notificationId = o.optString("notificationId").ifBlank { message.hashCode().toString() }
         val id = videoId ?: "n:$notificationId"
@@ -1204,7 +1170,6 @@ object InnerTube {
     /** The channel behind the notification's logo: a browseEndpoint's UC id or canonical URL. */
     private fun notificationChannelUrl(o: JSONObject): String? {
         o.collectStrings("browseId").firstOrNull { it.startsWith("UC") }?.let { return "https://www.youtube.com/channel/$it" }
-        o.collectStrings("channelId").firstOrNull { it.startsWith("UC") }?.let { return "https://www.youtube.com/channel/$it" }
         val strings = o.collectStrings("canonicalBaseUrl") + o.collectStrings("url") + o.collectStrings("browseId")
         for (s in strings) {
             if (s.startsWith("/channel/UC")) return "https://www.youtube.com$s"
@@ -1323,6 +1288,46 @@ object InnerTube {
      * `content`, "See all" in `endpoint`) and `reelShelfRenderer` (Shorts). Captured anonymously
      * 2026-11-04. Shelves with nothing playable (Posts) are left out.
      */
+    /**
+     * Whether the signed-in account is subscribed to [channelId], from the channel page's own
+     * header (modern pages: pageHeaderViewModel action button "Subscribe"/"Subscribed", or the
+     * older subscribeButtonRenderer with its subscribed boolean).
+     */
+    internal fun parseChannelSubscribed(root: JSONObject, channelId: String): Boolean? {
+        var subscribed: Boolean? = null
+        val header = root.optJSONObject("header")
+        if (header != null) header.walk { key, obj ->
+            if (subscribed != null) return@walk
+            when (key) {
+                "subscribeButtonRenderer", "subscriptionStateEntity" -> if (obj.has("subscribed")) {
+                    val id = obj.optString("channelId")
+                    if (id.isBlank() || id == channelId) subscribed = obj.optBoolean("subscribed")
+                }
+                "buttonViewModel" -> subscriptionStateOf(obj)?.let { subscribed = it }
+            }
+        }
+        if (subscribed == null) root.walk { key, obj ->
+            if (subscribed != null) return@walk
+            if (key == "subscribeButtonRenderer" || key == "subscriptionStateEntity") if (obj.has("subscribed")) {
+                val id = obj.optString("channelId")
+                if (id.isBlank() || id == channelId) subscribed = obj.optBoolean("subscribed")
+            }
+        }
+        return subscribed
+    }
+
+    /** A subscribe/unsubscribe button's state from its text or endpoints; null when it isn't one. */
+    private fun subscriptionStateOf(obj: JSONObject): Boolean? {
+        if (obj.has("subscribed")) return obj.optBoolean("subscribed")
+        val title = (obj.text("title") ?: obj.text("text") ?: obj.text("accessibilityText")).orEmpty().trim().lowercase()
+        val raw = obj.toString().lowercase()
+        return when {
+            title.contains("unsubscrib") || title == "subscribed" || "unsubscribeendpoint" in raw || "subscription/unsubscribe" in raw -> true
+            title == "subscribe" || "subscribeendpoint" in raw || "subscription/subscribe" in raw -> false
+            else -> null
+        }
+    }
+
     internal fun parseChannelHome(root: JSONObject, channelId: String): ChannelHome {
         val tabs = LinkedHashMap<ChannelTab, String>()
         var homeContent: JSONObject? = null

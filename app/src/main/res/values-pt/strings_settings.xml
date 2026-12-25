@@ -119,8 +119,6 @@
     <string name="report_stuck">Este vídeo está demorando muito para começar.</string>
     <string name="settings_quality_title">Qualidade do vídeo</string>
     <string name="settings_quality_line">Com que começa cada vídeo novo. Auto adapta-se enquanto reproduz.</string>
-    <string name="settings_ambient_title">Luz ambiente</string>
-    <string name="settings_ambient_line">O fundo do reprodutor ganha as cores do vídeo, como o modo ambiente do YouTube</string>
     <string name="settings_focus">Modo concentração</string>
     <string name="settings_focus_now">Modo concentração agora</string>
     <string name="settings_focus_now_line">O Início fica num cartão e um botão de pesquisa até você desativar</string>
@@ -158,8 +156,6 @@
     <string name="guest_unlock_line">Confirme o bloqueio de tela para ver seu histórico e suas listas salvas de novo.</string>
     <string name="settings_saved_title">Economizado com Skipjack</string>
     <string name="settings_saved_line">Pulando patrocinadores e promos</string>
-    <string name="settings_recap_title">Retrospectiva anual</string>
+    <string name="settings_recap_title">Retrospectiva 2026</string>
     <string name="settings_recap_line">Mostrar o banner da retrospectiva anual na Biblioteca em dezembro.</string>
-    <string name="settings_shorts_only_subs">Shorts só de inscrições</string>
-    <string name="settings_shorts_only_subs_line">Reproduzir Shorts apenas de canais em que você se inscreveu.</string>
 </resources>

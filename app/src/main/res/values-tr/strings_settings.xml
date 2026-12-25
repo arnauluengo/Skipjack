@@ -118,8 +118,6 @@
     <string name="report_stuck">Bu videonun başlaması çok uzun sürüyor.</string>
     <string name="settings_quality_title">Video kalitesi</string>
     <string name="settings_quality_line">Her yeni videonun başladığı kalite. Otomatik, oynarken uyum sağlar.</string>
-    <string name="settings_ambient_title">Ortam ışığı</string>
-    <string name="settings_ambient_line">Oynatıcının arka planı videonun renklerini alır, YouTube\'un ortam modu gibi</string>
     <string name="settings_focus">Odak modu</string>
     <string name="settings_focus_now">Odak modu şimdi</string>
     <string name="settings_focus_now_line">Kapatana kadar Ana sayfa tek kart ve arama düğmesi</string>
@@ -157,8 +155,6 @@
     <string name="guest_unlock_line">Geçmişinizi ve kayıtlı listelerinizi yeniden görmek için ekran kilidini doğrulayın.</string>
     <string name="settings_saved_title">Skipjack ile kazanılan</string>
     <string name="settings_saved_line">Sponsorlar ve tanıtımlar atlanarak</string>
-    <string name="settings_recap_title">Yıl Özeti</string>
+    <string name="settings_recap_title">2026 Özeti</string>
     <string name="settings_recap_line">Aralık ayında Kitaplık sayfasında yıllık özet afişini göster.</string>
-    <string name="settings_shorts_only_subs">Yalnızca aboneliklerden Shorts</string>
-    <string name="settings_shorts_only_subs_line">Yalnızca abone olduğunuz kanalların Shorts videolarını oynat.</string>
 </resources>

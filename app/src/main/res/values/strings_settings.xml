@@ -135,8 +135,6 @@
     <string name="report_stuck">This video is taking a long time to start.</string>
     <string name="settings_quality_title">Video quality</string>
     <string name="settings_quality_line">What every new video starts at. Auto adapts as it plays.</string>
-    <string name="settings_ambient_title">Ambient light</string>
-    <string name="settings_ambient_line">The player\'s background takes the video\'s colours, like YouTube\'s ambient mode</string>
     <string name="settings_focus">Focus mode</string>
     <string name="settings_focus_now">Focus mode now</string>
     <string name="settings_focus_now_line">Home is one card and a search button, until you turn it off</string>
@@ -174,8 +172,6 @@
     <string name="guest_unlock_line">Confirm your screen lock to see your history and saved lists again.</string>
     <string name="settings_saved_title">Saved with Skipjack</string>
     <string name="settings_saved_line">Skipping sponsors and promos</string>
-    <string name="settings_recap_title">Year Recap</string>
+    <string name="settings_recap_title">2026 Recap</string>
     <string name="settings_recap_line">Show the December recap banner on the Library page.</string>
-    <string name="settings_shorts_only_subs">Shorts from subscriptions only</string>
-    <string name="settings_shorts_only_subs_line">Play Shorts only from channels you subscribe to.</string>
 </resources>

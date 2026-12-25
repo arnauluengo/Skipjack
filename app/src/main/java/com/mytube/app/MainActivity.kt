@@ -352,11 +352,6 @@ fun MyTubeApp() {
         when (which) {
             "search" -> OpenDownloads.search = true
             "downloads" -> showDownloads()
-            "shorts" -> {
-                settingsOpen = false
-                player.expanded = false
-                if (tab != Tab.Shorts) { shortsFrom = tab; tab = Tab.Shorts }
-            }
         }
     }
     // Bumped when the already-selected tab is tapped; that tab's list scrolls to the top.
@@ -406,7 +401,7 @@ fun MyTubeApp() {
                     if (!BackgroundPlay.on && !AudioOnly.enabled && !host.isInPictureInPictureMode) player.pause()
                     player.setBackground(true); shorts.setForeground(false); LiveControls.setOnScreen(false)
                 }
-                androidx.lifecycle.Lifecycle.Event.ON_START -> { player.setBackground(false); shorts.setForeground(true); LiveControls.setOnScreen(true); }
+                androidx.lifecycle.Lifecycle.Event.ON_START -> { player.setBackground(false); shorts.setForeground(true); LiveControls.setOnScreen(true) }
                 else -> Unit
             }
         }
@@ -620,7 +615,6 @@ fun MyTubeApp() {
     }
     // Shorts turned off (account sheet) while it was the tab: back to where it was opened from.
     LaunchedEffect(ShortsSetting.enabled) { if (!ShortsSetting.enabled && tab == Tab.Shorts) tab = shortsFrom }
-    LaunchedEffect(ShortsSetting.onlySubscriptions) { if (shorts.active) shorts.reload() }
     LaunchedEffect(tab == Tab.Shorts) {
         if (tab == Tab.Shorts) shortsMorph.animateTo(1f, if (reduced) snap() else tween(ShortsEnterMs, easing = androidx.compose.animation.core.LinearEasing))
         else shortsMorph.animateTo(0f, if (reduced) snap() else tween(ShortsExitMs, easing = ShortsExitEasing))

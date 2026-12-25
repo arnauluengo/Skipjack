@@ -117,8 +117,6 @@
     <string name="report_stuck">Video ini lama sekali mulai diputar.</string>
     <string name="settings_quality_title">Kualitas video</string>
     <string name="settings_quality_line">Kualitas awal setiap video baru. Auto menyesuaikan saat diputar.</string>
-    <string name="settings_ambient_title">Cahaya ambien</string>
-    <string name="settings_ambient_line">Latar pemutar mengambil warna video, seperti mode ambien YouTube</string>
     <string name="settings_focus">Mode fokus</string>
     <string name="settings_focus_now">Mode fokus sekarang</string>
     <string name="settings_focus_now_line">Beranda hanya satu kartu dan tombol pencarian sampai Anda mematikannya</string>
@@ -156,8 +154,6 @@
     <string name="guest_unlock_line">Konfirmasi kunci layar untuk melihat lagi riwayat dan daftar tersimpan Anda.</string>
     <string name="settings_saved_title">Dihemat dengan Skipjack</string>
     <string name="settings_saved_line">Melewati sponsor dan promo</string>
-    <string name="settings_recap_title">Rekap tahunan</string>
+    <string name="settings_recap_title">Rekap 2026</string>
     <string name="settings_recap_line">Tampilkan banner rekap tahunan di halaman Perpustakaan pada Desember.</string>
-    <string name="settings_shorts_only_subs">Shorts hanya dari langganan</string>
-    <string name="settings_shorts_only_subs_line">Putar Shorts hanya dari channel yang Anda ikuti.</string>
 </resources>

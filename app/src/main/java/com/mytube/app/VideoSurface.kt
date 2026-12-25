@@ -39,7 +39,7 @@ object SharedVideoTexture {
         private set
 
     private var lastShown: java.lang.ref.WeakReference<TextureView>? = null
-    /** The TextureView showing the video now (ambient light reads its frames); never keeps a view alive. */
+    /** The TextureView showing the video now; never keeps a view alive. */
     val shown: TextureView? get() = lastShown?.get()?.takeIf { it.isAttachedToWindow }
 
     /** A view drawing the shared texture (called by [VideoSurface]'s factory). */
@@ -79,7 +79,7 @@ fun VideoSurface(player: Player?, modifier: Modifier = Modifier) {
                     override fun onSurfaceTextureSizeChanged(st: SurfaceTexture, width: Int, height: Int) {}
                     // Never let the view release it: the next view (or this one, re-attached) reuses it.
                     override fun onSurfaceTextureDestroyed(st: SurfaceTexture): Boolean = st !== SharedVideoTexture.texture
-                    override fun onSurfaceTextureUpdated(st: SurfaceTexture) { AvSync.onFrameDrawn(); Ambient.onFrame(this@apply); VideoGlass.onFrame(this@apply) }
+                    override fun onSurfaceTextureUpdated(st: SurfaceTexture) { AvSync.onFrameDrawn() }
                 }
                 addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
                     override fun onViewAttachedToWindow(v: View) {

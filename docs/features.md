@@ -22,13 +22,6 @@ repository's GitHub releases, and the app updates itself from them.
 - **Sleep timer** (`SleepTimer`, `PlaybackService.kt`): lives in the service so background audio
   stops too; 15/30/45/60 minutes or the end of the video, and the last four seconds fade the volume
   down. Rows in the settings card (`SleepRows`) and a panel on TV (`TvPanel.Sleep`).
-- **Ambient light** (`Ambient.kt`, on by default): every frame the TextureView draws (`onFrame`,
-  throttled to 33 ms and slower if a read costs too much) is copied into a 32×18 bitmap; its bottom
-  15% is squeezed into one row of 16 colours (`paletteOf`), and `PlayerScreen`'s `drawBehind` draws
-  that row stretched down the whole page (bilinear, so it reads as soft vertical bands of the
-  picture's edge), the previous frame underneath it (smooth motion), through a 1.7× saturation
-  ColorMatrix and under a page-colour wash that is stronger toward the bottom so the words read.
-  A poll every 2 s is the fallback for a still picture. Switch in Settings › Appearance.
 - **Comments beside the video** (fullscreen): `PlayerState.fullscreenComments` + `CommentsColumn`
   (`Comments.kt`) draw a Twitch-like pane over the picture's right edge; the overlay's Comments
   tile opens it (and the chat tile closes it, so the two never overlap). The portrait overlay has
@@ -80,7 +73,9 @@ repository's GitHub releases, and the app updates itself from them.
 - **Settings › Your feed** (`YourFeedPage`): Hide watched, Hide videos with AI, shorter-than limit,
   background Shorts row, anti-spoiler, muted words, and the blocked channels with one-tap unblocking.
   Home's filter link and Subscriptions' empty-filter link open this page; the header's bell opens
-  YouTube's notification history (`InnerTube.notifications`, `NotificationsScreen`).
+  YouTube's notification history (`InnerTube.notifications`, `NotificationsScreen`). Settings ›
+  Notifications lists every subscribed channel with its bell switch, including channels with
+  notifications off.
 - **AI-labelled videos**: `InnerTube.isAiLabeled` reads YouTube's own label from a card's badges
   only (never its title), `VideoItem.ai` carries it, and `FeedFilters.hideAi` (off by default)
   leaves those cards out of Home and Subscriptions. If YouTube moves the label, add its words to
@@ -129,7 +124,7 @@ repository's GitHub releases, and the app updates itself from them.
   `CHANGELOG.md`. **Every release must be signed with the same key** or Android refuses to install
   it over the app.
 - **Launcher shortcuts** (`res/xml/shortcuts.xml`, the `shortcut` intent extra): Search,
-  Downloads, Shorts.
+  Downloads.
 - **App icon and header brand** (`AppIcon.kt`, `res/mipmap-anydpi-v26/ic_launcher_*.xml`): Skipjack 1
   (red tile, white chevrons) by default; Settings › Appearance picks Skipjack 1, Skipjack 2, Pill 1 or
   Pill 2 by enabling the matching `<activity-alias>` in `AndroidManifest.xml` and disabling the rest.

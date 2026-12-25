@@ -992,7 +992,6 @@ private fun summaryOf(page: SettingsPage): String = when (page) {
         themeName(),
         modeLabel(ThemeSettings.mode),
         if (ThemeSettings.amoled && ThemeSettings.mode != "light") "AMOLED" else null,
-        if (Ambient.on) stringResource(R.string.settings_ambient_title) else null,
         if (AppIcon.selected != AppIcon.Choice.Red) stringResource(AppIcon.selected.labelRes) else null,
     ).joinDots()
     SettingsPage.Language -> AppLanguage.choices.firstOrNull { it.tag == AppLanguage.pickedChoice }?.name ?: phoneLanguageLabel()
@@ -1097,7 +1096,6 @@ private fun entries(): List<Entry> = buildList {
     val ap = SettingsPage.Appearance
     add(Entry(ap, "mode", str(R.string.settings_mode), listOf(str(R.string.ui_mode_system), str(R.string.ui_mode_light), str(R.string.ui_mode_dark))))
     add(Entry(ap, "amoled", str(R.string.settings_amoled_title), listOf(str(R.string.settings_amoled_line), "AMOLED", "OLED")))
-    add(Entry(ap, "ambient", str(R.string.settings_ambient_title), listOf(str(R.string.settings_ambient_line))))
     add(Entry(ap, "theme", str(R.string.settings_theme), listOf(str(R.string.ui_theme_wallpaper)) + BRAND_THEMES.map { it.name }))
     add(Entry(ap, "icon", str(R.string.settings_icon_title), AppIcon.Choice.entries.map { str(it.labelRes) } + str(R.string.settings_icon_note)))
     add(Entry(SettingsPage.Language, "lang", str(R.string.language_title), AppLanguage.choices.map { it.name } + str(R.string.language_phone)))
@@ -1965,14 +1963,6 @@ private fun ShortsPage() {
             ShortsSetting.enabled, icon = Icons.Rounded.SlowMotionVideo,
         ) { ShortsSetting.set(context, it) }
     }
-    Spacer(Modifier.height(10.dp))
-    Joined(1) { _, shape ->
-        SwitchSetting(
-            "shorts_only_subs", shape, stringResource(R.string.settings_shorts_only_subs),
-            stringResource(R.string.settings_shorts_only_subs_line),
-            ShortsSetting.onlySubscriptions, icon = Icons.Rounded.Subscriptions,
-        ) { ShortsSetting.chooseOnlySubscriptions(it) }
-    }
 }
 
 /** This phone's feed rules and the channels it blocks, with one-tap unblocking. */
@@ -2168,7 +2158,7 @@ private fun AppearancePage() {
     val context = LocalContext.current
     val dark = isDarkTheme()
     Spacer(Modifier.height(14.dp))
-    Joined(6) { i, shape ->
+    Joined(5) { i, shape ->
         if (i == 0) {
             ChipsSetting(
                 "mode", shape, stringResource(R.string.settings_mode), null,
@@ -2184,13 +2174,6 @@ private fun AppearancePage() {
                 stringResource(if (light) R.string.settings_amoled_light_line else R.string.settings_amoled_line),
                 ThemeSettings.amoled, icon = Icons.Rounded.Contrast, enabled = !light,
             ) { ThemeSettings.chooseAmoled(it) }
-        } else if (i == 3) {
-            // Ambient light (Ambient.kt): the player's background takes the video's colours.
-            SwitchSetting(
-                "ambient", shape, stringResource(R.string.settings_ambient_title),
-                stringResource(R.string.settings_ambient_line),
-                Ambient.on, icon = Icons.Rounded.LightMode,
-            ) { Ambient.set(it) }
         } else if (i == 2) {
             SettingBox("theme", shape) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -2236,7 +2219,7 @@ private fun AppearancePage() {
                     }
                 }
             }
-        } else if (i == 4) {
+        } else if (i == 3) {
             AppIconSetting(shape)
         } else {
             SwitchSetting(
@@ -2324,8 +2307,18 @@ private fun NotificationsPage(player: PlayerState) {
     val c = MaterialTheme.colorScheme
     val context = LocalContext.current
     val toggle = rememberBellToggle { player.actionMessage = it }
-    // The channels as the page opened: one turned off stays listed (bell off) so it can go back on.
-    val channels = remember { Bells.on.values.sortedBy { it.name?.lowercase() ?: it.id } }
+    // Every subscribed channel, including those with the bell off; channels known at open stay listed.
+    val initial = remember { Bells.on.values.toList() }
+    var subscribed by remember { mutableStateOf<List<BellChannel>?>(null) }
+    LaunchedEffect(Unit) {
+        if (!Account.signedIn) return@LaunchedEffect
+        val list = runCatching { withContext(Dispatchers.IO) { InnerTube.subscriptions() } }.getOrNull() ?: return@LaunchedEffect
+        list.forEach { ch -> Bells.learn(ch.ref.id, subscribed = true, bell = ch.bell, name = ch.ref.name.ifBlank { null }, avatar = ch.ref.avatar) }
+        subscribed = list.map { BellChannel(it.ref.id, it.ref.name.ifBlank { null }, it.ref.avatar) }
+    }
+    val channels = ((subscribed ?: emptyList()) + initial + Bells.on.values)
+        .distinctBy { it.id }
+        .sortedBy { it.name?.lowercase() ?: it.id }
     Spacer(Modifier.height(14.dp))
     if (channels.isEmpty()) {
         Joined(1) { _, shape ->

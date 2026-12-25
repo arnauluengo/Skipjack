@@ -94,9 +94,6 @@ object Bells {
 
     fun isOn(channelId: String?): Boolean = channelId != null && on.containsKey(channelId)
 
-    @Synchronized
-    fun ids(): List<String> = on.values.sortedByDescending { it.since }.map { it.id }
-
     /**
      * What a YouTube page said about [channelId]: [subscribed] (false = no bell) and [bell]
      * (true = "All"; null = the page didn't show it, nothing changes). [name] / [avatar] refresh

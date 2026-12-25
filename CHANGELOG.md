@@ -10,6 +10,17 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.9.15
+
+### Improved
+- **Back to 1.9.13 basics**: restored the Shorts look, player controls, Recap naming and the other 1.9.14 changes that made things worse.
+- **Ambient light removed**: the Settings › Appearance ambient-light option and its background sampling are gone, so the player no longer looks washed out or drains battery.
+- **Widgets and Shorts shortcut removed**: the home-screen widgets are gone and the launcher's long-press menu only keeps Search and Downloads, no Shorts shortcut.
+
+### Fixed
+- **Notifications settings**: Settings › Notifications now lists every subscribed channel, including channels with notifications off, so their bell can be turned on.
+- **Channel subscribe button**: channels you already follow show Unsubscribe instead of Subscribe on their page, including when opened from Subscriptions.
+
 ## 1.9.14
 
 ### New

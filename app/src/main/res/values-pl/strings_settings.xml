@@ -136,8 +136,6 @@
     <string name="report_stuck">Uruchamianie tego filmu trwa bardzo długo.</string>
     <string name="settings_quality_title">Jakość wideo</string>
     <string name="settings_quality_line">Od tej jakości zaczyna każdy nowy film. Auto dostosowuje się w trakcie.</string>
-    <string name="settings_ambient_title">Światło ambientowe</string>
-    <string name="settings_ambient_line">Tło odtwarzacza przybiera kolory filmu, jak tryb ambientowy YouTube</string>
     <string name="settings_focus">Tryb skupienia</string>
     <string name="settings_focus_now">Tryb skupienia teraz</string>
     <string name="settings_focus_now_line">Strona główna to jedna karta i przycisk wyszukiwania, dopóki go nie wyłączysz</string>
@@ -175,8 +173,6 @@
     <string name="guest_unlock_line">Potwierdź blokadę ekranu, aby znów zobaczyć historię i zapisane listy.</string>
     <string name="settings_saved_title">Zaoszczędzone z Skipjack</string>
     <string name="settings_saved_line">Pomijanie sponsorów i promocji</string>
-    <string name="settings_recap_title">Podsumowanie roku</string>
+    <string name="settings_recap_title">Podsumowanie 2026</string>
     <string name="settings_recap_line">Pokaż baner rocznego podsumowania na stronie Biblioteki w grudniu.</string>
-    <string name="settings_shorts_only_subs">Shorts tylko z subskrypcji</string>
-    <string name="settings_shorts_only_subs_line">Odtwarzaj Shortsy tylko z subskrybowanych kanałów.</string>
 </resources>

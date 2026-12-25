@@ -120,8 +120,6 @@
     <string name="report_stuck">Это видео слишком долго запускается.</string>
     <string name="settings_quality_title">Качество видео</string>
     <string name="settings_quality_line">С каким начинается каждое новое видео. «Авто» подстраивается на ходу.</string>
-    <string name="settings_ambient_title">Фоновая подсветка</string>
-    <string name="settings_ambient_line">Фон плеера принимает цвета видео, как подсветка в YouTube</string>
     <string name="settings_focus">Режим фокуса</string>
     <string name="settings_focus_now">Режим фокуса сейчас</string>
     <string name="settings_focus_now_line">Главная — одна карточка и кнопка поиска, пока вы его не выключите</string>
@@ -159,8 +157,6 @@
     <string name="guest_unlock_line">Подтвердите блокировку экрана, чтобы снова увидеть историю и сохранённые списки.</string>
     <string name="settings_saved_title">Сэкономлено со Skipjack</string>
     <string name="settings_saved_line">Пропуск спонсоров и промо</string>
-    <string name="settings_recap_title">Итоги года</string>
+    <string name="settings_recap_title">Итоги 2026</string>
     <string name="settings_recap_line">Показывать баннер годовых итогов в разделе «Библиотека» в декабре.</string>
-    <string name="settings_shorts_only_subs">Shorts только из подписок</string>
-    <string name="settings_shorts_only_subs_line">Воспроизводить Shorts только с каналов, на которые вы подписаны.</string>
 </resources>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Long-pressing MyTube's icon: straight into Search, Downloads or Shorts (MainActivity's "shortcut" extra). -->
+<!-- Long-pressing MyTube's icon: straight into Search or Downloads (MainActivity's "shortcut" extra). -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut
         android:shortcutId="search"
@@ -23,18 +23,6 @@
             android:targetPackage="com.mytube.app"
             android:targetClass="com.mytube.app.MainActivity">
             <extra android:name="shortcut" android:value="downloads" />
-        </intent>
-    </shortcut>
-    <shortcut
-        android:shortcutId="shorts"
-        android:enabled="true"
-        android:icon="@drawable/ic_shortcut_shorts"
-        android:shortcutShortLabel="@string/ui_shorts">
-        <intent
-            android:action="android.intent.action.VIEW"
-            android:targetPackage="com.mytube.app"
-            android:targetClass="com.mytube.app.MainActivity">
-            <extra android:name="shortcut" android:value="shorts" />
         </intent>
     </shortcut>
 </shortcuts>

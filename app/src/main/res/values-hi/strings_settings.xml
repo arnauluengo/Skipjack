@@ -118,8 +118,6 @@
     <string name="report_stuck">यह वीडियो शुरू होने में बहुत समय ले रहा है।</string>
     <string name="settings_quality_title">वीडियो क्वालिटी</string>
     <string name="settings_quality_line">हर नया वीडियो इसी क्वालिटी से शुरू होता है। ऑटो चलते-चलते ढल जाता है।</string>
-    <string name="settings_ambient_title">एम्बिएंट लाइट</string>
-    <string name="settings_ambient_line">प्लेयर की पृष्ठभूमि वीडियो के रंग ले लेती है, YouTube के एम्बिएंट मोड की तरह</string>
     <string name="settings_focus">फ़ोकस मोड</string>
     <string name="settings_focus_now">अभी फ़ोकस मोड</string>
     <string name="settings_focus_now_line">होम एक कार्ड और खोज बटन तक सीमित, जब तक आप इसे बंद नहीं करते</string>
@@ -157,8 +155,6 @@
     <string name="guest_unlock_line">अपना इतिहास और सहेजी सूचियाँ फिर देखने के लिए स्क्रीन लॉक की पुष्टि करें।</string>
     <string name="settings_saved_title">Skipjack के साथ बचाया</string>
     <string name="settings_saved_line">स्पॉन्सर और प्रोमो छोड़कर</string>
-    <string name="settings_recap_title">सालाना रीकैप</string>
+    <string name="settings_recap_title">2026 रीकैप</string>
     <string name="settings_recap_line">दिसंबर में लाइब्रेरी पेज पर वार्षिक रीकैप बैनर दिखाएँ।</string>
-    <string name="settings_shorts_only_subs">केवल सदस्यता से शॉर्ट्स</string>
-    <string name="settings_shorts_only_subs_line">केवल सब्सक्राइब किए चैनलों के शॉर्ट्स चलाएँ।</string>
 </resources>

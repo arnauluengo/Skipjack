@@ -119,8 +119,6 @@
     <string name="report_stuck">Cette vidéo met longtemps à démarrer.</string>
     <string name="settings_quality_title">Qualité vidéo</string>
     <string name="settings_quality_line">Celle de départ de chaque nouvelle vidéo. Auto s\'adapte en lecture.</string>
-    <string name="settings_ambient_title">Éclairage ambiant</string>
-    <string name="settings_ambient_line">Le fond du lecteur prend les couleurs de la vidéo, comme le mode ambiant de YouTube</string>
     <string name="settings_focus">Mode concentration</string>
     <string name="settings_focus_now">Mode concentration maintenant</string>
     <string name="settings_focus_now_line">L’accueil se résume à une carte et un bouton de recherche, jusqu’à ce que vous le désactiviez</string>
@@ -158,8 +156,6 @@
     <string name="guest_unlock_line">Confirmez le verrouillage de l\'écran pour revoir votre historique et vos listes enregistrées.</string>
     <string name="settings_saved_title">Gagné avec Skipjack</string>
     <string name="settings_saved_line">Sponsors et promos passés</string>
-    <string name="settings_recap_title">Rétrospective annuelle</string>
+    <string name="settings_recap_title">Rétrospective 2026</string>
     <string name="settings_recap_line">Afficher la bannière du récapitulatif annuel dans Bibliothèque en décembre.</string>
-    <string name="settings_shorts_only_subs">Shorts des abonnements uniquement</string>
-    <string name="settings_shorts_only_subs_line">Ne lire les Shorts que des chaînes auxquelles vous êtes abonné.</string>
 </resources>

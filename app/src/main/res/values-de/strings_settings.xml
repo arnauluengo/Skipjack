@@ -118,8 +118,6 @@
     <string name="report_stuck">Dieses Video braucht lange zum Starten.</string>
     <string name="settings_quality_title">Videoqualität</string>
     <string name="settings_quality_line">Womit jedes neue Video startet. Auto passt sich beim Abspielen an.</string>
-    <string name="settings_ambient_title">Umgebungslicht</string>
-    <string name="settings_ambient_line">Der Hintergrund des Players nimmt die Farben des Videos an, wie YouTubes Umgebungsmodus</string>
     <string name="settings_focus">Fokusmodus</string>
     <string name="settings_focus_now">Fokusmodus jetzt</string>
     <string name="settings_focus_now_line">Start ist eine Karte und eine Suche, bis du ihn ausschaltest</string>
@@ -157,8 +155,6 @@
     <string name="guest_unlock_line">Bestätige deine Bildschirmsperre, um Verlauf und gespeicherte Listen wiederzusehen.</string>
     <string name="settings_saved_title">Mit Skipjack gespart</string>
     <string name="settings_saved_line">Sponsoren und Werbung übersprungen</string>
-    <string name="settings_recap_title">Jahresrückblick</string>
+    <string name="settings_recap_title">Rückblick 2026</string>
     <string name="settings_recap_line">Zeige das Rückblick-Banner im Dezember auf der Bibliothek-Seite.</string>
-    <string name="settings_shorts_only_subs">Shorts nur von Abos</string>
-    <string name="settings_shorts_only_subs_line">Shorts nur von abonnierten Kanälen abspielen.</string>
 </resources>

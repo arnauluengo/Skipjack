@@ -117,8 +117,6 @@
     <string name="report_stuck">Video này đang mất nhiều thời gian để bắt đầu.</string>
     <string name="settings_quality_title">Chất lượng video</string>
     <string name="settings_quality_line">Chất lượng mỗi video mới bắt đầu. Tự động thích ứng khi phát.</string>
-    <string name="settings_ambient_title">Ánh sáng xung quanh</string>
-    <string name="settings_ambient_line">Nền trình phát lấy màu của video, như chế độ ánh sáng xung quanh của YouTube</string>
     <string name="settings_focus">Chế độ tập trung</string>
     <string name="settings_focus_now">Chế độ tập trung ngay</string>
     <string name="settings_focus_now_line">Trang chủ chỉ còn một thẻ và nút tìm kiếm cho đến khi bạn tắt</string>
@@ -156,8 +154,6 @@
     <string name="guest_unlock_line">Xác nhận khóa màn hình để xem lại lịch sử và danh sách đã lưu.</string>
     <string name="settings_saved_title">Tiết kiệm nhờ Skipjack</string>
     <string name="settings_saved_line">Bỏ qua nhà tài trợ và quảng cáo</string>
-    <string name="settings_recap_title">Tóm tắt năm</string>
+    <string name="settings_recap_title">Tóm tắt 2026</string>
     <string name="settings_recap_line">Hiển thị biểu ngữ tổng kết năm trên trang Thư viện vào tháng 12.</string>
-    <string name="settings_shorts_only_subs">Shorts chỉ từ đăng ký</string>
-    <string name="settings_shorts_only_subs_line">Chỉ phát Shorts từ các kênh bạn đã đăng ký.</string>
 </resources>
