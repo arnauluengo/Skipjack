@@ -767,18 +767,26 @@ object InnerTube {
             }
         }
         val owner = channelId
-        next.walk { key, obj ->
+        if (owner != null) subscribed = subscriptionStateFromMutations(next, owner)
+        if (subscribed == null) next.walk { key, obj ->
             if (subscribed != null) return@walk
-            if (key == "subscribeButtonRenderer" || key == "subscriptionStateEntity") {
+            if (key == "subscribeButtonRenderer" && obj.has("subscribed")) {
                 val id = obj.optString("channelId")
-                if (obj.has("subscribed") && (id.isBlank() || owner == null || id == owner)) subscribed = obj.optBoolean("subscribed")
+                if (id.isBlank() || owner == null || id == owner) subscribed = obj.optBoolean("subscribed")
+            } else if (key == "subscriptionStateEntity" && obj.has("subscribed")) {
+                val stateKey = obj.optString("key")
+                val id = obj.optString("channelId")
+                val matches = when {
+                    stateKey.isNotBlank() -> owner != null && stateKey == subscriptionKey(owner)
+                    id.isNotBlank() -> owner == null || id == owner
+                    else -> false
+                }
+                if (matches) subscribed = obj.optBoolean("subscribed")
             }
         }
         if (subscribed == null) listOf("videoOwnerRenderer", "videoSecondaryInfoRenderer").forEach { section ->
             next.findObject(section)?.walk { key, obj ->
-                if (subscribed == null && (key == "buttonViewModel" || key == "subscribeButtonViewModel")) {
-                    subscribed = subscriptionStateOf(obj)
-                }
+                if (subscribed == null && isSubscribeButton(key)) subscribed = subscriptionStateOf(obj)
             }
         }
         return VideoAccountState(like, subscribed, channelId, bell)
@@ -1294,26 +1302,63 @@ object InnerTube {
      * older subscribeButtonRenderer with its subscribed boolean).
      */
     internal fun parseChannelSubscribed(root: JSONObject, channelId: String): Boolean? {
+        subscriptionStateFromMutations(root, channelId)?.let { return it }
         var subscribed: Boolean? = null
         val header = root.optJSONObject("header")
         if (header != null) header.walk { key, obj ->
             if (subscribed != null) return@walk
-            when (key) {
-                "subscribeButtonRenderer", "subscriptionStateEntity" -> if (obj.has("subscribed")) {
+            when {
+                isSubscribeButton(key) -> subscriptionStateOf(obj)?.let { subscribed = it }
+                key == "subscribeButtonRenderer" || key == "subscriptionStateEntity" -> if (obj.has("subscribed")) {
                     val id = obj.optString("channelId")
                     if (id.isBlank() || id == channelId) subscribed = obj.optBoolean("subscribed")
                 }
-                "buttonViewModel" -> subscriptionStateOf(obj)?.let { subscribed = it }
             }
         }
         if (subscribed == null) root.walk { key, obj ->
             if (subscribed != null) return@walk
             if (key == "subscribeButtonRenderer" || key == "subscriptionStateEntity") if (obj.has("subscribed")) {
                 val id = obj.optString("channelId")
-                if (id.isBlank() || id == channelId) subscribed = obj.optBoolean("subscribed")
+                val stateKey = obj.optString("key")
+                val matches = when {
+                    stateKey.isNotBlank() -> stateKey == subscriptionKey(channelId)
+                    id.isNotBlank() -> id == channelId
+                    else -> true
+                }
+                if (matches) subscribed = obj.optBoolean("subscribed")
             }
         }
         return subscribed
+    }
+
+    private fun isSubscribeButton(key: String) =
+        key == "buttonViewModel" || key == "subscribeButtonViewModel" || key == "subscribeButtonView"
+
+    /** YouTube's protobuf key for [channelId]'s subscription state in framework mutations. */
+    private fun subscriptionKey(channelId: String): String {
+        val id = channelId.toByteArray(Charsets.UTF_8)
+        val bytes = byteArrayOf(0x12, id.size.toByte()) + id + byteArrayOf(0x20, 0x33, 0x28, 0x01)
+        return java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(bytes)
+    }
+
+    /**
+     * Signed-in responses keep the real subscription state in frameworkUpdates mutations and
+     * can leave the page button on its signed-out "Subscribe" default.
+     */
+    private fun subscriptionStateFromMutations(root: JSONObject, channelId: String): Boolean? {
+        val mutations = root.optJSONObject("frameworkUpdates")?.optJSONObject("entityBatchUpdate")?.optJSONArray("mutations") ?: return null
+        val key = subscriptionKey(channelId)
+        var only: Boolean? = null
+        var count = 0
+        for (i in 0 until mutations.length()) {
+            val entity = mutations.optJSONObject(i)?.optJSONObject("payload")?.optJSONObject("subscriptionStateEntity") ?: continue
+            if (!entity.has("subscribed")) continue
+            val value = entity.optBoolean("subscribed")
+            count++
+            only = value
+            if (entity.optString("key") == key || entity.optString("channelId") == channelId) return value
+        }
+        return if (count == 1) only else null
     }
 
     /** A subscribe/unsubscribe button's state from its text or endpoints; null when it isn't one. */

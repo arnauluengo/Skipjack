@@ -154,6 +154,6 @@
     <string name="guest_unlock_line">画面ロックを確認すると、履歴と保存したリストが再び表示されます。</string>
     <string name="settings_saved_title">Skipjack で節約</string>
     <string name="settings_saved_line">スポンサーやプロモをスキップ</string>
-    <string name="settings_recap_title">2026 まとめ</string>
+    <string name="settings_recap_title">年間まとめ</string>
     <string name="settings_recap_line">12月中、ライブラリページに年間まとめのバナーを表示します。</string>
 </resources>

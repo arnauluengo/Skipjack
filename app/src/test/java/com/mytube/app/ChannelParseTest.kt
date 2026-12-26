@@ -28,6 +28,16 @@ class ChannelParseTest {
         assertEquals(true, InnerTube.parseChannelSubscribed(unsub, veritasium))
     }
 
+    @Test fun subscribedEntityOverridesDefaultButton() {
+        val page = fixture("channel_home")
+        var key = ""
+        fixture("next").walk { k, o -> if (k == "subscriptionStateEntity") key = o.optString("key") }
+        page.put("frameworkUpdates", JSONObject().put("entityBatchUpdate", JSONObject().put("mutations", org.json.JSONArray().put(
+            JSONObject().put("payload", JSONObject().put("subscriptionStateEntity", JSONObject().put("key", key).put("subscribed", true))),
+        ))))
+        assertEquals(true, InnerTube.parseChannelSubscribed(page, veritasium))
+    }
+
     @Test fun homeTabs() {
         val home = InnerTube.parseChannelHome(fixture("channel_home"), veritasium)
         assertEquals(listOf(ChannelTab.Home, ChannelTab.Videos, ChannelTab.Shorts, ChannelTab.Playlists), home.tabs.keys.toList())

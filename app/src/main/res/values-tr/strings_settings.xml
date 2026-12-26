@@ -155,6 +155,6 @@
     <string name="guest_unlock_line">Geçmişinizi ve kayıtlı listelerinizi yeniden görmek için ekran kilidini doğrulayın.</string>
     <string name="settings_saved_title">Skipjack ile kazanılan</string>
     <string name="settings_saved_line">Sponsorlar ve tanıtımlar atlanarak</string>
-    <string name="settings_recap_title">2026 Özeti</string>
+    <string name="settings_recap_title">Yıl Özeti</string>
     <string name="settings_recap_line">Aralık ayında Kitaplık sayfasında yıllık özet afişini göster.</string>
 </resources>

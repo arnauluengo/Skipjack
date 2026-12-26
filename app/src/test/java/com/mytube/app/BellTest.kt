@@ -27,6 +27,14 @@ class BellTest {
         assertEquals("Personalized is not All", false, state.bell)
     }
 
+    @Test fun watchPageSubscribedEntityWins() {
+        val next = json("next")
+        var entity: JSONObject? = null
+        next.walk { k, o -> if (k == "subscriptionStateEntity") entity = o }
+        entity!!.put("subscribed", true)
+        assertEquals(true, InnerTube.parseVideoState(next).subscribed)
+    }
+
     @Test fun bellStates() {
         fun toggle(current: Int, icon: String) = JSONObject(
             """{"currentStateId": $current, "states": [{"stateId": $current, "state": {"buttonRenderer": {"icon": {"iconType": "$icon"}}}}]}""",

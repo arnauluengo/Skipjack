@@ -172,6 +172,6 @@
     <string name="guest_unlock_line">Confirm your screen lock to see your history and saved lists again.</string>
     <string name="settings_saved_title">Saved with Skipjack</string>
     <string name="settings_saved_line">Skipping sponsors and promos</string>
-    <string name="settings_recap_title">2026 Recap</string>
+    <string name="settings_recap_title">Year Recap</string>
     <string name="settings_recap_line">Show the December recap banner on the Library page.</string>
 </resources>

@@ -154,6 +154,6 @@
     <string name="guest_unlock_line">Xác nhận khóa màn hình để xem lại lịch sử và danh sách đã lưu.</string>
     <string name="settings_saved_title">Tiết kiệm nhờ Skipjack</string>
     <string name="settings_saved_line">Bỏ qua nhà tài trợ và quảng cáo</string>
-    <string name="settings_recap_title">Tóm tắt 2026</string>
+    <string name="settings_recap_title">Tóm tắt năm</string>
     <string name="settings_recap_line">Hiển thị biểu ngữ tổng kết năm trên trang Thư viện vào tháng 12.</string>
 </resources>

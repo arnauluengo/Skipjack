@@ -10,6 +10,12 @@ changes something people see or feel (faster, fewer errors); then say that.
 
 ## Unreleased
 
+## 1.9.16
+
+### Fixed
+- **Subscribe button on channels**: subscribed channels now show Unsubscribe in the player and on every channel page, even when YouTube leaves the button on its signed-out Subscribe default.
+- **Year Recap label**: Settings › Appearance now says Year Recap in every language without a fixed 2026, so it stays right for future years.
+
 ## 1.9.15
 
 ### Improved

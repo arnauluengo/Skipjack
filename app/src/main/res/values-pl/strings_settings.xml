@@ -173,6 +173,6 @@
     <string name="guest_unlock_line">Potwierdź blokadę ekranu, aby znów zobaczyć historię i zapisane listy.</string>
     <string name="settings_saved_title">Zaoszczędzone z Skipjack</string>
     <string name="settings_saved_line">Pomijanie sponsorów i promocji</string>
-    <string name="settings_recap_title">Podsumowanie 2026</string>
+    <string name="settings_recap_title">Podsumowanie roku</string>
     <string name="settings_recap_line">Pokaż baner rocznego podsumowania na stronie Biblioteki w grudniu.</string>
 </resources>

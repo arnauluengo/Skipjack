@@ -156,6 +156,6 @@
     <string name="guest_unlock_line">Confirma el bloqueo de pantalla para volver a ver tu historial y tus listas guardadas.</string>
     <string name="settings_saved_title">Ahorrado con Skipjack</string>
     <string name="settings_saved_line">Saltando patrocinios y promos</string>
-    <string name="settings_recap_title">Resumen 2026</string>
+    <string name="settings_recap_title">Resumen del año</string>
     <string name="settings_recap_line">Mostrar el cartel del resumen anual en Biblioteca durante diciembre.</string>
 </resources>
